@@ -1,0 +1,26 @@
+group: PLACE
+title:
+  en: "Other places to use it"
+  ja: "ほかの使い方"
+summary:
+  en: "Ways to use it outside the browser page. Not made yet."
+  ja: "ブラウザのページのほかで使う方法。まだ作っていない。"
+requirements:
+  - id: REQ-PLACE-01
+    text:
+      en: "You can open a file from the command line and see changes when you save"
+      ja: "コマンドで開き、保存するたびに変化を見られること"
+    reason:
+      en: "Choosing the file again after every edit takes time"
+      ja: "直すたびにファイルを選び直すのは、手間がかかるため"
+    status: planned
+    issue: 7
+  - id: REQ-PLACE-02
+    text:
+      en: "You can present from VS Code"
+      ja: "VS Code の中で発表にできること"
+    reason:
+      en: "Many people write Markdown in VS Code"
+      ja: "Markdown を VS Code で書く人が多いため"
+    status: planned
+    issue: 14

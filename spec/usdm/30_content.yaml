@@ -1,0 +1,55 @@
+group: CONTENT
+title:
+  en: "Content of a scene"
+  ja: "場面の中身"
+summary:
+  en: "How diagrams, images, code and links are shown."
+  ja: "図・画像・コード・リンクの見せ方。"
+requirements:
+  - id: REQ-CONTENT-01
+    text:
+      en: "Diagrams, images and code can be presented as they are"
+      ja: "図・画像・コードも、そのまま見せられること"
+    reason:
+      en: "Technical documents often explain with these"
+      ja: "技術の文書は、これらを使って説明することが多いため"
+    status: implemented
+    specs:
+      - id: SPEC-CONTENT-001
+        text:
+          en: "Draws mermaid code blocks as diagrams. If one cannot be drawn, shows the reason and the code"
+          ja: "mermaid のコードを図にする。描けなければ、理由とコードを見せる"
+      - id: SPEC-CONTENT-002
+        text:
+          en: "Shows images inside the opened folder. If an image is missing, shows its path"
+          ja: "開いたフォルダの中の画像を表示する。なければ、その場所を知らせる"
+      - id: SPEC-CONTENT-003
+        text:
+          en: "Colors code according to its language"
+          ja: "コードに、言語に合わせた色を付ける"
+      - id: SPEC-CONTENT-004
+        text:
+          en: "Opens links in a new tab so that the presentation stays open"
+          ja: "リンクは新しいタブで開き、発表を残す"
+  - id: REQ-CONTENT-02
+    text:
+      en: "A document from someone else can be opened safely"
+      ja: "人からもらった文書も、安全に開けること"
+    reason:
+      en: "Markdown can contain HTML, so it could contain a script"
+      ja: "Markdown には HTML を書けるので、スクリプトも入れられるため"
+    status: implemented
+    specs:
+      - id: SPEC-CONTENT-005
+        text:
+          en: "Never runs scripts written in the document"
+          ja: "文書の中のスクリプトは動かさない"
+  - id: REQ-CONTENT-03
+    text:
+      en: "Papers can be read comfortably"
+      ja: "論文も読みやすく見せられること"
+    reason:
+      en: "Papers use formulas, footnotes and figure numbers"
+      ja: "論文では、数式・脚注・図の番号を使うため"
+    status: planned
+    issue: 8

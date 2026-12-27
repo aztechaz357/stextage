@@ -2,6 +2,7 @@ import playerScript from 'virtual:player';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import playerCss from '../viewer/player.css?inline';
 
+// @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-LANG-006
 /** 発表を、ネットワークなしで開ける 1 つの HTML にする（Web 上の画像だけは、開くときに読む） */
 export function exportHtml(deck: RenderedDeck): string {
   // </script> で途切れないように、< を JSON の書き方で逃がす

@@ -27,9 +27,10 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run typecheck
-      - run: npm test
+      - run: npm run trace -- --check
       - run: npm run e2e
-      - run: npm run build
+      # 計算のテストも、ここでカバレッジを測りながら動かす
+      - run: npm run site
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

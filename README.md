@@ -46,6 +46,8 @@ Example: [examples/demo.md](examples/demo.md)
 
 ## Development
 
+Documents: [requirements, design, test cases and more](https://aztechaz357.github.io/zoomd/docs/)
+
 ```sh
 npm install
 npm run dev
@@ -58,6 +60,8 @@ npm run dev
 | `npm test` | Test parsing, layout, and camera math |
 | `npm run e2e` | Test the app in Chrome |
 | `npm run build` | Build into `dist/` |
+| `npm run trace` | Regenerate the requirements, test cases and other documents from `spec/usdm/*.yaml` and the tags in the code |
+| `npm run site` | Build the app and the documents into `dist/`, as they are published |
 
 GitHub runs all of these on pull requests and on pushes to `main`. When they pass on `main`, the app is published to GitHub Pages.
 

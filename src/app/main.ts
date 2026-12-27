@@ -20,6 +20,7 @@ const choices = find('choices');
 const fileInput = find<HTMLInputElement>('file-input');
 const folderInput = find<HTMLInputElement>('folder-input');
 
+// @trace SPEC-LANG-002 SPEC-LANG-004 SPEC-OPEN-005
 const language = pickLanguage(
   new URLSearchParams(location.search).get('lang'),
   load('language'),
@@ -28,6 +29,7 @@ const language = pickLanguage(
 const messages = messagesFor(language);
 if (language === 'ja') {
   document.documentElement.lang = 'ja';
+  find<HTMLAnchorElement>('documents').href = 'docs/ja/index.html';
   for (const el of document.querySelectorAll<HTMLElement>('[data-text]'))
     el.textContent = japanesePage[el.dataset.text ?? ''] ?? el.textContent;
   for (const el of document.querySelectorAll<HTMLElement>('[data-label]'))
@@ -43,6 +45,7 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('#language a')) 
 let player: Player | undefined;
 let current: { deck: RenderedDeck; name: string } | undefined;
 
+// @trace SPEC-OPEN-001 SPEC-OPEN-003 SPEC-OPEN-004
 function openFiles(files: FileSet): void {
   const paths = markdownPaths(files);
   choices.replaceChildren();
@@ -102,6 +105,7 @@ function close(): void {
 
 /** 発表の邪魔にならないよう、マウスが止まったら操作の欄を隠す */
 let idle: ReturnType<typeof setTimeout> | undefined;
+// @trace SPEC-MOVE-013
 function wakeToolbar(): void {
   document.body.classList.remove('idle');
   clearTimeout(idle);

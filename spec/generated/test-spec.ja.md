@@ -1,0 +1,98 @@
+<!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
+
+# テスト仕様書 — zoomd
+
+[English](test-spec.md) | **日本語**
+
+テストの一覧。名前が、確かめる条件と期待する結果を表す。手順はリンク先のテストコードにある。分け方・環境・技法・合格の基準は[テスト設計書](../../docs/design/test-design.ja.md)にある。
+
+- 関連文書: [要求仕様書（USDM）](requirements-spec.ja.md)、[トレーサビリティマトリクス](traceability-matrix.ja.md)
+
+## テストレベル
+
+| ID の頭 | レベル | 確かめること | 件数 |
+|---|---|---|---|
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 74 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 43 |
+| `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
+
+同じテストを値を変えて繰り返すものは、1 件と数える。
+
+## コンポーネントテスト（UT）
+
+| ID | 確かめること | 検証する仕様 | テストコード |
+|---|---|---|---|
+| <a id="ut-camera"></a>UT-CAMERA | **場面を映すカメラ**<br>・… の画面で、場面が中央に、はみ出さずに入る<br>・移動の始まりと終わりは、指定した位置に一致する<br>・遠くへ移るときは、いったん引いてから寄る<br>・時間は、長すぎも短すぎもしない | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
+| <a id="ut-doc"></a>UT-DOC | **仕様書とマトリクスの中身**<br>・仕様ごとに、上位の要求・定数・種別・検証の方法をまとめる<br>・仕様の番号から、仕様書とマトリクスの同じ仕様へ移れる<br>・一覧に、グループごとの進み具合を書く<br>・英語でも、同じ中身を書く | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [documents.test.ts](../../tests/trace/documents.test.ts) |
+| <a id="ut-facts"></a>UT-FACTS | **サイトにだけ出すもの**<br>・実装のリンクを、宣言の行へ向ける<br>・テストの番号の横に、ページの言語で結果を出す。結果のないものには何も付けない<br>・同じ番号のテストが 1 つでも失敗か未実行なら、合格にしない | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [pages.test.ts](../../tests/trace/pages.test.ts) |
+| <a id="ut-files"></a>UT-FILES | **選んだフォルダの中のファイル**<br>・.md と .markdown だけを、名前の順に候補にする<br>・node_modules と .git の中は見ない | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003) | [files.test.ts](../../src/app/files.test.ts) |
+| <a id="ut-free"></a>UT-FREE | **自由な移動とズーム**<br>・… 倍にしても、マウスの下の場所は動かない<br>・引ける限界でも全体が見え、寄れる限界でも、いちばん小さな場面より近くまで寄れる<br>・ドラッグした分だけ、中身がマウスに付いて動く<br>・どれだけ動かしても、内容を見失わない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010) | [camera.test.ts](../../src/core/camera.test.ts) |
+| <a id="ut-lang"></a>UT-LANG | **言語を決める**<br>・ブラウザの表示言語が … なら … で出す<br>・URL の指定 …、前に選んだ言語 …、ブラウザ … の順に見て … | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001) | [messages.test.ts](../../src/app/messages.test.ts) |
+| <a id="ut-layout"></a>UT-LAYOUT | **場面の配置**<br>・# の周りに置いた … 個の ## は、重ならない<br>・# の題名は、周りの ## より大きく見せる<br>・### は ## の枠の中に、小さく、本文と重ならずに置く<br>・文書に書いた順に、ページごとに止まる<br>・1 ページの場面は子を含む枠全体を、複数ページの場面は 1 ページずつ映す<br>・複数の # も重ならず、全体の範囲に収まる<br>・横に空きがあれば、子は縦に積まずに横へ並べる<br>・同じ入力からは、いつも同じ配置になる | [SPEC-SCENE-007](traceability-matrix.ja.md#spec-scene-007)<br>[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)<br>[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)<br>[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010) | [layout.test.ts](../../src/core/layout.test.ts) |
+| <a id="ut-matrix"></a>UT-MATRIX | **仕様とファイルの表**<br>・仕様とファイルの交わる所に、実装の印とテストの数を書く<br>・ほかのグループのファイルを、列に出さない<br>・同じ名前のファイルは、場所まで書く | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [documents.test.ts](../../tests/trace/documents.test.ts) |
+| <a id="ut-matrixpage"></a>UT-MATRIXPAGE | **サイトの、仕様とファイルの表**<br>・その表だけに、見出しを固定する印を付ける | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [pages.test.ts](../../tests/trace/pages.test.ts) |
+| <a id="ut-overview"></a>UT-OVERVIEW | **文書の入口になる、概要のページ**<br>・すべての文書と、同じ言語のアプリへ進める<br>・どの文書からも、左上の名前でアプリへ戻れる | [SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006) | [pages.test.ts](../../tests/trace/pages.test.ts) |
+| <a id="ut-page"></a>UT-PAGE | **文書をサイトのページにする**<br>・…へのリンクを、サイトで開ける先にする<br>・図を描き、見出しから目次を作る<br>・どのページの上の並びからも、カバレッジを開ける | [SPEC-ARCH-003](traceability-matrix.ja.md#spec-arch-003) | [pages.test.ts](../../tests/trace/pages.test.ts) |
+| <a id="ut-pagelang"></a>UT-PAGELANG | **文書の言語を切り替える**<br>・英語のページから、同じページの日本語版へ移れる<br>・日本語のページからも戻れ、文書の間のリンクは同じ言語の中でつながる | [SPEC-LANG-004](traceability-matrix.ja.md#spec-lang-004) | [pages.test.ts](../../tests/trace/pages.test.ts) |
+| <a id="ut-paginate"></a>UT-PAGINATE | **高さでのページ分け**<br>・収まる内容は 1 ページのままにする<br>・高さを超えたら、ブロックの切れ目で次のページへ送る<br>・1 つで高さを超えるブロックは、途中で切らない<br>・先頭の見出しだけをページに残さない<br>・ブロックがなければ、空の 1 ページにする | [SPEC-SCENE-004](traceability-matrix.ja.md#spec-scene-004) | [paginate.test.ts](../../src/core/paginate.test.ts) |
+| <a id="ut-parse"></a>UT-PARSE | **見出しから場面を作る**<br>・見出し 1 つを 1 場面にし、階層を入れ子にする<br>・見出しの段が飛んでいても、直前の浅い見出しの中に入れる<br>・最初の見出しより前の内容も、場面として残す<br>・見出しのない文書も、1 つの場面にする<br>・コードの中の # は見出しとして扱わない<br>・区切り線で、同じ場面の中のページを分ける<br>・見出しの直前の区切り線で、空のページを作らない<br>・先頭の front matter は表示せず、title を文書の題名に使う<br>・front matter がなければ、最初の見出しを題名に使い、飾りは外す<br>・改行が CRLF でも、BOM が付いていても読める<br>・表示する内容がなければ、場面は 0 になる<br>・文書の後ろで定義したリンク先も使える<br>・文書の言語を、front matter か、かなの有無から決める: … | [SPEC-SCENE-001](traceability-matrix.ja.md#spec-scene-001)<br>[SPEC-SCENE-002](traceability-matrix.ja.md#spec-scene-002)<br>[SPEC-SCENE-003](traceability-matrix.ja.md#spec-scene-003)<br>[SPEC-SCENE-005](traceability-matrix.ja.md#spec-scene-005)<br>[SPEC-SCENE-006](traceability-matrix.ja.md#spec-scene-006)<br>[SPEC-LANG-006](traceability-matrix.ja.md#spec-lang-006) | [parse.test.ts](../../src/core/parse.test.ts) |
+| <a id="ut-path"></a>UT-PATH | **手元の画像の場所**<br>・… から見た … は …<br>・… は手元のファイルではない | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
+| <a id="ut-testlink"></a>UT-TESTLINK | **テストの番号のリンク**<br>・マトリクスから、同じ言語のテスト仕様書の行へ移れる<br>・1 つの番号を分け合うテストでは、移る先を 1 つだけにする | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [documents.test.ts](../../tests/trace/documents.test.ts) |
+| <a id="ut-text"></a>UT-TEXT | **画面の文の英語と日本語**<br>・index.html の文は、すべて日本語があり、使っていない日本語もない | [SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003) | [messages.test.ts](../../src/app/messages.test.ts) |
+| <a id="ut-trace"></a>UT-TRACE | **要求・仕様・テストのつながりの検査**<br>・そろっていれば、何も言わない<br>・…を見つける<br>・ブラウザのテストの番号が重なっていれば見つける<br>・まだ作っていない仕様には、実装もテストも求めない<br>・制約には、実装の印を求めない<br>・印を、すぐ後ろの宣言と結び付ける | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [trace.test.ts](../../tests/trace/trace.test.ts) |
+| <a id="ut-words"></a>UT-WORDS | **文書の英語と日本語**<br>・組になった文から、片方の言語を選ぶ<br>・…を見つける<br>・そろっていれば、何も言わない<br>・テストの名前を英語にし、訳のないものと、使わない訳を見つける<br>・値の入る場所の記号を、名前から除く<br>・英語版と日本語版で、見出し・表・箇条書き・図の並びが違う場所を見つける<br>・切り替えの「日本語」は、英語版に残っていてよい | [SPEC-LANG-005](traceability-matrix.ja.md#spec-lang-005) | [languages.test.ts](../../tests/trace/languages.test.ts) |
+
+## システムテスト（ST）
+
+| ID | 確かめること | 検証する仕様 | テストコード |
+|---|---|---|---|
+| <a id="st-content-01"></a>ST-CONTENT-01 | Mermaid の図を描き、描けない図は理由とコードを見せる | [SPEC-CONTENT-001](traceability-matrix.ja.md#spec-content-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-content-02"></a>ST-CONTENT-02 | フォルダを開くと、手元の画像を表示し、ない画像は知らせる | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-content-03"></a>ST-CONTENT-03 | Markdown の中のスクリプトは動かさない | [SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-content-04"></a>ST-CONTENT-04 | コードに色を付け、リンクは新しいタブで開く | [SPEC-CONTENT-003](traceability-matrix.ja.md#spec-content-003)<br>[SPEC-CONTENT-004](traceability-matrix.ja.md#spec-content-004) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-docs-01"></a>ST-DOCS-01 | 最初の画面から、同じ言語の文書へ進める | [SPEC-LANG-004](traceability-matrix.ja.md#spec-lang-004)<br>[SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-export-01"></a>ST-EXPORT-01 | 書き出した HTML だけで、図も画像もそのまま発表できる | [SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-free-01"></a>ST-FREE-01 | ドラッグした分だけ動き、→ で次の場面へ、← で元の大きさの場面へ戻る | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-free-02"></a>ST-FREE-02 | ホイールで、マウスの位置を中心にズームする | [SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-free-03"></a>ST-FREE-03 | + と - でズームし、Escape でいまの場面に戻る | [SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-free-04"></a>ST-FREE-04 | 最後の場面で動かした後も、→ で元の位置に戻る | [SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-free-05"></a>ST-FREE-05 | リンクはクリックで開き、リンクの上からドラッグしても開かない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-free-06"></a>ST-FREE-06 | 文字は、Shift を押しながらのドラッグで選べる | [SPEC-MOVE-011](traceability-matrix.ja.md#spec-move-011) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-free-07"></a>ST-FREE-07 | 全体の表示でもドラッグとズームができ、その後のクリックで場面へ移る | [SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)<br>[SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-lang-01"></a>ST-LANG-01 | 画面・見本・知らせを、すべて英語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
+| <a id="st-lang-02"></a>ST-LANG-02 | 日本語のブラウザでは、画面も見本も日本語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
+| <a id="st-lang-03"></a>ST-LANG-03 | 表示する文書と、書き出した HTML には、文書の言語を付ける | [SPEC-LANG-006](traceability-matrix.ja.md#spec-lang-006) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
+| <a id="st-lang-04"></a>ST-LANG-04 | 右上のリンクで言語を切り替え、次に開いたときも覚えている | [SPEC-LANG-002](traceability-matrix.ja.md#spec-lang-002) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
+| <a id="st-lang-05"></a>ST-LANG-05 | URL で指定した言語で開き、その指定は次には残さない | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-002](traceability-matrix.ja.md#spec-lang-002) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
+| <a id="st-lang-06"></a>ST-LANG-06 | 発表中は、言語の切り替えを出さない | [SPEC-LANG-002](traceability-matrix.ja.md#spec-lang-002) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
+| <a id="st-lang-07"></a>ST-LANG-07 | 狭い画面でも、切り替えが題名に重ならない | [SPEC-LANG-002](traceability-matrix.ja.md#spec-lang-002) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
+| <a id="st-laser-01"></a>ST-LASER-01 | L で赤い点をマウスの位置に出し、もう一度押すと消す | [SPEC-POINT-001](traceability-matrix.ja.md#spec-point-001) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-laser-02"></a>ST-LASER-02 | 動かすと軌跡が残り、少しすると点だけになる | [SPEC-POINT-002](traceability-matrix.ja.md#spec-point-002) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-laser-03"></a>ST-LASER-03 | C で色を変え、次に開いたときも覚えている | [SPEC-POINT-003](traceability-matrix.ja.md#spec-point-003) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-laser-04"></a>ST-LASER-04 | 出したままでも、場面の移動・ドラッグ・全体の表示とクリックができる | [SPEC-POINT-004](traceability-matrix.ja.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-laser-05"></a>ST-LASER-05 | ボタンでも出せ、指している間は、上の端へ行くまで操作の欄を出さない | [SPEC-POINT-001](traceability-matrix.ja.md#spec-point-001)<br>[SPEC-POINT-004](traceability-matrix.ja.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-laser-06"></a>ST-LASER-06 | 書き出した HTML でも使える | [SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-move-01"></a>ST-MOVE-01 | 矢印キーで場面を順にたどり、いまの場面が画面に収まる | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-move-02"></a>ST-MOVE-02 | 場面の間を、途中の位置を通って滑らかに移る | [SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-move-03"></a>ST-MOVE-03 | 同じ場面のほかのページは薄くし、全体の表示では元に戻す | [SPEC-MOVE-004](traceability-matrix.ja.md#spec-move-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-move-04"></a>ST-MOVE-04 | 最初と最後の場面では、それ以上動かない | [SPEC-MOVE-003](traceability-matrix.ja.md#spec-move-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-move-05"></a>ST-MOVE-05 | 全体を表示し、場面をクリックするとそこへ移る | [SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-move-06"></a>ST-MOVE-06 | 動きを減らす設定では、すぐに切り替える | [SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-move-07"></a>ST-MOVE-07 | F で全画面にし、もう一度押すと戻す | [SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-move-08"></a>ST-MOVE-08 | マウスが止まるとボタンを隠し、動かすとまた出す | [SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-open-01"></a>ST-OPEN-01 | 複数の Markdown があれば選べ、なければ知らせる | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-open-02"></a>ST-OPEN-02 | ファイルやフォルダをドロップすると開く | [SPEC-OPEN-002](traceability-matrix.ja.md#spec-open-002) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-privacy-01"></a>ST-PRIVACY-01 | 最初の画面に、ファイルを外へ送らないことを示す | [SPEC-PRIVACY-003](traceability-matrix.ja.md#spec-privacy-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-privacy-02"></a>ST-PRIVACY-02 | 文書を開いて書き出しても、外と通信せず、通信しようとしても止める | [SPEC-PRIVACY-001](traceability-matrix.ja.md#spec-privacy-001)<br>[SPEC-PRIVACY-002](traceability-matrix.ja.md#spec-privacy-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-spot-01"></a>ST-SPOT-01 | S を押すまでは、これまでどおり場面ごとに進む | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
+| <a id="st-spot-02"></a>ST-SPOT-02 | → で項目を順に強調し、終わると次の場面へ移る。← で逆にたどる | [SPEC-POINT-006](traceability-matrix.ja.md#spec-point-006)<br>[SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
+| <a id="st-spot-03"></a>ST-SPOT-03 | 薄くした所は、実際に薄く見える | [SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
+| <a id="st-spot-04"></a>ST-SPOT-04 | もう一度 S を押す、全体を表示する、自由に動かす、のどれでも、すべて濃く戻る | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)<br>[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
+| <a id="st-spot-05"></a>ST-SPOT-05 | ボタンでも切り替えられ、書き出した HTML でも使える | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
+
+## 静的な検査（SA）
+
+| ID | 確かめること | 検証する仕様 | テストコード |
+|---|---|---|---|
+| <a id="sa-const"></a>SA-CONST | **仕様の定数**<br>・仕様に書いた値が、コードの値と同じ | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [structure.test.ts](../../tests/static/structure.test.ts) |
+| <a id="sa-layer"></a>SA-LAYER | **層の依存**<br>・… は、決めた層だけを使う<br>・計算の部分は、画面の部品を使わない | [SPEC-ARCH-001](traceability-matrix.ja.md#spec-arch-001) | [structure.test.ts](../../tests/static/structure.test.ts) |

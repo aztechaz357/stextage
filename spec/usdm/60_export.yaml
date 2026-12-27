@@ -1,0 +1,28 @@
+group: EXPORT
+title:
+  en: "Export"
+  ja: "書き出し"
+summary:
+  en: "Saves a presentation as a file you can hand to others."
+  ja: "発表を、人に渡せるファイルにする。"
+requirements:
+  - id: REQ-EXPORT-01
+    text:
+      en: "You can hand over a presentation as one file"
+      ja: "発表を、1 つのファイルで人に渡せること"
+    reason:
+      en: "So that it opens without installing anything, even where there is no network"
+      ja: "何も入れなくても、ネットワークのない会場でも開けるようにするため"
+    description:
+      en: "Images from the web are not embedded. They are loaded when the file is opened."
+      ja: "Web 上の画像は埋め込まない。開くときに読み込む。"
+    status: implemented
+    specs:
+      - id: SPEC-EXPORT-001
+        text:
+          en: "Saves one HTML file that contains the diagrams and the local images and works without a network"
+          ja: "図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる"
+      - id: SPEC-EXPORT-002
+        text:
+          en: "The laser pointer and the spotlight also work in the exported file"
+          ja: "書き出したファイルでも、レーザーポインターと強調を使える"

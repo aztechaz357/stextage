@@ -1,0 +1,51 @@
+# Glossary
+
+**English** | [日本語](GLOSSARY.ja.md)
+
+The terms used in the documents of this repository. When you use a new term, add it here in the same change.
+
+## Presentations
+
+| Term | Meaning |
+|---|---|
+| Markdown | A way to write documents where marks such as `#` and `-` show headings and lists |
+| Canvas | The one big plane on which all scenes are arranged |
+| Scene | The content of one heading. The unit shown at one time in a presentation |
+| Page | Each part of a scene that was split because it is long |
+| Frame | The box around a scene. Smaller scenes can be placed inside it |
+| Camera | Which part of the canvas is shown, and at what size |
+| Overview | Zoomed out until the whole canvas is visible |
+| Free movement | Moving by dragging and zooming, away from the order |
+| Spotlight | Showing only the current item normally and fading the rest |
+| Laser pointer | A point of light at the mouse position. The trail is the line it leaves when moved |
+| Export | Saving a presentation as one HTML file that opens on its own |
+| front matter | Settings written between `---` lines at the top of a document |
+| Mermaid | A tool that draws diagrams from definitions written as text |
+
+## Design and development
+
+| Term | Meaning |
+|---|---|
+| Layer | A part of the code with one role. There are three: `core`, `viewer` and `app` |
+| RenderedDeck | The data of a presentation ready to show, with diagrams and images embedded |
+| Cleaning | Removing scripts and other dangerous things from HTML |
+| CSP | A browser feature that limits which programs may run and where they may connect |
+| OIDC | A way to receive a short-lived permission without storing a key |
+| Issue / PR | A unit of work / a request on GitHub to review a change before merging it |
+| CI | Running checks and tests automatically for every change |
+| GitHub Pages | A GitHub service that publishes the pages of a repository |
+
+## Requirements and tests
+
+| Term | Meaning |
+|---|---|
+| USDM | A way to write requirements as a hierarchy of requirement → reason → notes → specifications |
+| Requirement (`REQ-`) | Something a user can do |
+| Specification (`SPEC-`) | A behavior small enough to check in the code and with tests |
+| Constraint | A rule about structure or quality. A specification without one fixed place in the code |
+| XDDP | A way of developing with a table of the specifications and files to change |
+| Traceability | Being able to follow the links between requirements, specifications, code and tests |
+| Component test (`UT-`) | A test of calculations only, without a screen |
+| System test (`ST-`) | A test that uses the app in the real Chrome |
+| Static check (`SA-`) | A check that examines the code without running it |
+| Coverage | How much of the code the tests run through |

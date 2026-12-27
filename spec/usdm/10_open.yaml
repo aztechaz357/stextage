@@ -1,0 +1,46 @@
+group: OPEN
+title:
+  en: "Opening a document"
+  ja: "文書を開く"
+summary:
+  en: "How a Markdown file becomes ready to present."
+  ja: "Markdown のファイルを、発表できる状態にする。"
+requirements:
+  - id: REQ-OPEN-01
+    text:
+      en: "You can present a Markdown file you already have, as it is"
+      ja: "手元の Markdown を、そのまま発表にできること"
+    reason:
+      en: "So that people can start without preparing a special file or creating an account"
+      ja: "専用のファイルや登録を用意しなくても、始められるようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-OPEN-001
+        text:
+          en: "Opens a Markdown file (.md or .markdown) chosen with the file dialog"
+          ja: "ファイルの選択画面で選んだ Markdown（.md と .markdown）を開く"
+      - id: SPEC-OPEN-002
+        text:
+          en: "Opens a file or a folder dropped on the page"
+          ja: "画面にドロップしたファイルかフォルダを開く"
+      - id: SPEC-OPEN-003
+        text:
+          en: "If a folder has two or more Markdown files, lets you choose one. Ignores node_modules and .git"
+          ja: "フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない"
+      - id: SPEC-OPEN-004
+        text:
+          en: "Says so when there is no Markdown file or nothing to show"
+          ja: "Markdown がないときと、表示する内容がないときは、そう知らせる"
+  - id: REQ-OPEN-02
+    text:
+      en: "You can see what it does before preparing a file"
+      ja: "ファイルを用意する前に、動きを見られること"
+    reason:
+      en: "Zooming is hard to imagine from words alone"
+      ja: "ズームする発表は、文だけでは想像しにくいため"
+    status: implemented
+    specs:
+      - id: SPEC-OPEN-005
+        text:
+          en: "Opens a built-in demo with one button"
+          ja: "ボタン 1 つで、用意した見本を開く"

@@ -91,6 +91,14 @@ button.primary {
   color: #12454a;
   font-size: 18px;
 }
+.links {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+.links a {
+  color: #12454a;
+}
 .keys {
   color: #3c5057;
   font-size: 14px;

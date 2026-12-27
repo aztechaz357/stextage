@@ -1,3 +1,4 @@
+// @trace SPEC-CONTENT-002
 /** Markdown から見た画像の場所を、選んだファイルの一覧の中のパスにする。手元のファイルでなければ null */
 export function resolveLocalPath(markdownPath: string, src: string): string | null {
   if (/^([a-z][a-z\d+.-]*:|\/\/)/i.test(src)) return null;

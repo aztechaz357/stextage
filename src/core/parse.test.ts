@@ -7,7 +7,8 @@ const outline = (scenes: Scene[]): unknown[] =>
 const pageTypes = (scene: Scene | undefined) =>
   scene?.pages.map((page) => page.map((token) => token.type));
 
-describe('parseDeck', () => {
+// @verifies SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-005 SPEC-SCENE-006 SPEC-LANG-006
+describe('UT-PARSE 見出しから場面を作る', () => {
   it('見出し 1 つを 1 場面にし、階層を入れ子にする', () => {
     const deck = parseDeck('# A\n\n## B\n\n### C\n\n## D\n\n# E\n');
     expect(outline(deck.scenes)).toEqual([['A', [['B', ['C']], 'D']], 'E']);

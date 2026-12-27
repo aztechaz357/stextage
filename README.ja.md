@@ -53,6 +53,8 @@ npm run dev
 
 ## 開発
 
+文書: [要求仕様書・設計書・テスト仕様書など](https://aztechaz357.github.io/zoomd/docs/ja/)
+
 | コマンド | 内容 |
 | --- | --- |
 | `npm run check` | 書式と書き方の検査 |
@@ -60,6 +62,8 @@ npm run dev
 | `npm test` | 解析・配置・カメラの計算のテスト |
 | `npm run e2e` | Chrome での操作のテスト |
 | `npm run build` | `dist/` に作る |
+| `npm run trace` | 要求仕様書・テスト仕様書などを、`spec/usdm/*.yaml` とコードの印から作り直す |
+| `npm run site` | アプリと文書を、公開するものと同じ形で `dist/` に作る |
 
 PR と `main` への push で、これらを GitHub でも動かします。`main` で通ると、GitHub Pages に公開します。
 

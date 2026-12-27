@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { resolveLocalPath } from './paths.ts';
 
-describe('resolveLocalPath', () => {
+// @verifies SPEC-CONTENT-002
+describe('UT-PATH 手元の画像の場所', () => {
   it.each([
     ['talk/a.md', 'img/x.png', 'talk/img/x.png'],
     ['talk/a.md', './img/x.png', 'talk/img/x.png'],

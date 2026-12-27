@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { cameraTransform, fitRect, flight, limitsFor, panBy, zoomAt } from './camera.ts';
 
-describe('camera', () => {
+// @verifies SPEC-MOVE-001 SPEC-MOVE-002
+describe('UT-CAMERA 場面を映すカメラ', () => {
   it.each([
     { w: 1280, h: 720 },
     { w: 400, h: 900 },
-  ])('$w×$h の画面で、場面が中央に、はみ出さずに入る', (viewport) => {
+  ])('%j の画面で、場面が中央に、はみ出さずに入る', (viewport) => {
     const rect = { x: 100, y: 200, w: 960, h: 540 };
     const { k, x, y } = cameraTransform(fitRect(rect, viewport), viewport);
     const left = rect.x * k + x;
@@ -37,7 +38,8 @@ describe('camera', () => {
   });
 });
 
-describe('自由な移動とズーム', () => {
+// @verifies SPEC-MOVE-007 SPEC-MOVE-008 SPEC-MOVE-010
+describe('UT-FREE 自由な移動とズーム', () => {
   const viewport = { w: 1000, h: 500 };
   const bounds = { x: 0, y: 0, w: 10_000, h: 5000 };
   const limits = limitsFor(bounds, [{ x: 0, y: 0, w: 1000, h: 500 }], viewport);

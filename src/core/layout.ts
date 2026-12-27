@@ -50,12 +50,14 @@ type Placed = Omit<Layout, 'stops' | 'bounds'>;
 /** 左上を (0, 0) とした、配置済みのまとまり */
 interface Block extends Size, Placed {}
 
+// @trace SPEC-SCENE-007 SPEC-SCENE-010
 export function layoutDeck(scenes: SizedScene[]): Layout {
   const blocks = scenes.map((scene) => (scene.children.length ? ring(scene) : nest(scene, 0)));
   const all = place(blocks, bestGrid(blocks, ROOT_GAP), 1);
   return { ...all, stops: stopsOf(scenes, all), bounds: { x: 0, y: 0, w: all.w, h: all.h } };
 }
 
+// @trace SPEC-SCENE-007
 /** # を中央に、## をその周りに置く */
 function ring(scene: SizedScene): Block {
   const title = nest({ ...scene, children: [] }, 0);
@@ -104,6 +106,7 @@ function ring(scene: SizedScene): Block {
   };
 }
 
+// @trace SPEC-SCENE-008
 /** ページを並べ、その下か右に、縮めた子を並べて、1 つの枠にする */
 function nest(scene: SizedScene, depth: number): Block {
   const children = scene.children.map((child) => nest(child, depth + 1));
@@ -204,6 +207,7 @@ function separate(rects: Rect[], gap: number): boolean {
   );
 }
 
+// @trace SPEC-SCENE-009
 function stopsOf(scenes: SizedScene[], { frames, pages }: Placed): Layout['stops'] {
   const frameById = new Map(frames.map((f) => [f.id, f.rect]));
   const pagesById = Map.groupBy(pages, (p) => p.id);

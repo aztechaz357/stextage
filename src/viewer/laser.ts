@@ -1,5 +1,6 @@
 import { load, save } from './storage.ts';
 
+// @trace SPEC-POINT-003
 /** C キーで切り替える順 */
 const COLORS = [
   ['red', '255, 30, 30'],
@@ -8,6 +9,7 @@ const COLORS = [
   ['pink', '255, 40, 190'],
 ] as const;
 
+// @trace SPEC-POINT-002
 /** 軌跡が消えるまでの時間（ミリ秒） */
 const TRAIL_MS = 450;
 const STORAGE_KEY = 'laser';
@@ -18,6 +20,7 @@ export interface Laser {
   destroy(): void;
 }
 
+// @trace SPEC-POINT-001 SPEC-POINT-004
 /** マウスの位置に光の点を出す。発表の操作を邪魔しないよう、上に重ねた面に描くだけにする */
 export function createLaser(viewport: HTMLElement): Laser {
   const canvas = document.createElement('canvas');

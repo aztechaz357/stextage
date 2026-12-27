@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { japanesePage, pickLanguage } from './messages.ts';
 
-describe('pickLanguage', () => {
+// @verifies SPEC-LANG-001
+describe('UT-LANG 言語を決める', () => {
   it.each([
     ['ja', 'ja'],
     ['ja-JP', 'ja'],
@@ -27,8 +28,11 @@ describe('pickLanguage', () => {
   );
 });
 
-it('index.html の文は、すべて日本語があり、使っていない日本語もない', () => {
-  const html = readFileSync('index.html', 'utf8');
-  const keys = [...html.matchAll(/data-(?:text|label)="(\w+)"/g)].map((match) => match[1]);
-  expect(keys.sort()).toEqual(Object.keys(japanesePage).sort());
+// @verifies SPEC-LANG-003
+describe('UT-TEXT 画面の文の英語と日本語', () => {
+  it('index.html の文は、すべて日本語があり、使っていない日本語もない', () => {
+    const html = readFileSync('index.html', 'utf8');
+    const keys = [...html.matchAll(/data-(?:text|label)="(\w+)"/g)].map((match) => match[1]);
+    expect(keys.sort()).toEqual(Object.keys(japanesePage).sort());
+  });
 });

@@ -16,7 +16,8 @@ const inside = (a: Rect, b: Rect) =>
   a.x + a.w <= b.x + b.w + 0.01 &&
   a.y + a.h <= b.y + b.h + 0.01;
 
-describe('layoutDeck', () => {
+// @verifies SPEC-SCENE-007 SPEC-SCENE-008 SPEC-SCENE-009 SPEC-SCENE-010
+describe('UT-LAYOUT 場面の配置', () => {
   it.each([1, 2, 3, 5, 8, 14, 30])('# の周りに置いた %i 個の ## は、重ならない', (count) => {
     const root = scene(
       Array.from({ length: count }, (_, i) => scene([], [{ w: 960, h: 400 + i * 90 }])),

@@ -10,7 +10,8 @@ const stack = (...heights: number[]) => {
   });
 };
 
-describe('paginate', () => {
+// @verifies SPEC-SCENE-004
+describe('UT-PAGINATE 高さでのページ分け', () => {
   it('収まる内容は 1 ページのままにする', () => {
     expect(paginate(stack(100, 200), 540)).toEqual([[0, 1]]);
   });

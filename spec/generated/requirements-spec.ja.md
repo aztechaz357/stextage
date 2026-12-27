@@ -1,0 +1,329 @@
+<!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
+
+# 要求仕様書（USDM） — zoomd
+
+[English](requirements-spec.md) | **日本語**
+
+要求 → 理由 → 説明 → 仕様の階層で書く。要求は「できること」、仕様は実装とテストで確かめられる粒度の振る舞いを表す。
+
+- 原本: `spec/usdm/*.yaml`
+- 関連文書: [仕様書](specification.ja.md)、[トレーサビリティマトリクス](traceability-matrix.ja.md)、[テスト仕様書](test-spec.ja.md)、[アーキテクチャ設計書](../../docs/design/architecture-design.ja.md)
+
+## 一覧
+
+| 要求グループ | 要求 | 仕様 | 状態 |
+|---|---|---|---|
+| [OPEN 文書を開く](#open) | 2 | 5 | 実装済 |
+| [SCENE 見出しから場面を作る](#scene) | 3 | 10 | 一部は計画（1 件の要求） |
+| [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
+| [MOVE 発表中の移動](#move) | 4 | 13 | 実装済 |
+| [POINT 指す・強調する](#point) | 4 | 8 | 一部は計画（2 件の要求） |
+| [EXPORT 書き出し](#export) | 1 | 2 | 実装済 |
+| [PLACE ほかの使い方](#place) | 2 | 0 | 計画 |
+| [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
+| [LANG 表示する言語](#lang) | 2 | 6 | 実装済 |
+| [ARCH 構造と開発](#arch) | 2 | 6 | 実装済 |
+
+<a id="open"></a>
+
+## OPEN — 文書を開く
+
+Markdown のファイルを、発表できる状態にする。
+
+### REQ-OPEN-01 手元の Markdown を、そのまま発表にできること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-OPEN-01** | **手元の Markdown を、そのまま発表にできること** | ✅ 実装済 |
+| 理由 |  | 専用のファイルや登録を用意しなくても、始められるようにするため |  |
+| 仕様 | [SPEC-OPEN-001](specification.ja.md#spec-open-001) | ファイルの選択画面で選んだ Markdown（.md と .markdown）を開く |  |
+| 仕様 | [SPEC-OPEN-002](specification.ja.md#spec-open-002) | 画面にドロップしたファイルかフォルダを開く |  |
+| 仕様 | [SPEC-OPEN-003](specification.ja.md#spec-open-003) | フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない |  |
+| 仕様 | [SPEC-OPEN-004](specification.ja.md#spec-open-004) | Markdown がないときと、表示する内容がないときは、そう知らせる |  |
+
+### REQ-OPEN-02 ファイルを用意する前に、動きを見られること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-OPEN-02** | **ファイルを用意する前に、動きを見られること** | ✅ 実装済 |
+| 理由 |  | ズームする発表は、文だけでは想像しにくいため |  |
+| 仕様 | [SPEC-OPEN-005](specification.ja.md#spec-open-005) | ボタン 1 つで、用意した見本を開く |  |
+
+<a id="scene"></a>
+
+## SCENE — 見出しから場面を作る
+
+文書を場面に分け、1 枚の広い面に並べる。
+
+| 定数 | 値 | 意味 |
+|---|---|---|
+| `pageHeight` | 540 px | 1 ページの高さの上限（拡大・縮小する前） |
+| `childScale` | 0.32 倍 | 親の場面の中に置く場面の大きさ |
+
+### REQ-SCENE-01 見出しを書くだけで、場面に分かれること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-SCENE-01** | **見出しを書くだけで、場面に分かれること** | ✅ 実装済 |
+| 理由 |  | 新しい書き方を覚えなくても、今ある文書を使えるようにするため |  |
+| 仕様 | [SPEC-SCENE-001](specification.ja.md#spec-scene-001) | 見出し 1 つを 1 場面にし、見出しの段に合わせて入れ子にする。コードの中の # は見出しとして扱わない |  |
+| 仕様 | [SPEC-SCENE-002](specification.ja.md#spec-scene-002) | 最初の見出しより前の内容と、見出しのない文書も、場面として残す |  |
+| 仕様 | [SPEC-SCENE-003](specification.ja.md#spec-scene-003) | 区切り線（---）で、場面の中のページを分ける。空のページは作らない |  |
+| 仕様 | [SPEC-SCENE-004](specification.ja.md#spec-scene-004) | 高さが `pageHeight`（540 px）を超える内容は、ブロックの切れ目で次のページへ送る。見出しだけをページに残さない |  |
+| 仕様 | [SPEC-SCENE-005](specification.ja.md#spec-scene-005) | 先頭の front matter は表示しない。title を文書の題名に使い、なければ最初の見出しを使う |  |
+| 仕様 | [SPEC-SCENE-006](specification.ja.md#spec-scene-006) | 改行が CRLF でも、BOM が付いていても読める |  |
+
+### REQ-SCENE-02 座標を書かなくても、見やすく並ぶこと
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-SCENE-02** | **座標を書かなくても、見やすく並ぶこと** | ✅ 実装済 |
+| 理由 |  | 手で並べると時間がかかり、文書を直すたびにやり直しになるため |  |
+| 仕様 | [SPEC-SCENE-007](specification.ja.md#spec-scene-007) | # の題名を中央に大きく置き、## を周りに重ならないように並べる |  |
+| 仕様 | [SPEC-SCENE-008](specification.ja.md#spec-scene-008) | さらに下の見出しは、親の場面の枠の中に、`childScale`（0.32 倍）倍に縮めて置く |  |
+| 仕様 | [SPEC-SCENE-009](specification.ja.md#spec-scene-009) | 文書に書いた順に、場面とページをたどる |  |
+| 仕様 | [SPEC-SCENE-010](specification.ja.md#spec-scene-010) | 同じ文書からは、いつも同じ配置になる |  |
+
+### REQ-SCENE-03 長い表や一覧も、読める大きさで見せられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-SCENE-03** | **長い表や一覧も、読める大きさで見せられること** | 📝 計画 [#6](https://github.com/aztechaz357/zoomd/issues/6) |
+| 理由 |  | いまは 1 つの長いブロックを分けないので、文字が小さくなるため |  |
+
+<a id="content"></a>
+
+## CONTENT — 場面の中身
+
+図・画像・コード・リンクの見せ方。
+
+### REQ-CONTENT-01 図・画像・コードも、そのまま見せられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-CONTENT-01** | **図・画像・コードも、そのまま見せられること** | ✅ 実装済 |
+| 理由 |  | 技術の文書は、これらを使って説明することが多いため |  |
+| 仕様 | [SPEC-CONTENT-001](specification.ja.md#spec-content-001) | mermaid のコードを図にする。描けなければ、理由とコードを見せる |  |
+| 仕様 | [SPEC-CONTENT-002](specification.ja.md#spec-content-002) | 開いたフォルダの中の画像を表示する。なければ、その場所を知らせる |  |
+| 仕様 | [SPEC-CONTENT-003](specification.ja.md#spec-content-003) | コードに、言語に合わせた色を付ける |  |
+| 仕様 | [SPEC-CONTENT-004](specification.ja.md#spec-content-004) | リンクは新しいタブで開き、発表を残す |  |
+
+### REQ-CONTENT-02 人からもらった文書も、安全に開けること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-CONTENT-02** | **人からもらった文書も、安全に開けること** | ✅ 実装済 |
+| 理由 |  | Markdown には HTML を書けるので、スクリプトも入れられるため |  |
+| 仕様 | [SPEC-CONTENT-005](specification.ja.md#spec-content-005) | 文書の中のスクリプトは動かさない |  |
+
+### REQ-CONTENT-03 論文も読みやすく見せられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-CONTENT-03** | **論文も読みやすく見せられること** | 📝 計画 [#8](https://github.com/aztechaz357/zoomd/issues/8) |
+| 理由 |  | 論文では、数式・脚注・図の番号を使うため |  |
+
+<a id="move"></a>
+
+## MOVE — 発表中の移動
+
+面の上で、カメラを動かして見せる。
+
+| 定数 | 値 | 意味 |
+|---|---|---|
+| `minTime` | 500 ms | 場面を移る時間の下限 |
+| `maxTime` | 1800 ms | 場面を移る時間の上限 |
+| `hideAfter` | 2500 ms | ボタンを隠すまでの時間 |
+
+### REQ-MOVE-01 キー 1 つで、順に発表できること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-MOVE-01** | **キー 1 つで、順に発表できること** | ✅ 実装済 |
+| 理由 |  | 話すことに集中できるようにするため |  |
+| 仕様 | [SPEC-MOVE-001](specification.ja.md#spec-move-001) | キーで次か前の場面へ移り、その場面を画面に収める |  |
+| 仕様 | [SPEC-MOVE-002](specification.ja.md#spec-move-002) | `minTime`（500 ms）から `maxTime`（1800 ms）の間で滑らかに移る。遠い場面へは、いったん引いてから寄る |  |
+| 仕様 | [SPEC-MOVE-003](specification.ja.md#spec-move-003) | 最初と最後の場面より先へは動かない |  |
+| 仕様 | [SPEC-MOVE-004](specification.ja.md#spec-move-004) | 同じ場面のほかのページは薄くする |  |
+| 仕様 | [SPEC-MOVE-005](specification.ja.md#spec-move-005) | 動きを減らす設定のパソコンでは、動かさずに切り替える |  |
+
+### REQ-MOVE-02 全体と、いまの場所を、いつでも見せられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-MOVE-02** | **全体と、いまの場所を、いつでも見せられること** | ✅ 実装済 |
+| 理由 |  | 聞く人が、話の全体を見失わないようにするため |  |
+| 仕様 | [SPEC-MOVE-006](specification.ja.md#spec-move-006) | キーで全体を表示し、クリックした場面へ移る |  |
+
+### REQ-MOVE-03 順番から外れて、好きな所を見られること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-MOVE-03** | **順番から外れて、好きな所を見られること** | ✅ 実装済 |
+| 理由 |  | 質問を受けて、細かい所や別の場面を見せることがあるため |  |
+| 仕様 | [SPEC-MOVE-007](specification.ja.md#spec-move-007) | ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない |  |
+| 仕様 | [SPEC-MOVE-008](specification.ja.md#spec-move-008) | ホイールではマウスの位置を、+ と - では画面の中央を中心にズームする |  |
+| 仕様 | [SPEC-MOVE-009](specification.ja.md#spec-move-009) | 0 か Esc でいまの場面に戻り、矢印キーで順番の続きに戻る |  |
+| 仕様 | [SPEC-MOVE-010](specification.ja.md#spec-move-010) | 内容を見失わないように、動ける範囲とズームの範囲を限る |  |
+| 仕様 | [SPEC-MOVE-011](specification.ja.md#spec-move-011) | Shift を押しながらドラッグすると、文字を選べる |  |
+
+### REQ-MOVE-04 画面いっぱいに、内容だけを見せられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-MOVE-04** | **画面いっぱいに、内容だけを見せられること** | ✅ 実装済 |
+| 理由 |  | ボタンやブラウザの枠は、聞く人の気を散らすため |  |
+| 仕様 | [SPEC-MOVE-012](specification.ja.md#spec-move-012) | F で全画面にし、もう一度押すと戻す |  |
+| 仕様 | [SPEC-MOVE-013](specification.ja.md#spec-move-013) | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す |  |
+
+<a id="point"></a>
+
+## POINT — 指す・強調する
+
+聞く人に、どこを見ればよいかを示す。
+
+| 定数 | 値 | 意味 |
+|---|---|---|
+| `trail` | 450 ms | 軌跡が消えるまでの時間 |
+
+### REQ-POINT-01 話している所を指せること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-POINT-01** | **話している所を指せること** | ✅ 実装済 |
+| 理由 |  | ふつうのマウスの矢印は、遠くから見えにくいため |  |
+| 仕様 | [SPEC-POINT-001](specification.ja.md#spec-point-001) | L で、マウスの位置に光の点を出す・消す |  |
+| 仕様 | [SPEC-POINT-002](specification.ja.md#spec-point-002) | 動かすと軌跡が残り、`trail`（450 ms）で消える |  |
+| 仕様 | [SPEC-POINT-003](specification.ja.md#spec-point-003) | C で色を変え（赤・緑・青・ピンク）、次に開いたときも覚えている |  |
+| 仕様 | [SPEC-POINT-004](specification.ja.md#spec-point-004) | 点を出したままでも、ほかの操作ができる |  |
+
+### REQ-POINT-02 話している項目だけを、順に目立たせられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-POINT-02** | **話している項目だけを、順に目立たせられること** | ✅ 実装済 |
+| 理由 |  | すべてが同時に見えると、聞く人が先を読んでしまうため |  |
+| 仕様 | [SPEC-POINT-005](specification.ja.md#spec-point-005) | S で強調を使う・やめる。最初は使わない |  |
+| 仕様 | [SPEC-POINT-006](specification.ja.md#spec-point-006) | 使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る |  |
+| 仕様 | [SPEC-POINT-007](specification.ja.md#spec-point-007) | いまの項目と見出しのほかを薄くする |  |
+| 仕様 | [SPEC-POINT-008](specification.ja.md#spec-point-008) | 全体の表示と、自由に動かしている間は、すべて濃く見せる |  |
+
+### REQ-POINT-03 面の上に書き込めること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-POINT-03** | **面の上に書き込めること** | 📝 計画 [#12](https://github.com/aztechaz357/zoomd/issues/12) |
+| 理由 |  | ペンタブレットで描きながら説明する人もいるため |  |
+
+### REQ-POINT-04 聞く人に見えない発表者ノートを見られること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-POINT-04** | **聞く人に見えない発表者ノートを見られること** | 📝 計画 [#13](https://github.com/aztechaz357/zoomd/issues/13) |
+| 理由 |  | 話す内容を、すべて覚えなくても済むようにするため |  |
+
+<a id="export"></a>
+
+## EXPORT — 書き出し
+
+発表を、人に渡せるファイルにする。
+
+### REQ-EXPORT-01 発表を、1 つのファイルで人に渡せること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-EXPORT-01** | **発表を、1 つのファイルで人に渡せること** | ✅ 実装済 |
+| 理由 |  | 何も入れなくても、ネットワークのない会場でも開けるようにするため |  |
+| 説明 |  | Web 上の画像は埋め込まない。開くときに読み込む。 |  |
+| 仕様 | [SPEC-EXPORT-001](specification.ja.md#spec-export-001) | 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる |  |
+| 仕様 | [SPEC-EXPORT-002](specification.ja.md#spec-export-002) | 書き出したファイルでも、レーザーポインターと強調を使える |  |
+
+<a id="place"></a>
+
+## PLACE — ほかの使い方
+
+ブラウザのページのほかで使う方法。まだ作っていない。
+
+### REQ-PLACE-01 コマンドで開き、保存するたびに変化を見られること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-PLACE-01** | **コマンドで開き、保存するたびに変化を見られること** | 📝 計画 [#7](https://github.com/aztechaz357/zoomd/issues/7) |
+| 理由 |  | 直すたびにファイルを選び直すのは、手間がかかるため |  |
+
+### REQ-PLACE-02 VS Code の中で発表にできること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-PLACE-02** | **VS Code の中で発表にできること** | 📝 計画 [#14](https://github.com/aztechaz357/zoomd/issues/14) |
+| 理由 |  | Markdown を VS Code で書く人が多いため |  |
+
+<a id="privacy"></a>
+
+## PRIVACY — ファイルを外へ送らない
+
+すべてを、ブラウザの中だけで行う。
+
+### REQ-PRIVACY-01 外に出せない文書も、安心して開けること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-PRIVACY-01** | **外に出せない文書も、安心して開けること** | ✅ 実装済 |
+| 理由 |  | 発表には、まだ公開していない内容が入ることが多いため |  |
+| 説明 |  | 文書に書かれた Web 上の画像は、元のサイトから読み込む。 |  |
+| 仕様 | [SPEC-PRIVACY-001](specification.ja.md#spec-privacy-001) | 開いてから書き出すまで、外へ何も送らない |  |
+| 仕様 | [SPEC-PRIVACY-002](specification.ja.md#spec-privacy-002) | 公開しているページでは、外への送信を CSP でも止める |  |
+| 仕様 | [SPEC-PRIVACY-003](specification.ja.md#spec-privacy-003) | 最初の画面で、ファイルを外へ送らないことを示す |  |
+
+<a id="lang"></a>
+
+## LANG — 表示する言語
+
+画面と文書を、英語と日本語で出す。
+
+### REQ-LANG-01 英語と日本語の利用者が、それぞれの言語で使えること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-LANG-01** | **英語と日本語の利用者が、それぞれの言語で使えること** | ✅ 実装済 |
+| 理由 |  | 世界中の人に使ってもらうため |  |
+| 仕様 | [SPEC-LANG-001](specification.ja.md#spec-lang-001) | URL の指定（?lang=en と ?lang=ja）、前に選んだ言語、ブラウザの表示言語の順に見て決める。日本語のほかは英語にする |  |
+| 仕様 | [SPEC-LANG-002](specification.ja.md#spec-lang-002) | 最初の画面のリンクで切り替え、選んだ言語を覚える。URL での指定は覚えない |  |
+| 仕様 | [SPEC-LANG-003](specification.ja.md#spec-lang-003) | ボタン・知らせ・見本を、すべて選んだ言語で出す。片方を書き忘れたら、検査を失敗させる |  |
+| 仕様 | [SPEC-LANG-006](specification.ja.md#spec-lang-006) | 発表と書き出したファイルに、文書の言語を付ける |  |
+
+### REQ-LANG-02 文書を、英語でも日本語でも読めること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-LANG-02** | **文書を、英語でも日本語でも読めること** | ✅ 実装済 |
+| 理由 |  | zoomd を見つけた人が、動きや確かめ方を知れるようにするため |  |
+| 説明 |  | カバレッジの画面と、テストコードの中の名前は対象にしない。 |  |
+| 仕様 | [SPEC-LANG-004](specification.ja.md#spec-lang-004) | 文書のどのページにも、もう一方の言語の同じページへのリンクがある。最初の画面からは、同じ言語の文書へ進める |  |
+| 仕様 | [SPEC-LANG-005](specification.ja.md#spec-lang-005) | 要求・仕様・テストの名前と、手で書く文書の、片方の言語が欠けていたら、つながりの検査を失敗させる |  |
+
+<a id="arch"></a>
+
+## ARCH — 構造と開発
+
+変更しやすさを保つための制約。
+
+### REQ-ARCH-01 計算と再生の部分を、ほかの場所でも使えること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-ARCH-01** | **計算と再生の部分を、ほかの場所でも使えること** | ✅ 実装済 |
+| 理由 |  | 書き出したファイルも同じ再生のプログラムを使い、VS Code の拡張機能も作る予定のため |  |
+| 仕様 | [SPEC-ARCH-001](specification.ja.md#spec-arch-001) | 層の依存は、設計書 4.2 の向きだけにする | 制約 |
+
+### REQ-ARCH-02 要求・仕様・実装・テストのつながりを、いつでも追えること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-ARCH-02** | **要求・仕様・実装・テストのつながりを、いつでも追えること** | ✅ 実装済 |
+| 理由 |  | 確かめていない仕様や、目的の分からないテストに気づけるようにするため |  |
+| 仕様 | [SPEC-ARCH-002](specification.ja.md#spec-arch-002) | つながりの抜けと食い違いを見つけたら、失敗させる |  |
+| 仕様 | [SPEC-ARCH-003](specification.ja.md#spec-arch-003) | 文書とカバレッジを、1 つのサイトからたどれる |  |
+| 仕様 | [SPEC-ARCH-004](specification.ja.md#spec-arch-004) | マトリクスで、仕様ごとに実装しているファイルも分かる |  |
+| 仕様 | [SPEC-ARCH-005](specification.ja.md#spec-arch-005) | リンクから、コードの行とテストの行へ移れ、テストの結果も分かる |  |
+| 仕様 | [SPEC-ARCH-006](specification.ja.md#spec-arch-006) | サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める |  |
