@@ -48,6 +48,10 @@ requirements:
         text:
           en: "The presentation view cannot send data out. Only images on the web are loaded from their sites"
           ja: "発表の画面からは、外へ送れない。Web 上の画像だけは、元のサイトから読み込む"
+      - id: SPEC-PLACE-009
+        text:
+          en: "Opens the speaker notes in a separate window with P or a button. Keys and buttons there also control the presentation, and closing the presentation closes the notes"
+          ja: "P かボタンで、発表者ノートを別の窓に出す。その窓のキーとボタンでも発表を動かせ、発表を閉じるとノートも閉じる"
   - id: REQ-PLACE-03
     text:
       en: "You can go back and forth between a scene and its heading in the editor"

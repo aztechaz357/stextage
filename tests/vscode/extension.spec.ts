@@ -33,6 +33,8 @@ interface Fixtures {
   folder: string;
 }
 
+let running: ElectronApplication;
+
 const test = base.extend<Fixtures>({
   // biome-ignore lint/correctness/noEmptyPattern: Playwright は、最初の引数に分割代入を求める
   folder: async ({}, use) => {
@@ -71,6 +73,7 @@ const test = base.extend<Fixtures>({
         join(folder, 'files/workspace/docs/talk.md'),
       ],
     });
+    running = app;
     await use(app);
     await app.close();
   },
@@ -92,9 +95,14 @@ async function openTalk(window: Page): Promise<FrameLocator> {
 
 /** キーが発表に届く */
 async function expectFocus(window: Page, talk: FrameLocator): Promise<void> {
+  const os = await running.browserWindow(window);
   await expect
     .poll(async () => ({
-      window: await window.evaluate(() => document.hasFocus()),
+      // 手元では、ほかの窓が手前に出ることがある。その間は、中の画面にフォーカスが届かない
+      window: await os.evaluate((w) => {
+        if (!w.isFocused()) w.focus();
+        return w.isFocused();
+      }),
       active: await window.evaluate(() => document.activeElement?.className),
       talk: await talk.locator('body').evaluate(() => document.hasFocus()),
     }))
@@ -211,4 +219,46 @@ test('ST-VSCODE-06 E キーとボタンで、場面を書いた行へ移る', as
   await expect(currentLine(window)).toHaveText('1');
   // 新しい列を作らず、元のエディタを使う
   await expect(window.locator('.editor-group-container')).toHaveCount(2);
+});
+
+// @verifies SPEC-PLACE-009
+test('ST-VSCODE-07 ノートを別の窓に出し、そこからも発表を進められる', async ({ app, window }) => {
+  const talk = await openTalk(window);
+  const openNotes = async (open: () => Promise<void>) => {
+    const [popup] = await Promise.all([app.waitForEvent('window'), open()]);
+    const notes = popup.frameLocator('iframe.webview.ready').frameLocator('#active-frame');
+    await expect(notes.locator('#now')).toHaveText('Talk');
+    return { popup, notes };
+  };
+  const { popup, notes } = await openNotes(() => window.keyboard.press('p'));
+  await expect(notes.locator('#note')).toHaveText('SECRET NOTE');
+  await expect(notes.locator('#next-title')).toHaveText('Second');
+  await expect(notes.locator('#count')).toHaveText('1 / 3');
+  await expect(talk.locator('#notes')).toHaveAttribute('aria-pressed', 'true');
+  await expect(talk.locator('body')).not.toContainText('SECRET');
+
+  await expectFocus(popup, notes);
+  await popup.keyboard.press('ArrowRight');
+  await expect(talk.locator('[data-current] h2')).toHaveText('Second');
+  await expect(notes.locator('#note')).toHaveText('No notes for this scene.');
+  await notes.getByRole('button', { name: 'Back' }).click();
+  await expect(talk.locator('[data-current] h1')).toHaveText('Talk');
+  const size = (view: FrameLocator) =>
+    view.locator('#note').evaluate((el) => getComputedStyle(el).fontSize);
+  const before = await size(notes);
+  await notes.getByRole('button', { name: 'Larger text' }).click();
+  const after = await size(notes);
+  expect(after).not.toBe(before);
+
+  // ノートの窓の P で閉じ、ボタンで開き直せる。文字の大きさは覚えている
+  await Promise.all([popup.waitForEvent('close'), popup.keyboard.press('p')]);
+  await expect(talk.locator('#notes')).toHaveAttribute('aria-pressed', 'false');
+  const again = await openNotes(() => talk.getByRole('button', { name: 'Notes' }).click());
+  expect(await size(again.notes)).toBe(after);
+
+  // 発表を閉じると、ノートの窓も閉じる
+  await Promise.all([
+    again.popup.waitForEvent('close'),
+    window.getByRole('tab', { name: 'zoomd: talk.md' }).getByRole('button').click(),
+  ]);
 });

@@ -21,6 +21,7 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Shows your images.** Images in your workspace appear as they are.
 - **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
+- **Shows your speaker notes.** Press P to open them in a separate window with the next scene and the elapsed time. Put it on your own screen while the audience sees the presentation.
 - **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd.
 
 ![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
@@ -37,6 +38,7 @@ Click the presentation first if you were typing in the editor.
 | O / Esc | See everything, or go back to the scene |
 | Drag, wheel, + / − | Look around freely |
 | 0 | Return to the scene after looking around |
+| P | Open or close the speaker notes |
 | E | Edit this scene: move to its line in the editor |
 | S | Spotlight one paragraph or list item at a time |
 | D | Spotlight one diagram block at a time |
@@ -68,7 +70,7 @@ flowchart LR
 ````
 
 - `---` starts a new page in the same scene. Long content is also split into pages.
-- `<!-- note: what to say -->` is a speaker note. It is never shown to your audience or put in exported files.
+- `<!-- note: what to say -->` is a speaker note. It is never shown in the presentation or put in exported files.
 
 ## Privacy
 
@@ -76,7 +78,7 @@ Your files never leave your computer. The extension reads only images inside you
 
 ## Not available yet
 
-- Showing speaker notes and full screen in VS Code. Use the [browser version](https://aztechaz357.github.io/zoomd/) for these.
+- A full screen button in the presentation. Use the [browser version](https://aztechaz357.github.io/zoomd/) for it.
 
 ## More
 

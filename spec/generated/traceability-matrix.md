@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 82 | 82 |
-| Implemented specifications → code (constraints excluded) | 81 | 81 |
-| Tests → specifications | 93 | 93 |
+| Implemented specifications → tests | 83 | 83 |
+| Implemented specifications → code (constraints excluded) | 82 | 82 |
+| Tests → specifications | 94 | 94 |
 | Planned requirements | 4 | — |
 
 ## 2. Requirement → specification → code → test
@@ -88,10 +88,10 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.md#spec-point-007)** Fades everything except the current item and the heading | [shade](../../src/viewer/player.ts)<br>[textItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02)<br>[ST-SPOT-03](test-spec.md#st-spot-03) | ✅ |
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.md#spec-point-008)** Shows everything normally in the overview and while moving freely | [shade](../../src/viewer/player.ts) | [ST-DIAG-04](test-spec.md#st-diag-04)<br>[ST-SPOT-04](test-spec.md#st-spot-04) | ✅ |
 | [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-009"></a>**[SPEC-POINT-009](specification.md#spec-point-009)** Uses <!-- note: text --> as the note of the page where it is written. The audience screen never shows it. Other comments are ignored | [noteOf](../../src/core/parse.ts) | [ST-NOTE-03](test-spec.md#st-note-03)<br>[UT-NOTE](test-spec.md#ut-note) | ✅ |
-| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-010"></a>**[SPEC-POINT-010](specification.md#spec-point-010)** Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation | [openNotes](../../src/app/notes.ts) | [ST-NOTE-01](test-spec.md#st-note-01)<br>[ST-NOTE-04](test-spec.md#st-note-04) | ✅ |
-| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-011"></a>**[SPEC-POINT-011](specification.md#spec-point-011)** Keys and buttons in the notes window also control the presentation | [openNotes](../../src/app/notes.ts) | [ST-NOTE-02](test-spec.md#st-note-02) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-010"></a>**[SPEC-POINT-010](specification.md#spec-point-010)** Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation | [openNotes](../../src/app/notes.ts)<br>[drawNotes](../../src/app/notes.ts) | [ST-NOTE-01](test-spec.md#st-note-01)<br>[ST-NOTE-04](test-spec.md#st-note-04) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-011"></a>**[SPEC-POINT-011](specification.md#spec-point-011)** Keys and buttons in the notes window also control the presentation | [openNotes](../../src/app/notes.ts)<br>[drawNotes](../../src/app/notes.ts) | [ST-NOTE-02](test-spec.md#st-note-02) | ✅ |
 | [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-012"></a>**[SPEC-POINT-012](specification.md#spec-point-012)** Exported files do not contain the notes | [withoutNotes](../../src/app/export.ts) | [ST-NOTE-03](test-spec.md#st-note-03) | ✅ |
-| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-013"></a>**[SPEC-POINT-013](specification.md#spec-point-013)** The text size of the notes can be changed and is remembered | [openNotes](../../src/app/notes.ts) | [ST-NOTE-05](test-spec.md#st-note-05) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-013"></a>**[SPEC-POINT-013](specification.md#spec-point-013)** The text size of the notes can be changed and is remembered | [drawNotes](../../src/app/notes.ts) | [ST-NOTE-05](test-spec.md#st-note-05) | ✅ |
 | [REQ-POINT-05](requirements-spec.md#point) | <a id="spec-point-014"></a>**[SPEC-POINT-014](specification.md#spec-point-014)** Turns the diagram spotlight on and off with D. It is off at first, and it is never on together with the text spotlight | [toggleSpotlight](../../src/viewer/player.ts) | [ST-DIAG-01](test-spec.md#st-diag-01)<br>[ST-DIAG-04](test-spec.md#st-diag-04)<br>[ST-DIAG-06](test-spec.md#st-diag-06) | ✅ |
 | [REQ-POINT-05](requirements-spec.md#point) | <a id="spec-point-015"></a>**[SPEC-POINT-015](specification.md#spec-point-015)** While it is on, goes through the blocks in the order they are defined and moves to the next scene after the last one. A diagram whose blocks cannot be told apart counts as one block | [blocksOf](../../src/viewer/diagram.ts)<br>[diagramItems](../../src/viewer/diagram.ts)<br>[advance](../../src/viewer/player.ts) | [ST-DIAG-01](test-spec.md#st-diag-01)<br>[ST-DIAG-05](test-spec.md#st-diag-05) | ✅ |
 | [REQ-POINT-05](requirements-spec.md#point) | <a id="spec-point-016"></a>**[SPEC-POINT-016](specification.md#spec-point-016)** Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded | [shadeDiagrams](../../src/viewer/diagram.ts) | [ST-DIAG-02](test-spec.md#st-diag-02)<br>[ST-DIAG-05](test-spec.md#st-diag-05) | ✅ |
@@ -118,6 +118,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-004"></a>**[SPEC-PLACE-004](specification.md#spec-place-004)** Exports to HTML, asking where to save | [saveHtml](../../src/vscode/extension.ts) | [ST-VSCODE-04](test-spec.md#st-vscode-04) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-005"></a>**[SPEC-PLACE-005](specification.md#spec-place-005)** Uses the display language of VS Code | [language](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.md#st-vscode-01) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-006"></a>**[SPEC-PLACE-006](specification.md#spec-place-006)** The presentation view cannot send data out. Only images on the web are loaded from their sites | [pageHtml](../../src/vscode/extension.ts) | [ST-VSCODE-03](test-spec.md#st-vscode-03) | ✅ |
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-009"></a>**[SPEC-PLACE-009](specification.md#spec-place-009)** Opens the speaker notes in a separate window with P or a button. Keys and buttons there also control the presentation, and closing the presentation closes the notes | [notesFor](../../src/vscode/extension.ts)<br>[](../../src/vscode/notes.ts)<br>[toggleNotes](../../src/vscode/view.ts) | [ST-VSCODE-07](test-spec.md#st-vscode-07) | ✅ |
 | [REQ-PLACE-03](requirements-spec.md#place) | <a id="spec-place-007"></a>**[SPEC-PLACE-007](specification.md#spec-place-007)** Opens the scene at the cursor in the editor. If the presentation is already open, the same button or command moves it there | [findStop](../../src/core/place.ts)<br>[](../../src/vscode/extension.ts) | [ST-VSCODE-05](test-spec.md#st-vscode-05)<br>[UT-LINE](test-spec.md#ut-line)<br>[UT-STOP](test-spec.md#ut-stop) | ✅ |
 | [REQ-PLACE-03](requirements-spec.md#place) | <a id="spec-place-008"></a>**[SPEC-PLACE-008](specification.md#spec-place-008)** Moves to the line where the current scene is written, with E or a button in the presentation | [editAt](../../src/vscode/extension.ts)<br>[editScene](../../src/vscode/view.ts) | [ST-VSCODE-06](test-spec.md#st-vscode-06)<br>[UT-LINE](test-spec.md#ut-line) | ✅ |
 
@@ -260,16 +261,17 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [place.ts](../../src/core/place.ts) | [player.ts](../../src/viewer/player.ts) | [extension.ts](../../src/vscode/extension.ts) | [images.ts](../../src/vscode/images.ts) | [view.ts](../../src/vscode/view.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|---|
-| [SPEC-PLACE-001](#spec-place-001) |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-002](#spec-place-002) | ● | ● | ● |  | ● | 1 | 1 |  |
-| [SPEC-PLACE-003](#spec-place-003) |  |  | ● | ● |  | 1 | 1 |  |
-| [SPEC-PLACE-004](#spec-place-004) |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-005](#spec-place-005) |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-006](#spec-place-006) |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-007](#spec-place-007) | ● |  | ● |  |  | 2 | 1 |  |
-| [SPEC-PLACE-008](#spec-place-008) |  |  | ● |  | ● | 1 | 1 |  |
+| Specification | [place.ts](../../src/core/place.ts) | [player.ts](../../src/viewer/player.ts) | [extension.ts](../../src/vscode/extension.ts) | [images.ts](../../src/vscode/images.ts) | [notes.ts](../../src/vscode/notes.ts) | [view.ts](../../src/vscode/view.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-PLACE-001](#spec-place-001) |  |  | ● |  |  |  |  | 1 |  |
+| [SPEC-PLACE-002](#spec-place-002) | ● | ● | ● |  |  | ● | 1 | 1 |  |
+| [SPEC-PLACE-003](#spec-place-003) |  |  | ● | ● |  |  | 1 | 1 |  |
+| [SPEC-PLACE-004](#spec-place-004) |  |  | ● |  |  |  |  | 1 |  |
+| [SPEC-PLACE-005](#spec-place-005) |  |  | ● |  |  |  |  | 1 |  |
+| [SPEC-PLACE-006](#spec-place-006) |  |  | ● |  |  |  |  | 1 |  |
+| [SPEC-PLACE-009](#spec-place-009) |  |  | ● |  | ● | ● |  | 1 |  |
+| [SPEC-PLACE-007](#spec-place-007) | ● |  | ● |  |  |  | 2 | 1 |  |
+| [SPEC-PLACE-008](#spec-place-008) |  |  | ● |  |  | ● | 1 | 1 |  |
 
 ### PRIVACY — Privacy
 
@@ -336,7 +338,8 @@ Look up which specifications a file affects before changing it.
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-016](#spec-point-016), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-018](#spec-point-018), [SPEC-POINT-019](#spec-point-019), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-SCENE-004](#spec-scene-004) |
-| [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008) |
+| [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008), [SPEC-PLACE-009](#spec-place-009) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
-| [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-008](#spec-place-008) |
+| [src/vscode/notes.ts](../../src/vscode/notes.ts) | [SPEC-PLACE-009](#spec-place-009) |
+| [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-008](#spec-place-008), [SPEC-PLACE-009](#spec-place-009) |
 | [vite.config.ts](../../vite.config.ts) | [SPEC-PRIVACY-001](#spec-privacy-001), [SPEC-PRIVACY-002](#spec-privacy-002) |

@@ -47,7 +47,7 @@ Shows the Markdown you are editing as a presentation beside the editor, and foll
 
 Install [zoomd from the Marketplace](https://marketplace.visualstudio.com/items?itemName=aztechaz357.zoomd), or search for "zoomd" in the Extensions view of VS Code.
 
-Open a Markdown file and click **Open with zoomd** above the editor. See [the extension's page](vscode/README.md) for more. Speaker notes are not available in VS Code yet.
+Open a Markdown file and click **Open with zoomd** above the editor. See [the extension's page](vscode/README.md) for more.
 
 ## Writing Markdown
 
