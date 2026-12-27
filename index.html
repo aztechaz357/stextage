@@ -1,40 +1,44 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn a Markdown file into a zooming presentation on one big canvas. Your files never leave your device."
+    />
     <title>zoomd</title>
     <link rel="icon" href="data:," />
   </head>
   <body>
     <main id="home">
       <h1>zoomd</h1>
-      <p>
-        Markdown を、1 枚の広い面を移動しながら見せる発表にします。ファイルかフォルダを、ここにドロップしてください。
+      <p data-text="intro">
+        Turn Markdown into a presentation that zooms across one big canvas. Drop a file or a folder here.
       </p>
       <div class="actions">
-        <button id="open-file" class="primary" type="button">ファイルを開く</button>
-        <button id="open-folder" type="button">フォルダを開く（画像があるとき）</button>
-        <button id="open-demo" type="button">見本を見る</button>
+        <button id="open-file" class="primary" type="button" data-text="openFile">Open a file</button>
+        <button id="open-folder" type="button" data-text="openFolder">Open a folder (with images)</button>
+        <button id="open-demo" type="button" data-text="openDemo">See a demo</button>
       </div>
       <p id="message" role="status"></p>
       <div id="choices"></div>
       <section id="privacy" aria-labelledby="privacy-title">
-        <h2 id="privacy-title">ファイルは、外へ送りません</h2>
-        <p>
-          読み込みから書き出しまで、このブラウザの中だけで行います。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。
+        <h2 id="privacy-title" data-text="privacyTitle">Your files never leave your device</h2>
+        <p data-text="privacy">
+          Everything, from opening to exporting, happens inside this browser. Only when your document uses images from the web are those images loaded from their sites.
         </p>
       </section>
-      <p class="keys">→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　F: 全画面</p>
+      <p class="keys" data-text="keys">→ / Space: next　←: back　O / Esc: overview　F: full screen</p>
       <input id="file-input" type="file" accept=".md,.markdown" hidden />
       <input id="folder-input" type="file" webkitdirectory hidden />
     </main>
     <div id="stage" hidden></div>
-    <nav id="toolbar" aria-label="発表の操作" hidden>
-      <button id="overview" type="button">全体</button>
-      <button id="fullscreen" type="button">全画面</button>
-      <button id="export" type="button">HTML に書き出す</button>
-      <button id="close" type="button">閉じる</button>
+    <nav id="toolbar" aria-label="Presentation controls" data-label="controls" hidden>
+      <button id="overview" type="button" data-text="overview">Overview</button>
+      <button id="fullscreen" type="button" data-text="fullscreen">Full screen</button>
+      <button id="export" type="button" data-text="export">Export as HTML</button>
+      <button id="close" type="button" data-text="close">Close</button>
     </nav>
     <script type="module" src="/src/app/main.ts"></script>
   </body>

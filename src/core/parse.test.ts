@@ -66,4 +66,13 @@ describe('parseDeck', () => {
     const deck = parseDeck('# A\n\n[x][ref]\n\n# B\n\n[ref]: https://example.com\n');
     expect(JSON.stringify(deck.scenes[0])).toContain('https://example.com');
   });
+
+  it.each([
+    ['# こんにちは', 'ja'],
+    ['# Hello', undefined],
+    ['---\nlang: fr\n---\n# Bonjour', 'fr'],
+    ['---\nlang: "en"\n---\n# Hello ひらがな', 'en'],
+  ])('文書の言語を、front matter か、かなの有無から決める: %j', (source, expected) => {
+    expect(parseDeck(source).lang).toBe(expected);
+  });
 });

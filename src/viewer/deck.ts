@@ -6,5 +6,7 @@ export interface RenderedScene {
 }
 export interface RenderedDeck {
   title: string;
+  /** 文書の言語。分からなければ付けない */
+  lang?: string;
   scenes: RenderedScene[];
 }

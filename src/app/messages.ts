@@ -1,0 +1,48 @@
+export type Language = 'en' | 'ja';
+
+export const pickLanguage = (browserLanguage: string): Language =>
+  /^ja\b/i.test(browserLanguage) ? 'ja' : 'en';
+
+const english = {
+  noMarkdown: 'No Markdown file (.md) found.',
+  choose: 'Choose a file to present.',
+  preparing: 'Getting ready…',
+  empty: 'This file has nothing to show.',
+  openFailed: (reason: string) => `Could not open the file: ${reason}`,
+  readFailed: 'Could not read the files.',
+  imageMissing: (src: string) => `Image not found: ${src}`,
+  diagramFailed: (reason: string) => `Could not draw the Mermaid diagram: ${reason}`,
+};
+export type Messages = typeof english;
+
+const japanese: Messages = {
+  noMarkdown: 'Markdown のファイル（.md）が見つかりません。',
+  choose: '発表するファイルを選んでください。',
+  preparing: '準備しています…',
+  empty: 'このファイルには、表示する内容がありません。',
+  openFailed: (reason) => `開けませんでした: ${reason}`,
+  readFailed: 'ファイルを読めませんでした。',
+  imageMissing: (src) => `画像が見つかりません: ${src}`,
+  diagramFailed: (reason) => `Mermaid の図を描けません: ${reason}`,
+};
+
+export const messagesFor = (language: Language): Messages =>
+  language === 'ja' ? japanese : english;
+
+/** index.html の data-text の日本語。英語は index.html にそのまま書く */
+export const japanesePage: Record<string, string> = {
+  intro:
+    'Markdown を、1 枚の広い面を移動しながら見せる発表にします。ファイルかフォルダを、ここにドロップしてください。',
+  openFile: 'ファイルを開く',
+  openFolder: 'フォルダを開く（画像があるとき）',
+  openDemo: '見本を見る',
+  privacyTitle: 'ファイルは、外へ送りません',
+  privacy:
+    '読み込みから書き出しまで、このブラウザの中だけで行います。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。',
+  keys: '→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　F: 全画面',
+  overview: '全体',
+  fullscreen: '全画面',
+  export: 'HTML に書き出す',
+  close: '閉じる',
+  controls: '発表の操作',
+};

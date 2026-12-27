@@ -9,11 +9,14 @@ export interface Scene {
 
 export interface Deck {
   title: string;
+  /** 文書の言語（ja など）。分からなければ undefined */
+  lang: string | undefined;
   scenes: Scene[];
 }
 
 export function parseDeck(source: string): Deck {
-  const { title, body } = splitFrontMatter(source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
+  const text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const { title, lang, body } = splitFrontMatter(text);
   const scenes: Scene[] = [];
   /** いまの場面までの、見出しの階層 */
   const path: { level: number; scene: Scene }[] = [];
@@ -38,15 +41,36 @@ export function parseDeck(source: string): Deck {
     }
   }
   dropEmptyPages(scenes);
-  return { title: title ?? firstTitle(scenes), scenes };
+  return {
+    title: title ?? firstTitle(scenes),
+    // かながあれば日本語とみなす
+    lang: lang ?? (/[\u3041-\u30ff]/.test(body) ? 'ja' : undefined),
+    scenes,
+  };
 }
 
-function splitFrontMatter(text: string): { title: string | undefined; body: string } {
+interface FrontMatter {
+  title: string | undefined;
+  lang: string | undefined;
+  body: string;
+}
+
+function splitFrontMatter(text: string): FrontMatter {
   const match = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(text);
+  const head = match?.[1] ?? '';
   // 「キー: 値」がなければ、front matter ではなく区切り線
-  if (!match?.[1] || !/^[\w-]+:/m.test(match[1])) return { title: undefined, body: text };
-  const title = /^title:[ \t]*(.+)$/m.exec(match[1])?.[1]?.trim();
-  return { title: title?.replace(/^(["'])(.*)\1$/, '$2'), body: text.slice(match[0].length) };
+  if (!match || !/^[\w-]+:/m.test(head)) return { title: undefined, lang: undefined, body: text };
+  const value = (key: string) =>
+    new RegExp(`^${key}:[ \\t]*(.+)$`, 'm')
+      .exec(head)?.[1]
+      ?.trim()
+      .replace(/^(["'])(.*)\1$/, '$2');
+  const lang = value('lang');
+  return {
+    title: value('title'),
+    lang: lang && /^[a-z]{2,3}(-[a-z\d]{2,8})*$/i.test(lang) ? lang : undefined,
+    body: text.slice(match[0].length),
+  };
 }
 
 const isComment = (token: Token) =>

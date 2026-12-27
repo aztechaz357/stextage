@@ -13,6 +13,7 @@ export interface Player {
 
 export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promise<Player> {
   const viewport = element('div', 'viewport');
+  if (deck.lang) viewport.lang = deck.lang;
   const world = element('div', 'world');
   const counter = element('output', 'counter');
   viewport.append(world, counter);
