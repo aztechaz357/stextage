@@ -1,10 +1,22 @@
-import { cameraTransform, fitRect, flight, type View } from '../core/camera.ts';
+import {
+  cameraTransform,
+  fitRect,
+  flight,
+  limitsFor,
+  panBy,
+  type View,
+  zoomAt,
+} from '../core/camera.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { paginate } from '../core/paginate.ts';
 import type { RenderedDeck, RenderedScene } from './deck.ts';
 
 /** 1 ページの高さの上限（player.css の .page の幅と合わせて、およそ 16:9） */
 const PAGE_HEIGHT = 540;
+/** これより短い動きは、ドラッグではなくクリックとみなす（画面の上の長さ） */
+const DRAG_START = 4;
+/** + と - のキーで、1 回に変える倍率 */
+const KEY_ZOOM = 1.4;
 
 export interface Player {
   toggleOverview(): void;
@@ -29,8 +41,12 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
   let index = 0;
   let overview = false;
+  /** 順番から外れて、自由に動かしているか */
+  let free = false;
   let animation = 0;
   let view = fitRect(target(), size());
+  /** 動いている途中なら、その行き先 */
+  let goal = view;
 
   function target(): Rect {
     return overview ? layout.bounds : (layout.stops[index]?.rect ?? layout.bounds);
@@ -44,6 +60,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
 
   function updateState(): void {
     viewport.dataset.mode = overview ? 'overview' : 'scene';
+    viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
     counter.textContent = `${index + 1} / ${layout.stops.length}`;
     const stop = layout.stops[index];
@@ -52,33 +69,80 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
         const current = id === stop?.id && i === stop.page;
         page.toggleAttribute('data-current', current);
         // 同じ場面のほかのページは薄くして、いまのページに目が行くようにする
-        page.toggleAttribute('data-dim', !overview && id === stop?.id && !current);
+        page.toggleAttribute('data-dim', !overview && !free && id === stop?.id && !current);
       }
   }
 
-  function moveCamera(): void {
+  function stopMoving(): void {
     cancelAnimationFrame(animation);
-    updateState();
-    const to = fitRect(target(), size());
+    delete viewport.dataset.moving;
+  }
+
+  function animate(to: View, duration: number, at: (t: number) => View): void {
+    stopMoving();
+    goal = to;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       show(to);
       return;
     }
-    const { duration, at } = flight(view, to);
     const start = performance.now();
     viewport.dataset.moving = '';
     const step = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - start) / duration));
-      show(at(t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
+      show(at(t));
       if (t < 1) animation = requestAnimationFrame(step);
       else delete viewport.dataset.moving;
     };
     animation = requestAnimationFrame(step);
   }
 
+  /** いまの場面（か全体）へ移る */
+  function moveCamera(): void {
+    free = false;
+    updateState();
+    const to = fitRect(target(), size());
+    const { duration, at } = flight(view, to);
+    animate(to, duration, (t) => at(t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
+  }
+
+  function leaveOrder(): void {
+    // 場面へ移っている途中なら、そこで止めて、いま見えている所から始める
+    if (free) return;
+    goal = view;
+    free = true;
+    updateState();
+  }
+
+  const limits = () =>
+    limitsFor(
+      layout.bounds,
+      layout.stops.map((stop) => stop.rect),
+      size(),
+    );
+
+  function zoom(factor: number, at?: { x: number; y: number }): void {
+    leaveOrder();
+    const { w, h } = size();
+    const from = view;
+    const to = zoomAt(goal, factor, at ?? { x: w / 2, y: h / 2 }, { w, h }, limits());
+    // 行き先まで直線で変えれば、途中でもマウスの下の場所は動かない
+    animate(to, 140, (t) => ({
+      cx: from.cx + (to.cx - from.cx) * t,
+      cy: from.cy + (to.cy - from.cy) * t,
+      w: from.w + (to.w - from.w) * t,
+    }));
+  }
+
+  function pan(dx: number, dy: number): void {
+    leaveOrder();
+    stopMoving();
+    goal = panBy(view, dx, dy, size(), limits());
+    show(goal);
+  }
+
   function go(next: number): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
-    if (clamped === index && !overview) return;
+    if (clamped === index && !overview && !free) return;
     index = clamped;
     overview = false;
     moveCamera();
@@ -87,6 +151,10 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   function toggleOverview(): void {
     overview = !overview;
     moveCamera();
+  }
+
+  function backToOrder(): void {
+    if (free) moveCamera();
   }
 
   function onKey(event: KeyboardEvent): void {
@@ -105,18 +173,74 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
       Home: () => go(0),
       End: () => go(layout.stops.length - 1),
       o: toggleOverview,
-      Escape: toggleOverview,
+      Escape: () => (free ? moveCamera() : toggleOverview()),
+      '0': backToOrder,
+      '+': () => zoom(KEY_ZOOM),
+      '=': () => zoom(KEY_ZOOM),
+      '-': () => zoom(1 / KEY_ZOOM),
       f: toggleFullscreen,
     };
     const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
     if (!action) return;
     event.preventDefault();
-    if (!event.repeat || event.key.startsWith('Arrow')) action();
+    if (!event.repeat || /^(Arrow.*|[+=-])$/.test(event.key)) action();
+  }
+
+  function onWheel(event: WheelEvent): void {
+    // ブラウザがページ全体を拡大するのを止める（トラックパッドのピンチも ctrl 付きで届く）
+    event.preventDefault();
+    const pixels = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 30 : 1);
+    const amount = Math.max(-300, Math.min(300, pixels)) * (event.ctrlKey ? 0.01 : 0.002);
+    if (amount) zoom(Math.exp(-amount), { x: event.clientX, y: event.clientY });
+  }
+
+  let press: { x: number; y: number; dragging: boolean } | undefined;
+  /** ドラッグを終えたときに届くクリックを、リンクや場面に渡さない */
+  let dragged = false;
+
+  function onPointerDown(event: PointerEvent): void {
+    dragged = false;
+    // Shift を押している間は、文字を選ぶ操作に使う
+    if (event.button !== 0 || !event.isPrimary || event.shiftKey) return;
+    press = { x: event.clientX, y: event.clientY, dragging: false };
+  }
+
+  function onPointerMove(event: PointerEvent): void {
+    if (!press || !event.isPrimary) return;
+    const dx = event.clientX - press.x;
+    const dy = event.clientY - press.y;
+    if (!press.dragging) {
+      if (Math.hypot(dx, dy) < DRAG_START) return;
+      press.dragging = true;
+      dragged = true;
+      viewport.setPointerCapture(event.pointerId);
+      viewport.dataset.dragging = '';
+    }
+    press.x = event.clientX;
+    press.y = event.clientY;
+    pan(dx, dy);
+  }
+
+  function onPointerEnd(event: PointerEvent): void {
+    if (!event.isPrimary) return;
+    press = undefined;
+    delete viewport.dataset.dragging;
+  }
+
+  function onMouseDown(event: MouseEvent): void {
+    // 1 回目の押し下げで文字を選び始めない。ダブルクリックでは選べる
+    if (event.button === 0 && !event.shiftKey && event.detail === 1) {
+      event.preventDefault();
+      getSelection()?.removeAllRanges();
+    }
   }
 
   function onClick(event: MouseEvent): void {
-    if (!overview) return;
-    event.preventDefault();
+    // detail が 0 なら、キーボードでリンクを開いた操作
+    const endOfDrag = dragged && event.detail > 0;
+    dragged = false;
+    if (endOfDrag || overview) event.preventDefault();
+    if (endOfDrag || !overview) return;
     const hit = (event.target as Element).closest<HTMLElement>('[data-scene]');
     if (!hit) return;
     const { scene, page = '0' } = hit.dataset;
@@ -124,12 +248,20 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   }
 
   const resize = new ResizeObserver(() => {
-    cancelAnimationFrame(animation);
-    delete viewport.dataset.moving;
-    show(fitRect(target(), size()));
+    stopMoving();
+    goal = free ? goal : fitRect(target(), size());
+    show(goal);
   });
   addEventListener('keydown', onKey);
   viewport.addEventListener('click', onClick);
+  viewport.addEventListener('wheel', onWheel, { passive: false });
+  viewport.addEventListener('pointerdown', onPointerDown);
+  viewport.addEventListener('pointermove', onPointerMove);
+  viewport.addEventListener('pointerup', onPointerEnd);
+  viewport.addEventListener('pointercancel', onPointerEnd);
+  viewport.addEventListener('mousedown', onMouseDown);
+  // リンクや画像を持ち出す、ブラウザのドラッグと重ならないようにする
+  viewport.addEventListener('dragstart', (event) => event.preventDefault());
   resize.observe(viewport);
   updateState();
   show(view);

@@ -2,6 +2,9 @@
   position: fixed;
   inset: 0;
   overflow: clip;
+  cursor: default;
+  /* 1 本の指は移動に使い、2 本の指の拡大はブラウザに任せる */
+  touch-action: pinch-zoom;
   background: #dfe6e4;
   color: #17262b;
   font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
@@ -15,8 +18,13 @@
   left: 0;
   transform-origin: 0 0;
 }
+.viewport[data-dragging],
+.viewport[data-dragging] * {
+  cursor: grabbing !important;
+  user-select: none;
+}
 /* 移動中は文字を描き直さずに動かす。止まると外れて、文字がくっきり描き直される */
-.viewport[data-moving] .world {
+.viewport:is([data-moving], [data-dragging]) .world {
   will-change: transform;
 }
 .spokes {

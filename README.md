@@ -22,6 +22,10 @@ Open the link above and drop a Markdown file. If your document uses local images
 | ← ↑ / Shift + Space / PageUp | Previous scene |
 | Home / End | First / last scene |
 | O / Esc | Switch between the overview and the current scene (in the overview, click a scene to go there) |
+| Drag | Move around freely |
+| Wheel, + / − | Zoom in and out (the wheel zooms at the pointer) |
+| 0 / Esc after moving freely | Back to the current scene |
+| Shift + drag, double-click | Select text |
 | F | Full screen |
 
 "Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web.
