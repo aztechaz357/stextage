@@ -1,7 +1,7 @@
 import indexHtml from '../../index.html?raw';
 import '../app/app.css';
 import { exportHtml } from '../app/export.ts';
-import { messagesFor, translatePage } from '../app/messages.ts';
+import { messagesFor, pickLanguage, translatePage } from '../app/messages.ts';
 import { renderDeck } from '../app/render.ts';
 import { onClick, setPressed, wakeToolbar } from '../app/toolbar.ts';
 import { parseDeck } from '../core/parse.ts';
@@ -30,15 +30,34 @@ const toolbar = new DOMParser()
 for (const id of ['notes', 'close', ...(document.fullscreenEnabled ? [] : ['fullscreen'])])
   toolbar.querySelector(`#${id}`)?.remove();
 document.body.append(toolbar);
-translatePage(document.documentElement.lang === 'ja' ? 'ja' : 'en');
+const pageLanguage = pickLanguage(document.documentElement.lang, null, '');
+translatePage(pageLanguage);
+const edit = document.createElement('button');
+edit.id = 'edit';
+edit.type = 'button';
+edit.textContent = messagesFor(pageLanguage).edit;
+toolbar.querySelector('#export')?.before(edit);
 onClick('overview', () => player?.toggleOverview());
 onClick('spotlight', () => player?.toggleSpotlight('text'));
 onClick('diagram-spotlight', () => player?.toggleSpotlight('diagram'));
 onClick('laser', () => player?.toggleLaser());
 if (document.fullscreenEnabled) onClick('fullscreen', toggleFullscreen);
+onClick('edit', editScene);
+addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  if (event.key.toLowerCase() !== 'e') return;
+  // 移った先のエディタに、この文字を入れない
+  event.preventDefault();
+  editScene();
+});
 onClick('export', () => {
   if (deck) vscode.postMessage({ type: 'export', html: exportHtml(deck) });
 });
+
+// @trace SPEC-PLACE-008
+function editScene(): void {
+  if (player) vscode.postMessage({ type: 'edit', line: player.place().line });
+}
 
 const reading = new Map<number, (image: Blob | undefined) => void>();
 let count = 0;
@@ -51,7 +70,7 @@ const readImage = (path: string) =>
 
 // @trace SPEC-PLACE-002
 /** 用意ができてから入れ替え、直している間も画面が消えないようにする */
-async function show({ path, text, language }: Source): Promise<void> {
+async function show({ path, text, language, line }: Source): Promise<void> {
   const messages = messagesFor(language);
   try {
     const parsed = parseDeck(text);
@@ -67,6 +86,7 @@ async function show({ path, text, language }: Source): Promise<void> {
     stage?.remove();
     player = started;
     stage = next;
+    if (line !== undefined) player.goToLine(line);
     deck = rendered;
     message.textContent = '';
     if (toolbar.hidden) {
@@ -85,7 +105,9 @@ let waiting: Source | undefined;
 let busy = false;
 /** 用意の途中に届いたものは、いちばん新しいものだけを次に出す */
 async function update(source: Source): Promise<void> {
-  waiting = source;
+  // 次に出すまでに直した内容が届いても、移る先は忘れない
+  const line = source.line ?? waiting?.line;
+  waiting = { ...source, ...(line !== undefined && { line }) };
   if (busy) return;
   busy = true;
   while (waiting) {
@@ -98,6 +120,7 @@ async function update(source: Source): Promise<void> {
 
 addEventListener('message', ({ data }: MessageEvent<ToView>) => {
   if (data.type === 'document') void update(data);
+  else if (data.type === 'focus') focus();
   else if (data.type === 'image') {
     const { image } = data;
     reading.get(data.id)?.(image && new Blob([image.data], { type: image.type }));

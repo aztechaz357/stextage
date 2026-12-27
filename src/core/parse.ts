@@ -6,6 +6,8 @@ export interface Scene {
   pages: Token[][];
   /** ページごとの発表者ノート。なければ空の文字列 */
   notes: string[];
+  /** ページごとの、元の文書での最初の行（0 から） */
+  lines: number[];
   children: Scene[];
 }
 
@@ -26,8 +28,12 @@ export function parseDeck(source: string): Deck {
   let current: Scene | undefined;
   /** 最初の場面ができる前に書かれたノート */
   let early = '';
+  /** 次に読むものの行 */
+  let next = countLines(text) - countLines(body);
 
   for (const token of lexer(body)) {
+    const line = next;
+    next += countLines(token.raw);
     const note = noteOf(token);
     if (note && current) current.notes.push(joinNotes(current.notes.pop(), note));
     else early = joinNotes(early, note);
@@ -39,6 +45,7 @@ export function parseDeck(source: string): Deck {
         title: plainText(heading.tokens),
         pages: [[token]],
         notes: [early],
+        lines: [line],
         children: [],
       };
       early = '';
@@ -47,13 +54,16 @@ export function parseDeck(source: string): Deck {
     } else if (token.type === 'hr') {
       current?.pages.push([]);
       current?.notes.push('');
+      current?.lines.push(line);
     } else {
       if (!current) {
-        current = { title: '', pages: [[]], notes: [early], children: [] };
+        current = { title: '', pages: [[]], notes: [early], lines: [line], children: [] };
         early = '';
         scenes.push(current);
       }
-      current.pages.at(-1)?.push(token);
+      const page = current.pages.at(-1) ?? [];
+      if (page.length === 0) current.lines[current.lines.length - 1] = line;
+      page.push(token);
     }
   }
   dropEmptyPages(scenes);
@@ -64,6 +74,9 @@ export function parseDeck(source: string): Deck {
     scenes,
   };
 }
+
+/** 改行の数 */
+const countLines = (text: string) => text.split('\n').length - 1;
 
 interface FrontMatter {
   title: string | undefined;
@@ -142,6 +155,7 @@ function dropEmptyPages(scenes: Scene[]): void {
       lost = '';
     }
     scene.notes = notes;
+    scene.lines = scene.lines.filter((_, i) => scene.pages[i]?.length);
     scene.pages = scene.pages.filter((page) => page.length > 0);
     dropEmptyPages(scene.children);
   }

@@ -19,7 +19,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [MOVE Moving around](#move) | 4 | 14 | Implemented |
 | [POINT Pointing and emphasis](#point) | 5 | 21 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
-| [PLACE Other places to use it](#place) | 3 | 6 | Partly planned (requirements: 2) |
+| [PLACE Other places to use it](#place) | 3 | 8 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
 | [ARCH Structure and development](#arch) | 2 | 6 | Implemented |
@@ -297,8 +297,10 @@ Ways to use it outside the browser page.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-PLACE-03** | **You can go back and forth between a scene and its heading in the editor** | 📝 Planned [#14](https://github.com/aztechaz357/zoomd/issues/14) |
+| **Requirement** | **REQ-PLACE-03** | **You can go back and forth between a scene and its heading in the editor** | ✅ Implemented |
 | Reason |  | Finding the place to edit in a long document takes time |  |
+| Specification | [SPEC-PLACE-007](specification.md#spec-place-007) | Opens the scene at the cursor in the editor. If the presentation is already open, the same button or command moves it there |  |
+| Specification | [SPEC-PLACE-008](specification.md#spec-place-008) | Moves to the line where the current scene is written, with E or a button in the presentation |  |
 
 <a id="privacy"></a>
 

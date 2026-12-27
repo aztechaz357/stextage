@@ -9,7 +9,7 @@ import {
 } from '../core/camera.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { paginate } from '../core/paginate.ts';
-import { findPlace, type Place } from '../core/place.ts';
+import { findPlace, findStop, type Place } from '../core/place.ts';
 import type { RenderedDeck, RenderedScene } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { createLaser } from './laser.ts';
@@ -31,6 +31,13 @@ export interface Position {
   next: string | undefined;
 }
 
+/** ページの要素とは別に持つもの */
+interface Detail {
+  title: string;
+  note: string;
+  line: number;
+}
+
 /** 切り替えて使う機能。操作の欄に、使っているかどうかを出す */
 export type Mode = 'overview' | 'spotlight' | 'diagram-spotlight' | 'laser';
 
@@ -43,10 +50,14 @@ export interface PlayerState extends Place {
   spotlight: Spotlight | undefined;
   step: number;
   laser: boolean;
+  /** いまのページの、元の文書での最初の行 */
+  line: number;
 }
 
 export interface Player {
   place(): PlayerState;
+  /** 元の文書のその行を含む場面へ移る */
+  goToLine(line: number): void;
   advance(direction: 1 | -1): void;
   toggleOverview(): void;
   toggleLaser(): void;
@@ -73,7 +84,7 @@ export async function startPlayer(
 
   const pageElements = new Map<string, HTMLElement[]>();
   /** ノートは聞く人の画面に入れないよう、要素とは別に持つ */
-  const details = new Map<HTMLElement, { title: string; note: string }>();
+  const details = new Map<HTMLElement, Detail>();
   const sized = await buildPages(deck.scenes, world, pageElements, details);
   const layout = layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements);
@@ -379,6 +390,8 @@ export async function startPlayer(
     // 1 回目の押し下げで文字を選び始めない。ダブルクリックでは選べる
     if (event.button === 0 && !event.shiftKey && event.detail === 1) {
       event.preventDefault();
+      // 上で止めた標準の動きには、フォーカスを移すことも含まれる
+      window.focus();
       getSelection()?.removeAllRanges();
     }
   }
@@ -435,7 +448,15 @@ export async function startPlayer(
       spotlight,
       step,
       laser: laser.isOn(),
+      line: detailOf(index)?.line ?? 0,
     }),
+    goToLine: (line) =>
+      go(
+        findStop(
+          layout.stops.map((_, stop) => detailOf(stop)?.line ?? 0),
+          line,
+        ),
+      ),
     advance,
     toggleOverview,
     toggleLaser: laser.toggle,
@@ -473,7 +494,7 @@ async function buildPages(
   scenes: RenderedScene[],
   world: HTMLElement,
   pageElements: Map<string, HTMLElement[]>,
-  details: Map<HTMLElement, { title: string; note: string }>,
+  details: Map<HTMLElement, Detail>,
 ): Promise<SizedScene[]> {
   const drafts: { id: string; scene: RenderedScene; sections: HTMLElement[] }[] = [];
   const visit = (scene: RenderedScene): SizedScene => {
@@ -496,10 +517,14 @@ async function buildPages(
   for (const { id, scene, sections } of drafts) {
     // 高さで分けたページには、元のページのノートを付ける
     const pages = sections.flatMap((section, i) =>
-      splitPage(section).map((page) => ({ page, note: scene.notes?.[i] ?? '' })),
+      splitPage(section).map((page) => ({
+        page,
+        note: scene.notes?.[i] ?? '',
+        line: scene.lines?.[i] ?? 0,
+      })),
     );
-    for (const [i, { page, note }] of pages.entries())
-      details.set(page, { title: i ? `${scene.title} (${i + 1})` : scene.title, note });
+    for (const [i, { page, note, line }] of pages.entries())
+      details.set(page, { title: i ? `${scene.title} (${i + 1})` : scene.title, note, line });
     pageElements.set(
       id,
       pages.map(({ page }) => page),

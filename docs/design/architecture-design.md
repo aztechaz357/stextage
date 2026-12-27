@@ -97,6 +97,8 @@ The build bundles `src/viewer/exported.ts` into one script, and the app keeps it
 
 The presentation runs in a webview, which cannot read files. It asks the extension for each image, and the extension reads only images inside the workspace folder. After an edit, the new presentation is prepared out of sight and then replaces the old one, so the screen does not go blank. The current scene is found again by its title.
 
+Each page remembers the line where it starts in the document. Moving between the cursor and a scene uses this line. The lines are left out of exported files.
+
 ## 5. Safety
 
 | Risk | Protection |

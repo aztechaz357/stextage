@@ -86,6 +86,12 @@ async function openTalk(window: Page): Promise<FrameLocator> {
   const talk = window.frameLocator('iframe.webview.ready').frameLocator('#active-frame');
   await expect(talk.locator('.viewport')).toBeVisible();
   // 開いてすぐに、キーで発表を動かせる
+  await expectFocus(window, talk);
+  return talk;
+}
+
+/** キーが発表に届く */
+async function expectFocus(window: Page, talk: FrameLocator): Promise<void> {
   await expect
     .poll(async () => ({
       window: await window.evaluate(() => document.hasFocus()),
@@ -93,7 +99,6 @@ async function openTalk(window: Page): Promise<FrameLocator> {
       talk: await talk.locator('body').evaluate(() => document.hasFocus()),
     }))
     .toEqual({ window: true, active: expect.stringContaining('webview'), talk: true });
-  return talk;
 }
 
 // @verifies SPEC-PLACE-001 SPEC-PLACE-005
@@ -161,4 +166,49 @@ test('ST-VSCODE-04 保存する場所を聞いて、HTML に書き出す', async
     expect(html).toContain('data:image/svg+xml;base64');
     expect(html).not.toContain('SECRET NOTE');
   }).toPass({ timeout: 15_000 });
+});
+
+/** エディタの、いまの行の番号 */
+const currentLine = (window: Page) =>
+  window.locator('.monaco-editor .line-numbers.active-line-number').first();
+
+// @verifies SPEC-PLACE-007
+test('ST-VSCODE-05 カーソルのある所の場面を開き、開いた後もボタンでそこへ移る', async ({
+  window,
+}) => {
+  const editor = window.locator('.monaco-editor .view-lines').first();
+  await editor.click({ timeout: 40_000 });
+  await window.keyboard.press('Control+End');
+  const talk = await openTalk(window);
+  await expect(talk.locator('[data-current] h2')).toHaveText('Third');
+
+  // 直した直後で、まだ発表に出ていない内容の場面へも移れる
+  await editor.click();
+  await window.keyboard.press('Control+Home');
+  await window.keyboard.type('# New\n\n');
+  await window.keyboard.press('Control+Home');
+  await window.getByRole('button', { name: 'Open with zoomd' }).first().click();
+  await expect(talk.locator('[data-current] h1')).toHaveText('New');
+  await expect(talk.locator('.counter')).toHaveText('1 / 4');
+});
+
+// @verifies SPEC-PLACE-008
+test('ST-VSCODE-06 E キーとボタンで、場面を書いた行へ移る', async ({ window }) => {
+  const talk = await openTalk(window);
+  await window.keyboard.press('ArrowRight');
+  await expect(talk.locator('[data-current] h2')).toHaveText('Second');
+  await window.keyboard.press('e');
+  await expect(currentLine(window)).toHaveText('11');
+  // そのまま書き始められる
+  await window.keyboard.type('X');
+  await expect(window.locator('.monaco-editor .view-lines').first()).toContainText('X## Second');
+
+  await talk.locator('.viewport').click({ position: { x: 5, y: 200 } });
+  await expectFocus(window, talk);
+  await window.keyboard.press('Home');
+  await expect(talk.locator('[data-current] h1')).toHaveText('Talk');
+  await talk.getByRole('button', { name: 'Edit this scene' }).click();
+  await expect(currentLine(window)).toHaveText('1');
+  // 新しい列を作らず、元のエディタを使う
+  await expect(window.locator('.editor-group-container')).toHaveCount(2);
 });

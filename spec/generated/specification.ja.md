@@ -118,6 +118,8 @@
 | <a id="spec-place-004"></a>**[SPEC-PLACE-004](traceability-matrix.ja.md#spec-place-004)** | 保存する場所を聞いて、HTML に書き出す | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-005"></a>**[SPEC-PLACE-005](traceability-matrix.ja.md#spec-place-005)** | 画面の言葉を、VS Code の表示言語に合わせる | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-006"></a>**[SPEC-PLACE-006](traceability-matrix.ja.md#spec-place-006)** | 発表の画面からは、外へ送れない。Web 上の画像だけは、元のサイトから読み込む | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-007"></a>**[SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007)** | エディタのカーソルがある所の場面を開く。発表がもう開いていれば、同じボタンやコマンドでそこへ移る | [REQ-PLACE-03](requirements-spec.ja.md#place) | 機能 | UT 2、ST 1 | ✅ 実装済 |
+| <a id="spec-place-008"></a>**[SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008)** | 発表の画面の E かボタンで、いまの場面を書いた行へ移る | [REQ-PLACE-03](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 
 ## PRIVACY — ファイルを外へ送らない
 

@@ -13,10 +13,10 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 79 | 79 |
-| Implemented specifications → code (constraints excluded) | 78 | 78 |
-| Tests → specifications | 88 | 88 |
-| Planned requirements | 5 | — |
+| Implemented specifications → tests | 81 | 81 |
+| Implemented specifications → code (constraints excluded) | 80 | 80 |
+| Tests → specifications | 92 | 92 |
+| Planned requirements | 4 | — |
 
 ## 2. Requirement → specification → code → test
 
@@ -113,11 +113,13 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | Requirement | Specification | Code | Tests | Status |
 |---|---|---|---|---|
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-001"></a>**[SPEC-PLACE-001](specification.md#spec-place-001)** Shows the open Markdown beside the editor, from a button above the editor or a command | [activate](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.md#st-vscode-01) | ✅ |
-| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-002"></a>**[SPEC-PLACE-002](specification.md#spec-place-002)** Follows edits without waiting for a save, and keeps the current scene and the features in use | [findPlace](../../src/core/place.ts)<br>[resume](../../src/viewer/player.ts)<br>[](../../src/vscode/extension.ts)<br>[show](../../src/vscode/view.ts) | [ST-VSCODE-02](test-spec.md#st-vscode-02)<br>[UT-PLACE](test-spec.md#ut-place) | ✅ |
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-002"></a>**[SPEC-PLACE-002](specification.md#spec-place-002)** Follows edits without waiting for a save, and keeps the current scene and the features in use | [findPlace](../../src/core/place.ts)<br>[resume](../../src/viewer/player.ts)<br>[changes](../../src/vscode/extension.ts)<br>[show](../../src/vscode/view.ts) | [ST-VSCODE-02](test-spec.md#st-vscode-02)<br>[UT-PLACE](test-spec.md#ut-place) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-003"></a>**[SPEC-PLACE-003](specification.md#spec-place-003)** Shows images in the workspace folder (or in the folder of the document if there is none), and never reads files outside it | [readImage](../../src/vscode/extension.ts)<br>[imageIn](../../src/vscode/images.ts) | [ST-VSCODE-03](test-spec.md#st-vscode-03)<br>[UT-IMAGE](test-spec.md#ut-image) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-004"></a>**[SPEC-PLACE-004](specification.md#spec-place-004)** Exports to HTML, asking where to save | [saveHtml](../../src/vscode/extension.ts) | [ST-VSCODE-04](test-spec.md#st-vscode-04) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-005"></a>**[SPEC-PLACE-005](specification.md#spec-place-005)** Uses the display language of VS Code | [language](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.md#st-vscode-01) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-006"></a>**[SPEC-PLACE-006](specification.md#spec-place-006)** The presentation view cannot send data out. Only images on the web are loaded from their sites | [pageHtml](../../src/vscode/extension.ts) | [ST-VSCODE-03](test-spec.md#st-vscode-03) | ✅ |
+| [REQ-PLACE-03](requirements-spec.md#place) | <a id="spec-place-007"></a>**[SPEC-PLACE-007](specification.md#spec-place-007)** Opens the scene at the cursor in the editor. If the presentation is already open, the same button or command moves it there | [findStop](../../src/core/place.ts)<br>[](../../src/vscode/extension.ts) | [ST-VSCODE-05](test-spec.md#st-vscode-05)<br>[UT-LINE](test-spec.md#ut-line)<br>[UT-STOP](test-spec.md#ut-stop) | ✅ |
+| [REQ-PLACE-03](requirements-spec.md#place) | <a id="spec-place-008"></a>**[SPEC-PLACE-008](specification.md#spec-place-008)** Moves to the line where the current scene is written, with E or a button in the presentation | [editAt](../../src/vscode/extension.ts)<br>[editScene](../../src/vscode/view.ts) | [ST-VSCODE-06](test-spec.md#st-vscode-06)<br>[UT-LINE](test-spec.md#ut-line) | ✅ |
 
 ### PRIVACY — Privacy
 
@@ -265,6 +267,8 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-PLACE-004](#spec-place-004) |  |  | ● |  |  |  | 1 |  |
 | [SPEC-PLACE-005](#spec-place-005) |  |  | ● |  |  |  | 1 |  |
 | [SPEC-PLACE-006](#spec-place-006) |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-007](#spec-place-007) | ● |  | ● |  |  | 2 | 1 |  |
+| [SPEC-PLACE-008](#spec-place-008) |  |  | ● |  | ● | 1 | 1 |  |
 
 ### PRIVACY — Privacy
 
@@ -325,11 +329,11 @@ Look up which specifications a file affects before changing it.
 | [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
 | [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
-| [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002) |
+| [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-007](#spec-place-007) |
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-016](#spec-point-016), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-018](#spec-point-018), [SPEC-POINT-019](#spec-point-019), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-SCENE-004](#spec-scene-004) |
-| [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006) |
+| [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
-| [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002) |
+| [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-008](#spec-place-008) |
 | [vite.config.ts](../../vite.config.ts) | [SPEC-PRIVACY-001](#spec-privacy-001), [SPEC-PRIVACY-002](#spec-privacy-002) |
