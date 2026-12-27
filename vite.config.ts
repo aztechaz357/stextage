@@ -23,6 +23,7 @@ function playerScript(): Plugin {
   };
 }
 
+// @trace SPEC-PRIVACY-001 SPEC-PRIVACY-002
 /** 作ったページから、外へ通信できないようにする（Web 上の画像を読むことだけは許す） */
 function contentSecurityPolicy(): Plugin {
   const policy = [
@@ -52,5 +53,12 @@ export default defineConfig({
   base: './',
   plugins: [playerScript(), contentSecurityPolicy()],
   build: { license: { fileName: 'licenses.md' }, chunkSizeWarningLimit: 3000 },
-  test: { include: ['src/**/*.test.ts'] },
+  test: {
+    include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
+    coverage: {
+      // 画面の部分は、Chrome でのテストで確かめる
+      include: ['src/core/**/*.ts'],
+      reporter: ['text-summary', 'html', 'json-summary'],
+    },
+  },
 });

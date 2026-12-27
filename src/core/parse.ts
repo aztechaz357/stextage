@@ -14,6 +14,7 @@ export interface Deck {
   scenes: Scene[];
 }
 
+// @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006
 export function parseDeck(source: string): Deck {
   const text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const { title, lang, body } = splitFrontMatter(text);
@@ -55,6 +56,7 @@ interface FrontMatter {
   body: string;
 }
 
+// @trace SPEC-SCENE-005
 function splitFrontMatter(text: string): FrontMatter {
   const match = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(text);
   const head = match?.[1] ?? '';

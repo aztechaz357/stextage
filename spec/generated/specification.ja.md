@@ -1,0 +1,124 @@
+<!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
+
+# 仕様書 — zoomd
+
+[English](specification.md) | **日本語**
+
+[要求仕様書（USDM）](requirements-spec.ja.md)の仕様を 1 件ずつ取り出し、上位の要求・種別・検証の方法をまとめる。
+
+- **種別**: 「機能」は、実装とテストの両方が必要。「制約」は構造や性質の決まりで、テストだけが必要
+- **検証**: 確かめているテストの ID の数。レベルの意味は[テスト設計書](../../docs/design/test-design.ja.md)にある
+
+## 定数
+
+| 名前 | 値 | 単位 | 内容 | グループ |
+|---|---|---|---|---|
+| `pageHeight` | 540 | px | 1 ページの高さの上限（拡大・縮小する前） | SCENE |
+| `childScale` | 0.32 | 倍 | 親の場面の中に置く場面の大きさ | SCENE |
+| `minTime` | 500 | ms | 場面を移る時間の下限 | MOVE |
+| `maxTime` | 1800 | ms | 場面を移る時間の上限 | MOVE |
+| `hideAfter` | 2500 | ms | ボタンを隠すまでの時間 | MOVE |
+| `trail` | 450 | ms | 軌跡が消えるまでの時間 | POINT |
+
+## OPEN — 文書を開く
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-open-001"></a>**[SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)** | ファイルの選択画面で選んだ Markdown（.md と .markdown）を開く | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-open-002"></a>**[SPEC-OPEN-002](traceability-matrix.ja.md#spec-open-002)** | 画面にドロップしたファイルかフォルダを開く | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-open-003"></a>**[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)** | フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-open-004"></a>**[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004)** | Markdown がないときと、表示する内容がないときは、そう知らせる | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-open-005"></a>**[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005)** | ボタン 1 つで、用意した見本を開く | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
+
+## SCENE — 見出しから場面を作る
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-scene-001"></a>**[SPEC-SCENE-001](traceability-matrix.ja.md#spec-scene-001)** | 見出し 1 つを 1 場面にし、見出しの段に合わせて入れ子にする。コードの中の # は見出しとして扱わない | [REQ-SCENE-01](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-002"></a>**[SPEC-SCENE-002](traceability-matrix.ja.md#spec-scene-002)** | 最初の見出しより前の内容と、見出しのない文書も、場面として残す | [REQ-SCENE-01](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-003"></a>**[SPEC-SCENE-003](traceability-matrix.ja.md#spec-scene-003)** | 区切り線（---）で、場面の中のページを分ける。空のページは作らない | [REQ-SCENE-01](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-004"></a>**[SPEC-SCENE-004](traceability-matrix.ja.md#spec-scene-004)** | 高さが `pageHeight`（540 px）を超える内容は、ブロックの切れ目で次のページへ送る。見出しだけをページに残さない | [REQ-SCENE-01](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-005"></a>**[SPEC-SCENE-005](traceability-matrix.ja.md#spec-scene-005)** | 先頭の front matter は表示しない。title を文書の題名に使い、なければ最初の見出しを使う | [REQ-SCENE-01](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-006"></a>**[SPEC-SCENE-006](traceability-matrix.ja.md#spec-scene-006)** | 改行が CRLF でも、BOM が付いていても読める | [REQ-SCENE-01](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-007"></a>**[SPEC-SCENE-007](traceability-matrix.ja.md#spec-scene-007)** | # の題名を中央に大きく置き、## を周りに重ならないように並べる | [REQ-SCENE-02](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-008"></a>**[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)** | さらに下の見出しは、親の場面の枠の中に、`childScale`（0.32 倍）倍に縮めて置く | [REQ-SCENE-02](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-009"></a>**[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)** | 文書に書いた順に、場面とページをたどる | [REQ-SCENE-02](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-010"></a>**[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010)** | 同じ文書からは、いつも同じ配置になる | [REQ-SCENE-02](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+
+## CONTENT — 場面の中身
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-content-001"></a>**[SPEC-CONTENT-001](traceability-matrix.ja.md#spec-content-001)** | mermaid のコードを図にする。描けなければ、理由とコードを見せる | [REQ-CONTENT-01](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-content-002"></a>**[SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002)** | 開いたフォルダの中の画像を表示する。なければ、その場所を知らせる | [REQ-CONTENT-01](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-content-003"></a>**[SPEC-CONTENT-003](traceability-matrix.ja.md#spec-content-003)** | コードに、言語に合わせた色を付ける | [REQ-CONTENT-01](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-content-004"></a>**[SPEC-CONTENT-004](traceability-matrix.ja.md#spec-content-004)** | リンクは新しいタブで開き、発表を残す | [REQ-CONTENT-01](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-content-005"></a>**[SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005)** | 文書の中のスクリプトは動かさない | [REQ-CONTENT-02](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
+
+## MOVE — 発表中の移動
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-move-001"></a>**[SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)** | キーで次か前の場面へ移り、その場面を画面に収める | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-move-002"></a>**[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002)** | `minTime`（500 ms）から `maxTime`（1800 ms）の間で滑らかに移る。遠い場面へは、いったん引いてから寄る | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-move-003"></a>**[SPEC-MOVE-003](traceability-matrix.ja.md#spec-move-003)** | 最初と最後の場面より先へは動かない | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-004"></a>**[SPEC-MOVE-004](traceability-matrix.ja.md#spec-move-004)** | 同じ場面のほかのページは薄くする | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-005"></a>**[SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005)** | 動きを減らす設定のパソコンでは、動かさずに切り替える | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-006"></a>**[SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)** | キーで全体を表示し、クリックした場面へ移る | [REQ-MOVE-02](requirements-spec.ja.md#move) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-move-007"></a>**[SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)** | ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-move-008"></a>**[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)** | ホイールではマウスの位置を、+ と - では画面の中央を中心にズームする | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-move-009"></a>**[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009)** | 0 か Esc でいまの場面に戻り、矢印キーで順番の続きに戻る | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-move-010"></a>**[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010)** | 内容を見失わないように、動ける範囲とズームの範囲を限る | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-move-011"></a>**[SPEC-MOVE-011](traceability-matrix.ja.md#spec-move-011)** | Shift を押しながらドラッグすると、文字を選べる | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012)** | F で全画面にし、もう一度押すと戻す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013)** | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+
+## POINT — 指す・強調する
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-point-001"></a>**[SPEC-POINT-001](traceability-matrix.ja.md#spec-point-001)** | L で、マウスの位置に光の点を出す・消す | [REQ-POINT-01](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-002"></a>**[SPEC-POINT-002](traceability-matrix.ja.md#spec-point-002)** | 動かすと軌跡が残り、`trail`（450 ms）で消える | [REQ-POINT-01](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-003"></a>**[SPEC-POINT-003](traceability-matrix.ja.md#spec-point-003)** | C で色を変え（赤・緑・青・ピンク）、次に開いたときも覚えている | [REQ-POINT-01](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-004"></a>**[SPEC-POINT-004](traceability-matrix.ja.md#spec-point-004)** | 点を出したままでも、ほかの操作ができる | [REQ-POINT-01](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-005"></a>**[SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)** | S で強調を使う・やめる。最初は使わない | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-point-006"></a>**[SPEC-POINT-006](traceability-matrix.ja.md#spec-point-006)** | 使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-007"></a>**[SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007)** | いまの項目と見出しのほかを薄くする | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008)** | 全体の表示と、自由に動かしている間は、すべて濃く見せる | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+
+## EXPORT — 書き出し
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
+
+## PRIVACY — ファイルを外へ送らない
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-privacy-001"></a>**[SPEC-PRIVACY-001](traceability-matrix.ja.md#spec-privacy-001)** | 開いてから書き出すまで、外へ何も送らない | [REQ-PRIVACY-01](requirements-spec.ja.md#privacy) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-privacy-002"></a>**[SPEC-PRIVACY-002](traceability-matrix.ja.md#spec-privacy-002)** | 公開しているページでは、外への送信を CSP でも止める | [REQ-PRIVACY-01](requirements-spec.ja.md#privacy) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-privacy-003"></a>**[SPEC-PRIVACY-003](traceability-matrix.ja.md#spec-privacy-003)** | 最初の画面で、ファイルを外へ送らないことを示す | [REQ-PRIVACY-01](requirements-spec.ja.md#privacy) | 機能 | ST 1 | ✅ 実装済 |
+
+## LANG — 表示する言語
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-lang-001"></a>**[SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)** | URL の指定（?lang=en と ?lang=ja）、前に選んだ言語、ブラウザの表示言語の順に見て決める。日本語のほかは英語にする | [REQ-LANG-01](requirements-spec.ja.md#lang) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-lang-002"></a>**[SPEC-LANG-002](traceability-matrix.ja.md#spec-lang-002)** | 最初の画面のリンクで切り替え、選んだ言語を覚える。URL での指定は覚えない | [REQ-LANG-01](requirements-spec.ja.md#lang) | 機能 | ST 4 | ✅ 実装済 |
+| <a id="spec-lang-003"></a>**[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)** | ボタン・知らせ・見本を、すべて選んだ言語で出す。片方を書き忘れたら、検査を失敗させる | [REQ-LANG-01](requirements-spec.ja.md#lang) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-lang-006"></a>**[SPEC-LANG-006](traceability-matrix.ja.md#spec-lang-006)** | 発表と書き出したファイルに、文書の言語を付ける | [REQ-LANG-01](requirements-spec.ja.md#lang) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-lang-004"></a>**[SPEC-LANG-004](traceability-matrix.ja.md#spec-lang-004)** | 文書のどのページにも、もう一方の言語の同じページへのリンクがある。最初の画面からは、同じ言語の文書へ進める | [REQ-LANG-02](requirements-spec.ja.md#lang) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-lang-005"></a>**[SPEC-LANG-005](traceability-matrix.ja.md#spec-lang-005)** | 要求・仕様・テストの名前と、手で書く文書の、片方の言語が欠けていたら、つながりの検査を失敗させる | [REQ-LANG-02](requirements-spec.ja.md#lang) | 機能 | UT 1 | ✅ 実装済 |
+
+## ARCH — 構造と開発
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-arch-001"></a>**[SPEC-ARCH-001](traceability-matrix.ja.md#spec-arch-001)** | 層の依存は、設計書 4.2 の向きだけにする | [REQ-ARCH-01](requirements-spec.ja.md#arch) | 制約 | SA 1 | ✅ 実装済 |
+| <a id="spec-arch-002"></a>**[SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002)** | つながりの抜けと食い違いを見つけたら、失敗させる | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 2、SA 1 | ✅ 実装済 |
+| <a id="spec-arch-003"></a>**[SPEC-ARCH-003](traceability-matrix.ja.md#spec-arch-003)** | 文書とカバレッジを、1 つのサイトからたどれる | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-arch-004"></a>**[SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004)** | マトリクスで、仕様ごとに実装しているファイルも分かる | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 2 | ✅ 実装済 |
+| <a id="spec-arch-005"></a>**[SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005)** | リンクから、コードの行とテストの行へ移れ、テストの結果も分かる | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 2 | ✅ 実装済 |
+| <a id="spec-arch-006"></a>**[SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006)** | サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 1、ST 1 | ✅ 実装済 |

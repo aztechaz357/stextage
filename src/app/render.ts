@@ -27,6 +27,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
+// @trace SPEC-CONTENT-004 SPEC-CONTENT-005
 async function renderPage(tokens: Token[], context: Context): Promise<string> {
   const html = DOMPurify.sanitize(parser(tokens), {
     FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select'],
@@ -59,12 +60,14 @@ function wrapText(body: HTMLElement): void {
   }
 }
 
+// @trace SPEC-CONTENT-003
 function highlight(code: Element): void {
   const language = /language-(\S+)/.exec(code.className)?.[1];
   if (language && hljs.getLanguage(language))
     code.innerHTML = hljs.highlight(code.textContent ?? '', { language }).value;
 }
 
+// @trace SPEC-CONTENT-002
 async function embedImage(
   img: HTMLImageElement,
   { path, files, messages }: Context,
@@ -87,6 +90,7 @@ const toDataUrl = (file: File): Promise<string> =>
 
 let diagramCount = 0;
 
+// @trace SPEC-CONTENT-001
 async function drawDiagram(code: Element, { messages }: Context): Promise<void> {
   const block = code.parentElement ?? code;
   const { default: mermaid } = await import('mermaid');

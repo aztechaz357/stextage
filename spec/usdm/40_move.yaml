@@ -1,0 +1,117 @@
+group: MOVE
+title:
+  en: "Moving around"
+  ja: "発表中の移動"
+summary:
+  en: "Moves a camera across the canvas."
+  ja: "面の上で、カメラを動かして見せる。"
+parameters:
+  - name: minTime
+    value: 500
+    unit: ms
+    text:
+      en: "Shortest time to move between scenes"
+      ja: "場面を移る時間の下限"
+  - name: maxTime
+    value: 1800
+    unit: ms
+    text:
+      en: "Longest time to move between scenes"
+      ja: "場面を移る時間の上限"
+  - name: hideAfter
+    value: 2500
+    unit: ms
+    text:
+      en: "Time until the buttons are hidden"
+      ja: "ボタンを隠すまでの時間"
+requirements:
+  - id: REQ-MOVE-01
+    text:
+      en: "You can present in order with one key"
+      ja: "キー 1 つで、順に発表できること"
+    reason:
+      en: "So that the presenter can concentrate on talking"
+      ja: "話すことに集中できるようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-MOVE-001
+        text:
+          en: "Moves to the next or previous scene with the keys and fits it in the screen"
+          ja: "キーで次か前の場面へ移り、その場面を画面に収める"
+      - id: SPEC-MOVE-002
+        text:
+          en: "Moves smoothly in minTime to maxTime. Zooms out on the way to a distant scene"
+          ja: "minTime から maxTime の間で滑らかに移る。遠い場面へは、いったん引いてから寄る"
+        params: [minTime, maxTime]
+      - id: SPEC-MOVE-003
+        text:
+          en: "Does not move past the first or last scene"
+          ja: "最初と最後の場面より先へは動かない"
+      - id: SPEC-MOVE-004
+        text:
+          en: "Fades the other pages of the same scene"
+          ja: "同じ場面のほかのページは薄くする"
+      - id: SPEC-MOVE-005
+        text:
+          en: "Switches scenes without motion when the system is set to reduce motion"
+          ja: "動きを減らす設定のパソコンでは、動かさずに切り替える"
+  - id: REQ-MOVE-02
+    text:
+      en: "The whole picture and the current place can be shown at any time"
+      ja: "全体と、いまの場所を、いつでも見せられること"
+    reason:
+      en: "So that listeners do not lose the overall story"
+      ja: "聞く人が、話の全体を見失わないようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-MOVE-006
+        text:
+          en: "Shows the whole canvas with a key and moves to a scene when it is clicked"
+          ja: "キーで全体を表示し、クリックした場面へ移る"
+  - id: REQ-MOVE-03
+    text:
+      en: "You can leave the order and look at any place"
+      ja: "順番から外れて、好きな所を見られること"
+    reason:
+      en: "Questions may call for a detail or another scene"
+      ja: "質問を受けて、細かい所や別の場面を見せることがあるため"
+    status: implemented
+    specs:
+      - id: SPEC-MOVE-007
+        text:
+          en: "Dragging moves the canvas by the same distance. A drag that starts on a link does not open it"
+          ja: "ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない"
+      - id: SPEC-MOVE-008
+        text:
+          en: "Zooms with the wheel around the pointer, and with + and - around the center of the screen"
+          ja: "ホイールではマウスの位置を、+ と - では画面の中央を中心にズームする"
+      - id: SPEC-MOVE-009
+        text:
+          en: "Returns to the current scene with 0 or Esc, and continues in order with the arrow keys"
+          ja: "0 か Esc でいまの場面に戻り、矢印キーで順番の続きに戻る"
+      - id: SPEC-MOVE-010
+        text:
+          en: "Limits moving and zooming so that the content is never lost"
+          ja: "内容を見失わないように、動ける範囲とズームの範囲を限る"
+      - id: SPEC-MOVE-011
+        text:
+          en: "Selects text when dragging with Shift"
+          ja: "Shift を押しながらドラッグすると、文字を選べる"
+  - id: REQ-MOVE-04
+    text:
+      en: "Only the content fills the screen"
+      ja: "画面いっぱいに、内容だけを見せられること"
+    reason:
+      en: "Buttons and browser frames distract listeners"
+      ja: "ボタンやブラウザの枠は、聞く人の気を散らすため"
+    status: implemented
+    specs:
+      - id: SPEC-MOVE-012
+        text:
+          en: "Switches to full screen and back with F"
+          ja: "F で全画面にし、もう一度押すと戻す"
+      - id: SPEC-MOVE-013
+        text:
+          en: "Hides the buttons when the mouse has not moved for hideAfter"
+          ja: "マウスが hideAfter 止まったら、ボタンを隠す"
+        params: [hideAfter]

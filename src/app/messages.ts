@@ -2,6 +2,7 @@ export type Language = 'en' | 'ja';
 
 const isLanguage = (value: string | null): value is Language => value === 'en' || value === 'ja';
 
+// @trace SPEC-LANG-001
 /** URL での指定、前に選んだ言語、ブラウザの表示言語の順に見て決める */
 export function pickLanguage(url: string | null, saved: string | null, browser: string): Language {
   if (isLanguage(url)) return url;
@@ -9,6 +10,7 @@ export function pickLanguage(url: string | null, saved: string | null, browser: 
   return /^ja\b/i.test(browser) ? 'ja' : 'en';
 }
 
+// @trace SPEC-LANG-003
 const english = {
   noMarkdown: 'No Markdown file (.md) found.',
   choose: 'Choose a file to present.',
@@ -35,6 +37,7 @@ const japanese: Messages = {
 export const messagesFor = (language: Language): Messages =>
   language === 'ja' ? japanese : english;
 
+// @trace SPEC-LANG-003 SPEC-PRIVACY-003
 /** index.html の data-text の日本語。英語は index.html にそのまま書く */
 export const japanesePage: Record<string, string> = {
   intro:
@@ -54,4 +57,5 @@ export const japanesePage: Record<string, string> = {
   close: '閉じる',
   controls: '発表の操作',
   language: '言語',
+  documents: '文書',
 };

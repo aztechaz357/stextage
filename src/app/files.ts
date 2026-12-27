@@ -3,6 +3,7 @@ export type FileSet = Map<string, File>;
 
 const SKIP = new Set(['node_modules', '.git']);
 
+// @trace SPEC-OPEN-001 SPEC-OPEN-003
 export function fromInput(files: Iterable<File>): FileSet {
   const set: FileSet = new Map();
   for (const file of files) {
@@ -12,6 +13,7 @@ export function fromInput(files: Iterable<File>): FileSet {
   return set;
 }
 
+// @trace SPEC-OPEN-002
 export async function fromDrop(data: DataTransfer): Promise<FileSet> {
   // 項目は最初の await の後に消えるので、先にすべて取り出す
   const entries = [...data.items].flatMap((item) => item.webkitGetAsEntry() ?? []);
@@ -39,5 +41,6 @@ export async function fromDrop(data: DataTransfer): Promise<FileSet> {
   return set;
 }
 
+// @trace SPEC-OPEN-001
 export const markdownPaths = (files: FileSet): string[] =>
   [...files.keys()].filter((path) => /\.(md|markdown)$/i.test(path)).sort();

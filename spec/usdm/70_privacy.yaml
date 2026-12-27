@@ -1,0 +1,32 @@
+group: PRIVACY
+title:
+  en: "Privacy"
+  ja: "ファイルを外へ送らない"
+summary:
+  en: "Everything happens inside the browser."
+  ja: "すべてを、ブラウザの中だけで行う。"
+requirements:
+  - id: REQ-PRIVACY-01
+    text:
+      en: "Confidential documents can be opened without worry"
+      ja: "外に出せない文書も、安心して開けること"
+    reason:
+      en: "Presentations often contain information that is not public yet"
+      ja: "発表には、まだ公開していない内容が入ることが多いため"
+    description:
+      en: "Images from the web written in the document are loaded from their sites."
+      ja: "文書に書かれた Web 上の画像は、元のサイトから読み込む。"
+    status: implemented
+    specs:
+      - id: SPEC-PRIVACY-001
+        text:
+          en: "Sends nothing outside from opening to exporting"
+          ja: "開いてから書き出すまで、外へ何も送らない"
+      - id: SPEC-PRIVACY-002
+        text:
+          en: "The published page also blocks sending with a Content Security Policy"
+          ja: "公開しているページでは、外への送信を CSP でも止める"
+      - id: SPEC-PRIVACY-003
+        text:
+          en: "Says on the start page that files never leave the device"
+          ja: "最初の画面で、ファイルを外へ送らないことを示す"

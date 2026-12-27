@@ -1,0 +1,84 @@
+group: POINT
+title:
+  en: "Pointing and emphasis"
+  ja: "指す・強調する"
+summary:
+  en: "Shows listeners where to look."
+  ja: "聞く人に、どこを見ればよいかを示す。"
+parameters:
+  - name: trail
+    value: 450
+    unit: ms
+    text:
+      en: "Time until the trail disappears"
+      ja: "軌跡が消えるまでの時間"
+requirements:
+  - id: REQ-POINT-01
+    text:
+      en: "You can point at what you are talking about"
+      ja: "話している所を指せること"
+    reason:
+      en: "The ordinary mouse pointer is hard to see from a distance"
+      ja: "ふつうのマウスの矢印は、遠くから見えにくいため"
+    status: implemented
+    specs:
+      - id: SPEC-POINT-001
+        text:
+          en: "Shows or hides a point of light at the mouse position with L"
+          ja: "L で、マウスの位置に光の点を出す・消す"
+      - id: SPEC-POINT-002
+        text:
+          en: "Leaves a trail that disappears after trail"
+          ja: "動かすと軌跡が残り、trail で消える"
+        params: [trail]
+      - id: SPEC-POINT-003
+        text:
+          en: "Changes the color with C (red, green, blue, pink) and remembers it"
+          ja: "C で色を変え（赤・緑・青・ピンク）、次に開いたときも覚えている"
+      - id: SPEC-POINT-004
+        text:
+          en: "Other controls keep working while the point is shown"
+          ja: "点を出したままでも、ほかの操作ができる"
+  - id: REQ-POINT-02
+    text:
+      en: "You can highlight one item at a time"
+      ja: "話している項目だけを、順に目立たせられること"
+    reason:
+      en: "When everything is shown at once, listeners read ahead"
+      ja: "すべてが同時に見えると、聞く人が先を読んでしまうため"
+    status: implemented
+    specs:
+      - id: SPEC-POINT-005
+        text:
+          en: "Turns the spotlight on and off with S. It is off at first"
+          ja: "S で強調を使う・やめる。最初は使わない"
+      - id: SPEC-POINT-006
+        text:
+          en: "While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one"
+          ja: "使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る"
+      - id: SPEC-POINT-007
+        text:
+          en: "Fades everything except the current item and the heading"
+          ja: "いまの項目と見出しのほかを薄くする"
+      - id: SPEC-POINT-008
+        text:
+          en: "Shows everything normally in the overview and while moving freely"
+          ja: "全体の表示と、自由に動かしている間は、すべて濃く見せる"
+  - id: REQ-POINT-03
+    text:
+      en: "You can write on the canvas"
+      ja: "面の上に書き込めること"
+    reason:
+      en: "Some people explain by drawing with a pen tablet"
+      ja: "ペンタブレットで描きながら説明する人もいるため"
+    status: planned
+    issue: 12
+  - id: REQ-POINT-04
+    text:
+      en: "You can see speaker notes that listeners cannot"
+      ja: "聞く人に見えない発表者ノートを見られること"
+    reason:
+      en: "So that the presenter does not have to memorize everything"
+      ja: "話す内容を、すべて覚えなくても済むようにするため"
+    status: planned
+    issue: 13

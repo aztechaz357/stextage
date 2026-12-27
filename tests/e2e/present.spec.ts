@@ -13,7 +13,8 @@ async function openDemo(page: Page) {
   await expect(viewport(page)).toBeVisible();
 }
 
-test('矢印キーで場面を順にたどり、いまの場面が画面に収まる', async ({ page }) => {
+// @verifies SPEC-MOVE-001
+test('ST-MOVE-01 矢印キーで場面を順にたどり、いまの場面が画面に収まる', async ({ page }) => {
   await openDemo(page);
   await expect(currentHeading(page)).toHaveText('zoomd');
   for (const title of ['見出しが場面になる', '近づくと読める', '書いた順に進む', 'コードと表']) {
@@ -26,7 +27,8 @@ test('矢印キーで場面を順にたどり、いまの場面が画面に収�
   await expect(currentHeading(page)).toHaveText('書いた順に進む');
 });
 
-test('場面の間を、途中の位置を通って滑らかに移る', async ({ page }) => {
+// @verifies SPEC-MOVE-002
+test('ST-MOVE-02 場面の間を、途中の位置を通って滑らかに移る', async ({ page }) => {
   await openDemo(page);
   const transforms = await page.evaluate(async () => {
     const world = document.querySelector<HTMLElement>('.world');
@@ -43,7 +45,8 @@ test('場面の間を、途中の位置を通って滑らかに移る', async ({
   expect(transforms).toBeGreaterThanOrEqual(4);
 });
 
-test('同じ場面のほかのページは薄くし、全体の表示では元に戻す', async ({ page }) => {
+// @verifies SPEC-MOVE-004
+test('ST-MOVE-03 同じ場面のほかのページは薄くし、全体の表示では元に戻す', async ({ page }) => {
   await openDemo(page);
   await page.keyboard.press('End');
   await expect(page.locator('.page[data-current]')).toContainText('書かなくても');
@@ -52,7 +55,8 @@ test('同じ場面のほかのページは薄くし、全体の表示では元�
   await expect(page.locator('.page[data-dim]')).toHaveCount(0);
 });
 
-test('最初と最後の場面では、それ以上動かない', async ({ page }) => {
+// @verifies SPEC-MOVE-003
+test('ST-MOVE-04 最初と最後の場面では、それ以上動かない', async ({ page }) => {
   await openDemo(page);
   await page.keyboard.press('ArrowLeft');
   await expect(viewport(page)).toHaveAttribute('data-stop', '0');
@@ -63,7 +67,8 @@ test('最初と最後の場面では、それ以上動かない', async ({ page 
   await expect(viewport(page)).toHaveAttribute('data-stop', last);
 });
 
-test('全体を表示し、場面をクリックするとそこへ移る', async ({ page }) => {
+// @verifies SPEC-MOVE-006
+test('ST-MOVE-05 全体を表示し、場面をクリックするとそこへ移る', async ({ page }) => {
   await openDemo(page);
   await page.keyboard.press('ArrowRight');
   await settled(page);
@@ -79,7 +84,8 @@ test('全体を表示し、場面をクリックするとそこへ移る', async
   await expect(currentHeading(page)).toHaveText('Mermaid の図');
 });
 
-test('Mermaid の図を描き、描けない図は理由とコードを見せる', async ({ page }) => {
+// @verifies SPEC-CONTENT-001
+test('ST-CONTENT-01 Mermaid の図を描き、描けない図は理由とコードを見せる', async ({ page }) => {
   await page.goto('/');
   const text =
     '# 図\n\n```mermaid\nflowchart LR\n A[始め] --> B\n```\n\n```mermaid\nflowchart LR\n A[[[\n```\n';
@@ -92,7 +98,8 @@ test('Mermaid の図を描き、描けない図は理由とコードを見せる
   await expect(page.locator('pre')).toContainText('A[[[');
 });
 
-test('フォルダを開くと、手元の画像を表示し、ない画像は知らせる', async ({ page }) => {
+// @verifies SPEC-CONTENT-002
+test('ST-CONTENT-02 フォルダを開くと、手元の画像を表示し、ない画像は知らせる', async ({ page }) => {
   await page.goto('/');
   await page.locator('#folder-input').setInputFiles(`${fixtures}/with-image`);
   const img = page.locator('.page img');
@@ -101,7 +108,11 @@ test('フォルダを開くと、手元の画像を表示し、ない画像は�
   await expect(page.locator('.notice')).toHaveText('画像が見つかりません: img/none.png');
 });
 
-test('書き出した HTML だけで、図も画像もそのまま発表できる', async ({ page, context }, info) => {
+// @verifies SPEC-EXPORT-001
+test('ST-EXPORT-01 書き出した HTML だけで、図も画像もそのまま発表できる', async ({
+  page,
+  context,
+}, info) => {
   const errors: string[] = [];
   await page.goto('/');
   const text =
@@ -135,7 +146,8 @@ test('書き出した HTML だけで、図も画像もそのまま発表でき�
   expect(errors).toEqual([]);
 });
 
-test('Markdown の中のスクリプトは動かさない', async ({ page }) => {
+// @verifies SPEC-CONTENT-005
+test('ST-CONTENT-03 Markdown の中のスクリプトは動かさない', async ({ page }) => {
   await page.goto('/');
   const text =
     '# A\n\n<img src="x:" onerror="window.hacked=1"><script>window.hacked=1</script>\n\n[x](javascript:alert(1))\n';
@@ -147,7 +159,8 @@ test('Markdown の中のスクリプトは動かさない', async ({ page }) => 
   await expect(page.locator('.page a[href^="javascript"]')).toHaveCount(0);
 });
 
-test('複数の Markdown があれば選べ、なければ知らせる', async ({ page }) => {
+// @verifies SPEC-OPEN-001 SPEC-OPEN-003 SPEC-OPEN-004
+test('ST-OPEN-01 複数の Markdown があれば選べ、なければ知らせる', async ({ page }) => {
   await page.goto('/');
   await page.locator('#folder-input').setInputFiles(fixtures);
   await page.getByRole('button', { name: /demo\.md$/ }).click();
@@ -157,7 +170,8 @@ test('複数の Markdown があれば選べ、なければ知らせる', async (
   await expect(page.getByRole('status')).toContainText('見つかりません');
 });
 
-test('最初の画面に、ファイルを外へ送らないことを示す', async ({ page }) => {
+// @verifies SPEC-PRIVACY-003
+test('ST-PRIVACY-01 最初の画面に、ファイルを外へ送らないことを示す', async ({ page }) => {
   await page.goto('/');
   const privacy = page.getByRole('region', { name: 'ファイルは、外へ送りません' });
   await expect(privacy).toBeVisible();
@@ -165,7 +179,8 @@ test('最初の画面に、ファイルを外へ送らないことを示す', as
   await expect(privacy).toContainText('Web 上の画像');
 });
 
-test('文書を開いて書き出しても、外と通信せず、通信しようとしても止める', async ({
+// @verifies SPEC-PRIVACY-001 SPEC-PRIVACY-002
+test('ST-PRIVACY-02 文書を開いて書き出しても、外と通信せず、通信しようとしても止める', async ({
   page,
   baseURL,
 }) => {

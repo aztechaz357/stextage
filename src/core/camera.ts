@@ -11,6 +11,7 @@ export interface View {
 /** 画面の端に残す余白の割合 */
 const MARGIN = 0.04;
 
+// @trace SPEC-MOVE-001
 export function fitRect(rect: Rect, viewport: Size): View {
   const w = Math.max(rect.w, (rect.h * viewport.w) / viewport.h) / (1 - MARGIN * 2);
   return { cx: rect.x + rect.w / 2, cy: rect.y + rect.h / 2, w };
@@ -21,6 +22,7 @@ export function cameraTransform({ cx, cy, w }: View, viewport: Size) {
   return { k, x: viewport.w / 2 - cx * k, y: viewport.h / 2 - cy * k };
 }
 
+// @trace SPEC-MOVE-002
 /** 遠いほど大きく引いてから寄る移動。at には 0〜1 の進み具合を渡す */
 export function flight(from: View, to: View): { duration: number; at: (t: number) => View } {
   const zoom = interpolateZoom([from.cx, from.cy, from.w], [to.cx, to.cy, to.w]);
@@ -42,12 +44,14 @@ export interface Limits {
   maxW: number;
 }
 
+// @trace SPEC-MOVE-010
 /** いちばん小さな場面の 8 倍まで寄れ、全体が 1.5 倍の広さに収まるまで引ける */
 export function limitsFor(bounds: Rect, scenes: Rect[], viewport: Size): Limits {
   const smallest = Math.min(...scenes.map((scene) => fitRect(scene, viewport).w));
   return { bounds, minW: smallest / 8, maxW: fitRect(bounds, viewport).w * 1.5 };
 }
 
+// @trace SPEC-MOVE-008
 /** 画面の上の点 at の下にある場所を動かさずに、factor 倍に拡大する */
 export function zoomAt(
   view: View,
@@ -69,6 +73,7 @@ export function zoomAt(
   );
 }
 
+// @trace SPEC-MOVE-007
 /** 中身を、画面の上で (dx, dy) だけ動かす */
 export function panBy(view: View, dx: number, dy: number, viewport: Size, limits: Limits): View {
   const unit = view.w / viewport.w;

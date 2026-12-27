@@ -1,0 +1,51 @@
+group: ARCH
+title:
+  en: "Structure and development"
+  ja: "構造と開発"
+summary:
+  en: "Constraints that keep the code easy to change."
+  ja: "変更しやすさを保つための制約。"
+requirements:
+  - id: REQ-ARCH-01
+    text:
+      en: "The calculations and the player can be used in other places"
+      ja: "計算と再生の部分を、ほかの場所でも使えること"
+    reason:
+      en: "The exported file uses the same player, and a VS Code extension is planned"
+      ja: "書き出したファイルも同じ再生のプログラムを使い、VS Code の拡張機能も作る予定のため"
+    status: implemented
+    specs:
+      - id: SPEC-ARCH-001
+        text:
+          en: "Layers depend on each other only in the directions given in section 4.2 of the architecture document"
+          ja: "層の依存は、設計書 4.2 の向きだけにする"
+        kind: constraint
+  - id: REQ-ARCH-02
+    text:
+      en: "The links between requirements, specifications, code and tests can be followed at any time"
+      ja: "要求・仕様・実装・テストのつながりを、いつでも追えること"
+    reason:
+      en: "So that specifications nobody checks and tests with no purpose are noticed"
+      ja: "確かめていない仕様や、目的の分からないテストに気づけるようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-ARCH-002
+        text:
+          en: "Missing or inconsistent links are found and make the check fail"
+          ja: "つながりの抜けと食い違いを見つけたら、失敗させる"
+      - id: SPEC-ARCH-003
+        text:
+          en: "The documents and the coverage can all be reached from one site"
+          ja: "文書とカバレッジを、1 つのサイトからたどれる"
+      - id: SPEC-ARCH-004
+        text:
+          en: "The matrix also shows which files implement each specification"
+          ja: "マトリクスで、仕様ごとに実装しているファイルも分かる"
+      - id: SPEC-ARCH-005
+        text:
+          en: "Links lead to the line of the code and to the row of the test, and show the test result"
+          ja: "リンクから、コードの行とテストの行へ移れ、テストの結果も分かる"
+      - id: SPEC-ARCH-006
+        text:
+          en: "The site opens the app first. The overview of the documents links to every document and back to the app"
+          ja: "サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める"

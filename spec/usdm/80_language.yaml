@@ -1,0 +1,53 @@
+group: LANG
+title:
+  en: "Language"
+  ja: "表示する言語"
+summary:
+  en: "Shows the pages in English or Japanese."
+  ja: "画面と文書を、英語と日本語で出す。"
+requirements:
+  - id: REQ-LANG-01
+    text:
+      en: "Users of English and Japanese can each use their own language"
+      ja: "英語と日本語の利用者が、それぞれの言語で使えること"
+    reason:
+      en: "So that people all over the world can use it"
+      ja: "世界中の人に使ってもらうため"
+    status: implemented
+    specs:
+      - id: SPEC-LANG-001
+        text:
+          en: "Decides the language from the URL (?lang=en or ?lang=ja), then the last choice, then the browser. Uses English for other languages"
+          ja: "URL の指定（?lang=en と ?lang=ja）、前に選んだ言語、ブラウザの表示言語の順に見て決める。日本語のほかは英語にする"
+      - id: SPEC-LANG-002
+        text:
+          en: "Switches the language with links on the start page and remembers the choice. A language given by the URL is not remembered"
+          ja: "最初の画面のリンクで切り替え、選んだ言語を覚える。URL での指定は覚えない"
+      - id: SPEC-LANG-003
+        text:
+          en: "Buttons, messages and the demo are all in the chosen language, and the checks fail if one is missing"
+          ja: "ボタン・知らせ・見本を、すべて選んだ言語で出す。片方を書き忘れたら、検査を失敗させる"
+      - id: SPEC-LANG-006
+        text:
+          en: "Marks the presentation and the exported file with the language of the document"
+          ja: "発表と書き出したファイルに、文書の言語を付ける"
+  - id: REQ-LANG-02
+    text:
+      en: "The documents can be read in both languages"
+      ja: "文書を、英語でも日本語でも読めること"
+    reason:
+      en: "So that people who found zoomd can learn how it behaves and is tested"
+      ja: "zoomd を見つけた人が、動きや確かめ方を知れるようにするため"
+    description:
+      en: "Coverage reports and the names in the test code are outside this requirement."
+      ja: "カバレッジの画面と、テストコードの中の名前は対象にしない。"
+    status: implemented
+    specs:
+      - id: SPEC-LANG-004
+        text:
+          en: "Every document page has a link to the same page in the other language, and the start page links to the documents in its own language"
+          ja: "文書のどのページにも、もう一方の言語の同じページへのリンクがある。最初の画面からは、同じ言語の文書へ進める"
+      - id: SPEC-LANG-005
+        text:
+          en: "The traceability check fails if a requirement, specification, test name or handwritten document is missing in either language"
+          ja: "要求・仕様・テストの名前と、手で書く文書の、片方の言語が欠けていたら、つながりの検査を失敗させる"

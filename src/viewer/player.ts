@@ -72,6 +72,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     return element ? spotlightItems(element) : [];
   }
 
+  // @trace SPEC-POINT-007 SPEC-POINT-008
   function shade(): void {
     for (const el of world.querySelectorAll('[data-shade]')) el.removeAttribute('data-shade');
     if (!spotlight || overview || free) return;
@@ -79,6 +80,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
       item.toggleAttribute('data-shade', i !== step);
   }
 
+  // @trace SPEC-MOVE-004
   function updateState(): void {
     viewport.dataset.mode = overview ? 'overview' : 'scene';
     viewport.toggleAttribute('data-free', free);
@@ -100,6 +102,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     delete viewport.dataset.moving;
   }
 
+  // @trace SPEC-MOVE-002 SPEC-MOVE-005
   function animate(to: View, duration: number, at: (t: number) => View): void {
     stopMoving();
     goal = to;
@@ -118,6 +121,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     animation = requestAnimationFrame(step);
   }
 
+  // @trace SPEC-MOVE-001 SPEC-MOVE-009
   /** いまの場面（か全体）へ移る */
   function moveCamera(): void {
     free = false;
@@ -142,6 +146,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
       size(),
     );
 
+  // @trace SPEC-MOVE-008
   function zoom(factor: number, at?: { x: number; y: number }): void {
     leaveOrder();
     const { w, h } = size();
@@ -155,6 +160,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     }));
   }
 
+  // @trace SPEC-MOVE-007
   function pan(dx: number, dy: number): void {
     leaveOrder();
     stopMoving();
@@ -162,6 +168,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     show(goal);
   }
 
+  // @trace SPEC-MOVE-003
   function go(next: number, nextStep = 0): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
     if (clamped === index && !overview && !free) return;
@@ -171,6 +178,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     moveCamera();
   }
 
+  // @trace SPEC-POINT-006
   /** 次か前へ 1 つ進む。強調を使っている間は、ページの中の項目を先にたどる */
   function advance(direction: 1 | -1): void {
     const next = step + direction;
@@ -185,12 +193,14 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     go(target, spotlight && direction < 0 ? Math.max(0, itemsOf(target).length - 1) : 0);
   }
 
+  // @trace SPEC-POINT-005
   function toggleSpotlight(): void {
     spotlight = !spotlight;
     step = 0;
     updateState();
   }
 
+  // @trace SPEC-MOVE-006
   function toggleOverview(): void {
     overview = !overview;
     moveCamera();
@@ -244,6 +254,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   /** ドラッグを終えたときに届くクリックを、リンクや場面に渡さない */
   let dragged = false;
 
+  // @trace SPEC-MOVE-007 SPEC-MOVE-011
   function onPointerDown(event: PointerEvent): void {
     dragged = false;
     // Shift を押している間は、文字を選ぶ操作に使う
@@ -273,6 +284,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     delete viewport.dataset.dragging;
   }
 
+  // @trace SPEC-MOVE-011
   function onMouseDown(event: MouseEvent): void {
     // 1 回目の押し下げで文字を選び始めない。ダブルクリックでは選べる
     if (event.button === 0 && !event.shiftKey && event.detail === 1) {
@@ -281,6 +293,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     }
   }
 
+  // @trace SPEC-MOVE-006
   function onClick(event: MouseEvent): void {
     // detail が 0 なら、キーボードでリンクを開いた操作
     const endOfDrag = dragged && event.detail > 0;
@@ -327,6 +340,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   };
 }
 
+// @trace SPEC-POINT-006 SPEC-POINT-007
 /** 見出しは、いつも濃いままにする。一覧は、いちばん外側の項目ごとに分ける */
 function spotlightItems(page: HTMLElement): HTMLElement[] {
   return [...page.children].flatMap((block) => {
@@ -335,6 +349,7 @@ function spotlightItems(page: HTMLElement): HTMLElement[] {
   });
 }
 
+// @trace SPEC-MOVE-012
 export function toggleFullscreen(): void {
   const done = document.fullscreenElement
     ? document.exitFullscreen()
@@ -379,6 +394,7 @@ async function buildPages(
   return sized;
 }
 
+// @trace SPEC-SCENE-004
 function splitPage(section: HTMLElement): HTMLElement[] {
   const blocks = [...section.children];
   const extents = blocks.map((block) => block.getBoundingClientRect());

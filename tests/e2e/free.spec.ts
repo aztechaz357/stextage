@@ -28,7 +28,10 @@ async function drag(page: Page, from: [number, number], to: [number, number]) {
   await page.mouse.up();
 }
 
-test('ドラッグした分だけ動き、→ で次の場面へ、← で元の大きさの場面へ戻る', async ({ page }) => {
+// @verifies SPEC-MOVE-007 SPEC-MOVE-009
+test('ST-FREE-01 ドラッグした分だけ動き、→ で次の場面へ、← で元の大きさの場面へ戻る', async ({
+  page,
+}) => {
   const before = await camera(page);
   await drag(page, [600, 300], [700, 250]);
   await settled(page);
@@ -44,7 +47,8 @@ test('ドラッグした分だけ動き、→ で次の場面へ、← で元の
   expect(await camera(page)).toEqual(before);
 });
 
-test('ホイールで、マウスの位置を中心にズームする', async ({ page }) => {
+// @verifies SPEC-MOVE-008
+test('ST-FREE-02 ホイールで、マウスの位置を中心にズームする', async ({ page }) => {
   const before = await camera(page);
   await page.mouse.move(300, 200);
   for (let i = 0; i < 4; i++) await page.mouse.wheel(0, -100);
@@ -57,8 +61,9 @@ test('ホイールで、マウスの位置を中心にズームする', async ({
   await expect.poll(async () => (await camera(page)).k).toBeLessThan(after.k);
 });
 
-for (const back of ['Escape', '0'])
-  test(`+ と - でズームし、${back} でいまの場面に戻る`, async ({ page }) => {
+for (const back of ['Escape', '0']) {
+  // @verifies SPEC-MOVE-008 SPEC-MOVE-009
+  test(`ST-FREE-03 + と - でズームし、${back} でいまの場面に戻る`, async ({ page }) => {
     const before = await camera(page);
     await page.keyboard.press('+');
     await settled(page);
@@ -72,8 +77,10 @@ for (const back of ['Escape', '0'])
     expect(await camera(page)).toEqual(before);
     await expect(viewport(page)).toHaveAttribute('data-mode', 'scene');
   });
+}
 
-test('最後の場面で動かした後も、→ で元の位置に戻る', async ({ page }) => {
+// @verifies SPEC-MOVE-009
+test('ST-FREE-04 最後の場面で動かした後も、→ で元の位置に戻る', async ({ page }) => {
   await page.keyboard.press('End');
   await settled(page);
   const before = await camera(page);
@@ -83,7 +90,11 @@ test('最後の場面で動かした後も、→ で元の位置に戻る', asyn
   expect(await camera(page)).toEqual(before);
 });
 
-test('リンクはクリックで開き、リンクの上からドラッグしても開かない', async ({ page, context }) => {
+// @verifies SPEC-MOVE-007
+test('ST-FREE-05 リンクはクリックで開き、リンクの上からドラッグしても開かない', async ({
+  page,
+  context,
+}) => {
   await context.route('https://example.com/', (route) => route.fulfill({ body: 'ok' }));
   const box = await page.getByRole('link', { name: 'リンク' }).boundingBox();
   if (!box) throw new Error('リンクがない');
@@ -103,7 +114,8 @@ test('リンクはクリックで開き、リンクの上からドラッグし�
   await Promise.all([context.waitForEvent('page'), page.keyboard.press('Enter')]);
 });
 
-test('文字は、Shift を押しながらのドラッグで選べる', async ({ page }) => {
+// @verifies SPEC-MOVE-011
+test('ST-FREE-06 文字は、Shift を押しながらのドラッグで選べる', async ({ page }) => {
   const box = await page.getByText('長めの本文').boundingBox();
   if (!box) throw new Error('本文がない');
   const before = await camera(page);
@@ -119,7 +131,10 @@ test('文字は、Shift を押しながらのドラッグで選べる', async ({
   expect(await camera(page)).toEqual(before);
 });
 
-test('全体の表示でもドラッグとズームができ、その後のクリックで場面へ移る', async ({ page }) => {
+// @verifies SPEC-MOVE-006 SPEC-MOVE-007 SPEC-MOVE-008
+test('ST-FREE-07 全体の表示でもドラッグとズームができ、その後のクリックで場面へ移る', async ({
+  page,
+}) => {
   await page.keyboard.press('o');
   await settled(page);
   const box = await page.getByRole('heading', { name: '三番目' }).boundingBox();

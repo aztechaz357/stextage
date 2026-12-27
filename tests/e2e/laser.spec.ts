@@ -23,7 +23,8 @@ async function open(page: Page) {
   await expect(viewport(page)).toBeVisible();
 }
 
-test('L で赤い点をマウスの位置に出し、もう一度押すと消す', async ({ page }) => {
+// @verifies SPEC-POINT-001
+test('ST-LASER-01 L で赤い点をマウスの位置に出し、もう一度押すと消す', async ({ page }) => {
   await open(page);
   await page.mouse.move(400, 300);
   await expect(viewport(page)).not.toHaveAttribute('data-laser');
@@ -40,7 +41,8 @@ test('L で赤い点をマウスの位置に出し、もう一度押すと消す
   await expect.poll(() => alpha(page, 400, 300)).toBe(0);
 });
 
-test('動かすと軌跡が残り、少しすると点だけになる', async ({ page }) => {
+// @verifies SPEC-POINT-002
+test('ST-LASER-02 動かすと軌跡が残り、少しすると点だけになる', async ({ page }) => {
   await open(page);
   await page.keyboard.press('l');
   await page.mouse.move(300, 300);
@@ -50,7 +52,8 @@ test('動かすと軌跡が残り、少しすると点だけになる', async ({
   expect(await alpha(page, 600, 300)).toBeGreaterThan(80);
 });
 
-test('C で色を変え、次に開いたときも覚えている', async ({ page }) => {
+// @verifies SPEC-POINT-003
+test('ST-LASER-03 C で色を変え、次に開いたときも覚えている', async ({ page }) => {
   await open(page);
   await page.keyboard.press('c');
   await page.keyboard.press('l');
@@ -72,7 +75,10 @@ test('C で色を変え、次に開いたときも覚えている', async ({ pag
   expect(g).toBeGreaterThan(r + 60);
 });
 
-test('出したままでも、場面の移動・ドラッグ・全体の表示とクリックができる', async ({ page }) => {
+// @verifies SPEC-POINT-004
+test('ST-LASER-04 出したままでも、場面の移動・ドラッグ・全体の表示とクリックができる', async ({
+  page,
+}) => {
   await open(page);
   await page.keyboard.press('l');
   await page.keyboard.press('ArrowRight');
@@ -90,7 +96,10 @@ test('出したままでも、場面の移動・ドラッグ・全体の表示�
   await expect(viewport(page)).toHaveAttribute('data-laser', 'red');
 });
 
-test('ボタンでも出せ、指している間は、上の端へ行くまで操作の欄を出さない', async ({ page }) => {
+// @verifies SPEC-POINT-001 SPEC-POINT-004
+test('ST-LASER-05 ボタンでも出せ、指している間は、上の端へ行くまで操作の欄を出さない', async ({
+  page,
+}) => {
   await open(page);
   await page.getByRole('button', { name: 'レーザー' }).click();
   await expect(viewport(page)).toHaveAttribute('data-laser', 'red');
@@ -102,7 +111,8 @@ test('ボタンでも出せ、指している間は、上の端へ行くまで�
   await expect(page.locator('#toolbar')).toHaveCSS('opacity', '1');
 });
 
-test('書き出した HTML でも使える', async ({ page, context }, info) => {
+// @verifies SPEC-EXPORT-002
+test('ST-LASER-06 書き出した HTML でも使える', async ({ page, context }, info) => {
   await open(page);
   const [file] = await Promise.all([
     page.waitForEvent('download'),

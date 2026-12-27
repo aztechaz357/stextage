@@ -1,0 +1,274 @@
+<!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
+
+# トレーサビリティマトリクス — zoomd
+
+[English](traceability-matrix.md) | **日本語**
+
+要求から仕様、実装、テストまでのつながりを示す。抜けや食い違いがあると CI が失敗する。
+
+- つながりの原本: `spec/usdm/*.yaml` と、コードの `// @trace`（実装）・`// @verifies`（検証）の印
+- 関連文書: [要求仕様書（USDM）](requirements-spec.ja.md)、[テスト仕様書](test-spec.ja.md)
+
+## 1. 網羅の状況
+
+| 対象 | 件数 | つながりあり |
+|---|---|---|
+| 実装済みの仕様 → テスト | 58 | 58 |
+| 実装済みの仕様 → 実装（制約を除く） | 57 | 57 |
+| テスト → 仕様 | 64 | 64 |
+| 計画中の要求 | 6 | — |
+
+## 2. 要求 → 仕様 → 実装 → テスト
+
+### OPEN — 文書を開く
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-001"></a>**[SPEC-OPEN-001](specification.ja.md#spec-open-001)** ファイルの選択画面で選んだ Markdown（.md と .markdown）を開く | [fromInput](../../src/app/files.ts)<br>[markdownPaths](../../src/app/files.ts)<br>[openFiles](../../src/app/main.ts) | [ST-OPEN-01](test-spec.ja.md#st-open-01)<br>[UT-FILES](test-spec.ja.md#ut-files) | ✅ |
+| [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-002"></a>**[SPEC-OPEN-002](specification.ja.md#spec-open-002)** 画面にドロップしたファイルかフォルダを開く | [fromDrop](../../src/app/files.ts) | [ST-OPEN-02](test-spec.ja.md#st-open-02) | ✅ |
+| [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-003"></a>**[SPEC-OPEN-003](specification.ja.md#spec-open-003)** フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない | [fromInput](../../src/app/files.ts)<br>[openFiles](../../src/app/main.ts) | [ST-OPEN-01](test-spec.ja.md#st-open-01)<br>[UT-FILES](test-spec.ja.md#ut-files) | ✅ |
+| [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-004"></a>**[SPEC-OPEN-004](specification.ja.md#spec-open-004)** Markdown がないときと、表示する内容がないときは、そう知らせる | [openFiles](../../src/app/main.ts) | [ST-LANG-01](test-spec.ja.md#st-lang-01)<br>[ST-OPEN-01](test-spec.ja.md#st-open-01) | ✅ |
+| [REQ-OPEN-02](requirements-spec.ja.md#open) | <a id="spec-open-005"></a>**[SPEC-OPEN-005](specification.ja.md#spec-open-005)** ボタン 1 つで、用意した見本を開く | [language](../../src/app/main.ts) | [ST-LANG-02](test-spec.ja.md#st-lang-02) | ✅ |
+
+### SCENE — 見出しから場面を作る
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-001"></a>**[SPEC-SCENE-001](specification.ja.md#spec-scene-001)** 見出し 1 つを 1 場面にし、見出しの段に合わせて入れ子にする。コードの中の # は見出しとして扱わない | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
+| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-002"></a>**[SPEC-SCENE-002](specification.ja.md#spec-scene-002)** 最初の見出しより前の内容と、見出しのない文書も、場面として残す | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
+| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-003"></a>**[SPEC-SCENE-003](specification.ja.md#spec-scene-003)** 区切り線（---）で、場面の中のページを分ける。空のページは作らない | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
+| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-004"></a>**[SPEC-SCENE-004](specification.ja.md#spec-scene-004)** 高さが `pageHeight`（540 px）を超える内容は、ブロックの切れ目で次のページへ送る。見出しだけをページに残さない | [paginate](../../src/core/paginate.ts)<br>[splitPage](../../src/viewer/player.ts) | [UT-PAGINATE](test-spec.ja.md#ut-paginate) | ✅ |
+| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-005"></a>**[SPEC-SCENE-005](specification.ja.md#spec-scene-005)** 先頭の front matter は表示しない。title を文書の題名に使い、なければ最初の見出しを使う | [splitFrontMatter](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
+| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-006"></a>**[SPEC-SCENE-006](specification.ja.md#spec-scene-006)** 改行が CRLF でも、BOM が付いていても読める | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
+| [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-007"></a>**[SPEC-SCENE-007](specification.ja.md#spec-scene-007)** # の題名を中央に大きく置き、## を周りに重ならないように並べる | [layoutDeck](../../src/core/layout.ts)<br>[ring](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
+| [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-008"></a>**[SPEC-SCENE-008](specification.ja.md#spec-scene-008)** さらに下の見出しは、親の場面の枠の中に、`childScale`（0.32 倍）倍に縮めて置く | [nest](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
+| [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-009"></a>**[SPEC-SCENE-009](specification.ja.md#spec-scene-009)** 文書に書いた順に、場面とページをたどる | [stopsOf](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
+| [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-010"></a>**[SPEC-SCENE-010](specification.ja.md#spec-scene-010)** 同じ文書からは、いつも同じ配置になる | [layoutDeck](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
+
+### CONTENT — 場面の中身
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-CONTENT-01](requirements-spec.ja.md#content) | <a id="spec-content-001"></a>**[SPEC-CONTENT-001](specification.ja.md#spec-content-001)** mermaid のコードを図にする。描けなければ、理由とコードを見せる | [drawDiagram](../../src/app/render.ts) | [ST-CONTENT-01](test-spec.ja.md#st-content-01) | ✅ |
+| [REQ-CONTENT-01](requirements-spec.ja.md#content) | <a id="spec-content-002"></a>**[SPEC-CONTENT-002](specification.ja.md#spec-content-002)** 開いたフォルダの中の画像を表示する。なければ、その場所を知らせる | [embedImage](../../src/app/render.ts)<br>[resolveLocalPath](../../src/core/paths.ts) | [ST-CONTENT-02](test-spec.ja.md#st-content-02)<br>[UT-PATH](test-spec.ja.md#ut-path) | ✅ |
+| [REQ-CONTENT-01](requirements-spec.ja.md#content) | <a id="spec-content-003"></a>**[SPEC-CONTENT-003](specification.ja.md#spec-content-003)** コードに、言語に合わせた色を付ける | [highlight](../../src/app/render.ts) | [ST-CONTENT-04](test-spec.ja.md#st-content-04) | ✅ |
+| [REQ-CONTENT-01](requirements-spec.ja.md#content) | <a id="spec-content-004"></a>**[SPEC-CONTENT-004](specification.ja.md#spec-content-004)** リンクは新しいタブで開き、発表を残す | [renderPage](../../src/app/render.ts) | [ST-CONTENT-04](test-spec.ja.md#st-content-04) | ✅ |
+| [REQ-CONTENT-02](requirements-spec.ja.md#content) | <a id="spec-content-005"></a>**[SPEC-CONTENT-005](specification.ja.md#spec-content-005)** 文書の中のスクリプトは動かさない | [renderPage](../../src/app/render.ts) | [ST-CONTENT-03](test-spec.ja.md#st-content-03) | ✅ |
+
+### MOVE — 発表中の移動
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-MOVE-01](requirements-spec.ja.md#move) | <a id="spec-move-001"></a>**[SPEC-MOVE-001](specification.ja.md#spec-move-001)** キーで次か前の場面へ移り、その場面を画面に収める | [fitRect](../../src/core/camera.ts)<br>[moveCamera](../../src/viewer/player.ts) | [ST-MOVE-01](test-spec.ja.md#st-move-01)<br>[UT-CAMERA](test-spec.ja.md#ut-camera) | ✅ |
+| [REQ-MOVE-01](requirements-spec.ja.md#move) | <a id="spec-move-002"></a>**[SPEC-MOVE-002](specification.ja.md#spec-move-002)** `minTime`（500 ms）から `maxTime`（1800 ms）の間で滑らかに移る。遠い場面へは、いったん引いてから寄る | [flight](../../src/core/camera.ts)<br>[animate](../../src/viewer/player.ts) | [ST-MOVE-02](test-spec.ja.md#st-move-02)<br>[UT-CAMERA](test-spec.ja.md#ut-camera) | ✅ |
+| [REQ-MOVE-01](requirements-spec.ja.md#move) | <a id="spec-move-003"></a>**[SPEC-MOVE-003](specification.ja.md#spec-move-003)** 最初と最後の場面より先へは動かない | [go](../../src/viewer/player.ts) | [ST-MOVE-04](test-spec.ja.md#st-move-04) | ✅ |
+| [REQ-MOVE-01](requirements-spec.ja.md#move) | <a id="spec-move-004"></a>**[SPEC-MOVE-004](specification.ja.md#spec-move-004)** 同じ場面のほかのページは薄くする | [updateState](../../src/viewer/player.ts) | [ST-MOVE-03](test-spec.ja.md#st-move-03) | ✅ |
+| [REQ-MOVE-01](requirements-spec.ja.md#move) | <a id="spec-move-005"></a>**[SPEC-MOVE-005](specification.ja.md#spec-move-005)** 動きを減らす設定のパソコンでは、動かさずに切り替える | [animate](../../src/viewer/player.ts) | [ST-MOVE-06](test-spec.ja.md#st-move-06) | ✅ |
+| [REQ-MOVE-02](requirements-spec.ja.md#move) | <a id="spec-move-006"></a>**[SPEC-MOVE-006](specification.ja.md#spec-move-006)** キーで全体を表示し、クリックした場面へ移る | [toggleOverview](../../src/viewer/player.ts)<br>[onClick](../../src/viewer/player.ts) | [ST-FREE-07](test-spec.ja.md#st-free-07)<br>[ST-MOVE-05](test-spec.ja.md#st-move-05) | ✅ |
+| [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-007"></a>**[SPEC-MOVE-007](specification.ja.md#spec-move-007)** ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない | [panBy](../../src/core/camera.ts)<br>[pan](../../src/viewer/player.ts)<br>[onPointerDown](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.ja.md#st-free-01)<br>[ST-FREE-05](test-spec.ja.md#st-free-05)<br>[ST-FREE-07](test-spec.ja.md#st-free-07)<br>[UT-FREE](test-spec.ja.md#ut-free) | ✅ |
+| [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-008"></a>**[SPEC-MOVE-008](specification.ja.md#spec-move-008)** ホイールではマウスの位置を、+ と - では画面の中央を中心にズームする | [zoomAt](../../src/core/camera.ts)<br>[zoom](../../src/viewer/player.ts) | [ST-FREE-02](test-spec.ja.md#st-free-02)<br>[ST-FREE-03](test-spec.ja.md#st-free-03)<br>[ST-FREE-07](test-spec.ja.md#st-free-07)<br>[UT-FREE](test-spec.ja.md#ut-free) | ✅ |
+| [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-009"></a>**[SPEC-MOVE-009](specification.ja.md#spec-move-009)** 0 か Esc でいまの場面に戻り、矢印キーで順番の続きに戻る | [moveCamera](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.ja.md#st-free-01)<br>[ST-FREE-03](test-spec.ja.md#st-free-03)<br>[ST-FREE-04](test-spec.ja.md#st-free-04) | ✅ |
+| [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-010"></a>**[SPEC-MOVE-010](specification.ja.md#spec-move-010)** 内容を見失わないように、動ける範囲とズームの範囲を限る | [limitsFor](../../src/core/camera.ts) | [UT-FREE](test-spec.ja.md#ut-free) | ✅ |
+| [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-011"></a>**[SPEC-MOVE-011](specification.ja.md#spec-move-011)** Shift を押しながらドラッグすると、文字を選べる | [onPointerDown](../../src/viewer/player.ts)<br>[onMouseDown](../../src/viewer/player.ts) | [ST-FREE-06](test-spec.ja.md#st-free-06) | ✅ |
+| [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.ja.md#spec-move-012)** F で全画面にし、もう一度押すと戻す | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.ja.md#st-move-07) | ✅ |
+| [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.ja.md#spec-move-013)** マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [wakeToolbar](../../src/app/main.ts) | [ST-MOVE-08](test-spec.ja.md#st-move-08) | ✅ |
+
+### POINT — 指す・強調する
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-POINT-01](requirements-spec.ja.md#point) | <a id="spec-point-001"></a>**[SPEC-POINT-001](specification.ja.md#spec-point-001)** L で、マウスの位置に光の点を出す・消す | [createLaser](../../src/viewer/laser.ts) | [ST-LASER-01](test-spec.ja.md#st-laser-01)<br>[ST-LASER-05](test-spec.ja.md#st-laser-05) | ✅ |
+| [REQ-POINT-01](requirements-spec.ja.md#point) | <a id="spec-point-002"></a>**[SPEC-POINT-002](specification.ja.md#spec-point-002)** 動かすと軌跡が残り、`trail`（450 ms）で消える | [TRAIL_MS](../../src/viewer/laser.ts) | [ST-LASER-02](test-spec.ja.md#st-laser-02) | ✅ |
+| [REQ-POINT-01](requirements-spec.ja.md#point) | <a id="spec-point-003"></a>**[SPEC-POINT-003](specification.ja.md#spec-point-003)** C で色を変え（赤・緑・青・ピンク）、次に開いたときも覚えている | [COLORS](../../src/viewer/laser.ts) | [ST-LASER-03](test-spec.ja.md#st-laser-03) | ✅ |
+| [REQ-POINT-01](requirements-spec.ja.md#point) | <a id="spec-point-004"></a>**[SPEC-POINT-004](specification.ja.md#spec-point-004)** 点を出したままでも、ほかの操作ができる | [createLaser](../../src/viewer/laser.ts) | [ST-LASER-04](test-spec.ja.md#st-laser-04)<br>[ST-LASER-05](test-spec.ja.md#st-laser-05) | ✅ |
+| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-005"></a>**[SPEC-POINT-005](specification.ja.md#spec-point-005)** S で強調を使う・やめる。最初は使わない | [toggleSpotlight](../../src/viewer/player.ts) | [ST-SPOT-01](test-spec.ja.md#st-spot-01)<br>[ST-SPOT-04](test-spec.ja.md#st-spot-04)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
+| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-006"></a>**[SPEC-POINT-006](specification.ja.md#spec-point-006)** 使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る | [advance](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.ja.md#st-spot-02) | ✅ |
+| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.ja.md#spec-point-007)** いまの項目と見出しのほかを薄くする | [shade](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.ja.md#st-spot-02)<br>[ST-SPOT-03](test-spec.ja.md#st-spot-03) | ✅ |
+| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.ja.md#spec-point-008)** 全体の表示と、自由に動かしている間は、すべて濃く見せる | [shade](../../src/viewer/player.ts) | [ST-SPOT-04](test-spec.ja.md#st-spot-04) | ✅ |
+
+### EXPORT — 書き出し
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.ja.md#spec-export-001)** 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.ja.md#st-export-01) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.ja.md#spec-export-002)** 書き出したファイルでも、レーザーポインターと強調を使える | [exportHtml](../../src/app/export.ts) | [ST-LASER-06](test-spec.ja.md#st-laser-06)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
+
+### PRIVACY — ファイルを外へ送らない
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-PRIVACY-01](requirements-spec.ja.md#privacy) | <a id="spec-privacy-001"></a>**[SPEC-PRIVACY-001](specification.ja.md#spec-privacy-001)** 開いてから書き出すまで、外へ何も送らない | [contentSecurityPolicy](../../vite.config.ts) | [ST-PRIVACY-02](test-spec.ja.md#st-privacy-02) | ✅ |
+| [REQ-PRIVACY-01](requirements-spec.ja.md#privacy) | <a id="spec-privacy-002"></a>**[SPEC-PRIVACY-002](specification.ja.md#spec-privacy-002)** 公開しているページでは、外への送信を CSP でも止める | [contentSecurityPolicy](../../vite.config.ts) | [ST-PRIVACY-02](test-spec.ja.md#st-privacy-02) | ✅ |
+| [REQ-PRIVACY-01](requirements-spec.ja.md#privacy) | <a id="spec-privacy-003"></a>**[SPEC-PRIVACY-003](specification.ja.md#spec-privacy-003)** 最初の画面で、ファイルを外へ送らないことを示す | [japanesePage](../../src/app/messages.ts) | [ST-PRIVACY-01](test-spec.ja.md#st-privacy-01) | ✅ |
+
+### LANG — 表示する言語
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-LANG-01](requirements-spec.ja.md#lang) | <a id="spec-lang-001"></a>**[SPEC-LANG-001](specification.ja.md#spec-lang-001)** URL の指定（?lang=en と ?lang=ja）、前に選んだ言語、ブラウザの表示言語の順に見て決める。日本語のほかは英語にする | [pickLanguage](../../src/app/messages.ts) | [ST-LANG-01](test-spec.ja.md#st-lang-01)<br>[ST-LANG-02](test-spec.ja.md#st-lang-02)<br>[ST-LANG-05](test-spec.ja.md#st-lang-05)<br>[UT-LANG](test-spec.ja.md#ut-lang) | ✅ |
+| [REQ-LANG-01](requirements-spec.ja.md#lang) | <a id="spec-lang-002"></a>**[SPEC-LANG-002](specification.ja.md#spec-lang-002)** 最初の画面のリンクで切り替え、選んだ言語を覚える。URL での指定は覚えない | [language](../../src/app/main.ts) | [ST-LANG-04](test-spec.ja.md#st-lang-04)<br>[ST-LANG-05](test-spec.ja.md#st-lang-05)<br>[ST-LANG-06](test-spec.ja.md#st-lang-06)<br>[ST-LANG-07](test-spec.ja.md#st-lang-07) | ✅ |
+| [REQ-LANG-01](requirements-spec.ja.md#lang) | <a id="spec-lang-003"></a>**[SPEC-LANG-003](specification.ja.md#spec-lang-003)** ボタン・知らせ・見本を、すべて選んだ言語で出す。片方を書き忘れたら、検査を失敗させる | [english](../../src/app/messages.ts)<br>[japanesePage](../../src/app/messages.ts) | [ST-LANG-01](test-spec.ja.md#st-lang-01)<br>[ST-LANG-02](test-spec.ja.md#st-lang-02)<br>[UT-TEXT](test-spec.ja.md#ut-text) | ✅ |
+| [REQ-LANG-01](requirements-spec.ja.md#lang) | <a id="spec-lang-006"></a>**[SPEC-LANG-006](specification.ja.md#spec-lang-006)** 発表と書き出したファイルに、文書の言語を付ける | [exportHtml](../../src/app/export.ts)<br>[parseDeck](../../src/core/parse.ts) | [ST-LANG-03](test-spec.ja.md#st-lang-03)<br>[UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
+| [REQ-LANG-02](requirements-spec.ja.md#lang) | <a id="spec-lang-004"></a>**[SPEC-LANG-004](specification.ja.md#spec-lang-004)** 文書のどのページにも、もう一方の言語の同じページへのリンクがある。最初の画面からは、同じ言語の文書へ進める | [language](../../src/app/main.ts)<br>[layout](../../spec/tools/pages.ts) | [ST-DOCS-01](test-spec.ja.md#st-docs-01)<br>[UT-PAGELANG](test-spec.ja.md#ut-pagelang) | ✅ |
+| [REQ-LANG-02](requirements-spec.ja.md#lang) | <a id="spec-lang-005"></a>**[SPEC-LANG-005](specification.ja.md#spec-lang-005)** 要求・仕様・テストの名前と、手で書く文書の、片方の言語が欠けていたら、つながりの検査を失敗させる | [findMissingWords](../../spec/tools/languages.ts)<br>[translateTests](../../spec/tools/languages.ts)<br>[findShapeDifference](../../spec/tools/languages.ts) | [UT-WORDS](test-spec.ja.md#ut-words) | ✅ |
+
+### ARCH — 構造と開発
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-ARCH-01](requirements-spec.ja.md#arch) | <a id="spec-arch-001"></a>**[SPEC-ARCH-001](specification.ja.md#spec-arch-001)** 層の依存は、設計書 4.2 の向きだけにする | — | [SA-LAYER](test-spec.ja.md#sa-layer) | ✅ |
+| [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-002"></a>**[SPEC-ARCH-002](specification.ja.md#spec-arch-002)** つながりの抜けと食い違いを見つけたら、失敗させる | [findProblems](../../spec/tools/trace.ts) | [SA-CONST](test-spec.ja.md#sa-const)<br>[UT-DOC](test-spec.ja.md#ut-doc)<br>[UT-TRACE](test-spec.ja.md#ut-trace) | ✅ |
+| [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-003"></a>**[SPEC-ARCH-003](specification.ja.md#spec-arch-003)** 文書とカバレッジを、1 つのサイトからたどれる | [renderPage](../../spec/tools/pages.ts) | [UT-PAGE](test-spec.ja.md#ut-page) | ✅ |
+| [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-004"></a>**[SPEC-ARCH-004](specification.ja.md#spec-arch-004)** マトリクスで、仕様ごとに実装しているファイルも分かる | [filesTable](../../spec/tools/documents.ts) | [UT-MATRIX](test-spec.ja.md#ut-matrix)<br>[UT-MATRIXPAGE](test-spec.ja.md#ut-matrixpage) | ✅ |
+| [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-005"></a>**[SPEC-ARCH-005](specification.ja.md#spec-arch-005)** リンクから、コードの行とテストの行へ移れ、テストの結果も分かる | [renderPage](../../spec/tools/pages.ts) | [UT-FACTS](test-spec.ja.md#ut-facts)<br>[UT-TESTLINK](test-spec.ja.md#ut-testlink) | ✅ |
+| [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-006"></a>**[SPEC-ARCH-006](specification.ja.md#spec-arch-006)** サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める | [overview](../../spec/tools/overview.ts) | [ST-DOCS-01](test-spec.ja.md#st-docs-01)<br>[UT-OVERVIEW](test-spec.ja.md#ut-overview) | ✅ |
+
+## 3. 仕様 × ファイル（XDDP 形式）
+
+●は、仕様を実装しているファイル。数字は、テストの段階ごとの ID の数。仕様を変えるときは行を横に見て影響するファイルを、ファイルを変えるときは列を縦に見て確かめ直す仕様を探す。
+
+### OPEN — 文書を開く
+
+<!-- matrix -->
+
+| 仕様 | [files.ts](../../src/app/files.ts) | [main.ts](../../src/app/main.ts) | UT | ST | SA |
+|---|---|---|---|---|---|
+| [SPEC-OPEN-001](#spec-open-001) | ● | ● | 1 | 1 |  |
+| [SPEC-OPEN-002](#spec-open-002) | ● |  |  | 1 |  |
+| [SPEC-OPEN-003](#spec-open-003) | ● | ● | 1 | 1 |  |
+| [SPEC-OPEN-004](#spec-open-004) |  | ● |  | 2 |  |
+| [SPEC-OPEN-005](#spec-open-005) |  | ● |  | 1 |  |
+
+### SCENE — 見出しから場面を作る
+
+<!-- matrix -->
+
+| 仕様 | [layout.ts](../../src/core/layout.ts) | [paginate.ts](../../src/core/paginate.ts) | [parse.ts](../../src/core/parse.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|
+| [SPEC-SCENE-001](#spec-scene-001) |  |  | ● |  | 1 |  |  |
+| [SPEC-SCENE-002](#spec-scene-002) |  |  | ● |  | 1 |  |  |
+| [SPEC-SCENE-003](#spec-scene-003) |  |  | ● |  | 1 |  |  |
+| [SPEC-SCENE-004](#spec-scene-004) |  | ● |  | ● | 1 |  |  |
+| [SPEC-SCENE-005](#spec-scene-005) |  |  | ● |  | 1 |  |  |
+| [SPEC-SCENE-006](#spec-scene-006) |  |  | ● |  | 1 |  |  |
+| [SPEC-SCENE-007](#spec-scene-007) | ● |  |  |  | 1 |  |  |
+| [SPEC-SCENE-008](#spec-scene-008) | ● |  |  |  | 1 |  |  |
+| [SPEC-SCENE-009](#spec-scene-009) | ● |  |  |  | 1 |  |  |
+| [SPEC-SCENE-010](#spec-scene-010) | ● |  |  |  | 1 |  |  |
+
+### CONTENT — 場面の中身
+
+<!-- matrix -->
+
+| 仕様 | [render.ts](../../src/app/render.ts) | [paths.ts](../../src/core/paths.ts) | UT | ST | SA |
+|---|---|---|---|---|---|
+| [SPEC-CONTENT-001](#spec-content-001) | ● |  |  | 1 |  |
+| [SPEC-CONTENT-002](#spec-content-002) | ● | ● | 1 | 1 |  |
+| [SPEC-CONTENT-003](#spec-content-003) | ● |  |  | 1 |  |
+| [SPEC-CONTENT-004](#spec-content-004) | ● |  |  | 1 |  |
+| [SPEC-CONTENT-005](#spec-content-005) | ● |  |  | 1 |  |
+
+### MOVE — 発表中の移動
+
+<!-- matrix -->
+
+| 仕様 | [main.ts](../../src/app/main.ts) | [camera.ts](../../src/core/camera.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|
+| [SPEC-MOVE-001](#spec-move-001) |  | ● | ● | 1 | 1 |  |
+| [SPEC-MOVE-002](#spec-move-002) |  | ● | ● | 1 | 1 |  |
+| [SPEC-MOVE-003](#spec-move-003) |  |  | ● |  | 1 |  |
+| [SPEC-MOVE-004](#spec-move-004) |  |  | ● |  | 1 |  |
+| [SPEC-MOVE-005](#spec-move-005) |  |  | ● |  | 1 |  |
+| [SPEC-MOVE-006](#spec-move-006) |  |  | ● |  | 2 |  |
+| [SPEC-MOVE-007](#spec-move-007) |  | ● | ● | 1 | 3 |  |
+| [SPEC-MOVE-008](#spec-move-008) |  | ● | ● | 1 | 3 |  |
+| [SPEC-MOVE-009](#spec-move-009) |  |  | ● |  | 3 |  |
+| [SPEC-MOVE-010](#spec-move-010) |  | ● |  | 1 |  |  |
+| [SPEC-MOVE-011](#spec-move-011) |  |  | ● |  | 1 |  |
+| [SPEC-MOVE-012](#spec-move-012) |  |  | ● |  | 1 |  |
+| [SPEC-MOVE-013](#spec-move-013) | ● |  |  |  | 1 |  |
+
+### POINT — 指す・強調する
+
+<!-- matrix -->
+
+| 仕様 | [laser.ts](../../src/viewer/laser.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|
+| [SPEC-POINT-001](#spec-point-001) | ● |  |  | 2 |  |
+| [SPEC-POINT-002](#spec-point-002) | ● |  |  | 1 |  |
+| [SPEC-POINT-003](#spec-point-003) | ● |  |  | 1 |  |
+| [SPEC-POINT-004](#spec-point-004) | ● |  |  | 2 |  |
+| [SPEC-POINT-005](#spec-point-005) |  | ● |  | 3 |  |
+| [SPEC-POINT-006](#spec-point-006) |  | ● |  | 1 |  |
+| [SPEC-POINT-007](#spec-point-007) |  | ● |  | 2 |  |
+| [SPEC-POINT-008](#spec-point-008) |  | ● |  | 1 |  |
+
+### EXPORT — 書き出し
+
+<!-- matrix -->
+
+| 仕様 | [export.ts](../../src/app/export.ts) | UT | ST | SA |
+|---|---|---|---|---|
+| [SPEC-EXPORT-001](#spec-export-001) | ● |  | 1 |  |
+| [SPEC-EXPORT-002](#spec-export-002) | ● |  | 2 |  |
+
+### PRIVACY — ファイルを外へ送らない
+
+<!-- matrix -->
+
+| 仕様 | [messages.ts](../../src/app/messages.ts) | [vite.config.ts](../../vite.config.ts) | UT | ST | SA |
+|---|---|---|---|---|---|
+| [SPEC-PRIVACY-001](#spec-privacy-001) |  | ● |  | 1 |  |
+| [SPEC-PRIVACY-002](#spec-privacy-002) |  | ● |  | 1 |  |
+| [SPEC-PRIVACY-003](#spec-privacy-003) | ● |  |  | 1 |  |
+
+### LANG — 表示する言語
+
+<!-- matrix -->
+
+| 仕様 | [languages.ts](../../spec/tools/languages.ts) | [pages.ts](../../spec/tools/pages.ts) | [export.ts](../../src/app/export.ts) | [main.ts](../../src/app/main.ts) | [messages.ts](../../src/app/messages.ts) | [parse.ts](../../src/core/parse.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-LANG-001](#spec-lang-001) |  |  |  |  | ● |  | 1 | 3 |  |
+| [SPEC-LANG-002](#spec-lang-002) |  |  |  | ● |  |  |  | 4 |  |
+| [SPEC-LANG-003](#spec-lang-003) |  |  |  |  | ● |  | 1 | 2 |  |
+| [SPEC-LANG-006](#spec-lang-006) |  |  | ● |  |  | ● | 1 | 1 |  |
+| [SPEC-LANG-004](#spec-lang-004) |  | ● |  | ● |  |  | 1 | 1 |  |
+| [SPEC-LANG-005](#spec-lang-005) | ● |  |  |  |  |  | 1 |  |  |
+
+### ARCH — 構造と開発
+
+<!-- matrix -->
+
+| 仕様 | [documents.ts](../../spec/tools/documents.ts) | [overview.ts](../../spec/tools/overview.ts) | [pages.ts](../../spec/tools/pages.ts) | [trace.ts](../../spec/tools/trace.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|
+| [SPEC-ARCH-001](#spec-arch-001) |  |  |  |  |  |  | 1 |
+| [SPEC-ARCH-002](#spec-arch-002) |  |  |  | ● | 2 |  | 1 |
+| [SPEC-ARCH-003](#spec-arch-003) |  |  | ● |  | 1 |  |  |
+| [SPEC-ARCH-004](#spec-arch-004) | ● |  |  |  | 2 |  |  |
+| [SPEC-ARCH-005](#spec-arch-005) |  |  | ● |  | 2 |  |  |
+| [SPEC-ARCH-006](#spec-arch-006) |  | ● |  |  | 1 | 1 |  |
+
+## 4. 実装 → 仕様
+
+コードを変えるときに、どの仕様に影響するかを調べるための逆引き。
+
+| ファイル | 仕様 |
+|---|---|
+| [spec/tools/documents.ts](../../spec/tools/documents.ts) | [SPEC-ARCH-004](#spec-arch-004) |
+| [spec/tools/languages.ts](../../spec/tools/languages.ts) | [SPEC-LANG-005](#spec-lang-005) |
+| [spec/tools/overview.ts](../../spec/tools/overview.ts) | [SPEC-ARCH-006](#spec-arch-006) |
+| [spec/tools/pages.ts](../../spec/tools/pages.ts) | [SPEC-ARCH-003](#spec-arch-003)、[SPEC-ARCH-005](#spec-arch-005)、[SPEC-LANG-004](#spec-lang-004) |
+| [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
+| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-LANG-006](#spec-lang-006) |
+| [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-002](#spec-open-002)、[SPEC-OPEN-003](#spec-open-003) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-MOVE-013](#spec-move-013)、[SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-003](#spec-open-003)、[SPEC-OPEN-004](#spec-open-004)、[SPEC-OPEN-005](#spec-open-005) |
+| [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001)、[SPEC-LANG-003](#spec-lang-003)、[SPEC-PRIVACY-003](#spec-privacy-003) |
+| [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001)、[SPEC-CONTENT-002](#spec-content-002)、[SPEC-CONTENT-003](#spec-content-003)、[SPEC-CONTENT-004](#spec-content-004)、[SPEC-CONTENT-005](#spec-content-005) |
+| [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-010](#spec-move-010) |
+| [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007)、[SPEC-SCENE-008](#spec-scene-008)、[SPEC-SCENE-009](#spec-scene-009)、[SPEC-SCENE-010](#spec-scene-010) |
+| [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
+| [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006)、[SPEC-SCENE-001](#spec-scene-001)、[SPEC-SCENE-002](#spec-scene-002)、[SPEC-SCENE-003](#spec-scene-003)、[SPEC-SCENE-005](#spec-scene-005)、[SPEC-SCENE-006](#spec-scene-006) |
+| [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
+| [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-SCENE-004](#spec-scene-004) |
+| [vite.config.ts](../../vite.config.ts) | [SPEC-PRIVACY-001](#spec-privacy-001)、[SPEC-PRIVACY-002](#spec-privacy-002) |

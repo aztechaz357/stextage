@@ -22,7 +22,8 @@ for (const locale of ['en-US', 'fr-FR']) {
   test.describe(locale, () => {
     test.use({ locale });
 
-    test('画面・見本・知らせを、すべて英語で出す', async ({ page }) => {
+    // @verifies SPEC-LANG-001 SPEC-LANG-003 SPEC-OPEN-004
+    test('ST-LANG-01 画面・見本・知らせを、すべて英語で出す', async ({ page }) => {
       await page.goto('/');
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(
@@ -47,14 +48,16 @@ for (const locale of ['en-US', 'fr-FR']) {
   });
 }
 
-test('日本語のブラウザでは、画面も見本も日本語で出す', async ({ page }) => {
+// @verifies SPEC-LANG-001 SPEC-LANG-003 SPEC-OPEN-005
+test('ST-LANG-02 日本語のブラウザでは、画面も見本も日本語で出す', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await page.getByRole('button', { name: '見本を見る' }).click();
   await expect(page.locator('.page[data-current] p')).toContainText('広い 1 枚の面');
 });
 
-test('表示する文書と、書き出した HTML には、文書の言語を付ける', async ({ page }) => {
+// @verifies SPEC-LANG-006
+test('ST-LANG-03 表示する文書と、書き出した HTML には、文書の言語を付ける', async ({ page }) => {
   await page.goto('/');
   await upload(page, '# こんにちは');
   await expect(page.locator('.viewport')).toHaveAttribute('lang', 'ja');
@@ -65,7 +68,8 @@ test('表示する文書と、書き出した HTML には、文書の言語を�
   expect(await exported(page)).toContain('<html lang="fr">');
 });
 
-test('右上のリンクで言語を切り替え、次に開いたときも覚えている', async ({ page }) => {
+// @verifies SPEC-LANG-002
+test('ST-LANG-04 右上のリンクで言語を切り替え、次に開いたときも覚えている', async ({ page }) => {
   await page.goto('/');
   const nav = page.locator('#language');
   await expect(nav.getByRole('link', { name: '日本語' })).toHaveAttribute('aria-current', 'true');
@@ -80,14 +84,16 @@ test('右上のリンクで言語を切り替え、次に開いたときも覚�
   await expect(page.getByRole('button', { name: '見本を見る' })).toBeVisible();
 });
 
-test('URL で指定した言語で開き、その指定は次には残さない', async ({ page }) => {
+// @verifies SPEC-LANG-001 SPEC-LANG-002
+test('ST-LANG-05 URL で指定した言語で開き、その指定は次には残さない', async ({ page }) => {
   await page.goto('/?lang=en');
   await expect(page.getByRole('button', { name: 'See a demo' })).toBeVisible();
   await page.goto('/');
   await expect(page.getByRole('button', { name: '見本を見る' })).toBeVisible();
 });
 
-test('発表中は、言語の切り替えを出さない', async ({ page }) => {
+// @verifies SPEC-LANG-002
+test('ST-LANG-06 発表中は、言語の切り替えを出さない', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#language')).toBeVisible();
   await page.getByRole('button', { name: '見本を見る' }).click();
@@ -95,7 +101,8 @@ test('発表中は、言語の切り替えを出さない', async ({ page }) => 
   await expect(page.locator('#language')).toBeHidden();
 });
 
-test('狭い画面でも、切り替えが題名に重ならない', async ({ page }) => {
+// @verifies SPEC-LANG-002
+test('ST-LANG-07 狭い画面でも、切り替えが題名に重ならない', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
   await page.goto('/');
   const nav = await page.locator('#language').boundingBox();

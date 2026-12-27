@@ -3,6 +3,7 @@ export interface Extent {
   bottom: number;
 }
 
+// @trace SPEC-SCENE-004
 /**
  * 縦に並んだブロックを、高さ max に収まるページへ分け、番号の組で返す。
  * 先頭の keepWithNext 個（見出し）は、次のブロックと同じページに置く。

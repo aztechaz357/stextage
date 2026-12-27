@@ -1,0 +1,109 @@
+# Architecture — zoomd
+
+**English** | [日本語](architecture-design.ja.md)
+
+Related documents: [Requirements](../../spec/generated/requirements-spec.md), [Specification](../../spec/generated/specification.md), [Test design](test-design.md), [Traceability matrix](../../spec/generated/traceability-matrix.md), [Glossary](../../GLOSSARY.md)
+
+## 1. Purpose
+
+Turn a Markdown file into a presentation that zooms and moves across one big canvas.
+
+What must hold:
+
+1. Headings alone give a clear arrangement, without writing coordinates
+2. The contents of files are never sent anywhere
+3. A presentation can be handed over as one file that opens without a network
+
+## 2. Decisions
+
+| # | Topic | Decision | Not chosen |
+|---|---|---|---|
+| 1 | Where it runs | **Only in the browser. No server** | Convert on a server (files would have to be sent) |
+| 2 | Scenes and arrangement | **One scene per heading, arranged automatically** | Ask for coordinates (they would have to be redone after every edit) |
+| 3 | Drawing | **Place HTML elements and move the whole canvas with CSS `transform`** | Draw on a canvas element (text selection, links and screen readers would have to be rebuilt) |
+| 4 | UI library | **None** | React (the player goes into every exported file, so it should stay small) |
+| 5 | Export format | **One HTML file** | PDF or video (zooming and controls would be lost) |
+| 6 | Place of the app and the documents | **The app at the top, the documents in `docs/`** | Start with the documents (people should see it working first) |
+
+## 3. Technology
+
+| Role | Choice | Reason |
+|---|---|---|
+| Language and build | TypeScript 7 / Vite 8 | A standard setup |
+| Reading Markdown | marked | Gives data for each block, which is easy to split into scenes |
+| Cleaning HTML | DOMPurify | Removes scripts from documents made by others |
+| Diagrams | Mermaid 13 | Widely used in documents. Loaded only when there is a diagram |
+| Code colors | highlight.js | Covers the languages needed and is small |
+| Camera movement | `interpolateZoom` in d3-interpolate | Calculates a path that zooms out and back in for distant scenes |
+| Checks and formatting | Biome 2 | One fast tool for both |
+| Tests | Vitest 5 / Playwright 1 | Calculations / use in the browser |
+
+Everything is free and has a license that allows publishing and distribution.
+
+## 4. Architecture
+
+### 4.1 Data flow
+
+```mermaid
+flowchart TD
+    M["Markdown"] -->|"parseDeck"| D["Tree of scenes"]
+    D -->|"renderDeck<br>diagrams, images, cleaning"| R["RenderedDeck<br>(safe HTML)"]
+    R -->|"startPlayer"| P["Measure and<br>split into pages"]
+    P -->|"layoutDeck"| L["Arrangement on the canvas<br>and order"]
+    L --> C["Show with the camera"]
+    R -->|"exportHtml"| H["One HTML file"]
+    H -->|"the same startPlayer"| P
+```
+
+`RenderedDeck` is data that can be written as JSON and already contains the diagrams and local images. From there on, the app and the exported file run the same program.
+
+### 4.2 Layers and direction of dependencies
+
+```mermaid
+flowchart TD
+    A["app<br>choosing files, converting, exporting"] --> V["viewer<br>player, spotlight, laser"]
+    A --> C["core<br>parsing, layout, camera calculations"]
+    V --> C
+```
+
+| Layer | Role | May use |
+|---|---|---|
+| `src/core` | Calculations. The same input always gives the same result | Only libraries that do not touch the screen |
+| `src/viewer` | Plays the presentation. Also goes into exported files | `core` |
+| `src/app` | The browser app | `core` and `viewer` |
+
+`SA-LAYER` finds violations. A VS Code extension would replace `app` and use `core` and `viewer` as they are.
+
+### 4.3 Arrangement
+
+1. Put `#` in the center and the `##` scenes on an ellipse around it. Widen the ellipse while anything overlaps.
+2. If there is room, enlarge the `#` title.
+3. Put `###` and deeper inside the frame of the parent, scaled down. Choose the right side or the bottom, whichever fits a 16:9 screen better.
+
+Page heights are measured by actually drawing the page, because they depend on fonts and text widths and cannot be calculated.
+
+### 4.4 Camera and free movement
+
+- The camera is three numbers: the center and the width of what it shows. Moving between scenes, dragging and zooming only change these three.
+- The current scene in the order is remembered during free movement. `0` or the arrow keys return to it.
+- `will-change` is set only while moving. If it were always set, text would be blurred after zooming in.
+
+### 4.5 Export
+
+The build bundles `src/viewer/exported.ts` into one script, and the app keeps it as a string. Exporting puts that script, the CSS and the JSON of `RenderedDeck` into one HTML file.
+
+## 5. Safety
+
+| Risk | Protection |
+|---|---|
+| A script in the document runs | DOMPurify removes scripts and `javascript:` links |
+| The contents of the document leave the device | There is no code that sends them. The published page also blocks it with `connect-src 'none'` in its CSP |
+| Text of the document becomes a script in the exported file | `<` is replaced with its JSON escape before embedding |
+
+Only images from the web written in the document are loaded from their sites. Those sites can tell that the image was loaded.
+
+## 6. Current limits
+
+- A single long table or list is not split, so its text becomes small ([#6](https://github.com/aztechaz357/zoomd/issues/6))
+- Formulas and footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/zoomd/issues/8))
+- Changes to the chosen file are not noticed. Open it again after editing ([#7](https://github.com/aztechaz357/zoomd/issues/7))

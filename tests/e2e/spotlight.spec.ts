@@ -48,14 +48,18 @@ test.beforeEach(async ({ page }) => {
 
 const everything = ['項目', 'はじめの段落', 'りんご', 'みかん', '手順'];
 
-test('S を押すまでは、これまでどおり場面ごとに進む', async ({ page }) => {
+// @verifies SPEC-POINT-005
+test('ST-SPOT-01 S を押すまでは、これまでどおり場面ごとに進む', async ({ page }) => {
   await page.keyboard.press('ArrowRight');
   expect(await lit(page)).toEqual(everything);
   await page.keyboard.press('ArrowRight');
   expect(await lit(page)).toEqual(['次', 'ここは次']);
 });
 
-test('→ で項目を順に強調し、終わると次の場面へ移る。← で逆にたどる', async ({ page }) => {
+// @verifies SPEC-POINT-006 SPEC-POINT-007
+test('ST-SPOT-02 → で項目を順に強調し、終わると次の場面へ移る。← で逆にたどる', async ({
+  page,
+}) => {
   await page.keyboard.press('s');
   // 1 つしかなければ、薄くするものはない
   expect(await lit(page)).toEqual(['題名', '一つだけの段落']);
@@ -83,14 +87,16 @@ test('→ で項目を順に強調し、終わると次の場面へ移る。← 
   await expect(viewport(page)).toHaveAttribute('data-stop', '0');
 });
 
-test('薄くした所は、実際に薄く見える', async ({ page }) => {
+// @verifies SPEC-POINT-007
+test('ST-SPOT-03 薄くした所は、実際に薄く見える', async ({ page }) => {
   await page.keyboard.press('s');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('li', { hasText: 'みかん' })).toHaveCSS('opacity', '0.2');
   await expect(page.locator('p', { hasText: 'はじめの段落' })).toHaveCSS('opacity', '1');
 });
 
-test('もう一度 S を押す、全体を表示する、自由に動かす、のどれでも、すべて濃く戻る', async ({
+// @verifies SPEC-POINT-005 SPEC-POINT-008
+test('ST-SPOT-04 もう一度 S を押す、全体を表示する、自由に動かす、のどれでも、すべて濃く戻る', async ({
   page,
 }) => {
   await page.keyboard.press('ArrowRight');
@@ -109,7 +115,11 @@ test('もう一度 S を押す、全体を表示する、自由に動かす、�
   expect(await lit(page)).toEqual(everything);
 });
 
-test('ボタンでも切り替えられ、書き出した HTML でも使える', async ({ page, context }, info) => {
+// @verifies SPEC-POINT-005 SPEC-EXPORT-002
+test('ST-SPOT-05 ボタンでも切り替えられ、書き出した HTML でも使える', async ({
+  page,
+  context,
+}, info) => {
   await page.keyboard.press('ArrowRight');
   await page.getByRole('button', { name: '強調' }).click();
   expect(await lit(page)).toEqual(['項目', 'はじめの段落']);
