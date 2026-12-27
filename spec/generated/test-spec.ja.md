@@ -12,7 +12,7 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 98 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 99 |
 | `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 75 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
@@ -22,7 +22,7 @@
 
 | ID | 確かめること | 検証する仕様 | テストコード |
 |---|---|---|---|
-| <a id="ut-camera"></a>UT-CAMERA | **場面を映すカメラ**<br>・… の画面で、場面が中央に、はみ出さずに入る<br>・移動の始まりと終わりは、指定した位置に一致する<br>・遠くへ移るときは、いったん引いてから寄る<br>・時間は、長すぎも短すぎもしない | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
+| <a id="ut-camera"></a>UT-CAMERA | **場面を映すカメラ**<br>・… の画面で、場面が中央に、はみ出さずに入る<br>・移動の始まりと終わりは、指定した位置に一致する<br>・遠くへ移るときは、いったん引いてから寄る<br>・中心が … だけ違うときも、止まらずに滑らかに移る<br>・時間は、長すぎも短すぎもしない | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-doc"></a>UT-DOC | **仕様書とマトリクスの中身**<br>・仕様ごとに、上位の要求・定数・種別・検証の方法をまとめる<br>・仕様の番号から、仕様書とマトリクスの同じ仕様へ移れる<br>・一覧に、グループごとの進み具合を書く<br>・英語でも、同じ中身を書く | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-facts"></a>UT-FACTS | **サイトにだけ出すもの**<br>・実装のリンクを、宣言の行へ向ける<br>・テストの番号の横に、ページの言語で結果を出す。結果のないものには何も付けない<br>・同じ番号のテストが 1 つでも失敗か未実行なら、合格にしない | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-files"></a>UT-FILES | **選んだフォルダの中のファイル**<br>・.md と .markdown だけを、名前の順に候補にする<br>・node_modules と .git の中は見ない | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003) | [files.test.ts](../../src/app/files.test.ts) |
