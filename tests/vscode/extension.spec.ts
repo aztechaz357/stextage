@@ -86,7 +86,13 @@ async function openTalk(window: Page): Promise<FrameLocator> {
   const talk = window.frameLocator('iframe.webview.ready').frameLocator('#active-frame');
   await expect(talk.locator('.viewport')).toBeVisible();
   // 開いてすぐに、キーで発表を動かせる
-  await expect.poll(() => talk.locator('body').evaluate(() => document.hasFocus())).toBe(true);
+  await expect
+    .poll(async () => ({
+      window: await window.evaluate(() => document.hasFocus()),
+      active: await window.evaluate(() => document.activeElement?.className),
+      talk: await talk.locator('body').evaluate(() => document.hasFocus()),
+    }))
+    .toEqual({ window: true, active: expect.stringContaining('webview'), talk: true });
   return talk;
 }
 
