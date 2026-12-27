@@ -55,7 +55,7 @@ How a Markdown file becomes ready to present.
 |---|---|---|---|
 | **Requirement** | **REQ-OPEN-03** | **You can tell zoomd apart among many tabs** | ✅ Implemented |
 | Reason |  | Presenters often have many pages open just before a talk |  |
-| Specification | [SPEC-OPEN-006](specification.md#spec-open-006) | Shows the zoomd logo in the tabs of the app, the documents and exported files, and on the start page |  |
+| Specification | [SPEC-OPEN-006](specification.md#spec-open-006) | Shows the zoomd logo in the tabs of the app, the documents and exported files, in the notes window, and on the start page |  |
 
 <a id="scene"></a>
 

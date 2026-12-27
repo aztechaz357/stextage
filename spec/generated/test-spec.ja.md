@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 102 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 93 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 94 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -109,6 +109,7 @@
 | <a id="st-note-03"></a>ST-NOTE-03 | 聞く人の画面と、書き出した HTML には、ノートを入れない | [SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009)<br>[SPEC-POINT-012](traceability-matrix.ja.md#spec-point-012) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-04"></a>ST-NOTE-04 | 発表を閉じるとノートの窓も閉じ、ボタンで開き直せる | [SPEC-POINT-010](traceability-matrix.ja.md#spec-point-010) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-05"></a>ST-NOTE-05 | ノートの文字の大きさを変え、次に開いたときも覚えている | [SPEC-POINT-013](traceability-matrix.ja.md#spec-point-013) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
+| <a id="st-note-06"></a>ST-NOTE-06 | ノートの窓にも、ロゴを出す | [SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-open-01"></a>ST-OPEN-01 | 複数の Markdown があれば選べ、なければ知らせる | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-open-02"></a>ST-OPEN-02 | ファイルやフォルダをドロップすると開く | [SPEC-OPEN-002](traceability-matrix.ja.md#spec-open-002) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-open-03"></a>ST-OPEN-03 | タブと最初の画面にロゴを出し、書き出した HTML にも入れる | [SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |

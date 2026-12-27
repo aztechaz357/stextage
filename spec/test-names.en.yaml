@@ -141,6 +141,7 @@
 "切り替えの「日本語」は、英語版に残っていてよい": "The word 日本語 in the language switch may stay in the English version"
 "一覧に、グループごとの進み具合を書く": "Shows the progress of each group in the overview"
 "どのページにも、ロゴを出す": "Shows the logo on every page"
+"ノートの窓にも、ロゴを出す": "Shows the logo in the notes window too"
 "タブと最初の画面にロゴを出し、書き出した HTML にも入れる": "Shows the logo in the tab and on the start page, and puts it in the exported HTML"
 "発表者ノートを読み取る": "Reading speaker notes"
 "note: で始まるコメントを、書いた場面とページのノートにする": "Uses comments that start with note: as the notes of the scene and page where they are written"

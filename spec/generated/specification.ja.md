@@ -32,7 +32,7 @@
 | <a id="spec-open-003"></a>**[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)** | フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-open-004"></a>**[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004)** | Markdown がないときと、表示する内容がないときは、そう知らせる | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-open-005"></a>**[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005)** | ボタン 1 つで、用意した見本を開く | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-open-006"></a>**[SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006)** | アプリ・文書・書き出したファイルのタブと、最初の画面に、zoomd のロゴを出す | [REQ-OPEN-03](requirements-spec.ja.md#open) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-open-006"></a>**[SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006)** | アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、zoomd のロゴを出す | [REQ-OPEN-03](requirements-spec.ja.md#open) | 機能 | UT 1、ST 2 | ✅ 実装済 |
 
 ## SCENE — 見出しから場面を作る
 
