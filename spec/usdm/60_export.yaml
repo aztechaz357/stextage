@@ -42,3 +42,7 @@ requirements:
           en: "Shows a guide to the main keys for guideTime when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English"
           ja: "書き出したファイルを開くと、guideTime の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする"
         params: [guideTime]
+      - id: SPEC-EXPORT-005
+        text:
+          en: "The exported file contains the license text of the libraries inside it"
+          ja: "書き出したファイルに、中で使っている部品のライセンスの全文を入れる"

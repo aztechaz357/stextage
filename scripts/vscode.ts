@@ -1,4 +1,4 @@
-/** 使い方: `npm run vscode`。VS Code の拡張機能を `vscode/dist` に作り、`vscode/zoomd.vsix` にまとめる。 */
+/** 使い方: `npm run vscode`。VS Code の拡張機能を `vscode/dist` に作り、`vscode/stextage.vsix` にまとめる。 */
 import { cpSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createVSIX } from '@vscode/vsce';
@@ -40,7 +40,7 @@ const view = build({
     lib: {
       entry: 'src/vscode/view.ts',
       formats: ['iife'],
-      name: 'zoomdView',
+      name: 'stextageView',
       fileName: () => 'view.js',
       cssFileName: 'view',
     },
@@ -55,7 +55,7 @@ const notes = build({
     lib: {
       entry: 'src/vscode/notes.ts',
       formats: ['iife'],
-      name: 'zoomdNotes',
+      name: 'stextageNotes',
       fileName: () => 'notes.js',
     },
   },
@@ -68,4 +68,4 @@ for (const file of [...files, ...icons, 'README.md', 'CHANGELOG.md'])
   cpSync(join(source, file), join(out, file));
 cpSync(join(root, 'LICENSE'), join(out, 'LICENSE'));
 cpSync(join(root, 'public/icon.png'), join(out, 'icon.png'));
-await createVSIX({ cwd: out, packagePath: join(source, 'zoomd.vsix'), dependencies: false });
+await createVSIX({ cwd: out, packagePath: join(source, 'stextage.vsix'), dependencies: false });

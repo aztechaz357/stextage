@@ -106,7 +106,7 @@ test('ST-LANG-07 狭い画面でも、切り替えが題名に重ならない', 
   await page.setViewportSize({ width: 375, height: 700 });
   await page.goto('/');
   const nav = await page.locator('#language').boundingBox();
-  const title = await page.getByRole('heading', { name: 'zoomd' }).boundingBox();
+  const title = await page.getByRole('heading', { name: 'Stextage' }).boundingBox();
   if (!nav || !title) throw new Error('見つからない');
   expect(nav.y + nav.height).toBeLessThanOrEqual(title.y);
 });

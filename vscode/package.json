@@ -1,19 +1,19 @@
 {
-  "name": "zoomd",
-  "displayName": "zoomd",
+  "name": "stextage",
+  "displayName": "Stextage – Markdown Presentations",
   "description": "%description%",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "publisher": "aztechaz357",
   "license": "MIT",
   "preview": true,
   "pricing": "Free",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aztechaz357/zoomd.git"
+    "url": "https://github.com/aztechaz357/stextage.git"
   },
-  "homepage": "https://aztechaz357.github.io/zoomd/",
+  "homepage": "https://aztechaz357.github.io/stextage/",
   "bugs": {
-    "url": "https://github.com/aztechaz357/zoomd/issues"
+    "url": "https://github.com/aztechaz357/stextage/issues"
   },
   "icon": "icon.png",
   "galleryBanner": {
@@ -50,9 +50,9 @@
   "contributes": {
     "commands": [
       {
-        "command": "zoomd.open",
+        "command": "stextage.open",
         "title": "%open%",
-        "category": "zoomd",
+        "category": "Stextage",
         "icon": {
           "light": "open-light.svg",
           "dark": "open-dark.svg"
@@ -63,14 +63,14 @@
     "menus": {
       "editor/title": [
         {
-          "command": "zoomd.open",
+          "command": "stextage.open",
           "when": "editorLangId == markdown",
           "group": "navigation"
         }
       ],
       "explorer/context": [
         {
-          "command": "zoomd.open",
+          "command": "stextage.open",
           "when": "resourceLangId == markdown",
           "group": "navigation"
         }

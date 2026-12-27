@@ -1,4 +1,4 @@
-# テスト設計書 — zoomd
+# テスト設計書 — Stextage
 
 [English](test-design.md) | **日本語**
 

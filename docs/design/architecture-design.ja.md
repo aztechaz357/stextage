@@ -1,4 +1,4 @@
-# アーキテクチャ設計書 — zoomd
+# アーキテクチャ設計書 — Stextage
 
 [English](architecture-design.md) | **日本語**
 
@@ -72,7 +72,7 @@ flowchart TD
 | `src/viewer` | 発表の再生。書き出したファイルにも入る | `core` |
 | `src/app` | ブラウザのアプリ。変換・書き出し・操作の欄は、拡張機能でも使う | `core`・`viewer` |
 | `src/vscode` | VS Code の拡張機能。`extension.ts` は VS Code の中、`view.ts` は発表の画面の中で動く | `core`・`viewer`・`app` |
-| `src/command` | `zoomd` コマンド。Node の中で動く。ブラウザの側は `app` をそのまま使う | `core`・`viewer`・`app` |
+| `src/command` | `stextage` コマンド。Node の中で動く。ブラウザの側は `app` をそのまま使う | `core`・`viewer`・`app` |
 
 向きの違反は `SA-LAYER` で見つける。
 
@@ -104,7 +104,7 @@ flowchart TD
 
 ### 4.7 コマンド
 
-`zoomd talk.md` は、パソコンの中だけに向けた小さなサーバーを動かし、アプリをブラウザで開く。ファイルが変わったら、文書を Server-Sent Events で送る。アプリは新しい発表を用意してから入れ替え、いまの場面と使っている機能を引き継ぐ。変化は、ファイルの時刻を 0.2 秒ごとに見て知る。別のファイルに書いてから置き換えるエディタでも、気づけるため。
+`stextage talk.md` は、パソコンの中だけに向けた小さなサーバーを動かし、アプリをブラウザで開く。ファイルが変わったら、文書を Server-Sent Events で送る。アプリは新しい発表を用意してから入れ替え、いまの場面と使っている機能を引き継ぐ。変化は、ファイルの時刻を 0.2 秒ごとに見て知る。別のファイルに書いてから置き換えるエディタでも、気づけるため。
 
 `--export` では、同じアプリを Chrome か Edge で窓を出さずに開き、できた HTML をアプリからサーバーへ送り返す。図の形と大きさはブラウザが決めるので、これで書き出しのボタンと同じ結果になる。ブラウザは一時的な設定のフォルダで動かし、終わったら消す。
 
@@ -121,6 +121,6 @@ flowchart TD
 
 ## 6. 今の限界
 
-- 数式と脚注は、論文のようには表示しない（[#8](https://github.com/aztechaz357/zoomd/issues/8)）
+- 数式と脚注は、論文のようには表示しない（[#8](https://github.com/aztechaz357/stextage/issues/8)）
 - ブラウザのアプリは、選んだファイルの変更には気づかない。直したら開き直すか、コマンドを使う
 - コマンドでの書き出しには、Chrome か Edge が要る

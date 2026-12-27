@@ -1,6 +1,6 @@
 <!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
 
-# 要求仕様書（USDM） — zoomd
+# 要求仕様書（USDM） — Stextage
 
 [English](requirements-spec.md) | **日本語**
 
@@ -18,7 +18,7 @@
 | [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
 | [MOVE 発表中の移動](#move) | 5 | 15 | 実装済 |
 | [POINT 指す・強調する](#point) | 7 | 33 | 実装済 |
-| [EXPORT 書き出し](#export) | 1 | 4 | 実装済 |
+| [EXPORT 書き出し](#export) | 1 | 5 | 実装済 |
 | [PLACE ほかの使い方](#place) | 4 | 16 | 実装済 |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
 | [LANG 表示する言語](#lang) | 2 | 6 | 実装済 |
@@ -49,13 +49,13 @@ Markdown のファイルを、発表できる状態にする。
 | 理由 |  | ズームする発表は、文だけでは想像しにくいため |  |
 | 仕様 | [SPEC-OPEN-005](specification.ja.md#spec-open-005) | ボタン 1 つで、用意した見本を開く |  |
 
-### REQ-OPEN-03 たくさんのタブの中から、zoomd を見分けられること
+### REQ-OPEN-03 たくさんのタブの中から、Stextage を見分けられること
 
 | 区分 | ID | 内容 | 状態 |
 |---|---|---|---|
-| **要求** | **REQ-OPEN-03** | **たくさんのタブの中から、zoomd を見分けられること** | ✅ 実装済 |
+| **要求** | **REQ-OPEN-03** | **たくさんのタブの中から、Stextage を見分けられること** | ✅ 実装済 |
 | 理由 |  | 発表の前は、多くのページを開いていることが多いため |  |
-| 仕様 | [SPEC-OPEN-006](specification.ja.md#spec-open-006) | アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、zoomd のロゴを出す |  |
+| 仕様 | [SPEC-OPEN-006](specification.ja.md#spec-open-006) | アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、Stextage のロゴを出す |  |
 
 <a id="scene"></a>
 
@@ -132,7 +132,7 @@ Markdown のファイルを、発表できる状態にする。
 
 | 区分 | ID | 内容 | 状態 |
 |---|---|---|---|
-| **要求** | **REQ-CONTENT-03** | **論文も読みやすく見せられること** | 📝 計画 [#8](https://github.com/aztechaz357/zoomd/issues/8) |
+| **要求** | **REQ-CONTENT-03** | **論文も読みやすく見せられること** | 📝 計画 [#8](https://github.com/aztechaz357/stextage/issues/8) |
 | 理由 |  | 論文では、数式・脚注・図の番号を使うため |  |
 
 <a id="move"></a>
@@ -312,6 +312,7 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-EXPORT-002](specification.ja.md#spec-export-002) | 書き出したファイルでも、レーザーポインターと強調を使える |  |
 | 仕様 | [SPEC-EXPORT-003](specification.ja.md#spec-export-003) | 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える |  |
 | 仕様 | [SPEC-EXPORT-004](specification.ja.md#spec-export-004) | 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする |  |
+| 仕様 | [SPEC-EXPORT-005](specification.ja.md#spec-export-005) | 書き出したファイルに、中で使っている部品のライセンスの全文を入れる |  |
 
 <a id="place"></a>
 
@@ -325,7 +326,7 @@ Markdown のファイルを、発表できる状態にする。
 |---|---|---|---|
 | **要求** | **REQ-PLACE-01** | **コマンドで開き、保存するたびに変化を見られること** | ✅ 実装済 |
 | 理由 |  | 直すたびにファイルを選び直すのは、手間がかかるため |  |
-| 仕様 | [SPEC-PLACE-010](specification.ja.md#spec-place-010) | zoomd talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる |  |
+| 仕様 | [SPEC-PLACE-010](specification.ja.md#spec-place-010) | stextage talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる |  |
 | 仕様 | [SPEC-PLACE-011](specification.ja.md#spec-place-011) | ファイルを保存するたびに、新しい内容に変える。いま見ている場面と、使っている機能は変えない |  |
 | 仕様 | [SPEC-PLACE-012](specification.ja.md#spec-place-012) | コマンドを動かしたフォルダ（文書がその外なら、文書のあるフォルダ）の中の画像を表示し、ほかのファイルはブラウザに渡さない。talk.ink.json に保存した書き込みも戻す |  |
 | 仕様 | [SPEC-PLACE-013](specification.ja.md#spec-place-013) | 発表を開けるのは、このパソコンだけにする。ほかの Web ページからは読めない |  |
@@ -337,7 +338,7 @@ Markdown のファイルを、発表できる状態にする。
 | **要求** | **REQ-PLACE-04** | **コマンドで、HTML に書き出せること** | ✅ 実装済 |
 | 理由 |  | 文書が変わるたびに、自動で作り直せるようにするため |  |
 | 説明 |  | 図を描くのにブラウザが要るので、Chrome か Edge が入っていることが必要。 |  |
-| 仕様 | [SPEC-PLACE-014](specification.ja.md#spec-place-014) | zoomd talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける |  |
+| 仕様 | [SPEC-PLACE-014](specification.ja.md#spec-place-014) | stextage talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける |  |
 | 仕様 | [SPEC-PLACE-015](specification.ja.md#spec-place-015) | talk.ink.json に保存した書き込みは、--with-ink を付けたときだけ含める。付けていなければ、含めなかったことを知らせる |  |
 | 仕様 | [SPEC-PLACE-016](specification.ja.md#spec-place-016) | 表示できない画像や図があれば、知らせる。書き出せないときは、理由を出して、失敗として終わる |  |
 
@@ -403,7 +404,7 @@ Markdown のファイルを、発表できる状態にする。
 | 区分 | ID | 内容 | 状態 |
 |---|---|---|---|
 | **要求** | **REQ-LANG-02** | **文書を、英語でも日本語でも読めること** | ✅ 実装済 |
-| 理由 |  | zoomd を見つけた人が、動きや確かめ方を知れるようにするため |  |
+| 理由 |  | Stextage を見つけた人が、動きや確かめ方を知れるようにするため |  |
 | 説明 |  | カバレッジの画面と、テストコードの中の名前は対象にしない。 |  |
 | 仕様 | [SPEC-LANG-004](specification.ja.md#spec-lang-004) | 文書のどのページにも、もう一方の言語の同じページへのリンクがある。最初の画面からは、同じ言語の文書へ進める |  |
 | 仕様 | [SPEC-LANG-005](specification.ja.md#spec-lang-005) | 要求・仕様・テストの名前と、手で書く文書の、片方の言語が欠けていたら、つながりの検査を失敗させる |  |

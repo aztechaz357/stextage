@@ -1,4 +1,4 @@
-/** 使い方: `npm run command`。コマンドを `command/dist` に作り、`command/zoomd.tgz` にまとめる。 */
+/** 使い方: `npm run command`。コマンドを `command/dist` に作り、`command/stextage.tgz` にまとめる。 */
 import { execFileSync } from 'node:child_process';
 import { cpSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -21,7 +21,7 @@ const app = build({
     contentSecurityPolicy("'self'"),
     {
       name: 'live',
-      transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'zoomd-live' } }],
+      transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'stextage-live' } }],
     },
   ],
   build: {
@@ -41,7 +41,7 @@ const main = build({
     emptyOutDir: false,
     target: 'node22',
     ssr: 'src/command/main.ts',
-    rolldownOptions: { output: { entryFileNames: 'zoomd.js', banner: '#!/usr/bin/env node' } },
+    rolldownOptions: { output: { entryFileNames: 'stextage.js', banner: '#!/usr/bin/env node' } },
   },
 });
 await Promise.all([app, main]);
@@ -50,4 +50,4 @@ cpSync(join(source, 'package.json'), join(out, 'package.json'));
 cpSync(join(root, 'LICENSE'), join(out, 'LICENSE'));
 const { version } = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
 execFileSync('npm', ['pack', '--silent'], { cwd: out, shell: process.platform === 'win32' });
-renameSync(join(out, `zoomd-${version}.tgz`), join(source, 'zoomd.tgz'));
+renameSync(join(out, `stextage-${version}.tgz`), join(source, 'stextage.tgz'));

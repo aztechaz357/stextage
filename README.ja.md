@@ -1,6 +1,6 @@
 <img src="src/app/icon.svg" alt="" width="96" height="96">
 
-# zoomd
+# Stextage
 
 [English](README.md) | 日本語
 
@@ -8,7 +8,7 @@
 
 Markdown のファイルを、広い 1 枚の面をズームと移動でたどる発表にする、ブラウザのアプリです。座標は書かなくてよく、見出しの階層から自動で並べます。
 
-**使う: https://aztechaz357.github.io/zoomd/?lang=ja**
+**使う: https://aztechaz357.github.io/stextage/?lang=ja**
 
 ![Markdown が 1 枚の広い面になり、場面に寄って項目を 1 つずつ強調し、図へ移ってレーザーポインターで指し、最後に全体を見せる様子](docs/images/demo.ja.gif)
 
@@ -58,9 +58,9 @@ npm run dev
 
 編集中の Markdown を、エディタの横に発表として出し、直した内容をすぐに反映します。
 
-[Marketplace の zoomd](https://marketplace.visualstudio.com/items?itemName=aztechaz357.zoomd) から入れるか、VS Code の拡張機能の画面で「zoomd」を検索して入れます。
+[Marketplace の Stextage](https://marketplace.visualstudio.com/items?itemName=aztechaz357.stextage) から入れるか、VS Code の拡張機能の画面で「Stextage」を検索して入れます。
 
-Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。
+Markdown を開き、エディタの上の「Stextage で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。
 
 ## コマンド
 
@@ -71,19 +71,19 @@ npm では、まだ公開していません。このリポジトリから作っ�
 ```sh
 npm install
 npm run command
-npm install --global ./command/zoomd.tgz
+npm install --global ./command/stextage.tgz
 ```
 
 ```sh
-zoomd talk.md
+stextage talk.md
 ```
 
-コマンドを動かしたフォルダの中の画像も表示します。出てくるアドレスを開けるのは、このパソコンだけです。Ctrl+C で終わります。オプションは `zoomd --help` で見られます。
+コマンドを動かしたフォルダの中の画像も表示します。出てくるアドレスを開けるのは、このパソコンだけです。Ctrl+C で終わります。オプションは `stextage --help` で見られます。
 
 窓を開かずに、発表を 1 つの HTML に書き出すときは、次のようにします。
 
 ```sh
-zoomd talk.md --export talk.html
+stextage talk.md --export talk.html
 ```
 
 パソコンに入っている Chrome か Edge を使います。`talk.html` がもうあれば、置き換えます。面の上に書いて `talk.ink.json` に保存したものも含めるときは、`--with-ink` を付けます。
@@ -100,7 +100,7 @@ zoomd talk.md --export talk.html
 
 ## 開発
 
-文書: [要求仕様書・設計書・テスト仕様書など](https://aztechaz357.github.io/zoomd/docs/ja/)
+文書: [要求仕様書・設計書・テスト仕様書など](https://aztechaz357.github.io/stextage/docs/ja/)
 
 | コマンド | 内容 |
 | --- | --- |
@@ -108,9 +108,9 @@ zoomd talk.md --export talk.html
 | `npm run typecheck` | 型の検査 |
 | `npm test` | 解析・配置・カメラの計算のテスト |
 | `npm run e2e` | Chrome での操作のテスト |
-| `npm run vscode` | VS Code の拡張機能を `vscode/zoomd.vsix` に作る |
+| `npm run vscode` | VS Code の拡張機能を `vscode/stextage.vsix` に作る |
 | `npm run e2e:vscode` | 本物の VS Code での、拡張機能のテスト |
-| `npm run command` | コマンドを `command/zoomd.tgz` に作る |
+| `npm run command` | コマンドを `command/stextage.tgz` に作る |
 | `npm run e2e:command` | Chrome での、コマンドのテスト |
 | `npm run build` | `dist/` に作る |
 | `npm run demo` | 先頭のデモを撮り直す（[ffmpeg](https://ffmpeg.org/) が要る） |
@@ -125,7 +125,7 @@ PR と `main` への push で、これらを GitHub でも動かします。`mai
 - `src/viewer`: 発表の再生。アプリと、書き出した HTML の両方で使います。
 - `src/app`: ファイルを選ぶ画面、HTML への変換、書き出し。
 - `src/vscode`: VS Code の拡張機能。
-- `src/command`: `zoomd` コマンド。
+- `src/command`: `stextage` コマンド。
 
 ## ライセンス
 

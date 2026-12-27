@@ -6,7 +6,7 @@
 
 ## 保護の内容
 
-GitHub の[ルールセット](https://github.com/aztechaz357/zoomd/rules/30601994)「main の保護」で守る。持ち主も例外にしない。
+GitHub の[ルールセット](https://github.com/aztechaz357/stextage/rules/30601994)「main の保護」で守る。持ち主も例外にしない。
 
 | ルール | 内容 |
 |---|---|
@@ -26,19 +26,19 @@ PR では直せないときだけにし、直したらすぐに戻す。画面�
 コマンドで止めるとき:
 
 ```powershell
-gh api -X PUT repos/aztechaz357/zoomd/rulesets/30601994 -f enforcement=disabled
+gh api -X PUT repos/aztechaz357/stextage/rulesets/30601994 -f enforcement=disabled
 ```
 
 元に戻すとき:
 
 ```powershell
-gh api -X PUT repos/aztechaz357/zoomd/rulesets/30601994 -f enforcement=active
+gh api -X PUT repos/aztechaz357/stextage/rulesets/30601994 -f enforcement=active
 ```
 
 効いているルールを確かめるとき（4 つ出ればよい）:
 
 ```powershell
-gh api repos/aztechaz357/zoomd/rules/branches/main --jq '.[].type'
+gh api repos/aztechaz357/stextage/rules/branches/main --jq '.[].type'
 ```
 
 ## 鍵の管理

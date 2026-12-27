@@ -1,8 +1,8 @@
 ---
-title: zoomd demo
+title: Stextage demo
 ---
 
-# zoomd
+# Stextage
 
 Turn Markdown into a journey across one big canvas.
 

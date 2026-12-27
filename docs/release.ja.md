@@ -16,17 +16,17 @@ flowchart LR
 
 | 場所 | 内容 |
 |---|---|
-| <https://aztechaz357.github.io/zoomd/> | アプリ |
-| <https://aztechaz357.github.io/zoomd/docs/ja/> | 文書（日本語） |
-| <https://aztechaz357.github.io/zoomd/docs/> | 文書（英語） |
-| <https://aztechaz357.github.io/zoomd/docs/coverage/> | カバレッジ |
+| <https://aztechaz357.github.io/stextage/> | アプリ |
+| <https://aztechaz357.github.io/stextage/docs/ja/> | 文書（日本語） |
+| <https://aztechaz357.github.io/stextage/docs/> | 文書（英語） |
+| <https://aztechaz357.github.io/stextage/docs/coverage/> | カバレッジ |
 
 ## 変更を出す手順
 
 1. Issue を作り、`feature/` で始まるブランチで直す。
 2. 要求や仕様が変わるときは `spec/usdm/*.yaml` を直し、`npm run trace` で文書を作り直す。
 3. PR を作り、テストが通ったら Squash でマージする。
-4. [GitHub Actions](https://github.com/aztechaz357/zoomd/actions) の `deploy` が終わったら、公開されたページを開いて確かめる。
+4. [GitHub Actions](https://github.com/aztechaz357/stextage/actions) の `deploy` が終わったら、公開されたページを開いて確かめる。
 
 ## VS Code の拡張機能
 
@@ -38,16 +38,16 @@ flowchart LR
 
 | 欄 | 値 |
 |---|---|
-| Policy name | `zoomd` |
+| Policy name | `stextage` |
 | Repository owner | `aztechaz357` |
-| Repository | `zoomd` |
+| Repository | `stextage` |
 | Workflow | `release.yml` |
 | Environment | 空のまま |
 
 ### 公開するたびに
 
 1. `vscode/package.json` の版の番号を上げ、`vscode/CHANGELOG.md` と `CHANGELOG.ja.md` に変更点を書いて、PR をマージする。
-2. `npm run vscode` で作り、`code --install-extension vscode/zoomd.vsix` で入れて試す。
+2. `npm run vscode` で作り、`code --install-extension vscode/stextage.vsix` で入れて試す。
 3. `main` のコミットに、`v` と版の番号を付けたタグを付けて push する。**これで公開される。**
 
 ```powershell
@@ -58,7 +58,7 @@ git tag v0.2.1 origin/main
 git push origin v0.2.1
 ```
 
-4. [GitHub Actions の Release](https://github.com/aztechaz357/zoomd/actions/workflows/release.yml) が、テストを通してから Marketplace に公開し、GitHub Releases にも残す。
+4. [GitHub Actions の Release](https://github.com/aztechaz357/stextage/actions/workflows/release.yml) が、テストを通してから Marketplace に公開し、GitHub Releases にも残す。
 5. Marketplace の確認が終わったら、VS Code から入れて動くことを確かめる。
 
 ## 手元で、公開と同じものを見る
@@ -79,4 +79,4 @@ npx vite preview
 - 公開したものに誤りがあったときは、GitHub の PR の画面の **Revert** で取り消しの PR を作り、マージする。
 - 公開の処理だけが失敗したときは、GitHub Actions で失敗した処理をやり直す。拡張機能なら、先に Trusted Publishing の登録を確かめる。公開済みの版は飛ばす。
 - タグ・版の番号・変更履歴がそろっていないか、`main` にないコミットなら、拡張機能は公開されない。PR で直し、新しいコミットにタグを付ける。
-- GitHub Actions を使わずに拡張機能を公開するときは、管理画面の **New extension** から `vscode/zoomd.vsix` を上げる。
+- GitHub Actions を使わずに拡張機能を公開するときは、管理画面の **New extension** から `vscode/stextage.vsix` を上げる。

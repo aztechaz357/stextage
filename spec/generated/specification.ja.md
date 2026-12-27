@@ -1,6 +1,6 @@
 <!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
 
-# 仕様書 — zoomd
+# 仕様書 — Stextage
 
 [English](specification.md) | **日本語**
 
@@ -32,7 +32,7 @@
 | <a id="spec-open-003"></a>**[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)** | フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-open-004"></a>**[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004)** | Markdown がないときと、表示する内容がないときは、そう知らせる | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-open-005"></a>**[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005)** | ボタン 1 つで、用意した見本を開く | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-open-006"></a>**[SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006)** | アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、zoomd のロゴを出す | [REQ-OPEN-03](requirements-spec.ja.md#open) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-open-006"></a>**[SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006)** | アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、Stextage のロゴを出す | [REQ-OPEN-03](requirements-spec.ja.md#open) | 機能 | UT 1、ST 2 | ✅ 実装済 |
 
 ## SCENE — 見出しから場面を作る
 
@@ -129,16 +129,17 @@
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](traceability-matrix.ja.md#spec-export-003)** | 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004)** | 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-export-005"></a>**[SPEC-EXPORT-005](traceability-matrix.ja.md#spec-export-005)** | 書き出したファイルに、中で使っている部品のライセンスの全文を入れる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
 
 ## PLACE — ほかの使い方
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
-| <a id="spec-place-010"></a>**[SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010)** | zoomd talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-place-010"></a>**[SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010)** | stextage talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-place-011"></a>**[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011)** | ファイルを保存するたびに、新しい内容に変える。いま見ている場面と、使っている機能は変えない | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-012"></a>**[SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012)** | コマンドを動かしたフォルダ（文書がその外なら、文書のあるフォルダ）の中の画像を表示し、ほかのファイルはブラウザに渡さない。talk.ink.json に保存した書き込みも戻す | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-place-013"></a>**[SPEC-PLACE-013](traceability-matrix.ja.md#spec-place-013)** | 発表を開けるのは、このパソコンだけにする。ほかの Web ページからは読めない | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-place-014"></a>**[SPEC-PLACE-014](traceability-matrix.ja.md#spec-place-014)** | zoomd talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける | [REQ-PLACE-04](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-place-014"></a>**[SPEC-PLACE-014](traceability-matrix.ja.md#spec-place-014)** | stextage talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける | [REQ-PLACE-04](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-place-015"></a>**[SPEC-PLACE-015](traceability-matrix.ja.md#spec-place-015)** | talk.ink.json に保存した書き込みは、--with-ink を付けたときだけ含める。付けていなければ、含めなかったことを知らせる | [REQ-PLACE-04](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-016"></a>**[SPEC-PLACE-016](traceability-matrix.ja.md#spec-place-016)** | 表示できない画像や図があれば、知らせる。書き出せないときは、理由を出して、失敗として終わる | [REQ-PLACE-04](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-place-001"></a>**[SPEC-PLACE-001](traceability-matrix.ja.md#spec-place-001)** | エディタの上のボタンかコマンドで、開いている Markdown を横に表示する | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |

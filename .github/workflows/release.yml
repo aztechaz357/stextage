@@ -41,7 +41,7 @@ jobs:
         with:
           name: release
           path: |
-            vscode/zoomd.vsix
+            vscode/stextage.vsix
             notes.md
           if-no-files-found: error
 
@@ -64,7 +64,7 @@ jobs:
           name: release
           path: release
       # 途中で失敗してやり直しても、公開済みの版では失敗させない
-      - run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath release/vscode/zoomd.vsix
+      - run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath release/vscode/stextage.vsix
 
   release:
     needs: publish
@@ -76,6 +76,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: release
-      - run: gh release create "$GITHUB_REF_NAME" vscode/zoomd.vsix --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+      - run: gh release create "$GITHUB_REF_NAME" vscode/stextage.vsix --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

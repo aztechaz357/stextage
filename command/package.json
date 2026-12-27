@@ -1,19 +1,19 @@
 {
-  "name": "zoomd",
+  "name": "stextage",
   "version": "0.1.0",
   "description": "Open a Markdown file as a zooming presentation, and see it change each time you save.",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aztechaz357/zoomd.git"
+    "url": "git+https://github.com/aztechaz357/stextage.git"
   },
-  "homepage": "https://aztechaz357.github.io/zoomd/",
+  "homepage": "https://aztechaz357.github.io/stextage/",
   "bugs": {
-    "url": "https://github.com/aztechaz357/zoomd/issues"
+    "url": "https://github.com/aztechaz357/stextage/issues"
   },
   "bin": {
-    "zoomd": "zoomd.js"
+    "stextage": "stextage.js"
   },
   "engines": {
     "node": ">=22"

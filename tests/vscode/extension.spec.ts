@@ -24,7 +24,7 @@ let running: ElectronApplication;
 const test = base.extend<Fixtures>({
   // biome-ignore lint/correctness/noEmptyPattern: Playwright は、最初の引数に分割代入を求める
   folder: async ({}, use) => {
-    const dir = await mkdtemp(join(tmpdir(), 'zoomd-vscode-'));
+    const dir = await mkdtemp(join(tmpdir(), 'stextage-vscode-'));
     await cp(join(root, 'tests/vscode/fixtures'), join(dir, 'files'), { recursive: true });
     await use(dir);
     await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
@@ -69,7 +69,10 @@ const test = base.extend<Fixtures>({
 
 /** エディタの上のボタンで発表を開き、その中身を返す */
 async function openTalk(window: Page): Promise<FrameLocator> {
-  await window.getByRole('button', { name: 'Open with zoomd' }).first().click({ timeout: 40_000 });
+  await window
+    .getByRole('button', { name: 'Open with Stextage' })
+    .first()
+    .click({ timeout: 40_000 });
   const talk = window.frameLocator('iframe.webview.ready').frameLocator('#active-frame');
   await expect(talk.locator('.viewport')).toBeVisible();
   // 開いてすぐに、キーで発表を動かせる
@@ -209,7 +212,7 @@ test('ST-VSCODE-05 カーソルのある所の場面を開き、開いた後も�
   await expect(async () => {
     await window.getByRole('tab', { name: 'talk.md', exact: true }).click();
     await window.keyboard.press('Control+Home');
-    const open = window.getByRole('button', { name: 'Open with zoomd' }).first();
+    const open = window.getByRole('button', { name: 'Open with Stextage' }).first();
     await open.click({ timeout: 2000 });
   }).toPass({ timeout: 20_000 });
   await expect(talk.locator('[data-current] h1')).toHaveText('New');
@@ -276,7 +279,7 @@ test('ST-VSCODE-07 ノートを別の窓に出し、そこからも発表を進�
   // 発表を閉じると、ノートの窓も閉じる
   await Promise.all([
     again.popup.waitForEvent('close'),
-    window.getByRole('tab', { name: 'zoomd: talk.md' }).getByRole('button').click(),
+    window.getByRole('tab', { name: 'Stextage: talk.md' }).getByRole('button').click(),
   ]);
 });
 
@@ -299,7 +302,7 @@ test('ST-VSCODE-08 書いたものを文書の隣に保存し、次に開くと�
   expect(await readFile(join(docs, 'talk.md'), 'utf8')).toBe(before);
 
   // 閉じて、開き直す
-  const tab = window.getByRole('tab', { name: 'zoomd: talk.md' });
+  const tab = window.getByRole('tab', { name: 'Stextage: talk.md' });
   await tab.getByRole('button').click();
   await expect(tab).toHaveCount(0);
   const again = await openTalk(window);

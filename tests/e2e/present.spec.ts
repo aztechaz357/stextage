@@ -16,7 +16,7 @@ async function openDemo(page: Page) {
 // @verifies SPEC-MOVE-001
 test('ST-MOVE-01 矢印キーで場面を順にたどり、いまの場面が画面に収まる', async ({ page }) => {
   await openDemo(page);
-  await expect(currentHeading(page)).toHaveText('zoomd');
+  await expect(currentHeading(page)).toHaveText('Stextage');
   for (const title of ['見出しが場面になる', '近づくと読める', '書いた順に進む', 'コードと表']) {
     await page.keyboard.press('ArrowRight');
     await expect(currentHeading(page)).toHaveText(title);
@@ -121,7 +121,7 @@ test('ST-CONTENT-02 フォルダを開くと、手元の画像を表示し、な
   await expect(page.locator('.notice')).toHaveText('画像が見つかりません: img/none.png');
 });
 
-// @verifies SPEC-EXPORT-001
+// @verifies SPEC-EXPORT-001 SPEC-EXPORT-005
 test('ST-EXPORT-01 書き出した HTML だけで、図も画像もそのまま発表できる', async ({
   page,
   context,
@@ -146,6 +146,8 @@ test('ST-EXPORT-01 書き出した HTML だけで、図も画像もそのまま�
   expect(file.suggestedFilename()).toBe('talk.html');
   const path = info.outputPath('talk.html');
   await file.saveAs(path);
+  // d3 のライセンスは、すべての写しに全文を入れることを求めている
+  expect(await readFile(path, 'utf8')).toContain('this permission notice appear in all copies');
 
   const exported = await context.newPage();
   exported.on('pageerror', (error) => errors.push(error.message));
@@ -177,7 +179,7 @@ test('ST-OPEN-01 複数の Markdown があれば選べ、なければ知らせ�
   await page.goto('/');
   await page.locator('#folder-input').setInputFiles(fixtures);
   await page.getByRole('button', { name: /demo\.md$/ }).click();
-  await expect(currentHeading(page)).toHaveText('zoomd');
+  await expect(currentHeading(page)).toHaveText('Stextage');
   await page.getByRole('button', { name: '閉じる' }).click();
   await page.locator('#folder-input').setInputFiles(`${fixtures}/with-image/img`);
   await expect(page.getByRole('status')).toContainText('見つかりません');

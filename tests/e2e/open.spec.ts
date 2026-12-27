@@ -20,7 +20,7 @@ async function drop(page: Page, path: string): Promise<void> {
 test('ST-OPEN-02 ファイルやフォルダをドロップすると開く', async ({ page }) => {
   await page.goto('/');
   await drop(page, 'tests/e2e/fixtures/demo.md');
-  await expect(page.locator('.page[data-current] h1')).toHaveText('zoomd');
+  await expect(page.locator('.page[data-current] h1')).toHaveText('Stextage');
   await drop(page, 'tests/e2e/fixtures/with-image');
   await expect(page.locator('.page img')).toHaveJSProperty('naturalWidth', 320);
 });

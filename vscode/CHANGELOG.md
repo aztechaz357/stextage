@@ -1,6 +1,11 @@
 # Changelog
 
-**English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
+**English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
+
+## 0.9.0
+
+- The name changed from zoomd to Stextage. If you used zoomd, remove it after installing Stextage. Your Markdown and `talk.ink.json` files work as before
+- Exported HTML files now include the full license text of the library inside them
 
 ## 0.8.0
 
@@ -17,7 +22,7 @@
 
 ## 0.5.0
 
-- The "Open with zoomd" button at the top right of the editor now has its own color icon
+- The button at the top right of the editor that opens the presentation now has its own color icon
 - If you export while highlighting is on, the exported HTML also starts with highlighting on
 - The exported HTML shows a guide to the main controls for 8 seconds after it opens
 - On a touch screen, swipe left in the exported HTML for the next scene and right for the previous one

@@ -14,12 +14,12 @@ export function overview(
   const entry = (href: string, title: string, summary: string) =>
     `<div><dt><a href="${href}">${title}</a></dt><dd>${summary}</dd></div>`;
   const body = `<div class="overview">
-<h1>${t('Documents of zoomd', 'zoomd の文書')}</h1>
+<h1>${t('Documents of Stextage', 'Stextage の文書')}</h1>
 <p class="lead">${t(
-    'zoomd turns Markdown into a presentation that zooms across one big canvas. These documents describe what it does, why, how it is built and how it is tested.',
-    'zoomd は、Markdown を、広い 1 枚の面をズームと移動でたどる発表にします。何ができるか、なぜそうしたか、どう作り、どう確かめているかを、ここにまとめます。',
+    'Stextage turns Markdown into a presentation that zooms across one big canvas. These documents describe what it does, why, how it is built and how it is tested.',
+    'Stextage は、Markdown を、広い 1 枚の面をズームと移動でたどる発表にします。何ができるか、なぜそうしたか、どう作り、どう確かめているかを、ここにまとめます。',
   )}</p>
-<p class="actions"><a class="primary" href="${pathFrom(path, '../index.html')}?lang=${language}">${t('Open zoomd', 'zoomd を開く')}</a><a href="${REPOSITORY}">GitHub</a></p>
+<p class="actions"><a class="primary" href="${pathFrom(path, '../index.html')}?lang=${language}">${t('Open Stextage', 'Stextage を開く')}</a><a href="${REPOSITORY}">GitHub</a></p>
 <dl>
 ${pages
   .filter((p) => p.path.startsWith('ja/') === (language === 'ja'))
@@ -35,5 +35,5 @@ ${entry(
 )}
 </dl>
 </div>`;
-  return layout(t('Documents — zoomd', '文書 — zoomd'), body, pages, path);
+  return layout(t('Documents — Stextage', '文書 — Stextage'), body, pages, path);
 }

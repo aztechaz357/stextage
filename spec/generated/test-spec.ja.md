@@ -1,6 +1,6 @@
 <!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
 
-# テスト仕様書 — zoomd
+# テスト仕様書 — Stextage
 
 [English](test-spec.md) | **日本語**
 
@@ -74,7 +74,7 @@
 | <a id="st-diag-09"></a>ST-DIAG-09 | 矢印かその文字をクリックすると、両端と一緒に強調し、順番は変えない | [SPEC-POINT-020](traceability-matrix.ja.md#spec-point-020) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-10"></a>ST-DIAG-10 | 状態遷移図のメモを強調すると、つなぐ線も濃くなる | [SPEC-POINT-021](traceability-matrix.ja.md#spec-point-021) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-docs-01"></a>ST-DOCS-01 | 最初の画面から、同じ言語の文書へ進める | [SPEC-LANG-004](traceability-matrix.ja.md#spec-lang-004)<br>[SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
-| <a id="st-export-01"></a>ST-EXPORT-01 | 書き出した HTML だけで、図も画像もそのまま発表できる | [SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-export-01"></a>ST-EXPORT-01 | 書き出した HTML だけで、図も画像もそのまま発表できる | [SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)<br>[SPEC-EXPORT-005](traceability-matrix.ja.md#spec-export-005) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-free-01"></a>ST-FREE-01 | ドラッグした分だけ動き、→ で次の場面へ、← で元の大きさの場面へ戻る | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-02"></a>ST-FREE-02 | ホイールで、マウスの位置を中心にズームする | [SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-03"></a>ST-FREE-03 | + と - でズームし、Escape でいまの場面に戻る | [SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |

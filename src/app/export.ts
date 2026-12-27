@@ -1,9 +1,10 @@
 import playerScript from 'virtual:player';
+import license from '../../node_modules/d3-interpolate/LICENSE?raw';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import playerCss from '../viewer/player.css?inline';
 import icon from './icon.svg?raw';
 
-// @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-EXPORT-003 SPEC-LANG-006 SPEC-OPEN-006
+// @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-EXPORT-003 SPEC-EXPORT-005 SPEC-LANG-006 SPEC-OPEN-006
 /** 発表を、ネットワークなしで開ける 1 つの HTML にする（Web 上の画像だけは、開くときに読む） */
 export function exportHtml(
   deck: RenderedDeck,
@@ -24,7 +25,11 @@ export function exportHtml(
 </head>
 <body>
 <script type="application/json" id="deck">${data}</script>
-<!-- zoomd. Includes d3-interpolate and d3-color (ISC License), Copyright 2010-2022 Mike Bostock -->
+<!--
+Stextage. Includes d3-interpolate and d3-color, under this license:
+
+${license.trim()}
+-->
 <script>${script}</script>
 </body>
 </html>

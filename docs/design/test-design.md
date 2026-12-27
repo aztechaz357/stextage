@@ -1,4 +1,4 @@
-# Test design — zoomd
+# Test design — Stextage
 
 **English** | [日本語](test-design.ja.md)
 

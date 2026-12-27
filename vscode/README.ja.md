@@ -1,18 +1,18 @@
-# zoomd for VS Code
+# Stextage for VS Code
 
 [English](README.md) | **日本語**
 
-編集中の Markdown を、1 枚の広い面をズームでたどる発表にします。スライドのデザインは要りません。見出しを書けば、zoomd が並べて、つないで、移動します。
+編集中の Markdown を、1 枚の広い面をズームでたどる発表にします。スライドのデザインは要りません。見出しを書けば、Stextage が並べて、つないで、移動します。
 
-![VS Code で Markdown を開くと、エディタの横に発表が出る。場面にズームし、エディタで足した行がすぐに発表に出て、図へ移り、全体に戻る様子](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/vscode.ja.gif)
+![VS Code で Markdown を開くと、エディタの横に発表が出る。場面にズームし、エディタで足した行がすぐに発表に出て、図へ移り、全体に戻る様子](https://raw.githubusercontent.com/aztechaz357/stextage/main/docs/images/vscode.ja.gif)
 
 ## 使い始める
 
 1. Markdown のファイルを開きます。
-2. エディタの右上の「zoomd で開く」を押します。コマンドパレットや、エクスプローラーでファイルを右クリックしても開けます。
+2. エディタの右上の「Stextage で開く」を押します。コマンドパレットや、エクスプローラーでファイルを右クリックしても開けます。
 3. → で次の場面へ、O で全体の表示へ移ります。
 
-発表は、エディタの横に開きます。そのまま書き続けると、保存しなくても発表が変わり、いま見ている場面にとどまります。カーソルのある所の場面を見るときは、もう一度「zoomd で開く」を押します。画面に出ている場面を直すときは、E を押します。
+発表は、エディタの横に開きます。そのまま書き続けると、保存しなくても発表が変わり、いま見ている場面にとどまります。カーソルのある所の場面を見るときは、もう一度「Stextage で開く」を押します。画面に出ている場面を直すときは、E を押します。
 
 ## できること
 
@@ -23,9 +23,9 @@
 - **直したい所へすぐ移る。** カーソルのある所からその場面へ、場面からそれを書いた行へ移れます。
 - **発表者ノートを見ながら話す。** P を押すと、ノートと次の場面、経過時間が別の窓に出ます。聞く人には発表を見せ、ノートは手元の画面に置けます。
 - **話しながら書き込む。** W を押すと、マウスやペンタブレットで、言葉に丸を付けたり、面の上に絵を描いたりできます。T を押してクリックすると、短い文字も打てます。書いたものは、その場面に付いて残ります。**保存** を押すと、`talk.md` の隣の `talk.ink.json` に残り、次に発表を開いたときに戻ります。Markdown は変わりません。
-- **1 つの HTML に書き出す。** 「HTML に書き出す」を押して、できたファイルを渡します。VS Code や zoomd がなくても、ブラウザで開けます。強調を使っている間に書き出すと、開いたときから強調を使います。面の上に何か書いてあれば、含めるかを選べます。
+- **1 つの HTML に書き出す。** 「HTML に書き出す」を押して、できたファイルを渡します。VS Code や Stextage がなくても、ブラウザで開けます。強調を使っている間に書き出すと、開いたときから強調を使います。面の上に何か書いてあれば、含めるかを選べます。
 
-![場面にズームし、一覧の項目を順に強調し、図へ移り、全体に戻る様子](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.ja.gif)
+![場面にズームし、一覧の項目を順に強調し、図へ移り、全体に戻る様子](https://raw.githubusercontent.com/aztechaz357/stextage/main/docs/images/demo.ja.gif)
 
 ## キー
 
@@ -82,11 +82,11 @@ flowchart LR
 
 ## まだできないこと
 
-- 発表の画面の、全画面のボタン。使うときは、[ブラウザ版](https://aztechaz357.github.io/zoomd/?lang=ja)で開いてください。
+- 発表の画面の、全画面のボタン。使うときは、[ブラウザ版](https://aztechaz357.github.io/stextage/?lang=ja)で開いてください。
 
 ## そのほか
 
 - VS Code 1.100 以降で動きます。画面は、VS Code の表示言語に合わせて、英語か日本語で出ます。
-- [ブラウザで試す](https://aztechaz357.github.io/zoomd/?lang=ja)
-- [ソースコード](https://github.com/aztechaz357/zoomd)
-- [不具合の報告や要望](https://github.com/aztechaz357/zoomd/issues)
+- [ブラウザで試す](https://aztechaz357.github.io/stextage/?lang=ja)
+- [ソースコード](https://github.com/aztechaz357/stextage)
+- [不具合の報告や要望](https://github.com/aztechaz357/stextage/issues)

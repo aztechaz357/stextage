@@ -4,10 +4,11 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 
-/** 入っている Chrome か Edge を探す。ZOOMD_BROWSER があれば、それだけを使う */
+/** 入っている Chrome か Edge を探す。STEXTAGE_BROWSER があれば、それだけを使う */
 export function findBrowser(): string | undefined {
   const { env, platform } = process;
-  if (env.ZOOMD_BROWSER) return existsSync(env.ZOOMD_BROWSER) ? env.ZOOMD_BROWSER : undefined;
+  if (env.STEXTAGE_BROWSER)
+    return existsSync(env.STEXTAGE_BROWSER) ? env.STEXTAGE_BROWSER : undefined;
   return candidates(env, platform).find((path) => existsSync(path));
 }
 
@@ -42,7 +43,7 @@ export interface HiddenBrowser {
 // @trace SPEC-PLACE-014
 /** 窓を出さずに開く。ふだん使っている設定や履歴には触れない */
 export async function openHidden(browser: string, url: string): Promise<HiddenBrowser> {
-  const profile = await mkdtemp(join(tmpdir(), 'zoomd-'));
+  const profile = await mkdtemp(join(tmpdir(), 'stextage-'));
   const running = spawn(
     browser,
     [

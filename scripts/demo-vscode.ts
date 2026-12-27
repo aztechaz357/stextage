@@ -14,7 +14,7 @@ const root = resolve(import.meta.dirname, '..');
 const WORDS = {
   en: {
     out: 'vscode.gif',
-    open: 'Open with zoomd',
+    open: 'Open with Stextage',
     next: 'Next',
     write: 'Keep writing',
     overview: 'Overview',
@@ -42,7 +42,7 @@ Ask us anything
   },
   ja: {
     out: 'vscode.ja.gif',
-    open: 'zoomd で開く',
+    open: 'Stextage で開く',
     next: '次へ',
     write: '書き足す',
     overview: '全体',
@@ -165,7 +165,7 @@ async function perform(window: Page, words: Words): Promise<void> {
 
 /** 入れた拡張機能として動かす。開発用に読み込むと、窓の題にそう出てしまう */
 function installInto(extensions: string, language: string): void {
-  cpSync(join(root, 'vscode/dist'), join(extensions, 'aztechaz357.zoomd-0.0.1'), {
+  cpSync(join(root, 'vscode/dist'), join(extensions, 'aztechaz357.stextage-0.0.1'), {
     recursive: true,
   });
   if (language === 'en') return;
@@ -180,7 +180,7 @@ function installInto(extensions: string, language: string): void {
 
 async function record(language: keyof typeof WORDS): Promise<void> {
   const words = WORDS[language];
-  const folder = mkdtempSync(join(tmpdir(), 'zoomd-demo-'));
+  const folder = mkdtempSync(join(tmpdir(), 'stextage-demo-'));
   const file = join(folder, 'talk/talk.md');
   mkdirSync(join(folder, 'user/User'), { recursive: true });
   mkdirSync(join(folder, 'talk'));

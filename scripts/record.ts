@@ -12,7 +12,7 @@ export async function recordGif(
   target: string,
   perform: () => Promise<void>,
 ): Promise<void> {
-  const frames = mkdtempSync(join(tmpdir(), 'zoomd-demo-'));
+  const frames = mkdtempSync(join(tmpdir(), 'stextage-demo-'));
   try {
     const client = await page.context().newCDPSession(page);
     const times: number[] = [];

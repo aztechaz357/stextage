@@ -6,7 +6,7 @@ import { recordGif } from './record.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const app = join(root, 'node_modules/.cache/demo');
-const ORIGIN = 'http://zoomd.test';
+const ORIGIN = 'http://stextage.test';
 const SIZE = { width: 960, height: 540 };
 
 const WORDS = {

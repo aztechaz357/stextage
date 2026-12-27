@@ -36,8 +36,8 @@ requirements:
       en: "The documents can be read in both languages"
       ja: "文書を、英語でも日本語でも読めること"
     reason:
-      en: "So that people who found zoomd can learn how it behaves and is tested"
-      ja: "zoomd を見つけた人が、動きや確かめ方を知れるようにするため"
+      en: "So that people who found Stextage can learn how it behaves and is tested"
+      ja: "Stextage を見つけた人が、動きや確かめ方を知れるようにするため"
     description:
       en: "Coverage reports and the names in the test code are outside this requirement."
       ja: "カバレッジの画面と、テストコードの中の名前は対象にしない。"

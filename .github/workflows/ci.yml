@@ -36,8 +36,8 @@ jobs:
       - run: npm run e2e:command
       - uses: actions/upload-artifact@v4
         with:
-          name: zoomd-vsix
-          path: vscode/zoomd.vsix
+          name: stextage-vsix
+          path: vscode/stextage.vsix
       # 計算のテストも、ここでカバレッジを測りながら動かす
       - run: npm run site
       - uses: actions/upload-artifact@v4

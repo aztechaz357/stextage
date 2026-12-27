@@ -46,8 +46,8 @@ requirements:
           ja: "ボタン 1 つで、用意した見本を開く"
   - id: REQ-OPEN-03
     text:
-      en: "You can tell zoomd apart among many tabs"
-      ja: "たくさんのタブの中から、zoomd を見分けられること"
+      en: "You can tell Stextage apart among many tabs"
+      ja: "たくさんのタブの中から、Stextage を見分けられること"
     reason:
       en: "Presenters often have many pages open just before a talk"
       ja: "発表の前は、多くのページを開いていることが多いため"
@@ -55,5 +55,5 @@ requirements:
     specs:
       - id: SPEC-OPEN-006
         text:
-          en: "Shows the zoomd logo in the tabs of the app, the documents and exported files, in the notes window, and on the start page"
-          ja: "アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、zoomd のロゴを出す"
+          en: "Shows the Stextage logo in the tabs of the app, the documents and exported files, in the notes window, and on the start page"
+          ja: "アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、Stextage のロゴを出す"

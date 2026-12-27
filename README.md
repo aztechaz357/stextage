@@ -1,14 +1,14 @@
 <img src="src/app/icon.svg" alt="" width="96" height="96">
 
-# zoomd
+# Stextage
 
 English | [日本語](README.ja.md)
 
 > Spatial, zooming presentations from Markdown.
 
-zoomd turns the Markdown you already have into a presentation that zooms and pans across one big canvas. No coordinates to write: scenes are laid out from your headings.
+Stextage turns the Markdown you already have into a presentation that zooms and pans across one big canvas. No coordinates to write: scenes are laid out from your headings.
 
-**Try it: https://aztechaz357.github.io/zoomd/?lang=en**
+**Try it: https://aztechaz357.github.io/stextage/?lang=en**
 
 ![A Markdown file becomes one big canvas. The view zooms into a scene, highlights list items one by one, jumps to a diagram, points at it with a laser, and zooms back out.](docs/images/demo.gif)
 
@@ -51,9 +51,9 @@ The interface follows your browser's language: Japanese or English. You can swit
 
 Shows the Markdown you are editing as a presentation beside the editor, and follows your edits.
 
-Install [zoomd from the Marketplace](https://marketplace.visualstudio.com/items?itemName=aztechaz357.zoomd), or search for "zoomd" in the Extensions view of VS Code.
+Install [Stextage from the Marketplace](https://marketplace.visualstudio.com/items?itemName=aztechaz357.stextage), or search for "Stextage" in the Extensions view of VS Code.
 
-Open a Markdown file and click **Open with zoomd** above the editor. See [the extension's page](vscode/README.md) for more.
+Open a Markdown file and click **Open with Stextage** above the editor. See [the extension's page](vscode/README.md) for more.
 
 ## Command
 
@@ -64,19 +64,19 @@ It is not on npm yet. Build it from this repository and install it (Node.js 22 o
 ```sh
 npm install
 npm run command
-npm install --global ./command/zoomd.tgz
+npm install --global ./command/stextage.tgz
 ```
 
 ```sh
-zoomd talk.md
+stextage talk.md
 ```
 
-Images in the folder where you run the command are shown too. Only your computer can open the address it prints. Press Ctrl+C to stop. `zoomd --help` lists the options.
+Images in the folder where you run the command are shown too. Only your computer can open the address it prints. Press Ctrl+C to stop. `stextage --help` lists the options.
 
 To write the presentation to one HTML file without opening a window:
 
 ```sh
-zoomd talk.md --export talk.html
+stextage talk.md --export talk.html
 ```
 
 This uses the Chrome or Edge on your computer. If `talk.html` already exists, it is replaced. Add `--with-ink` to include what you wrote on the canvas and saved in `talk.ink.json`.
@@ -93,7 +93,7 @@ Example: [examples/demo.md](examples/demo.md)
 
 ## Development
 
-Documents: [requirements, design, test cases and more](https://aztechaz357.github.io/zoomd/docs/)
+Documents: [requirements, design, test cases and more](https://aztechaz357.github.io/stextage/docs/)
 
 ```sh
 npm install
@@ -106,9 +106,9 @@ npm run dev
 | `npm run typecheck` | Check types |
 | `npm test` | Test parsing, layout, and camera math |
 | `npm run e2e` | Test the app in Chrome |
-| `npm run vscode` | Build the VS Code extension into `vscode/zoomd.vsix` |
+| `npm run vscode` | Build the VS Code extension into `vscode/stextage.vsix` |
 | `npm run e2e:vscode` | Test the extension in the real VS Code |
-| `npm run command` | Build the command into `command/zoomd.tgz` |
+| `npm run command` | Build the command into `command/stextage.tgz` |
 | `npm run e2e:command` | Test the command with Chrome |
 | `npm run build` | Build into `dist/` |
 | `npm run demo` | Record the demo above again (needs [ffmpeg](https://ffmpeg.org/)) |
@@ -123,7 +123,7 @@ GitHub runs all of these on pull requests and on pushes to `main`. When they pas
 - `src/viewer`: The player, shared by the app and exported HTML files.
 - `src/app`: Opening files, converting to HTML, and exporting.
 - `src/vscode`: The VS Code extension.
-- `src/command`: The `zoomd` command.
+- `src/command`: The `stextage` command.
 
 ## License
 

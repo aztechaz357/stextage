@@ -1,6 +1,6 @@
 <!-- spec/usdm/*.yaml と、コードの印から `npm run trace` で生成する。直接編集しない。 -->
 
-# トレーサビリティマトリクス — zoomd
+# トレーサビリティマトリクス — Stextage
 
 [English](traceability-matrix.md) | **日本語**
 
@@ -13,8 +13,8 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 109 | 109 |
-| 実装済みの仕様 → 実装（制約を除く） | 108 | 108 |
+| 実装済みの仕様 → テスト | 110 | 110 |
+| 実装済みの仕様 → 実装（制約を除く） | 109 | 109 |
 | テスト → 仕様 | 128 | 128 |
 | 計画中の要求 | 1 | — |
 
@@ -29,7 +29,7 @@
 | [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-003"></a>**[SPEC-OPEN-003](specification.ja.md#spec-open-003)** フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない | [fromInput](../../src/app/files.ts)<br>[openFiles](../../src/app/main.ts) | [ST-OPEN-01](test-spec.ja.md#st-open-01)<br>[UT-FILES](test-spec.ja.md#ut-files) | ✅ |
 | [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-004"></a>**[SPEC-OPEN-004](specification.ja.md#spec-open-004)** Markdown がないときと、表示する内容がないときは、そう知らせる | [openFiles](../../src/app/main.ts) | [ST-LANG-01](test-spec.ja.md#st-lang-01)<br>[ST-OPEN-01](test-spec.ja.md#st-open-01) | ✅ |
 | [REQ-OPEN-02](requirements-spec.ja.md#open) | <a id="spec-open-005"></a>**[SPEC-OPEN-005](specification.ja.md#spec-open-005)** ボタン 1 つで、用意した見本を開く | [language](../../src/app/main.ts) | [ST-LANG-02](test-spec.ja.md#st-lang-02) | ✅ |
-| [REQ-OPEN-03](requirements-spec.ja.md#open) | <a id="spec-open-006"></a>**[SPEC-OPEN-006](specification.ja.md#spec-open-006)** アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、zoomd のロゴを出す | [exportHtml](../../src/app/export.ts)<br>[openNotes](../../src/app/notes.ts)<br>[layout](../../spec/tools/pages.ts) | [ST-NOTE-06](test-spec.ja.md#st-note-06)<br>[ST-OPEN-03](test-spec.ja.md#st-open-03)<br>[UT-PAGE](test-spec.ja.md#ut-page) | ✅ |
+| [REQ-OPEN-03](requirements-spec.ja.md#open) | <a id="spec-open-006"></a>**[SPEC-OPEN-006](specification.ja.md#spec-open-006)** アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、Stextage のロゴを出す | [exportHtml](../../src/app/export.ts)<br>[openNotes](../../src/app/notes.ts)<br>[layout](../../spec/tools/pages.ts) | [ST-NOTE-06](test-spec.ja.md#st-note-06)<br>[ST-OPEN-03](test-spec.ja.md#st-open-03)<br>[UT-PAGE](test-spec.ja.md#ut-page) | ✅ |
 
 ### SCENE — 見出しから場面を作る
 
@@ -126,16 +126,17 @@
 | [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.ja.md#spec-export-002)** 書き出したファイルでも、レーザーポインターと強調を使える | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.ja.md#st-diag-06)<br>[ST-LASER-06](test-spec.ja.md#st-laser-06)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](specification.ja.md#spec-export-003)** 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.ja.md#st-diag-06)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](specification.ja.md#spec-export-004)** 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする | [showGuide](../../src/viewer/exported.ts) | [ST-GUIDE-01](test-spec.ja.md#st-guide-01) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-005"></a>**[SPEC-EXPORT-005](specification.ja.md#spec-export-005)** 書き出したファイルに、中で使っている部品のライセンスの全文を入れる | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.ja.md#st-export-01) | ✅ |
 
 ### PLACE — ほかの使い方
 
 | 要求 | 仕様 | 実装 | テスト | 状態 |
 |---|---|---|---|---|
-| [REQ-PLACE-01](requirements-spec.ja.md#place) | <a id="spec-place-010"></a>**[SPEC-PLACE-010](specification.ja.md#spec-place-010)** zoomd talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる | [main](../../src/command/main.ts) | [ST-COMMAND-01](test-spec.ja.md#st-command-01)<br>[ST-COMMAND-03](test-spec.ja.md#st-command-03) | ✅ |
+| [REQ-PLACE-01](requirements-spec.ja.md#place) | <a id="spec-place-010"></a>**[SPEC-PLACE-010](specification.ja.md#spec-place-010)** stextage talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる | [main](../../src/command/main.ts) | [ST-COMMAND-01](test-spec.ja.md#st-command-01)<br>[ST-COMMAND-03](test-spec.ja.md#st-command-03) | ✅ |
 | [REQ-PLACE-01](requirements-spec.ja.md#place) | <a id="spec-place-011"></a>**[SPEC-PLACE-011](specification.ja.md#spec-place-011)** ファイルを保存するたびに、新しい内容に変える。いま見ている場面と、使っている機能は変えない | [followDocument](../../src/app/live.ts)<br>[](../../src/app/main.ts)<br>[serve](../../src/command/server.ts) | [ST-COMMAND-01](test-spec.ja.md#st-command-01) | ✅ |
 | [REQ-PLACE-01](requirements-spec.ja.md#place) | <a id="spec-place-012"></a>**[SPEC-PLACE-012](specification.ja.md#spec-place-012)** コマンドを動かしたフォルダ（文書がその外なら、文書のあるフォルダ）の中の画像を表示し、ほかのファイルはブラウザに渡さない。talk.ink.json に保存した書き込みも戻す | [readImage](../../src/command/server.ts)<br>[imageIn](../../src/core/images.ts) | [ST-COMMAND-01](test-spec.ja.md#st-command-01)<br>[ST-COMMAND-02](test-spec.ja.md#st-command-02) | ✅ |
 | [REQ-PLACE-01](requirements-spec.ja.md#place) | <a id="spec-place-013"></a>**[SPEC-PLACE-013](specification.ja.md#spec-place-013)** 発表を開けるのは、このパソコンだけにする。ほかの Web ページからは読めない | [serve](../../src/command/server.ts) | [ST-COMMAND-02](test-spec.ja.md#st-command-02) | ✅ |
-| [REQ-PLACE-04](requirements-spec.ja.md#place) | <a id="spec-place-014"></a>**[SPEC-PLACE-014](specification.ja.md#spec-place-014)** zoomd talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける | [sendExport](../../src/app/live.ts)<br>[exportLive](../../src/app/main.ts)<br>[openHidden](../../src/command/browser.ts)<br>[exportFile](../../src/command/export.ts)<br>[runExport](../../src/command/main.ts) | [ST-COMMAND-04](test-spec.ja.md#st-command-04)<br>[ST-COMMAND-05](test-spec.ja.md#st-command-05) | ✅ |
+| [REQ-PLACE-04](requirements-spec.ja.md#place) | <a id="spec-place-014"></a>**[SPEC-PLACE-014](specification.ja.md#spec-place-014)** stextage talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける | [sendExport](../../src/app/live.ts)<br>[exportLive](../../src/app/main.ts)<br>[openHidden](../../src/command/browser.ts)<br>[exportFile](../../src/command/export.ts)<br>[runExport](../../src/command/main.ts) | [ST-COMMAND-04](test-spec.ja.md#st-command-04)<br>[ST-COMMAND-05](test-spec.ja.md#st-command-05) | ✅ |
 | [REQ-PLACE-04](requirements-spec.ja.md#place) | <a id="spec-place-015"></a>**[SPEC-PLACE-015](specification.ja.md#spec-place-015)** talk.ink.json に保存した書き込みは、--with-ink を付けたときだけ含める。付けていなければ、含めなかったことを知らせる | [exportLive](../../src/app/main.ts)<br>[runExport](../../src/command/main.ts) | [ST-COMMAND-04](test-spec.ja.md#st-command-04) | ✅ |
 | [REQ-PLACE-04](requirements-spec.ja.md#place) | <a id="spec-place-016"></a>**[SPEC-PLACE-016](specification.ja.md#spec-place-016)** 表示できない画像や図があれば、知らせる。書き出せないときは、理由を出して、失敗として終わる | [exportLive](../../src/app/main.ts)<br>[exportFile](../../src/command/export.ts)<br>[runExport](../../src/command/main.ts) | [ST-COMMAND-04](test-spec.ja.md#st-command-04)<br>[ST-COMMAND-05](test-spec.ja.md#st-command-05) | ✅ |
 | [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-001"></a>**[SPEC-PLACE-001](specification.ja.md#spec-place-001)** エディタの上のボタンかコマンドで、開いている Markdown を横に表示する | [activate](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.ja.md#st-vscode-01) | ✅ |
@@ -301,6 +302,7 @@
 | [SPEC-EXPORT-002](#spec-export-002) | ● |  |  | 3 |  |
 | [SPEC-EXPORT-003](#spec-export-003) | ● |  |  | 2 |  |
 | [SPEC-EXPORT-004](#spec-export-004) |  | ● |  | 1 |  |
+| [SPEC-EXPORT-005](#spec-export-005) | ● |  |  | 1 |  |
 
 ### PLACE — ほかの使い方
 
@@ -375,7 +377,7 @@
 | [spec/tools/release.ts](../../spec/tools/release.ts) | [SPEC-ARCH-007](#spec-arch-007) |
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
 | [src/app/ask.ts](../../src/app/ask.ts) | [SPEC-POINT-033](#spec-point-033) |
-| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-EXPORT-003](#spec-export-003)、[SPEC-LANG-006](#spec-lang-006)、[SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-012](#spec-point-012) |
+| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-EXPORT-003](#spec-export-003)、[SPEC-EXPORT-005](#spec-export-005)、[SPEC-LANG-006](#spec-lang-006)、[SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-002](#spec-open-002)、[SPEC-OPEN-003](#spec-open-003) |
 | [src/app/live.ts](../../src/app/live.ts) | [SPEC-PLACE-011](#spec-place-011)、[SPEC-PLACE-014](#spec-place-014) |
 | [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-003](#spec-open-003)、[SPEC-OPEN-004](#spec-open-004)、[SPEC-OPEN-005](#spec-open-005)、[SPEC-PLACE-011](#spec-place-011)、[SPEC-PLACE-014](#spec-place-014)、[SPEC-PLACE-015](#spec-place-015)、[SPEC-PLACE-016](#spec-place-016)、[SPEC-POINT-031](#spec-point-031) |
