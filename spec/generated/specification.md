@@ -97,6 +97,9 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-point-016"></a>**[SPEC-POINT-016](traceability-matrix.md#spec-point-016)** | Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.md#spec-point-017)** | Clicking a block highlights it | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-point-018"></a>**[SPEC-POINT-018](traceability-matrix.md#spec-point-018)** | In a sequence diagram, each message and note counts as a block, in order from top to bottom. Participants and the boxes around groups are not faded | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-019"></a>**[SPEC-POINT-019](traceability-matrix.md#spec-point-019)** | In a state diagram, the frame of a nested state also counts as a block, placed before the states inside it. Highlighting it also highlights what is inside. Frames that do not contain the current block are faded | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-020"></a>**[SPEC-POINT-020](traceability-matrix.md#spec-point-020)** | Clicking an arrow or its text highlights the arrow and the blocks at both ends. → and ← continue from the block before the click | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-021"></a>**[SPEC-POINT-021](traceability-matrix.md#spec-point-021)** | Highlighting a note in a state diagram also highlights the line that connects it to the state | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 
 ## EXPORT — Export
 

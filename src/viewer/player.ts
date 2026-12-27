@@ -11,6 +11,7 @@ import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/lay
 import { paginate } from '../core/paginate.ts';
 import { findPlace, type Place } from '../core/place.ts';
 import type { RenderedDeck, RenderedScene } from './deck.ts';
+import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { createLaser } from './laser.ts';
 
 /** 1 ページの高さの上限（player.css の .page の幅と合わせて、およそ 16:9） */
@@ -84,6 +85,8 @@ export async function startPlayer(
   /** 使っている強調。使う間は、ページの中の項目 step を濃く見せる */
   let spotlight: Spotlight | undefined;
   let step = 0;
+  /** クリックで選んだ矢印。順番には入れず、次に進むと外れる */
+  let arrow: Element | undefined;
   /** 順番から外れて、自由に動かしているか */
   let free = false;
   resume(previous?.());
@@ -140,14 +143,14 @@ export async function startPlayer(
     return spotlight === 'text' ? textItems(element) : diagramItems(element);
   }
 
-  // @trace SPEC-POINT-007 SPEC-POINT-008 SPEC-POINT-016
+  // @trace SPEC-POINT-007 SPEC-POINT-008
   function shade(): void {
     for (const el of world.querySelectorAll('[data-shade]')) el.removeAttribute('data-shade');
     if (!spotlight || overview || free) return;
     const items = itemsOf(index);
-    for (const [i, item] of items.entries()) item.toggleAttribute('data-shade', i !== step);
     const page = pageOf(index);
-    if (spotlight === 'diagram' && page) shadeArrows(page, items[step]);
+    if (spotlight === 'diagram' && page) shadeDiagrams(page, arrow ?? items[step]);
+    else for (const [i, item] of items.entries()) item.toggleAttribute('data-shade', i !== step);
   }
 
   // @trace SPEC-MOVE-004
@@ -247,15 +250,19 @@ export async function startPlayer(
   function go(next: number, nextStep = 0): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
     if (clamped === index && !overview && !free) return;
-    if (clamped !== index) step = nextStep;
+    if (clamped !== index) {
+      step = nextStep;
+      arrow = undefined;
+    }
     index = clamped;
     overview = false;
     moveCamera();
   }
 
-  /** ページの中の項目へ移る */
-  function goToItem(next: number): void {
+  /** ページの中の項目へ移るか、項目の順番はそのままで矢印を選ぶ */
+  function goToItem(next: number, picked?: Element): void {
     step = next;
+    arrow = picked;
     if (free) moveCamera();
     else updateState();
   }
@@ -278,6 +285,7 @@ export async function startPlayer(
   function toggleSpotlight(kind: Spotlight): void {
     spotlight = spotlight === kind ? undefined : kind;
     step = 0;
+    arrow = undefined;
     updateState();
   }
 
@@ -375,7 +383,7 @@ export async function startPlayer(
     }
   }
 
-  // @trace SPEC-MOVE-006 SPEC-POINT-017
+  // @trace SPEC-MOVE-006 SPEC-POINT-017 SPEC-POINT-020
   function onClick(event: MouseEvent): void {
     // detail が 0 なら、キーボードでリンクを開いた操作
     const endOfDrag = dragged && event.detail > 0;
@@ -384,9 +392,13 @@ export async function startPlayer(
     if (endOfDrag) return;
     const clicked = event.target as Element;
     if (!overview) {
-      if (spotlight !== 'diagram') return;
-      const item = itemsOf(index).findIndex((block) => block.contains(clicked));
+      const page = pageOf(index);
+      if (spotlight !== 'diagram' || !page) return;
+      const part = partAt(page, clicked, event.clientX, event.clientY);
+      if (!part) return;
+      const item = itemsOf(index).indexOf(part);
       if (item >= 0) goToItem(item);
+      else goToItem(step, part);
       return;
     }
     const hit = clicked.closest<HTMLElement>('[data-scene]');
@@ -445,50 +457,6 @@ function textItems(page: HTMLElement): Element[] {
     if (block.matches('h1,h2,h3,h4,h5,h6')) return [];
     return block.matches('ul,ol') ? [...block.children] : [block];
   });
-}
-
-/** Mermaid が図の要素に付ける印。ブロックは「n:名前」、矢印は「e:元>先」（同じ組の 2 本目からは「#2」が続く） */
-const BLOCKS = '.nodes > .node[data-ast]';
-/** シーケンス図では、メッセージとメモをブロックとする */
-const STEPS = '.mermaid-sequence > :is(.messages, .notes) > [data-ast]';
-
-// @trace SPEC-POINT-015 SPEC-POINT-018
-function blocksOf(diagram: Element): Element[] {
-  const steps = [...diagram.querySelectorAll(STEPS)];
-  if (steps.length === 0) return [...diagram.querySelectorAll(BLOCKS)];
-  // メモはメッセージと別にまとめて描かれているので、時間の順、つまり上からの順に混ぜる
-  const top = new Map(steps.map((step) => [step, step.getBoundingClientRect().top]));
-  return steps.sort((a, b) => (top.get(a) ?? 0) - (top.get(b) ?? 0));
-}
-
-// @trace SPEC-POINT-015
-/** ページの中の図のブロックを、順に並べる。ブロックを見分けられない図は、全体で 1 つにする */
-function diagramItems(page: HTMLElement): Element[] {
-  return [...page.querySelectorAll('.diagram')].flatMap((diagram) => {
-    const blocks = blocksOf(diagram);
-    return blocks.length > 0 ? blocks : [diagram];
-  });
-}
-
-// @trace SPEC-POINT-016
-/** いまのブロックへ入る矢印と、その文字だけを濃く残す */
-function shadeArrows(page: HTMLElement, current: Element | undefined): void {
-  for (const diagram of page.querySelectorAll('.diagram')) {
-    const blocks = [...diagram.querySelectorAll(BLOCKS)];
-    if (blocks.length === 0) continue;
-    const names = new Set(blocks.map((block) => block.getAttribute('data-ast')));
-    const lit = new Set<string | null>();
-    for (const arrow of diagram.querySelectorAll('.edgePaths > [data-ast]')) {
-      const [, from, to] =
-        /^e:(.+)>(.+?)(?:#\d+)?$/.exec(arrow.getAttribute('data-ast') ?? '') ?? [];
-      // まとまりを囲む枠へ入る矢印は、枠をたどらないので、元のブロックと一緒に見せる
-      const owner = names.has(`n:${to}`) ? to : from;
-      if (current && blocks.includes(current) && current.getAttribute('data-ast') === `n:${owner}`)
-        lit.add(arrow.getAttribute('data-id'));
-    }
-    for (const part of diagram.querySelectorAll(':is(.edgePaths, .edgeLabels) > [data-id]'))
-      part.toggleAttribute('data-shade', !lit.has(part.getAttribute('data-id')));
-  }
 }
 
 // @trace SPEC-MOVE-012

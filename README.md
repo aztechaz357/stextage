@@ -59,7 +59,7 @@ Open a Markdown file and click **Open with zoomd** above the editor. Speaker not
 - `---` starts a new page within the same scene. Content that does not fit on one screen is also split into pages.
 - Front matter is not shown. `title` sets the document title, and `lang` (such as `en`) sets its language.
 - `<!-- note: what to say -->` becomes the speaker note of that scene. It appears only in the separate window opened with P, never on the audience screen or in exported HTML.
-- ` ```mermaid ` code blocks are drawn as diagrams. D highlights one block at a time in flowcharts, state, class and ER diagrams, and one message or note at a time in sequence diagrams.
+- ` ```mermaid ` code blocks are drawn as diagrams. D highlights one block at a time in flowcharts, state, class and ER diagrams, and one message or note at a time in sequence diagrams. Click an arrow to highlight it.
 
 Example: [examples/demo.md](examples/demo.md)
 

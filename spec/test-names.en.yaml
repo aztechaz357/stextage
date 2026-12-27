@@ -173,3 +173,6 @@
 "保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ": "Follows edits without saving, and keeps the current scene and the features in use"
 "フォルダの中の画像だけを出し、外へは通信できない": "Shows only images in the folder, and cannot communicate with other sites"
 "保存する場所を聞いて、HTML に書き出す": "Asks where to save, and exports to HTML"
+"状態遷移図では、入れ子の枠も中の状態の前にたどり、中も一緒に強調する": "In a state diagram, also goes through nested frames before the states inside them, and highlights the inside together"
+"矢印かその文字をクリックすると、両端と一緒に強調し、順番は変えない": "Clicking an arrow or its text highlights it with both ends, without changing the order"
+"状態遷移図のメモを強調すると、つなぐ線も濃くなる": "Highlighting a note in a state diagram also highlights its line"

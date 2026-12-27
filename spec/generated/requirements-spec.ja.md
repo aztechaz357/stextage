@@ -17,7 +17,7 @@
 | [SCENE 見出しから場面を作る](#scene) | 3 | 10 | 一部は計画（1 件の要求） |
 | [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
 | [MOVE 発表中の移動](#move) | 4 | 14 | 実装済 |
-| [POINT 指す・強調する](#point) | 5 | 18 | 一部は計画（1 件の要求） |
+| [POINT 指す・強調する](#point) | 5 | 21 | 一部は計画（1 件の要求） |
 | [EXPORT 書き出し](#export) | 1 | 2 | 実装済 |
 | [PLACE ほかの使い方](#place) | 3 | 6 | 一部は計画（2 件の要求） |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
@@ -247,6 +247,9 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-POINT-016](specification.ja.md#spec-point-016) | 図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない |  |
 | 仕様 | [SPEC-POINT-017](specification.ja.md#spec-point-017) | ブロックをクリックすると、そのブロックを強調する |  |
 | 仕様 | [SPEC-POINT-018](specification.ja.md#spec-point-018) | シーケンス図では、メッセージとメモの 1 つずつをブロックとし、上から順にたどる。参加者と、まとまりを囲む枠は薄くしない |  |
+| 仕様 | [SPEC-POINT-019](specification.ja.md#spec-point-019) | 状態遷移図では、入れ子の状態の枠も 1 つのブロックとし、中の状態の前にたどる。枠を強調するときは、中も濃く見せる。いまのブロックを含まない枠は薄くする |  |
+| 仕様 | [SPEC-POINT-020](specification.ja.md#spec-point-020) | 矢印かその文字をクリックすると、矢印と両端のブロックを強調する。→ と ← は、クリックする前のブロックから続ける |  |
+| 仕様 | [SPEC-POINT-021](specification.ja.md#spec-point-021) | 状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる |  |
 
 <a id="export"></a>
 

@@ -131,3 +131,15 @@ requirements:
         text:
           en: "In a sequence diagram, each message and note counts as a block, in order from top to bottom. Participants and the boxes around groups are not faded"
           ja: "シーケンス図では、メッセージとメモの 1 つずつをブロックとし、上から順にたどる。参加者と、まとまりを囲む枠は薄くしない"
+      - id: SPEC-POINT-019
+        text:
+          en: "In a state diagram, the frame of a nested state also counts as a block, placed before the states inside it. Highlighting it also highlights what is inside. Frames that do not contain the current block are faded"
+          ja: "状態遷移図では、入れ子の状態の枠も 1 つのブロックとし、中の状態の前にたどる。枠を強調するときは、中も濃く見せる。いまのブロックを含まない枠は薄くする"
+      - id: SPEC-POINT-020
+        text:
+          en: "Clicking an arrow or its text highlights the arrow and the blocks at both ends. → and ← continue from the block before the click"
+          ja: "矢印かその文字をクリックすると、矢印と両端のブロックを強調する。→ と ← は、クリックする前のブロックから続ける"
+      - id: SPEC-POINT-021
+        text:
+          en: "Highlighting a note in a state diagram also highlights the line that connects it to the state"
+          ja: "状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる"
