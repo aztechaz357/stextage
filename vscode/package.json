@@ -1,0 +1,64 @@
+{
+  "name": "zoomd",
+  "displayName": "zoomd",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "aztechaz357",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aztechaz357/zoomd.git"
+  },
+  "homepage": "https://aztechaz357.github.io/zoomd/",
+  "icon": "icon.png",
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "presentation",
+    "slides",
+    "mermaid",
+    "zoom"
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./extension.cjs",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "zoomd.open",
+        "title": "%open%",
+        "category": "zoomd",
+        "icon": "$(preview)",
+        "enablement": "editorLangId == markdown || resourceLangId == markdown"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zoomd.open",
+          "when": "editorLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zoomd.open",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}

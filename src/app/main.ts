@@ -3,20 +3,15 @@ import englishDemo from '../../examples/demo.md?raw';
 import { parseDeck } from '../core/parse.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/player.css';
-import {
-  type Mode,
-  type Player,
-  type Position,
-  startPlayer,
-  toggleFullscreen,
-} from '../viewer/player.ts';
+import { type Player, type Position, startPlayer, toggleFullscreen } from '../viewer/player.ts';
 import { load, save } from '../viewer/storage.ts';
 import './app.css';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
-import { japanesePage, messagesFor, pickLanguage } from './messages.ts';
+import { messagesFor, pickLanguage, translatePage } from './messages.ts';
 import { type NotesWindow, openNotes } from './notes.ts';
 import { renderDeck } from './render.ts';
+import { onClick, setPressed, wakeToolbar } from './toolbar.ts';
 
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const home = find('home');
@@ -34,14 +29,8 @@ const language = pickLanguage(
   navigator.language,
 );
 const messages = messagesFor(language);
-if (language === 'ja') {
-  document.documentElement.lang = 'ja';
-  find<HTMLAnchorElement>('documents').href = 'docs/ja/index.html';
-  for (const el of document.querySelectorAll<HTMLElement>('[data-text]'))
-    el.textContent = japanesePage[el.dataset.text ?? ''] ?? el.textContent;
-  for (const el of document.querySelectorAll<HTMLElement>('[data-label]'))
-    el.ariaLabel = japanesePage[el.dataset.label ?? ''] ?? el.ariaLabel;
-}
+translatePage(language);
+if (language === 'ja') find<HTMLAnchorElement>('documents').href = 'docs/ja/index.html';
 
 for (const link of document.querySelectorAll<HTMLAnchorElement>('#language a')) {
   if (link.lang === language) link.setAttribute('aria-current', 'true');
@@ -84,7 +73,11 @@ async function present(path: string, files: FileSet): Promise<void> {
       message.textContent = messages.empty;
       return;
     }
-    const rendered = await renderDeck(deck, { path, files, messages });
+    const rendered = await renderDeck(deck, {
+      path,
+      messages,
+      readFile: async (file) => files.get(file),
+    });
     player?.destroy();
     home.hidden = true;
     stage.hidden = false;
@@ -124,15 +117,6 @@ function close(): void {
   document.title = 'zoomd';
 }
 
-// @trace SPEC-MOVE-014
-/** 使っている機能のボタンを、押し込んだ見た目にする */
-function setPressed(id: Mode | 'notes' | 'fullscreen', on: boolean): void {
-  find(id).ariaPressed = String(on);
-}
-addEventListener('fullscreenchange', () =>
-  setPressed('fullscreen', document.fullscreenElement !== null),
-);
-
 function toggleNotes(): void {
   if (!position) return;
   if (notes) {
@@ -155,29 +139,6 @@ addEventListener('keydown', (event) => {
 // 発表のページを離れたら、動かせなくなる窓を残さない
 addEventListener('pagehide', () => notes?.close());
 
-/** 発表の邪魔にならないよう、マウスが止まったら操作の欄を隠す */
-let idle: ReturnType<typeof setTimeout> | undefined;
-// @trace SPEC-MOVE-013
-function wakeToolbar(): void {
-  document.body.classList.remove('idle');
-  clearTimeout(idle);
-  idle = setTimeout(() => document.body.classList.add('idle'), 2500);
-}
-addEventListener('mousemove', (event) => {
-  // レーザーポインターで指している間は、上の端へ行ったときだけ出す
-  const pointing = stage.querySelector('[data-laser]') && event.clientY > 80;
-  if (pointing) document.body.classList.add('idle');
-  else wakeToolbar();
-});
-
-function onClick(id: string, action: () => void): void {
-  const button = find<HTMLButtonElement>(id);
-  button.onclick = () => {
-    // 続けてスペースキーを押したときに、次の場面へ進めるようにする
-    button.blur();
-    action();
-  };
-}
 onClick('open-file', () => fileInput.click());
 onClick('open-folder', () => folderInput.click());
 onClick('open-demo', () => {

@@ -105,6 +105,17 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.md#spec-export-001)** | Saves one HTML file that contains the diagrams and the local images and works without a network | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002)** | The laser pointer and the spotlight also work in the exported file | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 3 | ✅ Implemented |
 
+## PLACE — Other places to use it
+
+| Specification | Content | Requirement | Kind | Verified by | Status |
+|---|---|---|---|---|---|
+| <a id="spec-place-001"></a>**[SPEC-PLACE-001](traceability-matrix.md#spec-place-001)** | Shows the open Markdown beside the editor, from a button above the editor or a command | [REQ-PLACE-02](requirements-spec.md#place) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-place-002"></a>**[SPEC-PLACE-002](traceability-matrix.md#spec-place-002)** | Follows edits without waiting for a save, and keeps the current scene and the features in use | [REQ-PLACE-02](requirements-spec.md#place) | Functional | UT 1, ST 1 | ✅ Implemented |
+| <a id="spec-place-003"></a>**[SPEC-PLACE-003](traceability-matrix.md#spec-place-003)** | Shows images in the workspace folder (or in the folder of the document if there is none), and never reads files outside it | [REQ-PLACE-02](requirements-spec.md#place) | Functional | UT 1, ST 1 | ✅ Implemented |
+| <a id="spec-place-004"></a>**[SPEC-PLACE-004](traceability-matrix.md#spec-place-004)** | Exports to HTML, asking where to save | [REQ-PLACE-02](requirements-spec.md#place) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-place-005"></a>**[SPEC-PLACE-005](traceability-matrix.md#spec-place-005)** | Uses the display language of VS Code | [REQ-PLACE-02](requirements-spec.md#place) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-place-006"></a>**[SPEC-PLACE-006](traceability-matrix.md#spec-place-006)** | The presentation view cannot send data out. Only images on the web are loaded from their sites | [REQ-PLACE-02](requirements-spec.md#place) | Functional | ST 1 | ✅ Implemented |
+
 ## PRIVACY — Privacy
 
 | Specification | Content | Requirement | Kind | Verified by | Status |

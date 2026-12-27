@@ -7,6 +7,7 @@ const ALLOWED: Record<string, string[]> = {
   core: ['core'],
   viewer: ['core', 'viewer'],
   app: ['core', 'viewer', 'app'],
+  vscode: ['core', 'viewer', 'app', 'vscode'],
 };
 const sources = find('src/*/*.ts').filter((file) => !file.endsWith('.test.ts'));
 
@@ -33,7 +34,7 @@ const CONSTANTS: Record<string, [file: string, code: (value: number) => string]>
   childScale: ['src/core/layout.ts', (v) => `CHILD_SCALE = ${v};`],
   minTime: ['src/core/camera.ts', (v) => `Math.max(${v}, Math.abs(`],
   maxTime: ['src/core/camera.ts', (v) => `Math.min(${v}, Math.max(`],
-  hideAfter: ['src/app/main.ts', (v) => `classList.add('idle'), ${v})`],
+  hideAfter: ['src/app/toolbar.ts', (v) => `classList.add('idle'), ${v})`],
   trail: ['src/viewer/laser.ts', (v) => `TRAIL_MS = ${v};`],
 };
 

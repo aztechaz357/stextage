@@ -18,7 +18,7 @@ flowchart LR
 | Level | Target | Errors to find | Place |
 |---|---|---|---|
 | Component tests (`UT-`) | `core`, the parts of `app` that do not use the screen, and the document tools | Wrong parsing, layout or camera calculations | `*.test.ts` next to the target, and `tests/trace/` |
-| System tests (`ST-`) | The whole app and the exported HTML | Wrong behavior when used, and parts that do not fit together | `tests/e2e/` |
+| System tests (`ST-`) | The whole app and the exported HTML | Wrong behavior when used, and parts that do not fit together | `tests/e2e/`, `tests/vscode/` (in the real VS Code) |
 | Static checks (`SA-`, not a test level) | Source code | Forbidden dependencies, and constants that differ between the specifications and the code | `tests/static/` |
 
 ### 2.1 What cannot be checked automatically

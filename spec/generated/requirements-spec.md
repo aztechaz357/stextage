@@ -19,7 +19,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [MOVE Moving around](#move) | 4 | 14 | Implemented |
 | [POINT Pointing and emphasis](#point) | 5 | 18 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
-| [PLACE Other places to use it](#place) | 2 | 0 | Planned |
+| [PLACE Other places to use it](#place) | 3 | 6 | Partly planned (requirements: 2) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
 | [ARCH Structure and development](#arch) | 2 | 6 | Implemented |
@@ -268,7 +268,7 @@ Saves a presentation as a file you can hand to others.
 
 ## PLACE — Other places to use it
 
-Ways to use it outside the browser page. Not made yet.
+Ways to use it outside the browser page.
 
 ### REQ-PLACE-01 You can open a file from the command line and see changes when you save
 
@@ -281,8 +281,21 @@ Ways to use it outside the browser page. Not made yet.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-PLACE-02** | **You can present from VS Code** | 📝 Planned [#14](https://github.com/aztechaz357/zoomd/issues/14) |
+| **Requirement** | **REQ-PLACE-02** | **You can present from VS Code** | ✅ Implemented |
 | Reason |  | Many people write Markdown in VS Code |  |
+| Specification | [SPEC-PLACE-001](specification.md#spec-place-001) | Shows the open Markdown beside the editor, from a button above the editor or a command |  |
+| Specification | [SPEC-PLACE-002](specification.md#spec-place-002) | Follows edits without waiting for a save, and keeps the current scene and the features in use |  |
+| Specification | [SPEC-PLACE-003](specification.md#spec-place-003) | Shows images in the workspace folder (or in the folder of the document if there is none), and never reads files outside it |  |
+| Specification | [SPEC-PLACE-004](specification.md#spec-place-004) | Exports to HTML, asking where to save |  |
+| Specification | [SPEC-PLACE-005](specification.md#spec-place-005) | Uses the display language of VS Code |  |
+| Specification | [SPEC-PLACE-006](specification.md#spec-place-006) | The presentation view cannot send data out. Only images on the web are loaded from their sites |  |
+
+### REQ-PLACE-03 You can go back and forth between a scene and its heading in the editor
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-PLACE-03** | **You can go back and forth between a scene and its heading in the editor** | 📝 Planned [#14](https://github.com/aztechaz357/zoomd/issues/14) |
+| Reason |  | Finding the place to edit in a long document takes time |  |
 
 <a id="privacy"></a>
 
@@ -339,7 +352,7 @@ Constraints that keep the code easy to change.
 | Type | ID | Content | Status |
 |---|---|---|---|
 | **Requirement** | **REQ-ARCH-01** | **The calculations and the player can be used in other places** | ✅ Implemented |
-| Reason |  | The exported file uses the same player, and a VS Code extension is planned |  |
+| Reason |  | The exported file uses the same player, and so does the VS Code extension |  |
 | Specification | [SPEC-ARCH-001](specification.md#spec-arch-001) | Layers depend on each other only in the directions given in section 4.2 of the architecture document | Constraint |
 
 ### REQ-ARCH-02 The links between requirements, specifications, code and tests can be followed at any time

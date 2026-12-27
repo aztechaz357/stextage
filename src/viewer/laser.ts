@@ -15,6 +15,7 @@ const TRAIL_MS = 450;
 const STORAGE_KEY = 'laser';
 
 export interface Laser {
+  isOn(): boolean;
   toggle(): void;
   nextColor(): void;
   destroy(): void;
@@ -113,6 +114,7 @@ export function createLaser(viewport: HTMLElement, onToggle: (on: boolean) => vo
   viewport.addEventListener('pointerleave', onLeave);
 
   return {
+    isOn: () => on,
     toggle() {
       on = !on;
       trail = [];

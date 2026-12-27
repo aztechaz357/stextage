@@ -3,8 +3,8 @@ title:
   en: "Other places to use it"
   ja: "ほかの使い方"
 summary:
-  en: "Ways to use it outside the browser page. Not made yet."
-  ja: "ブラウザのページのほかで使う方法。まだ作っていない。"
+  en: "Ways to use it outside the browser page."
+  ja: "ブラウザのページのほかで使う方法。"
 requirements:
   - id: REQ-PLACE-01
     text:
@@ -22,5 +22,38 @@ requirements:
     reason:
       en: "Many people write Markdown in VS Code"
       ja: "Markdown を VS Code で書く人が多いため"
+    status: implemented
+    specs:
+      - id: SPEC-PLACE-001
+        text:
+          en: "Shows the open Markdown beside the editor, from a button above the editor or a command"
+          ja: "エディタの上のボタンかコマンドで、開いている Markdown を横に表示する"
+      - id: SPEC-PLACE-002
+        text:
+          en: "Follows edits without waiting for a save, and keeps the current scene and the features in use"
+          ja: "保存を待たずに、直した内容を反映する。いま見ている場面と、使っている機能は変えない"
+      - id: SPEC-PLACE-003
+        text:
+          en: "Shows images in the workspace folder (or in the folder of the document if there is none), and never reads files outside it"
+          ja: "ワークスペースのフォルダ（なければ文書のあるフォルダ）の中の画像を表示し、外のファイルは読まない"
+      - id: SPEC-PLACE-004
+        text:
+          en: "Exports to HTML, asking where to save"
+          ja: "保存する場所を聞いて、HTML に書き出す"
+      - id: SPEC-PLACE-005
+        text:
+          en: "Uses the display language of VS Code"
+          ja: "画面の言葉を、VS Code の表示言語に合わせる"
+      - id: SPEC-PLACE-006
+        text:
+          en: "The presentation view cannot send data out. Only images on the web are loaded from their sites"
+          ja: "発表の画面からは、外へ送れない。Web 上の画像だけは、元のサイトから読み込む"
+  - id: REQ-PLACE-03
+    text:
+      en: "You can go back and forth between a scene and its heading in the editor"
+      ja: "場面と、エディタの中の見出しを行き来できること"
+    reason:
+      en: "Finding the place to edit in a long document takes time"
+      ja: "長い文書で、直す場所を探すのは手間がかかるため"
     status: planned
     issue: 14

@@ -9,6 +9,7 @@ import {
 } from '../core/camera.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { paginate } from '../core/paginate.ts';
+import { findPlace, type Place } from '../core/place.ts';
 import type { RenderedDeck, RenderedScene } from './deck.ts';
 import { createLaser } from './laser.ts';
 
@@ -35,7 +36,16 @@ export type Mode = 'overview' | 'spotlight' | 'diagram-spotlight' | 'laser';
 /** 強調の種類。文章の項目をたどるか、図のブロックをたどるか */
 export type Spotlight = 'text' | 'diagram';
 
+/** 文書を直して作り直すときに、引き継ぐもの */
+export interface PlayerState extends Place {
+  overview: boolean;
+  spotlight: Spotlight | undefined;
+  step: number;
+  laser: boolean;
+}
+
 export interface Player {
+  place(): PlayerState;
   advance(direction: 1 | -1): void;
   toggleOverview(): void;
   toggleLaser(): void;
@@ -48,6 +58,8 @@ export async function startPlayer(
   deck: RenderedDeck,
   onChange?: (position: Position) => void,
   onMode?: (mode: Mode, on: boolean) => void,
+  /** 前の発表から引き継ぐもの。用意している間も動かせるので、できてから聞く */
+  previous?: () => PlayerState | undefined,
 ): Promise<Player> {
   const viewport = element('div', 'viewport');
   if (deck.lang) viewport.lang = deck.lang;
@@ -74,10 +86,22 @@ export async function startPlayer(
   let step = 0;
   /** 順番から外れて、自由に動かしているか */
   let free = false;
+  resume(previous?.());
   let animation = 0;
   let view = fitRect(target(), size());
   /** 動いている途中なら、その行き先 */
   let goal = view;
+
+  // @trace SPEC-PLACE-002
+  function resume(state: PlayerState | undefined): void {
+    if (!state) return;
+    const titles = layout.stops.map((_, stop) => detailOf(stop)?.title ?? '');
+    index = findPlace(titles, state);
+    overview = state.overview;
+    spotlight = state.spotlight;
+    step = Math.max(0, Math.min(state.step, itemsOf(index).length - 1));
+    if (state.laser) laser.toggle();
+  }
 
   function target(): Rect {
     return overview ? layout.bounds : (layout.stops[index]?.rect ?? layout.bounds);
@@ -94,17 +118,18 @@ export async function startPlayer(
     return pageElements.get(id ?? '')?.[page ?? 0];
   }
 
+  function detailOf(stop: number) {
+    const page = pageOf(stop);
+    return page && details.get(page);
+  }
+
   function notify(): void {
-    const at = (stop: number) => {
-      const page = pageOf(stop);
-      return page && details.get(page);
-    };
     onChange?.({
       index,
       total: layout.stops.length,
-      title: at(index)?.title ?? '',
-      note: at(index)?.note ?? '',
-      next: at(index + 1)?.title,
+      title: detailOf(index)?.title ?? '',
+      note: detailOf(index)?.note ?? '',
+      next: detailOf(index + 1)?.title,
     });
   }
 
@@ -391,6 +416,14 @@ export async function startPlayer(
   viewport.style.visibility = '';
 
   return {
+    place: () => ({
+      index,
+      title: detailOf(index)?.title ?? '',
+      overview,
+      spotlight,
+      step,
+      laser: laser.isOn(),
+    }),
     advance,
     toggleOverview,
     toggleLaser: laser.toggle,

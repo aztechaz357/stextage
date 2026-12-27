@@ -1,0 +1,106 @@
+import indexHtml from '../../index.html?raw';
+import '../app/app.css';
+import { exportHtml } from '../app/export.ts';
+import { messagesFor, translatePage } from '../app/messages.ts';
+import { renderDeck } from '../app/render.ts';
+import { onClick, setPressed, wakeToolbar } from '../app/toolbar.ts';
+import { parseDeck } from '../core/parse.ts';
+import type { RenderedDeck } from '../viewer/deck.ts';
+import '../viewer/player.css';
+import { type Player, startPlayer, toggleFullscreen } from '../viewer/player.ts';
+import type { FromView, ToView } from './protocol.ts';
+import './view.css';
+
+declare function acquireVsCodeApi(): { postMessage(message: FromView): void };
+
+type Source = Extract<ToView, { type: 'document' }>;
+
+const vscode = acquireVsCodeApi();
+const message = document.getElementById('message') as HTMLElement;
+
+let player: Player | undefined;
+let stage: HTMLElement | undefined;
+let deck: RenderedDeck | undefined;
+
+// 操作の欄は、ブラウザ版と同じものを使う
+const toolbar = new DOMParser()
+  .parseFromString(indexHtml, 'text/html')
+  .getElementById('toolbar') as HTMLElement;
+// 別の窓を開けないのでノートは出さず、閉じるのは VS Code のタブで行う
+for (const id of ['notes', 'close', ...(document.fullscreenEnabled ? [] : ['fullscreen'])])
+  toolbar.querySelector(`#${id}`)?.remove();
+document.body.append(toolbar);
+translatePage(document.documentElement.lang === 'ja' ? 'ja' : 'en');
+onClick('overview', () => player?.toggleOverview());
+onClick('spotlight', () => player?.toggleSpotlight('text'));
+onClick('diagram-spotlight', () => player?.toggleSpotlight('diagram'));
+onClick('laser', () => player?.toggleLaser());
+if (document.fullscreenEnabled) onClick('fullscreen', toggleFullscreen);
+onClick('export', () => {
+  if (deck) vscode.postMessage({ type: 'export', html: exportHtml(deck) });
+});
+
+const reading = new Map<number, (image: Blob | undefined) => void>();
+let count = 0;
+const readImage = (path: string) =>
+  new Promise<Blob | undefined>((resolve) => {
+    const id = count++;
+    reading.set(id, resolve);
+    vscode.postMessage({ type: 'read', id, path });
+  });
+
+// @trace SPEC-PLACE-002
+/** 用意ができてから入れ替え、直している間も画面が消えないようにする */
+async function show({ path, text, language }: Source): Promise<void> {
+  const messages = messagesFor(language);
+  try {
+    const parsed = parseDeck(text);
+    if (parsed.scenes.length === 0) {
+      message.textContent = messages.empty;
+      return;
+    }
+    const rendered = await renderDeck(parsed, { path, messages, readFile: readImage });
+    const next = document.createElement('div');
+    toolbar.before(next);
+    const started = await startPlayer(next, rendered, undefined, setPressed, () => player?.place());
+    player?.destroy();
+    stage?.remove();
+    player = started;
+    stage = next;
+    deck = rendered;
+    message.textContent = '';
+    if (toolbar.hidden) {
+      toolbar.hidden = false;
+      wakeToolbar();
+    }
+  } catch (error) {
+    message.textContent = messages.openFailed(
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+}
+
+let waiting: Source | undefined;
+let busy = false;
+/** 用意の途中に届いたものは、いちばん新しいものだけを次に出す */
+async function update(source: Source): Promise<void> {
+  waiting = source;
+  if (busy) return;
+  busy = true;
+  while (waiting) {
+    const next = waiting;
+    waiting = undefined;
+    await show(next);
+  }
+  busy = false;
+}
+
+addEventListener('message', ({ data }: MessageEvent<ToView>) => {
+  if (data.type === 'document') void update(data);
+  else if (data.type === 'image') {
+    const { image } = data;
+    reading.get(data.id)?.(image && new Blob([image.data], { type: image.type }));
+    reading.delete(data.id);
+  }
+});
+vscode.postMessage({ type: 'ready' });

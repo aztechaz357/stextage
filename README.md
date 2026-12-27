@@ -41,6 +41,18 @@ Open the link above and drop a Markdown file. If your document uses local images
 
 The interface follows your browser's language: Japanese or English. You can switch at the top right of the start page, or open a link with `?lang=en` or `?lang=ja`.
 
+## VS Code extension
+
+Shows the Markdown you are editing as a presentation beside the editor, and follows your edits. It is not on the Marketplace yet, so build and install it yourself:
+
+```sh
+npm install
+npm run vscode
+code --install-extension vscode/zoomd.vsix
+```
+
+Open a Markdown file and click **Open with zoomd** above the editor. Speaker notes are not available in VS Code yet.
+
 ## Writing Markdown
 
 - Each heading is one scene. The top heading sits large in the center, the next level is placed around it, and deeper levels sit small inside their parent.
@@ -66,6 +78,8 @@ npm run dev
 | `npm run typecheck` | Check types |
 | `npm test` | Test parsing, layout, and camera math |
 | `npm run e2e` | Test the app in Chrome |
+| `npm run vscode` | Build the VS Code extension into `vscode/zoomd.vsix` |
+| `npm run e2e:vscode` | Test the extension in the real VS Code |
 | `npm run build` | Build into `dist/` |
 | `npm run demo` | Record the demo above again (needs [ffmpeg](https://ffmpeg.org/)) |
 | `npm run logo` | Make the PNG images again from `src/app/icon.svg` |
@@ -77,6 +91,7 @@ GitHub runs all of these on pull requests and on pushes to `main`. When they pas
 - `src/core`: Markdown parsing, layout, and camera math. Independent of the screen.
 - `src/viewer`: The player, shared by the app and exported HTML files.
 - `src/app`: Opening files, converting to HTML, and exporting.
+- `src/vscode`: The VS Code extension.
 
 ## License
 

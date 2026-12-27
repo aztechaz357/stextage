@@ -20,6 +20,8 @@ const english = {
   readFailed: 'Could not read the files.',
   imageMissing: (src: string) => `Image not found: ${src}`,
   diagramFailed: (reason: string) => `Could not draw the Mermaid diagram: ${reason}`,
+  exported: (path: string) => `Exported to ${path}`,
+  exportFailed: (reason: string) => `Could not export: ${reason}`,
   notes: 'Speaker notes',
   noNote: 'No notes for this scene.',
   nextScene: 'Next: ',
@@ -41,6 +43,8 @@ const japanese: Messages = {
   readFailed: 'ファイルを読めませんでした。',
   imageMissing: (src) => `画像が見つかりません: ${src}`,
   diagramFailed: (reason) => `Mermaid の図を描けません: ${reason}`,
+  exported: (path) => `書き出しました: ${path}`,
+  exportFailed: (reason) => `書き出せませんでした: ${reason}`,
   notes: '発表者ノート',
   noNote: 'この場面のノートはありません。',
   nextScene: '次: ',
@@ -80,3 +84,13 @@ export const japanesePage: Record<string, string> = {
   language: '言語',
   documents: '文書',
 };
+
+/** 英語で書いてあるページを、選んだ言語にする */
+export function translatePage(language: Language): void {
+  if (language !== 'ja') return;
+  document.documentElement.lang = 'ja';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-text]'))
+    el.textContent = japanesePage[el.dataset.text ?? ''] ?? el.textContent;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-label]'))
+    el.ariaLabel = japanesePage[el.dataset.label ?? ''] ?? el.ariaLabel;
+}
