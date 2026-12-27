@@ -62,7 +62,7 @@
 |---|---|---|---|---|---|
 | <a id="spec-move-001"></a>**[SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)** | キーで次か前の場面へ移り、その場面を画面に収める | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-move-002"></a>**[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002)** | `minTime`（500 ms）から `maxTime`（1800 ms）の間で滑らかに移る。遠い場面へは、いったん引いてから寄る | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | UT 1、ST 1 | ✅ 実装済 |
-| <a id="spec-move-003"></a>**[SPEC-MOVE-003](traceability-matrix.ja.md#spec-move-003)** | 最初と最後の場面より先へは動かない | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-003"></a>**[SPEC-MOVE-003](traceability-matrix.ja.md#spec-move-003)** | 最後の場面の次は全体を表示し、そこから前へ戻ると最後の場面へ移る。最初の場面より前と、全体の表示より先へは動かない | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-004"></a>**[SPEC-MOVE-004](traceability-matrix.ja.md#spec-move-004)** | 同じ場面のほかのページは薄くする | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-005"></a>**[SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005)** | 動きを減らす設定のパソコンでは、動かさずに切り替える | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-006"></a>**[SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)** | キーで全体を表示し、クリックした場面へ移る | [REQ-MOVE-02](requirements-spec.ja.md#move) | 機能 | ST 2 | ✅ 実装済 |

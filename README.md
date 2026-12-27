@@ -22,7 +22,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 
 | Key | Action |
 | --- | --- |
-| → ↓ / Space / Enter / PageDown | Next scene |
+| → ↓ / Space / Enter / PageDown | Next scene (after the last scene, the overview) |
 | ← ↑ / Shift + Space / PageUp | Previous scene |
 | Home / End | First / last scene |
 | O / Esc | Switch between the overview and the current scene (in the overview, click a scene to go there) |

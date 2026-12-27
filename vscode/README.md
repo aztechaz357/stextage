@@ -33,7 +33,7 @@ Click the presentation first if you were typing in the editor.
 
 | Key | Action |
 | --- | --- |
-| → / Space | Next scene |
+| → / Space | Next scene (after the last scene, everything at once) |
 | ← / Shift + Space | Previous scene |
 | Home / End | First / last scene |
 | O / Esc | See everything, or go back to the scene |

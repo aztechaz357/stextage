@@ -45,8 +45,8 @@ requirements:
         params: [minTime, maxTime]
       - id: SPEC-MOVE-003
         text:
-          en: "Does not move past the first or last scene"
-          ja: "最初と最後の場面より先へは動かない"
+          en: "Shows the whole canvas after the last scene, and goes back from there to the last scene. Does not move before the first scene or past the whole canvas"
+          ja: "最後の場面の次は全体を表示し、そこから前へ戻ると最後の場面へ移る。最初の場面より前と、全体の表示より先へは動かない"
       - id: SPEC-MOVE-004
         text:
           en: "Fades the other pages of the same scene"

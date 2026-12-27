@@ -56,14 +56,27 @@ test('ST-MOVE-03 同じ場面のほかのページは薄くし、全体の表示
 });
 
 // @verifies SPEC-MOVE-003
-test('ST-MOVE-04 最初と最後の場面では、それ以上動かない', async ({ page }) => {
+test('ST-MOVE-04 最後の場面の次は全体を表示し、← で最後の場面に戻る。最初の場面より前へは動かない', async ({
+  page,
+}) => {
   await openDemo(page);
   await page.keyboard.press('ArrowLeft');
   await expect(viewport(page)).toHaveAttribute('data-stop', '0');
   await page.keyboard.press('End');
   const last = (await viewport(page).getAttribute('data-stop')) ?? '';
   expect(Number(last)).toBeGreaterThan(5);
-  await page.keyboard.press('ArrowRight');
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'scene');
+  // 全体の表示より先へは動かない
+  for (let i = 0; i < 2; i++) {
+    await page.keyboard.press('ArrowRight');
+    await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+    await expect(viewport(page)).toHaveAttribute('data-stop', last);
+  }
+  await settled(page);
+  for (const frame of await page.locator('.frame').all())
+    await expect(frame).toBeInViewport({ ratio: 0.99 });
+  await page.keyboard.press('ArrowLeft');
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'scene');
   await expect(viewport(page)).toHaveAttribute('data-stop', last);
 });
 

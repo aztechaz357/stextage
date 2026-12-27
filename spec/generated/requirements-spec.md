@@ -151,7 +151,7 @@ Moves a camera across the canvas.
 | Reason |  | So that the presenter can concentrate on talking |  |
 | Specification | [SPEC-MOVE-001](specification.md#spec-move-001) | Moves to the next or previous scene with the keys and fits it in the screen |  |
 | Specification | [SPEC-MOVE-002](specification.md#spec-move-002) | Moves smoothly in `minTime` (500 ms) to `maxTime` (1800 ms). Zooms out on the way to a distant scene |  |
-| Specification | [SPEC-MOVE-003](specification.md#spec-move-003) | Does not move past the first or last scene |  |
+| Specification | [SPEC-MOVE-003](specification.md#spec-move-003) | Shows the whole canvas after the last scene, and goes back from there to the last scene. Does not move before the first scene or past the whole canvas |  |
 | Specification | [SPEC-MOVE-004](specification.md#spec-move-004) | Fades the other pages of the same scene |  |
 | Specification | [SPEC-MOVE-005](specification.md#spec-move-005) | Switches scenes without motion when the system is set to reduce motion |  |
 

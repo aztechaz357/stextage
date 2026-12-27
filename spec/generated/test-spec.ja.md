@@ -72,7 +72,7 @@
 | <a id="st-free-01"></a>ST-FREE-01 | ドラッグした分だけ動き、→ で次の場面へ、← で元の大きさの場面へ戻る | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-02"></a>ST-FREE-02 | ホイールで、マウスの位置を中心にズームする | [SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-03"></a>ST-FREE-03 | + と - でズームし、Escape でいまの場面に戻る | [SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
-| <a id="st-free-04"></a>ST-FREE-04 | 最後の場面で動かした後も、→ で元の位置に戻る | [SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-free-04"></a>ST-FREE-04 | 最初の場面で動かした後は ← で、最後の全体の表示で動かした後は → で、元の位置に戻る | [SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-05"></a>ST-FREE-05 | リンクはクリックで開き、リンクの上からドラッグしても開かない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-06"></a>ST-FREE-06 | 文字は、Shift を押しながらのドラッグで選べる | [SPEC-MOVE-011](traceability-matrix.ja.md#spec-move-011) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-07"></a>ST-FREE-07 | 全体の表示でもドラッグとズームができ、その後のクリックで場面へ移る | [SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)<br>[SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
@@ -92,7 +92,7 @@
 | <a id="st-move-01"></a>ST-MOVE-01 | 矢印キーで場面を順にたどり、いまの場面が画面に収まる | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-02"></a>ST-MOVE-02 | 場面の間を、途中の位置を通って滑らかに移る | [SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-03"></a>ST-MOVE-03 | 同じ場面のほかのページは薄くし、全体の表示では元に戻す | [SPEC-MOVE-004](traceability-matrix.ja.md#spec-move-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
-| <a id="st-move-04"></a>ST-MOVE-04 | 最初と最後の場面では、それ以上動かない | [SPEC-MOVE-003](traceability-matrix.ja.md#spec-move-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-move-04"></a>ST-MOVE-04 | 最後の場面の次は全体を表示し、← で最後の場面に戻る。最初の場面より前へは動かない | [SPEC-MOVE-003](traceability-matrix.ja.md#spec-move-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-05"></a>ST-MOVE-05 | 全体を表示し、場面をクリックするとそこへ移る | [SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-06"></a>ST-MOVE-06 | 動きを減らす設定では、すぐに切り替える | [SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-move-07"></a>ST-MOVE-07 | F で全画面にし、もう一度押すと戻す | [SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012) | [open.spec.ts](../../tests/e2e/open.spec.ts) |

@@ -76,9 +76,10 @@ test('ST-SPOT-02 → で項目を順に強調し、終わると次の場面へ�
     await page.keyboard.press('ArrowRight');
     expect(await lit(page)).toEqual(expected);
   }
+  // 最後の項目の次は、全体の表示。戻ると、最後の項目から
   await page.keyboard.press('ArrowRight');
-  expect(await lit(page)).toEqual(['終わり']);
-  for (const expected of order.toReversed().slice(1)) {
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  for (const expected of order.toReversed()) {
     await page.keyboard.press('ArrowLeft');
     expect(await lit(page)).toEqual(expected);
   }
