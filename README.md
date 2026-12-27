@@ -47,7 +47,7 @@ The interface follows your browser's language: Japanese or English. You can swit
 - `---` starts a new page within the same scene. Content that does not fit on one screen is also split into pages.
 - Front matter is not shown. `title` sets the document title, and `lang` (such as `en`) sets its language.
 - `<!-- note: what to say -->` becomes the speaker note of that scene. It appears only in the separate window opened with P, never on the audience screen or in exported HTML.
-- ` ```mermaid ` code blocks are drawn as diagrams. In flowcharts, state, class and ER diagrams, D highlights one block at a time.
+- ` ```mermaid ` code blocks are drawn as diagrams. D highlights one block at a time in flowcharts, state, class and ER diagrams, and one message or note at a time in sequence diagrams.
 
 Example: [examples/demo.md](examples/demo.md)
 

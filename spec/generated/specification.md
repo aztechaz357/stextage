@@ -95,7 +95,8 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-point-014"></a>**[SPEC-POINT-014](traceability-matrix.md#spec-point-014)** | Turns the diagram spotlight on and off with D. It is off at first, and it is never on together with the text spotlight | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 3 | ✅ Implemented |
 | <a id="spec-point-015"></a>**[SPEC-POINT-015](traceability-matrix.md#spec-point-015)** | While it is on, goes through the blocks in the order they are defined and moves to the next scene after the last one. A diagram whose blocks cannot be told apart counts as one block | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-point-016"></a>**[SPEC-POINT-016](traceability-matrix.md#spec-point-016)** | Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
-| <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.md#spec-point-017)** | Clicking a block highlights it | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.md#spec-point-017)** | Clicking a block highlights it | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-point-018"></a>**[SPEC-POINT-018](traceability-matrix.md#spec-point-018)** | In a sequence diagram, each message and note counts as a block, in order from top to bottom. Participants and the boxes around groups are not faded | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 
 ## EXPORT — Export
 

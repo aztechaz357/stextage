@@ -17,7 +17,7 @@
 | [SCENE 見出しから場面を作る](#scene) | 3 | 10 | 一部は計画（1 件の要求） |
 | [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
 | [MOVE 発表中の移動](#move) | 4 | 14 | 実装済 |
-| [POINT 指す・強調する](#point) | 5 | 17 | 一部は計画（1 件の要求） |
+| [POINT 指す・強調する](#point) | 5 | 18 | 一部は計画（1 件の要求） |
 | [EXPORT 書き出し](#export) | 1 | 2 | 実装済 |
 | [PLACE ほかの使い方](#place) | 2 | 0 | 計画 |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
@@ -246,6 +246,7 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-POINT-015](specification.ja.md#spec-point-015) | 使っている間は、ブロックを定義に書いた順にたどり、最後まで進むと次の場面へ移る。ブロックを見分けられない図は、全体で 1 つとする |  |
 | 仕様 | [SPEC-POINT-016](specification.ja.md#spec-point-016) | 図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない |  |
 | 仕様 | [SPEC-POINT-017](specification.ja.md#spec-point-017) | ブロックをクリックすると、そのブロックを強調する |  |
+| 仕様 | [SPEC-POINT-018](specification.ja.md#spec-point-018) | シーケンス図では、メッセージとメモの 1 つずつをブロックとし、上から順にたどる。参加者と、まとまりを囲む枠は薄くしない |  |
 
 <a id="export"></a>
 

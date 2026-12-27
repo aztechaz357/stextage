@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 4 | 14 | Implemented |
-| [POINT Pointing and emphasis](#point) | 5 | 17 | Partly planned (requirements: 1) |
+| [POINT Pointing and emphasis](#point) | 5 | 18 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
 | [PLACE Other places to use it](#place) | 2 | 0 | Planned |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -246,6 +246,7 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-015](specification.md#spec-point-015) | While it is on, goes through the blocks in the order they are defined and moves to the next scene after the last one. A diagram whose blocks cannot be told apart counts as one block |  |
 | Specification | [SPEC-POINT-016](specification.md#spec-point-016) | Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded |  |
 | Specification | [SPEC-POINT-017](specification.md#spec-point-017) | Clicking a block highlights it |  |
+| Specification | [SPEC-POINT-018](specification.md#spec-point-018) | In a sequence diagram, each message and note counts as a block, in order from top to bottom. Participants and the boxes around groups are not faded |  |
 
 <a id="export"></a>
 
