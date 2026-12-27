@@ -1,10 +1,12 @@
 import indexHtml from '../../index.html?raw';
 import '../app/app.css';
+import { askInclude } from '../app/ask.ts';
 import { exportHtml } from '../app/export.ts';
 import { messagesFor, pickLanguage, translatePage } from '../app/messages.ts';
 import { renderDeck } from '../app/render.ts';
 import { onClick, setPressed, wakeToolbar } from '../app/toolbar.ts';
 import { parseDeck } from '../core/parse.ts';
+import { packInk } from '../core/saved.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/player.css';
 import { type Player, startPlayer, toggleFullscreen } from '../viewer/player.ts';
@@ -53,10 +55,25 @@ addEventListener('keydown', (event) => {
   event.preventDefault();
   action();
 });
-onClick('export', () => {
-  if (!deck) return;
-  vscode.postMessage({ type: 'export', html: exportHtml(deck, player?.place().spotlight) });
+onClick('export', async () => {
+  if (!deck || !player) return;
+  const exported = deck;
+  const { spotlight, pen } = player.place();
+  const include = pen.marks.length > 0 && (await askInclude(messagesFor(pageLanguage)));
+  if (include === undefined) return;
+  const ink = include ? packInk(pen.marks) : undefined;
+  vscode.postMessage({ type: 'export', html: exportHtml(exported, { spotlight, ink }) });
 });
+
+/** 保存が終わるのを待っている所。続けて頼んだら、前の分は最後の結果を待たない */
+let saving: ((done: boolean) => void) | undefined;
+// @trace SPEC-POINT-030
+const saveInk = (ink: string) =>
+  new Promise<boolean>((resolve) => {
+    saving?.(false);
+    saving = resolve;
+    vscode.postMessage({ type: 'save', ink });
+  });
 
 // @trace SPEC-PLACE-008
 function editScene(): void {
@@ -71,6 +88,8 @@ function toggleNotes(): void {
 
 const reading = new Map<number, (image: Blob | undefined) => void>();
 let count = 0;
+/** 保存してあった、面の上に書いたもの */
+let ink: string | undefined;
 const readImage = (path: string) =>
   new Promise<Blob | undefined>((resolve) => {
     const id = count++;
@@ -89,6 +108,7 @@ async function show({ path, text, language, line }: Source): Promise<void> {
       return;
     }
     const rendered = await renderDeck(parsed, { path, messages, readFile: readImage });
+    rendered.ink = ink;
     const next = document.createElement('div');
     toolbar.before(next);
     const started = await startPlayer(
@@ -97,6 +117,7 @@ async function show({ path, text, language, line }: Source): Promise<void> {
       (position) => vscode.postMessage({ type: 'position', position }),
       setPressed,
       () => player?.place(),
+      (marks) => saveInk(packInk(marks)),
     );
     player?.destroy();
     stage?.remove();
@@ -135,7 +156,10 @@ async function update(source: Source): Promise<void> {
 }
 
 addEventListener('message', ({ data }: MessageEvent<ToView>) => {
-  if (data.type === 'document') void update(data);
+  if (data.type === 'document') {
+    ink ??= data.ink;
+    void update(data);
+  } else if (data.type === 'saved') saving?.(data.done);
   else if (data.type === 'focus') focus();
   else if (data.type === 'notes') setPressed('notes', data.open);
   else if (data.type === 'move') player?.advance(data.direction);

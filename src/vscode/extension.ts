@@ -1,5 +1,7 @@
 import * as vscode from 'vscode';
 import { type Messages, messagesFor, pickLanguage } from '../app/messages.ts';
+import { inkPath } from '../core/paths.ts';
+import { parseInk } from '../core/saved.ts';
 import type { Position } from '../viewer/player.ts';
 import { imageIn, ROOT } from './images.ts';
 import type { FromNotes, FromView, ToNotes, ToView } from './protocol.ts';
@@ -60,9 +62,19 @@ function open(
   const post = (message: ToView) => void panel.webview.postMessage(message);
   let text = document.getText();
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const update = (line?: number) => {
+  const ink = inkFor(uri);
+  /** 書いたものを渡すまでは、先に文書だけを出さない */
+  let ready = false;
+  const update = (line?: number, saved?: string) => {
     clearTimeout(timer);
-    post({ type: 'document', path, text, language, ...(line !== undefined && { line }) });
+    post({
+      type: 'document',
+      path,
+      text,
+      language,
+      ...(line !== undefined && { line }),
+      ...(saved !== undefined && { ink: saved }),
+    });
   };
   // @trace SPEC-PLACE-007
   views.set(uri.toString(), (line) => {
@@ -75,7 +87,7 @@ function open(
     if (event.document.uri.toString() !== uri.toString() || !event.contentChanges.length) return;
     text = event.document.getText();
     clearTimeout(timer);
-    timer = setTimeout(() => update(), UPDATE_DELAY);
+    if (ready) timer = setTimeout(() => update(), UPDATE_DELAY);
   });
   const notes = notesFor(uri, extension, post);
   panel.onDidDispose(() => {
@@ -86,7 +98,11 @@ function open(
   });
 
   panel.webview.onDidReceiveMessage(async (message: FromView) => {
-    if (message.type === 'ready') update(start);
+    if (message.type === 'ready') {
+      const saved = await ink.read();
+      ready = true;
+      update(start, saved);
+    } else if (message.type === 'save') post({ type: 'saved', done: await ink.save(message.ink) });
     else if (message.type === 'edit') await editAt(uri, message.line);
     else if (message.type === 'notes') notes.toggle();
     else if (message.type === 'position') notes.show(message.position);
@@ -176,6 +192,61 @@ async function bringToFront(panel: vscode.WebviewPanel): Promise<boolean> {
   await front;
   changes?.dispose();
   return panel.active;
+}
+
+/** 文書の隣に残す、面の上に書いたもの */
+function inkFor(source: vscode.Uri) {
+  const file = source.with({ path: inkPath(source.path) });
+  /** 読めたか、保存したときの中身。ほかで変わったかを見分けるのに使う */
+  let known: string | undefined;
+
+  async function current(): Promise<string | undefined> {
+    try {
+      return new TextDecoder().decode(await vscode.workspace.fs.readFile(file));
+    } catch (error) {
+      // 保存したことがなければ、ファイルはない
+      if (error instanceof vscode.FileSystemError && error.code === 'FileNotFound') return;
+      throw error;
+    }
+  }
+
+  return {
+    // @trace SPEC-POINT-031
+    async read(): Promise<string | undefined> {
+      // 保存していない新しい文書には、隣がない
+      if (source.scheme === 'untitled') return;
+      try {
+        const text = await current();
+        if (text !== undefined) parseInk(text);
+        known = text;
+        return text;
+      } catch {
+        void vscode.window.showWarningMessage(messages.inkUnreadable(nameOf(file)));
+        return;
+      }
+    },
+    // @trace SPEC-POINT-030 SPEC-POINT-032
+    async save(text: string): Promise<boolean> {
+      try {
+        const now = await current();
+        if (now !== undefined && now !== known) {
+          const answer = await vscode.window.showWarningMessage(
+            messages.inkChanged(nameOf(file)),
+            { modal: true },
+            messages.overwrite,
+          );
+          if (answer !== messages.overwrite) return false;
+        }
+        await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(text));
+        known = text;
+        return true;
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        void vscode.window.showErrorMessage(messages.saveFailed(reason));
+        return false;
+      }
+    },
+  };
 }
 
 const nameOf = (uri: vscode.Uri) => uri.path.replace(/^.*\//, '');

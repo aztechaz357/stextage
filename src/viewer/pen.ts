@@ -64,6 +64,8 @@ type Tool = 'pen' | 'eraser' | 'text';
 
 /** 文書を直して作り直すときに、引き継ぐもの */
 export interface PenState extends Ink {
+  /** いま書いてあるものを、保存してあるか */
+  saved: boolean;
   on: boolean;
   tool: Tool;
 }
@@ -78,6 +80,8 @@ export interface Pen {
   undo(): void;
   state(): PenState;
   resume(state: PenState): void;
+  /** 保存してあったものを出す */
+  open(marks: Mark[]): void;
 }
 
 interface Point {
@@ -97,6 +101,8 @@ export function createPen(
   /** 画面の上の点を、面の上の位置と、いまの倍率にする */
   locate: (event: MouseEvent) => Point & { k: number },
   onToggle: (on: boolean) => void,
+  /** 書いたものを保存し、できたかを返す。なければ、保存ボタンを出さない */
+  onSave?: (marks: Mark[]) => Promise<boolean>,
 ): Pen {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.classList.add('ink');
@@ -111,6 +117,8 @@ export function createPen(
   let width = SIZES.findIndex(({ name }) => name === load('pen.width'));
   if (width < 0) width = 1;
   let ink: Ink = { marks: [], past: [] };
+  /** 最後に保存したもの。ink.marks と同じなら、保存しなくてよい */
+  let saved: Mark[] | undefined = ink.marks;
   const drawn = new Map<Mark, SVGPathElement | HTMLElement>();
   /** 押している間の操作。書いている線か、消しゴムの前の位置と消す前の状態 */
   let action:
@@ -335,6 +343,7 @@ export function createPen(
       (before && (drawn.get(before) as HTMLElement)) ?? drawMemo(memo, pages[memo.index]);
     world.append(element);
     editing = { memo: { ...memo }, before, element, editor: editMemo(element, commit) };
+    tools.update();
   }
 
   /** 打っている文字を決める。打っていなければ false */
@@ -415,6 +424,15 @@ export function createPen(
     if (!action && ink.marks.length) change([]);
   }
 
+  // @trace SPEC-POINT-030
+  async function keep(): Promise<void> {
+    commit();
+    const { marks } = ink;
+    if (marks === saved || !(await onSave?.(marks))) return;
+    saved = marks;
+    tools.update();
+  }
+
   // @trace SPEC-POINT-027
   // 書き出したファイルでも使うので、ボタンはここで作る
   function createTools() {
@@ -466,6 +484,7 @@ export function createPen(
       button.textContent = label[language];
       return button;
     }) as [HTMLButtonElement, HTMLButtonElement, HTMLButtonElement, HTMLButtonElement];
+    const store = onSave && add({ en: 'Save', ja: '保存' }, 'word', () => void keep());
     return {
       element,
       update() {
@@ -481,6 +500,17 @@ export function createPen(
         eraser.ariaPressed = String(tool === 'eraser');
         back.disabled = ink.past.length === 0;
         all.disabled = ink.marks.length === 0;
+        if (!store) return;
+        // 打っている途中の文字も、保存できる
+        const done = saved === ink.marks && !editing;
+        const label =
+          done && ink.marks.length
+            ? { en: 'Saved', ja: '保存しました' }
+            : { en: 'Save', ja: '保存' };
+        store.textContent = label[language];
+        store.ariaLabel = label[language];
+        store.title = label[language];
+        store.disabled = done;
       },
     };
   }
@@ -503,18 +533,25 @@ export function createPen(
     state() {
       // 作り直しても、打っている文字を失わない
       commit();
-      return { ...ink, on, tool };
+      return { ...ink, saved: saved === ink.marks, on, tool };
     },
     resume(state) {
       ink = moveInk(
         state,
         pages.map(({ title }) => title),
       );
+      saved = state.saved ? ink.marks : undefined;
       on = state.on;
       tool = state.tool;
       render();
       update();
       if (on) onToggle(on);
+    },
+    open(marks) {
+      const titles = pages.map(({ title }) => title);
+      ink = moveInk({ marks, past: [] }, titles);
+      saved = ink.marks;
+      render();
     },
   };
 }

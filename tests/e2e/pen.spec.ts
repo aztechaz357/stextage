@@ -189,14 +189,8 @@ test('ST-PEN-07 ボタンでも使え、レーザーとは同時に使わない'
 });
 
 // @verifies SPEC-POINT-027
-test('ST-PEN-08 書き出した HTML でも書けるが、発表で書いたものは入れない', async ({
-  page,
-  context,
-}, info) => {
+test('ST-PEN-08 書き出した HTML でも書ける', async ({ page, context }, info) => {
   await open(page);
-  await page.keyboard.press('w');
-  await drag(page, [300, 300], [500, 300]);
-  await expect(lines(page)).toHaveCount(1);
   const [file] = await Promise.all([
     page.waitForEvent('download'),
     page.locator('#export').click(),

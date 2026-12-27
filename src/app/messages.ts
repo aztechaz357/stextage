@@ -32,6 +32,16 @@ const english = {
   smaller: 'Smaller text',
   larger: 'Larger text',
   notesBlocked: 'The browser blocked the notes window. Allow pop-ups for this page and try again.',
+  inkUnreadable: (name: string) =>
+    `Could not read ${name}, so the presentation opens without what was written on it.`,
+  inkChanged: (name: string) =>
+    `${name} was changed elsewhere or could not be read. Overwrite it with what is on the canvas now?`,
+  overwrite: 'Overwrite',
+  saveFailed: (reason: string) => `Could not save: ${reason}`,
+  includeInk: 'Include the lines and texts you wrote on the canvas in the exported file?',
+  include: 'Include',
+  leaveOut: 'Leave out',
+  cancel: 'Cancel',
 };
 export type Messages = typeof english;
 
@@ -57,6 +67,15 @@ const japanese: Messages = {
   larger: '文字を大きく',
   notesBlocked:
     'ブラウザが、ノートの窓を開くのを止めました。このページのポップアップを許可して、もう一度開いてください。',
+  inkUnreadable: (name) => `${name} を読めないため、書き込みなしで開きました。`,
+  inkChanged: (name) =>
+    `${name} は、ほかで変わったか、読めなかったファイルです。いま面の上にある書き込みで、上書きしますか？`,
+  overwrite: '上書きする',
+  saveFailed: (reason) => `保存できませんでした: ${reason}`,
+  includeInk: '書き出すファイルに、面の上に書いた線と文字を含めますか？',
+  include: '含める',
+  leaveOut: '含めない',
+  cancel: 'やめる',
 };
 
 export const messagesFor = (language: Language): Messages =>

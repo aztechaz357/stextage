@@ -17,7 +17,7 @@
 | [SCENE 見出しから場面を作る](#scene) | 3 | 10 | 一部は計画（1 件の要求） |
 | [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
 | [MOVE 発表中の移動](#move) | 5 | 15 | 実装済 |
-| [POINT 指す・強調する](#point) | 7 | 29 | 一部は計画（1 件の要求） |
+| [POINT 指す・強調する](#point) | 7 | 33 | 実装済 |
 | [EXPORT 書き出し](#export) | 1 | 4 | 実装済 |
 | [PLACE ほかの使い方](#place) | 3 | 9 | 一部は計画（1 件の要求） |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
@@ -238,7 +238,7 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-POINT-024](specification.ja.md#spec-point-024) | 色を 4 つ（赤・青・緑・黄。C で変える）、太さを 3 つから選べ、次に開いたときも覚えている |  |
 | 仕様 | [SPEC-POINT-025](specification.ja.md#spec-point-025) | 消しゴム（X か、ペンの消しゴム側）で、触れた線を 1 本ずつ消す。Z で、書いたことと消したことを 1 つずつ元に戻す。全部を一度に消すこともできる |  |
 | 仕様 | [SPEC-POINT-026](specification.ja.md#spec-point-026) | 線は、移動やズームをしても書いた所に残り、文書を直しても書いた場面に付いていく |  |
-| 仕様 | [SPEC-POINT-027](specification.ja.md#spec-point-027) | 書き出したファイルでもペンを使える。書いた線は、書き出したファイルに入れず、発表を閉じると消える |  |
+| 仕様 | [SPEC-POINT-027](specification.ja.md#spec-point-027) | 書き出したファイルでもペンを使える。書いた線は、保存しなければ、発表を閉じると消える |  |
 
 ### REQ-POINT-04 聞く人に見えない発表者ノートを見られること
 
@@ -280,8 +280,12 @@ Markdown のファイルを、発表できる状態にする。
 
 | 区分 | ID | 内容 | 状態 |
 |---|---|---|---|
-| **要求** | **REQ-POINT-07** | **面の上に書いたものを、残せること** | 📝 計画 [#12](https://github.com/aztechaz357/zoomd/issues/12) |
+| **要求** | **REQ-POINT-07** | **面の上に書いたものを、残せること** | ✅ 実装済 |
 | 理由 |  | 次の発表でまた使いたい書き込みもあるため |  |
+| 仕様 | [SPEC-POINT-030](specification.ja.md#spec-point-030) | 「保存」ボタンで、線と文字を別のファイル（talk.md なら talk.ink.json）に残す。VS Code では文書の隣に書き、ブラウザ版ではダウンロードする。Markdown は変えない。書き出したファイルには、保存ボタンを出さない |  |
+| 仕様 | [SPEC-POINT-031](specification.ja.md#spec-point-031) | そのファイルを文書と一緒に開くと、書いたものが同じ場面に戻る。読めないファイルのときは、そのことを知らせ、書いたものなしで開く |  |
+| 仕様 | [SPEC-POINT-032](specification.ja.md#spec-point-032) | VS Code では、読めなかったファイルや、ほかで変わったファイルは、上書きする前に聞く |  |
+| 仕様 | [SPEC-POINT-033](specification.ja.md#spec-point-033) | 面の上に何か書いてあるときに書き出すと、それを含めるかを聞く |  |
 
 <a id="export"></a>
 

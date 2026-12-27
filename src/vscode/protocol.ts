@@ -3,7 +3,17 @@ import type { Position } from '../viewer/player.ts';
 
 /** VS Code から、発表の画面へ */
 export type ToView =
-  | { type: 'document'; path: string; text: string; language: Language; line?: number }
+  | {
+      type: 'document';
+      path: string;
+      text: string;
+      language: Language;
+      line?: number;
+      /** 保存してあった、面の上に書いたもの。最初だけ付ける */
+      ink?: string;
+    }
+  /** 頼まれた保存が終わった */
+  | { type: 'saved'; done: boolean }
   /** キーで動かせるように、発表の画面がフォーカスを取る */
   | { type: 'focus' }
   /** ノートの画面を開いた、閉じた */
@@ -23,6 +33,8 @@ export type FromView =
   /** 場面が変わった */
   | { type: 'position'; position: Position }
   | { type: 'read'; id: number; path: string }
+  /** 面の上に書いたものを保存する */
+  | { type: 'save'; ink: string }
   | { type: 'export'; html: string };
 
 /** ノートの画面で行い、発表の画面に伝える操作 */

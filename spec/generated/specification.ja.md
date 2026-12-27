@@ -96,7 +96,7 @@
 | <a id="spec-point-024"></a>**[SPEC-POINT-024](traceability-matrix.ja.md#spec-point-024)** | 色を 4 つ（赤・青・緑・黄。C で変える）、太さを 3 つから選べ、次に開いたときも覚えている | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-025"></a>**[SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025)** | 消しゴム（X か、ペンの消しゴム側）で、触れた線を 1 本ずつ消す。Z で、書いたことと消したことを 1 つずつ元に戻す。全部を一度に消すこともできる | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-point-026"></a>**[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026)** | 線は、移動やズームをしても書いた所に残り、文書を直しても書いた場面に付いていく | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | UT 1、ST 2 | ✅ 実装済 |
-| <a id="spec-point-027"></a>**[SPEC-POINT-027](traceability-matrix.ja.md#spec-point-027)** | 書き出したファイルでもペンを使える。書いた線は、書き出したファイルに入れず、発表を閉じると消える | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-027"></a>**[SPEC-POINT-027](traceability-matrix.ja.md#spec-point-027)** | 書き出したファイルでもペンを使える。書いた線は、保存しなければ、発表を閉じると消える | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-009"></a>**[SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009)** | <!-- note: 話す内容 --> を、書いたページのノートにする。聞く人の画面には出さない。ほかのコメントは使わない | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-point-010"></a>**[SPEC-POINT-010](traceability-matrix.ja.md#spec-point-010)** | P で別の窓を開き、いまのノート・次の場面・何番目か・経過時間を出し、発表に合わせて変える | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-011"></a>**[SPEC-POINT-011](traceability-matrix.ja.md#spec-point-011)** | ノートの窓のキーとボタンでも、発表を動かせる | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
@@ -112,6 +112,10 @@
 | <a id="spec-point-021"></a>**[SPEC-POINT-021](traceability-matrix.ja.md#spec-point-021)** | 状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-028"></a>**[SPEC-POINT-028](traceability-matrix.ja.md#spec-point-028)** | T（かボタン）を押して面をクリックすると、そこに文字を書ける。Enter で改行し、Esc かほかの所のクリックで終える。書いた文字をクリックすると直せ、空にすると消える。打っている間は、キーで発表を動かさない | [REQ-POINT-06](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-point-029"></a>**[SPEC-POINT-029](traceability-matrix.ja.md#spec-point-029)** | 文字は、選んだ色と、3 つの大きさで書く。線と同じように、消しゴム・元に戻す・全部消すが効き、書いた場面に付いていく | [REQ-POINT-06](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-point-030"></a>**[SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)** | 「保存」ボタンで、線と文字を別のファイル（talk.md なら talk.ink.json）に残す。VS Code では文書の隣に書き、ブラウザ版ではダウンロードする。Markdown は変えない。書き出したファイルには、保存ボタンを出さない | [REQ-POINT-07](requirements-spec.ja.md#point) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-point-031"></a>**[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031)** | そのファイルを文書と一緒に開くと、書いたものが同じ場面に戻る。読めないファイルのときは、そのことを知らせ、書いたものなしで開く | [REQ-POINT-07](requirements-spec.ja.md#point) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-point-032"></a>**[SPEC-POINT-032](traceability-matrix.ja.md#spec-point-032)** | VS Code では、読めなかったファイルや、ほかで変わったファイルは、上書きする前に聞く | [REQ-POINT-07](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-033"></a>**[SPEC-POINT-033](traceability-matrix.ja.md#spec-point-033)** | 面の上に何か書いてあるときに書き出すと、それを含めるかを聞く | [REQ-POINT-07](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 
 ## EXPORT — 書き出し
 

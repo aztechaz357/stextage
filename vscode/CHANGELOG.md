@@ -2,6 +2,11 @@
 
 **English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.7.0
+
+- Save what you wrote on the canvas: **Save** in the pen toolbar keeps lines and texts in `talk.ink.json` next to `talk.md`, and they come back the next time you open the presentation
+- When you export as HTML, you can choose whether to include what you wrote
+
 ## 0.6.0
 
 - Texts on the canvas: press T, click and type. Colors, sizes, the eraser and undo work as they do for the pen
