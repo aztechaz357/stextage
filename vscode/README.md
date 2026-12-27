@@ -4,7 +4,7 @@
 
 Turn the Markdown you are editing into a presentation that zooms across one big canvas. No slides to design: write headings, and zoomd places them, connects them and moves between them.
 
-![VS Code with a Markdown file on the left and its presentation on the right](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/vscode.png)
+![In VS Code, a Markdown file opens as a presentation beside the editor. The view zooms into a scene, a line added in the editor appears in it at once, and the view moves on to a diagram and back out.](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/vscode.gif)
 
 ## Get started
 

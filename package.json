@@ -19,6 +19,7 @@
     "vscode": "node scripts/vscode.ts",
     "e2e:vscode": "npm run vscode && playwright test -c playwright.vscode.config.ts",
     "demo": "vite build --outDir node_modules/.cache/demo && node scripts/demo.ts",
+    "demo:vscode": "npm run vscode && node scripts/demo-vscode.ts",
     "logo": "node scripts/logo.ts",
     "trace": "node spec/tools/generate.ts",
     "coverage": "vitest run --coverage --reporter=default --reporter=json --outputFile.json=node_modules/.cache/vitest.json",
