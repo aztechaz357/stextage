@@ -278,13 +278,28 @@ export async function startPlayer(
     else updateState();
   }
 
-  // @trace SPEC-POINT-006 SPEC-POINT-015
-  /** 次か前へ 1 つ進む。強調を使っている間は、ページの中の項目を先にたどる */
+  // @trace SPEC-MOVE-003 SPEC-POINT-006 SPEC-POINT-015
+  /**
+   * 次か前へ 1 つ進む。強調を使っている間は、ページの中の項目を先にたどる。
+   * 最後の場面の次は全体の表示で、そこから前へ戻ると最後の場面になる
+   */
   function advance(direction: 1 | -1): void {
     const next = step + direction;
     if (!overview && next >= 0 && next < itemsOf(index).length) {
       goToItem(next);
       return;
+    }
+    if (index === layout.stops.length - 1) {
+      if (direction > 0) {
+        if (overview && !free) return;
+        overview = true;
+        moveCamera();
+        return;
+      }
+      if (overview) {
+        go(index);
+        return;
+      }
     }
     const target = index + direction;
     // 前へ戻るときは、前のページの最後の項目から

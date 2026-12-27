@@ -80,14 +80,23 @@ for (const back of ['Escape', '0']) {
 }
 
 // @verifies SPEC-MOVE-009
-test('ST-FREE-04 最後の場面で動かした後も、→ で元の位置に戻る', async ({ page }) => {
-  await page.keyboard.press('End');
-  await settled(page);
-  const before = await camera(page);
-  await drag(page, [600, 300], [400, 300]);
-  await page.keyboard.press('ArrowRight');
-  await settled(page);
-  expect(await camera(page)).toEqual(before);
+test('ST-FREE-04 最初の場面で動かした後は ← で、最後の全体の表示で動かした後は → で、元の位置に戻る', async ({
+  page,
+}) => {
+  for (const [edge, key] of [
+    ['Home', 'ArrowLeft'],
+    ['End', 'ArrowRight'],
+  ] as const) {
+    await page.keyboard.press(edge);
+    if (edge === 'End') await page.keyboard.press(key);
+    await settled(page);
+    const before = await camera(page);
+    await drag(page, [600, 300], [400, 300]);
+    expect(await camera(page)).not.toEqual(before);
+    await page.keyboard.press(key);
+    await settled(page);
+    expect(await camera(page)).toEqual(before);
+  }
 });
 
 // @verifies SPEC-MOVE-007

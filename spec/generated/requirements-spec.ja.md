@@ -151,7 +151,7 @@ Markdown のファイルを、発表できる状態にする。
 | 理由 |  | 話すことに集中できるようにするため |  |
 | 仕様 | [SPEC-MOVE-001](specification.ja.md#spec-move-001) | キーで次か前の場面へ移り、その場面を画面に収める |  |
 | 仕様 | [SPEC-MOVE-002](specification.ja.md#spec-move-002) | `minTime`（500 ms）から `maxTime`（1800 ms）の間で滑らかに移る。遠い場面へは、いったん引いてから寄る |  |
-| 仕様 | [SPEC-MOVE-003](specification.ja.md#spec-move-003) | 最初と最後の場面より先へは動かない |  |
+| 仕様 | [SPEC-MOVE-003](specification.ja.md#spec-move-003) | 最後の場面の次は全体を表示し、そこから前へ戻ると最後の場面へ移る。最初の場面より前と、全体の表示より先へは動かない |  |
 | 仕様 | [SPEC-MOVE-004](specification.ja.md#spec-move-004) | 同じ場面のほかのページは薄くする |  |
 | 仕様 | [SPEC-MOVE-005](specification.ja.md#spec-move-005) | 動きを減らす設定のパソコンでは、動かさずに切り替える |  |
 
