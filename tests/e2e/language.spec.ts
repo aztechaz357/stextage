@@ -2,6 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { expect, type Page, test } from '@playwright/test';
 
 const japanese = /[\u3040-\u30ff\u4e00-\u9fff]/;
+/** 切り替えのリンクを除いた、画面の文 */
+const visibleText = async (page: Page) =>
+  (await page.locator('body').innerText()).replace(/English\s+日本語/, '');
 const upload = (page: Page, text: string) =>
   page
     .locator('#file-input')
@@ -25,11 +28,11 @@ for (const locale of ['en-US', 'fr-FR']) {
       await expect(
         page.getByRole('region', { name: 'Your files never leave your device' }),
       ).toBeVisible();
-      expect(await page.locator('body').innerText()).not.toMatch(japanese);
+      expect(await visibleText(page)).not.toMatch(japanese);
 
       await page.getByRole('button', { name: 'See a demo' }).click();
       await expect(page.locator('.viewport')).toBeVisible();
-      expect(await page.locator('body').innerText()).not.toMatch(japanese);
+      expect(await visibleText(page)).not.toMatch(japanese);
 
       await page.getByRole('button', { name: 'Close' }).click();
       await upload(page, '# A\n\n![x](none.png)\n\n```mermaid\nflowchart LR\n A[[[\n```\n');
@@ -60,4 +63,43 @@ test('表示する文書と、書き出した HTML には、文書の言語を�
   await upload(page, '---\nlang: fr\n---\n# Bonjour');
   await expect(page.locator('.viewport')).toHaveAttribute('lang', 'fr');
   expect(await exported(page)).toContain('<html lang="fr">');
+});
+
+test('右上のリンクで言語を切り替え、次に開いたときも覚えている', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.locator('#language');
+  await expect(nav.getByRole('link', { name: '日本語' })).toHaveAttribute('aria-current', 'true');
+  await nav.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL('/?lang=en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(nav.getByRole('link', { name: 'English' })).toHaveAttribute('aria-current', 'true');
+  await expect(nav.getByRole('link', { name: '日本語' })).not.toHaveAttribute('aria-current');
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'See a demo' })).toBeVisible();
+  await nav.getByRole('link', { name: '日本語' }).click();
+  await expect(page.getByRole('button', { name: '見本を見る' })).toBeVisible();
+});
+
+test('URL で指定した言語で開き、その指定は次には残さない', async ({ page }) => {
+  await page.goto('/?lang=en');
+  await expect(page.getByRole('button', { name: 'See a demo' })).toBeVisible();
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: '見本を見る' })).toBeVisible();
+});
+
+test('発表中は、言語の切り替えを出さない', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#language')).toBeVisible();
+  await page.getByRole('button', { name: '見本を見る' }).click();
+  await expect(page.locator('.viewport')).toBeVisible();
+  await expect(page.locator('#language')).toBeHidden();
+});
+
+test('狭い画面でも、切り替えが題名に重ならない', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('/');
+  const nav = await page.locator('#language').boundingBox();
+  const title = await page.getByRole('heading', { name: 'zoomd' }).boundingBox();
+  if (!nav || !title) throw new Error('見つからない');
+  expect(nav.y + nav.height).toBeLessThanOrEqual(title.y);
 });

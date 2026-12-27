@@ -1,7 +1,13 @@
 export type Language = 'en' | 'ja';
 
-export const pickLanguage = (browserLanguage: string): Language =>
-  /^ja\b/i.test(browserLanguage) ? 'ja' : 'en';
+const isLanguage = (value: string | null): value is Language => value === 'en' || value === 'ja';
+
+/** URL での指定、前に選んだ言語、ブラウザの表示言語の順に見て決める */
+export function pickLanguage(url: string | null, saved: string | null, browser: string): Language {
+  if (isLanguage(url)) return url;
+  if (isLanguage(saved)) return saved;
+  return /^ja\b/i.test(browser) ? 'ja' : 'en';
+}
 
 const english = {
   noMarkdown: 'No Markdown file (.md) found.',
@@ -46,4 +52,5 @@ export const japanesePage: Record<string, string> = {
   export: 'HTML に書き出す',
   close: '閉じる',
   controls: '発表の操作',
+  language: '言語',
 };

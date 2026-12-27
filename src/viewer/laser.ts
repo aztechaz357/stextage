@@ -1,3 +1,5 @@
+import { load, save } from './storage.ts';
+
 /** C キーで切り替える順 */
 const COLORS = [
   ['red', '255, 30, 30'],
@@ -8,7 +10,7 @@ const COLORS = [
 
 /** 軌跡が消えるまでの時間（ミリ秒） */
 const TRAIL_MS = 450;
-const STORAGE_KEY = 'zoomd.laser';
+const STORAGE_KEY = 'laser';
 
 export interface Laser {
   toggle(): void;
@@ -26,7 +28,7 @@ export function createLaser(viewport: HTMLElement): Laser {
   let on = false;
   let color = Math.max(
     0,
-    COLORS.findIndex(([name]) => name === load()),
+    COLORS.findIndex(([name]) => name === load(STORAGE_KEY)),
   );
   let pointer: { x: number; y: number } | undefined;
   let trail: { x: number; y: number; time: number }[] = [];
@@ -116,7 +118,7 @@ export function createLaser(viewport: HTMLElement): Laser {
     nextColor() {
       if (!on) return;
       color = (color + 1) % COLORS.length;
-      save(COLORS[color]?.[0] ?? '');
+      save(STORAGE_KEY, COLORS[color]?.[0] ?? '');
       update();
     },
     destroy() {
@@ -124,19 +126,4 @@ export function createLaser(viewport: HTMLElement): Laser {
       resize.disconnect();
     },
   };
-}
-
-// 保存を許さない設定のブラウザでも、色を覚えないだけで使えるようにする
-function load(): string | null {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function save(name: string): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, name);
-  } catch {}
 }

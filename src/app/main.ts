@@ -4,6 +4,7 @@ import { parseDeck } from '../core/parse.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/player.css';
 import { type Player, startPlayer, toggleFullscreen } from '../viewer/player.ts';
+import { load, save } from '../viewer/storage.ts';
 import './app.css';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
@@ -19,7 +20,11 @@ const choices = find('choices');
 const fileInput = find<HTMLInputElement>('file-input');
 const folderInput = find<HTMLInputElement>('folder-input');
 
-const language = pickLanguage(navigator.language);
+const language = pickLanguage(
+  new URLSearchParams(location.search).get('lang'),
+  load('language'),
+  navigator.language,
+);
 const messages = messagesFor(language);
 if (language === 'ja') {
   document.documentElement.lang = 'ja';
@@ -27,6 +32,12 @@ if (language === 'ja') {
     el.textContent = japanesePage[el.dataset.text ?? ''] ?? el.textContent;
   for (const el of document.querySelectorAll<HTMLElement>('[data-label]'))
     el.ariaLabel = japanesePage[el.dataset.label ?? ''] ?? el.ariaLabel;
+}
+
+for (const link of document.querySelectorAll<HTMLAnchorElement>('#language a')) {
+  if (link.lang === language) link.setAttribute('aria-current', 'true');
+  // 人からもらった URL の指定は覚えず、自分で選んだときだけ覚える
+  link.addEventListener('click', () => save('language', link.lang));
 }
 
 let player: Player | undefined;
