@@ -91,8 +91,9 @@ function open(
     else if (message.type === 'notes') notes.toggle();
     else if (message.type === 'position') notes.show(message.position);
     else if (message.type === 'shown') {
-      // 開いたときのフォーカスは、届かないことがある。ほかへ移っていたら奪わない
-      if (panel.active) {
+      // 開いたときのフォーカスは、届かないことがある。ほかへ移っていたら奪わない。
+      // 移ったという知らせは遅れて届くので、届いているときは何もしない
+      if (panel.active && !message.focused) {
         panel.reveal();
         post({ type: 'focus' });
       }

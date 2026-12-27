@@ -190,13 +190,10 @@ test('ST-VSCODE-05 カーソルのある所の場面を開き、開いた後も�
 
   // 直した直後で、まだ発表に出ていない内容の場面へも移れる
   await editor.click();
-  // エディタに移った表示が終わる前に打つと、VS Code がボタンを出さないままになることがある
-  const button = window.getByRole('button', { name: 'Open with zoomd' }).first();
-  await expect(button).toBeVisible();
   await window.keyboard.press('Control+Home');
   await window.keyboard.type('# New\n\n');
   await window.keyboard.press('Control+Home');
-  await button.click();
+  await window.getByRole('button', { name: 'Open with zoomd' }).first().click();
   await expect(talk.locator('[data-current] h1')).toHaveText('New');
   await expect(talk.locator('.counter')).toHaveText('1 / 4');
 });
