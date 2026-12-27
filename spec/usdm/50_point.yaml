@@ -102,3 +102,28 @@ requirements:
         text:
           en: "The text size of the notes can be changed and is remembered"
           ja: "ノートの文字の大きさを変えられ、次に開いたときも覚えている"
+  - id: REQ-POINT-05
+    text:
+      en: "You can highlight one block of a diagram at a time"
+      ja: "図の中の話しているブロックだけを、目立たせられること"
+    reason:
+      en: "A diagram has many elements, and listeners cannot tell which one is being explained. It is separate from the text spotlight because diagrams are often not explained in order"
+      ja: "図には要素が多く、どれの話か分かりにくいため。図は順番どおりに話すとは限らないので、文章の強調とは分ける"
+    status: implemented
+    specs:
+      - id: SPEC-POINT-014
+        text:
+          en: "Turns the diagram spotlight on and off with D. It is off at first, and it is never on together with the text spotlight"
+          ja: "D で図の強調を使う・やめる。最初は使わない。文章の強調とは、同時に使わない"
+      - id: SPEC-POINT-015
+        text:
+          en: "While it is on, goes through the blocks in the order they are defined and moves to the next scene after the last one. A diagram whose blocks cannot be told apart counts as one block"
+          ja: "使っている間は、ブロックを定義に書いた順にたどり、最後まで進むと次の場面へ移る。ブロックを見分けられない図は、全体で 1 つとする"
+      - id: SPEC-POINT-016
+        text:
+          en: "Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded"
+          ja: "図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない"
+      - id: SPEC-POINT-017
+        text:
+          en: "Clicking a block highlights it"
+          ja: "ブロックをクリックすると、そのブロックを強調する"

@@ -17,7 +17,7 @@
 | [SCENE 見出しから場面を作る](#scene) | 3 | 10 | 一部は計画（1 件の要求） |
 | [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
 | [MOVE 発表中の移動](#move) | 4 | 14 | 実装済 |
-| [POINT 指す・強調する](#point) | 4 | 13 | 一部は計画（1 件の要求） |
+| [POINT 指す・強調する](#point) | 5 | 17 | 一部は計画（1 件の要求） |
 | [EXPORT 書き出し](#export) | 1 | 2 | 実装済 |
 | [PLACE ほかの使い方](#place) | 2 | 0 | 計画 |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
@@ -183,7 +183,7 @@ Markdown のファイルを、発表できる状態にする。
 | 理由 |  | ボタンやブラウザの枠は、聞く人の気を散らすため |  |
 | 仕様 | [SPEC-MOVE-012](specification.ja.md#spec-move-012) | F で全画面にし、もう一度押すと戻す |  |
 | 仕様 | [SPEC-MOVE-013](specification.ja.md#spec-move-013) | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す |  |
-| 仕様 | [SPEC-MOVE-014](specification.ja.md#spec-move-014) | 使っている機能（全体・強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ |  |
+| 仕様 | [SPEC-MOVE-014](specification.ja.md#spec-move-014) | 使っている機能（全体・強調・図の強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ |  |
 
 <a id="point"></a>
 
@@ -235,6 +235,17 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-POINT-011](specification.ja.md#spec-point-011) | ノートの窓のキーとボタンでも、発表を動かせる |  |
 | 仕様 | [SPEC-POINT-012](specification.ja.md#spec-point-012) | 書き出したファイルには、ノートを入れない |  |
 | 仕様 | [SPEC-POINT-013](specification.ja.md#spec-point-013) | ノートの文字の大きさを変えられ、次に開いたときも覚えている |  |
+
+### REQ-POINT-05 図の中の話しているブロックだけを、目立たせられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-POINT-05** | **図の中の話しているブロックだけを、目立たせられること** | ✅ 実装済 |
+| 理由 |  | 図には要素が多く、どれの話か分かりにくいため。図は順番どおりに話すとは限らないので、文章の強調とは分ける |  |
+| 仕様 | [SPEC-POINT-014](specification.ja.md#spec-point-014) | D で図の強調を使う・やめる。最初は使わない。文章の強調とは、同時に使わない |  |
+| 仕様 | [SPEC-POINT-015](specification.ja.md#spec-point-015) | 使っている間は、ブロックを定義に書いた順にたどり、最後まで進むと次の場面へ移る。ブロックを見分けられない図は、全体で 1 つとする |  |
+| 仕様 | [SPEC-POINT-016](specification.ja.md#spec-point-016) | 図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない |  |
+| 仕様 | [SPEC-POINT-017](specification.ja.md#spec-point-017) | ブロックをクリックすると、そのブロックを強調する |  |
 
 <a id="export"></a>
 

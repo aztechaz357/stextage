@@ -30,13 +30,16 @@ export interface Position {
 }
 
 /** 切り替えて使う機能。操作の欄に、使っているかどうかを出す */
-export type Mode = 'overview' | 'spotlight' | 'laser';
+export type Mode = 'overview' | 'spotlight' | 'diagram-spotlight' | 'laser';
+
+/** 強調の種類。文章の項目をたどるか、図のブロックをたどるか */
+export type Spotlight = 'text' | 'diagram';
 
 export interface Player {
   advance(direction: 1 | -1): void;
   toggleOverview(): void;
   toggleLaser(): void;
-  toggleSpotlight(): void;
+  toggleSpotlight(kind: Spotlight): void;
   destroy(): void;
 }
 
@@ -66,8 +69,8 @@ export async function startPlayer(
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
   let index = 0;
   let overview = false;
-  /** 話している所の強調を使っているか。使う間は、ページの中の項目 step を濃く見せる */
-  let spotlight = false;
+  /** 使っている強調。使う間は、ページの中の項目 step を濃く見せる */
+  let spotlight: Spotlight | undefined;
   let step = 0;
   /** 順番から外れて、自由に動かしているか */
   let free = false;
@@ -106,17 +109,20 @@ export async function startPlayer(
   }
 
   /** ページの中の、強調する単位 */
-  function itemsOf(stop: number): HTMLElement[] {
+  function itemsOf(stop: number): Element[] {
     const element = pageOf(stop);
-    return element ? spotlightItems(element) : [];
+    if (!element || !spotlight) return [];
+    return spotlight === 'text' ? textItems(element) : diagramItems(element);
   }
 
-  // @trace SPEC-POINT-007 SPEC-POINT-008
+  // @trace SPEC-POINT-007 SPEC-POINT-008 SPEC-POINT-016
   function shade(): void {
     for (const el of world.querySelectorAll('[data-shade]')) el.removeAttribute('data-shade');
     if (!spotlight || overview || free) return;
-    for (const [i, item] of itemsOf(index).entries())
-      item.toggleAttribute('data-shade', i !== step);
+    const items = itemsOf(index);
+    for (const [i, item] of items.entries()) item.toggleAttribute('data-shade', i !== step);
+    const page = pageOf(index);
+    if (spotlight === 'diagram' && page) shadeArrows(page, items[step]);
   }
 
   // @trace SPEC-MOVE-004
@@ -124,10 +130,12 @@ export async function startPlayer(
     viewport.dataset.mode = overview ? 'overview' : 'scene';
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
+    viewport.dataset.spotlight = spotlight ?? '';
     shade();
     notify();
     onMode?.('overview', overview);
-    onMode?.('spotlight', spotlight);
+    onMode?.('spotlight', spotlight === 'text');
+    onMode?.('diagram-spotlight', spotlight === 'diagram');
     counter.textContent = `${index + 1} / ${layout.stops.length}`;
     const stop = layout.stops[index];
     for (const [id, pages] of pageElements)
@@ -220,24 +228,30 @@ export async function startPlayer(
     moveCamera();
   }
 
-  // @trace SPEC-POINT-006
+  /** ページの中の項目へ移る */
+  function goToItem(next: number): void {
+    step = next;
+    if (free) moveCamera();
+    else updateState();
+  }
+
+  // @trace SPEC-POINT-006 SPEC-POINT-015
   /** 次か前へ 1 つ進む。強調を使っている間は、ページの中の項目を先にたどる */
   function advance(direction: 1 | -1): void {
     const next = step + direction;
-    if (spotlight && !overview && next >= 0 && next < itemsOf(index).length) {
-      step = next;
-      if (free) moveCamera();
-      else updateState();
+    if (!overview && next >= 0 && next < itemsOf(index).length) {
+      goToItem(next);
       return;
     }
     const target = index + direction;
     // 前へ戻るときは、前のページの最後の項目から
-    go(target, spotlight && direction < 0 ? Math.max(0, itemsOf(target).length - 1) : 0);
+    go(target, direction < 0 ? Math.max(0, itemsOf(target).length - 1) : 0);
   }
 
-  // @trace SPEC-POINT-005
-  function toggleSpotlight(): void {
-    spotlight = !spotlight;
+  // @trace SPEC-POINT-005 SPEC-POINT-014
+  /** 2 つの強調は、同時には使わない */
+  function toggleSpotlight(kind: Spotlight): void {
+    spotlight = spotlight === kind ? undefined : kind;
     step = 0;
     updateState();
   }
@@ -274,7 +288,8 @@ export async function startPlayer(
       '=': () => zoom(KEY_ZOOM),
       '-': () => zoom(1 / KEY_ZOOM),
       f: toggleFullscreen,
-      s: toggleSpotlight,
+      s: () => toggleSpotlight('text'),
+      d: () => toggleSpotlight('diagram'),
       l: laser.toggle,
       c: laser.nextColor,
     };
@@ -335,14 +350,21 @@ export async function startPlayer(
     }
   }
 
-  // @trace SPEC-MOVE-006
+  // @trace SPEC-MOVE-006 SPEC-POINT-017
   function onClick(event: MouseEvent): void {
     // detail が 0 なら、キーボードでリンクを開いた操作
     const endOfDrag = dragged && event.detail > 0;
     dragged = false;
     if (endOfDrag || overview) event.preventDefault();
-    if (endOfDrag || !overview) return;
-    const hit = (event.target as Element).closest<HTMLElement>('[data-scene]');
+    if (endOfDrag) return;
+    const clicked = event.target as Element;
+    if (!overview) {
+      if (spotlight !== 'diagram') return;
+      const item = itemsOf(index).findIndex((block) => block.contains(clicked));
+      if (item >= 0) goToItem(item);
+      return;
+    }
+    const hit = clicked.closest<HTMLElement>('[data-scene]');
     if (!hit) return;
     const { scene, page = '0' } = hit.dataset;
     go(layout.stops.findIndex((s) => s.id === scene && s.page === Number(page)));
@@ -385,11 +407,44 @@ export async function startPlayer(
 
 // @trace SPEC-POINT-006 SPEC-POINT-007
 /** 見出しは、いつも濃いままにする。一覧は、いちばん外側の項目ごとに分ける */
-function spotlightItems(page: HTMLElement): HTMLElement[] {
+function textItems(page: HTMLElement): Element[] {
   return [...page.children].flatMap((block) => {
     if (block.matches('h1,h2,h3,h4,h5,h6')) return [];
-    return (block.matches('ul,ol') ? [...block.children] : [block]) as HTMLElement[];
+    return block.matches('ul,ol') ? [...block.children] : [block];
   });
+}
+
+/** Mermaid が図の要素に付ける印。ブロックは「n:名前」、矢印は「e:元>先」（同じ組の 2 本目からは「#2」が続く） */
+const BLOCKS = '.nodes > .node[data-ast]';
+
+// @trace SPEC-POINT-015
+/** 図のブロックを、定義に書いた順に並べる。ブロックを見分けられない図は、全体で 1 つにする */
+function diagramItems(page: HTMLElement): Element[] {
+  return [...page.querySelectorAll('.diagram')].flatMap((diagram) => {
+    const blocks = [...diagram.querySelectorAll(BLOCKS)];
+    return blocks.length > 0 ? blocks : [diagram];
+  });
+}
+
+// @trace SPEC-POINT-016
+/** いまのブロックへ入る矢印と、その文字だけを濃く残す */
+function shadeArrows(page: HTMLElement, current: Element | undefined): void {
+  for (const diagram of page.querySelectorAll('.diagram')) {
+    const blocks = [...diagram.querySelectorAll(BLOCKS)];
+    if (blocks.length === 0) continue;
+    const names = new Set(blocks.map((block) => block.getAttribute('data-ast')));
+    const lit = new Set<string | null>();
+    for (const arrow of diagram.querySelectorAll('.edgePaths > [data-ast]')) {
+      const [, from, to] =
+        /^e:(.+)>(.+?)(?:#\d+)?$/.exec(arrow.getAttribute('data-ast') ?? '') ?? [];
+      // まとまりを囲む枠へ入る矢印は、枠をたどらないので、元のブロックと一緒に見せる
+      const owner = names.has(`n:${to}`) ? to : from;
+      if (current && blocks.includes(current) && current.getAttribute('data-ast') === `n:${owner}`)
+        lit.add(arrow.getAttribute('data-id'));
+    }
+    for (const part of diagram.querySelectorAll(':is(.edgePaths, .edgeLabels) > [data-id]'))
+      part.toggleAttribute('data-shade', !lit.has(part.getAttribute('data-id')));
+  }
 }
 
 // @trace SPEC-MOVE-012

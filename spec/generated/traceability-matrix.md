@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 65 | 65 |
-| Implemented specifications → code (constraints excluded) | 64 | 64 |
-| Tests → specifications | 72 | 72 |
+| Implemented specifications → tests | 69 | 69 |
+| Implemented specifications → code (constraints excluded) | 68 | 68 |
+| Tests → specifications | 78 | 78 |
 | Planned requirements | 5 | — |
 
 ## 2. Requirement → specification → code → test
@@ -73,7 +73,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-011"></a>**[SPEC-MOVE-011](specification.md#spec-move-011)** Selects text when dragging with Shift | [onPointerDown](../../src/viewer/player.ts)<br>[onMouseDown](../../src/viewer/player.ts) | [ST-FREE-06](test-spec.md#st-free-06) | ✅ |
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.md#spec-move-012)** Switches to full screen and back with F | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.md#st-move-07) | ✅ |
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.md#spec-move-013)** Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [wakeToolbar](../../src/app/main.ts) | [ST-MOVE-08](test-spec.md#st-move-08) | ✅ |
-| [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.md#spec-move-014)** Fills the buttons of the features in use (overview, spotlight, laser pointer, notes, full screen), also when they are switched with keys | [setPressed](../../src/app/main.ts) | [ST-MOVE-09](test-spec.md#st-move-09) | ✅ |
+| [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.md#spec-move-014)** Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, notes, full screen), also when they are switched with keys | [setPressed](../../src/app/main.ts) | [ST-MOVE-09](test-spec.md#st-move-09) | ✅ |
 
 ### POINT — Pointing and emphasis
 
@@ -84,21 +84,25 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-POINT-01](requirements-spec.md#point) | <a id="spec-point-003"></a>**[SPEC-POINT-003](specification.md#spec-point-003)** Changes the color with C (red, green, blue, pink) and remembers it | [COLORS](../../src/viewer/laser.ts) | [ST-LASER-03](test-spec.md#st-laser-03) | ✅ |
 | [REQ-POINT-01](requirements-spec.md#point) | <a id="spec-point-004"></a>**[SPEC-POINT-004](specification.md#spec-point-004)** Other controls keep working while the point is shown | [createLaser](../../src/viewer/laser.ts) | [ST-LASER-04](test-spec.md#st-laser-04)<br>[ST-LASER-05](test-spec.md#st-laser-05) | ✅ |
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-005"></a>**[SPEC-POINT-005](specification.md#spec-point-005)** Turns the spotlight on and off with S. It is off at first | [toggleSpotlight](../../src/viewer/player.ts) | [ST-SPOT-01](test-spec.md#st-spot-01)<br>[ST-SPOT-04](test-spec.md#st-spot-04)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
-| [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-006"></a>**[SPEC-POINT-006](specification.md#spec-point-006)** While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one | [advance](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02) | ✅ |
-| [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.md#spec-point-007)** Fades everything except the current item and the heading | [shade](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02)<br>[ST-SPOT-03](test-spec.md#st-spot-03) | ✅ |
-| [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.md#spec-point-008)** Shows everything normally in the overview and while moving freely | [shade](../../src/viewer/player.ts) | [ST-SPOT-04](test-spec.md#st-spot-04) | ✅ |
+| [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-006"></a>**[SPEC-POINT-006](specification.md#spec-point-006)** While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one | [advance](../../src/viewer/player.ts)<br>[textItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02) | ✅ |
+| [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.md#spec-point-007)** Fades everything except the current item and the heading | [shade](../../src/viewer/player.ts)<br>[textItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02)<br>[ST-SPOT-03](test-spec.md#st-spot-03) | ✅ |
+| [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.md#spec-point-008)** Shows everything normally in the overview and while moving freely | [shade](../../src/viewer/player.ts) | [ST-DIAG-04](test-spec.md#st-diag-04)<br>[ST-SPOT-04](test-spec.md#st-spot-04) | ✅ |
 | [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-009"></a>**[SPEC-POINT-009](specification.md#spec-point-009)** Uses <!-- note: text --> as the note of the page where it is written. The audience screen never shows it. Other comments are ignored | [noteOf](../../src/core/parse.ts) | [ST-NOTE-03](test-spec.md#st-note-03)<br>[UT-NOTE](test-spec.md#ut-note) | ✅ |
 | [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-010"></a>**[SPEC-POINT-010](specification.md#spec-point-010)** Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation | [openNotes](../../src/app/notes.ts) | [ST-NOTE-01](test-spec.md#st-note-01)<br>[ST-NOTE-04](test-spec.md#st-note-04) | ✅ |
 | [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-011"></a>**[SPEC-POINT-011](specification.md#spec-point-011)** Keys and buttons in the notes window also control the presentation | [openNotes](../../src/app/notes.ts) | [ST-NOTE-02](test-spec.md#st-note-02) | ✅ |
 | [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-012"></a>**[SPEC-POINT-012](specification.md#spec-point-012)** Exported files do not contain the notes | [withoutNotes](../../src/app/export.ts) | [ST-NOTE-03](test-spec.md#st-note-03) | ✅ |
 | [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-013"></a>**[SPEC-POINT-013](specification.md#spec-point-013)** The text size of the notes can be changed and is remembered | [openNotes](../../src/app/notes.ts) | [ST-NOTE-05](test-spec.md#st-note-05) | ✅ |
+| [REQ-POINT-05](requirements-spec.md#point) | <a id="spec-point-014"></a>**[SPEC-POINT-014](specification.md#spec-point-014)** Turns the diagram spotlight on and off with D. It is off at first, and it is never on together with the text spotlight | [toggleSpotlight](../../src/viewer/player.ts) | [ST-DIAG-01](test-spec.md#st-diag-01)<br>[ST-DIAG-04](test-spec.md#st-diag-04)<br>[ST-DIAG-06](test-spec.md#st-diag-06) | ✅ |
+| [REQ-POINT-05](requirements-spec.md#point) | <a id="spec-point-015"></a>**[SPEC-POINT-015](specification.md#spec-point-015)** While it is on, goes through the blocks in the order they are defined and moves to the next scene after the last one. A diagram whose blocks cannot be told apart counts as one block | [advance](../../src/viewer/player.ts)<br>[diagramItems](../../src/viewer/player.ts) | [ST-DIAG-01](test-spec.md#st-diag-01)<br>[ST-DIAG-05](test-spec.md#st-diag-05) | ✅ |
+| [REQ-POINT-05](requirements-spec.md#point) | <a id="spec-point-016"></a>**[SPEC-POINT-016](specification.md#spec-point-016)** Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded | [shade](../../src/viewer/player.ts)<br>[shadeArrows](../../src/viewer/player.ts) | [ST-DIAG-02](test-spec.md#st-diag-02)<br>[ST-DIAG-05](test-spec.md#st-diag-05) | ✅ |
+| [REQ-POINT-05](requirements-spec.md#point) | <a id="spec-point-017"></a>**[SPEC-POINT-017](specification.md#spec-point-017)** Clicking a block highlights it | [onClick](../../src/viewer/player.ts) | [ST-DIAG-03](test-spec.md#st-diag-03) | ✅ |
 
 ### EXPORT — Export
 
 | Requirement | Specification | Code | Tests | Status |
 |---|---|---|---|---|
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.md#spec-export-001)** Saves one HTML file that contains the diagrams and the local images and works without a network | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.md#st-export-01) | ✅ |
-| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.md#spec-export-002)** The laser pointer and the spotlight also work in the exported file | [exportHtml](../../src/app/export.ts) | [ST-LASER-06](test-spec.md#st-laser-06)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.md#spec-export-002)** The laser pointer and the spotlight also work in the exported file | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.md#st-diag-06)<br>[ST-LASER-06](test-spec.md#st-laser-06)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
 
 ### PRIVACY — Privacy
 
@@ -210,12 +214,16 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-POINT-005](#spec-point-005) |  |  |  |  | ● |  | 3 |  |
 | [SPEC-POINT-006](#spec-point-006) |  |  |  |  | ● |  | 1 |  |
 | [SPEC-POINT-007](#spec-point-007) |  |  |  |  | ● |  | 2 |  |
-| [SPEC-POINT-008](#spec-point-008) |  |  |  |  | ● |  | 1 |  |
+| [SPEC-POINT-008](#spec-point-008) |  |  |  |  | ● |  | 2 |  |
 | [SPEC-POINT-009](#spec-point-009) |  |  | ● |  |  | 1 | 1 |  |
 | [SPEC-POINT-010](#spec-point-010) |  | ● |  |  |  |  | 2 |  |
 | [SPEC-POINT-011](#spec-point-011) |  | ● |  |  |  |  | 1 |  |
 | [SPEC-POINT-012](#spec-point-012) | ● |  |  |  |  |  | 1 |  |
 | [SPEC-POINT-013](#spec-point-013) |  | ● |  |  |  |  | 1 |  |
+| [SPEC-POINT-014](#spec-point-014) |  |  |  |  | ● |  | 3 |  |
+| [SPEC-POINT-015](#spec-point-015) |  |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-016](#spec-point-016) |  |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-017](#spec-point-017) |  |  |  |  | ● |  | 1 |  |
 
 ### EXPORT — Export
 
@@ -224,7 +232,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | Specification | [export.ts](../../src/app/export.ts) | UT | ST | SA |
 |---|---|---|---|---|
 | [SPEC-EXPORT-001](#spec-export-001) | ● |  | 1 |  |
-| [SPEC-EXPORT-002](#spec-export-002) | ● |  | 2 |  |
+| [SPEC-EXPORT-002](#spec-export-002) | ● |  | 3 |  |
 
 ### PRIVACY — Privacy
 
@@ -285,5 +293,5 @@ Look up which specifications a file affects before changing it.
 | [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-016](#spec-point-016), [SPEC-POINT-017](#spec-point-017), [SPEC-SCENE-004](#spec-scene-004) |
 | [vite.config.ts](../../vite.config.ts) | [SPEC-PRIVACY-001](#spec-privacy-001), [SPEC-PRIVACY-002](#spec-privacy-002) |

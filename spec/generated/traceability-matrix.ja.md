@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 65 | 65 |
-| 実装済みの仕様 → 実装（制約を除く） | 64 | 64 |
-| テスト → 仕様 | 72 | 72 |
+| 実装済みの仕様 → テスト | 69 | 69 |
+| 実装済みの仕様 → 実装（制約を除く） | 68 | 68 |
+| テスト → 仕様 | 78 | 78 |
 | 計画中の要求 | 5 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -73,7 +73,7 @@
 | [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-011"></a>**[SPEC-MOVE-011](specification.ja.md#spec-move-011)** Shift を押しながらドラッグすると、文字を選べる | [onPointerDown](../../src/viewer/player.ts)<br>[onMouseDown](../../src/viewer/player.ts) | [ST-FREE-06](test-spec.ja.md#st-free-06) | ✅ |
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.ja.md#spec-move-012)** F で全画面にし、もう一度押すと戻す | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.ja.md#st-move-07) | ✅ |
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.ja.md#spec-move-013)** マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [wakeToolbar](../../src/app/main.ts) | [ST-MOVE-08](test-spec.ja.md#st-move-08) | ✅ |
-| [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.ja.md#spec-move-014)** 使っている機能（全体・強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [setPressed](../../src/app/main.ts) | [ST-MOVE-09](test-spec.ja.md#st-move-09) | ✅ |
+| [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.ja.md#spec-move-014)** 使っている機能（全体・強調・図の強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [setPressed](../../src/app/main.ts) | [ST-MOVE-09](test-spec.ja.md#st-move-09) | ✅ |
 
 ### POINT — 指す・強調する
 
@@ -84,21 +84,25 @@
 | [REQ-POINT-01](requirements-spec.ja.md#point) | <a id="spec-point-003"></a>**[SPEC-POINT-003](specification.ja.md#spec-point-003)** C で色を変え（赤・緑・青・ピンク）、次に開いたときも覚えている | [COLORS](../../src/viewer/laser.ts) | [ST-LASER-03](test-spec.ja.md#st-laser-03) | ✅ |
 | [REQ-POINT-01](requirements-spec.ja.md#point) | <a id="spec-point-004"></a>**[SPEC-POINT-004](specification.ja.md#spec-point-004)** 点を出したままでも、ほかの操作ができる | [createLaser](../../src/viewer/laser.ts) | [ST-LASER-04](test-spec.ja.md#st-laser-04)<br>[ST-LASER-05](test-spec.ja.md#st-laser-05) | ✅ |
 | [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-005"></a>**[SPEC-POINT-005](specification.ja.md#spec-point-005)** S で強調を使う・やめる。最初は使わない | [toggleSpotlight](../../src/viewer/player.ts) | [ST-SPOT-01](test-spec.ja.md#st-spot-01)<br>[ST-SPOT-04](test-spec.ja.md#st-spot-04)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
-| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-006"></a>**[SPEC-POINT-006](specification.ja.md#spec-point-006)** 使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る | [advance](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.ja.md#st-spot-02) | ✅ |
-| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.ja.md#spec-point-007)** いまの項目と見出しのほかを薄くする | [shade](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.ja.md#st-spot-02)<br>[ST-SPOT-03](test-spec.ja.md#st-spot-03) | ✅ |
-| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.ja.md#spec-point-008)** 全体の表示と、自由に動かしている間は、すべて濃く見せる | [shade](../../src/viewer/player.ts) | [ST-SPOT-04](test-spec.ja.md#st-spot-04) | ✅ |
+| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-006"></a>**[SPEC-POINT-006](specification.ja.md#spec-point-006)** 使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る | [advance](../../src/viewer/player.ts)<br>[textItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.ja.md#st-spot-02) | ✅ |
+| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.ja.md#spec-point-007)** いまの項目と見出しのほかを薄くする | [shade](../../src/viewer/player.ts)<br>[textItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.ja.md#st-spot-02)<br>[ST-SPOT-03](test-spec.ja.md#st-spot-03) | ✅ |
+| [REQ-POINT-02](requirements-spec.ja.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.ja.md#spec-point-008)** 全体の表示と、自由に動かしている間は、すべて濃く見せる | [shade](../../src/viewer/player.ts) | [ST-DIAG-04](test-spec.ja.md#st-diag-04)<br>[ST-SPOT-04](test-spec.ja.md#st-spot-04) | ✅ |
 | [REQ-POINT-04](requirements-spec.ja.md#point) | <a id="spec-point-009"></a>**[SPEC-POINT-009](specification.ja.md#spec-point-009)** <!-- note: 話す内容 --> を、書いたページのノートにする。聞く人の画面には出さない。ほかのコメントは使わない | [noteOf](../../src/core/parse.ts) | [ST-NOTE-03](test-spec.ja.md#st-note-03)<br>[UT-NOTE](test-spec.ja.md#ut-note) | ✅ |
 | [REQ-POINT-04](requirements-spec.ja.md#point) | <a id="spec-point-010"></a>**[SPEC-POINT-010](specification.ja.md#spec-point-010)** P で別の窓を開き、いまのノート・次の場面・何番目か・経過時間を出し、発表に合わせて変える | [openNotes](../../src/app/notes.ts) | [ST-NOTE-01](test-spec.ja.md#st-note-01)<br>[ST-NOTE-04](test-spec.ja.md#st-note-04) | ✅ |
 | [REQ-POINT-04](requirements-spec.ja.md#point) | <a id="spec-point-011"></a>**[SPEC-POINT-011](specification.ja.md#spec-point-011)** ノートの窓のキーとボタンでも、発表を動かせる | [openNotes](../../src/app/notes.ts) | [ST-NOTE-02](test-spec.ja.md#st-note-02) | ✅ |
 | [REQ-POINT-04](requirements-spec.ja.md#point) | <a id="spec-point-012"></a>**[SPEC-POINT-012](specification.ja.md#spec-point-012)** 書き出したファイルには、ノートを入れない | [withoutNotes](../../src/app/export.ts) | [ST-NOTE-03](test-spec.ja.md#st-note-03) | ✅ |
 | [REQ-POINT-04](requirements-spec.ja.md#point) | <a id="spec-point-013"></a>**[SPEC-POINT-013](specification.ja.md#spec-point-013)** ノートの文字の大きさを変えられ、次に開いたときも覚えている | [openNotes](../../src/app/notes.ts) | [ST-NOTE-05](test-spec.ja.md#st-note-05) | ✅ |
+| [REQ-POINT-05](requirements-spec.ja.md#point) | <a id="spec-point-014"></a>**[SPEC-POINT-014](specification.ja.md#spec-point-014)** D で図の強調を使う・やめる。最初は使わない。文章の強調とは、同時に使わない | [toggleSpotlight](../../src/viewer/player.ts) | [ST-DIAG-01](test-spec.ja.md#st-diag-01)<br>[ST-DIAG-04](test-spec.ja.md#st-diag-04)<br>[ST-DIAG-06](test-spec.ja.md#st-diag-06) | ✅ |
+| [REQ-POINT-05](requirements-spec.ja.md#point) | <a id="spec-point-015"></a>**[SPEC-POINT-015](specification.ja.md#spec-point-015)** 使っている間は、ブロックを定義に書いた順にたどり、最後まで進むと次の場面へ移る。ブロックを見分けられない図は、全体で 1 つとする | [advance](../../src/viewer/player.ts)<br>[diagramItems](../../src/viewer/player.ts) | [ST-DIAG-01](test-spec.ja.md#st-diag-01)<br>[ST-DIAG-05](test-spec.ja.md#st-diag-05) | ✅ |
+| [REQ-POINT-05](requirements-spec.ja.md#point) | <a id="spec-point-016"></a>**[SPEC-POINT-016](specification.ja.md#spec-point-016)** 図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない | [shade](../../src/viewer/player.ts)<br>[shadeArrows](../../src/viewer/player.ts) | [ST-DIAG-02](test-spec.ja.md#st-diag-02)<br>[ST-DIAG-05](test-spec.ja.md#st-diag-05) | ✅ |
+| [REQ-POINT-05](requirements-spec.ja.md#point) | <a id="spec-point-017"></a>**[SPEC-POINT-017](specification.ja.md#spec-point-017)** ブロックをクリックすると、そのブロックを強調する | [onClick](../../src/viewer/player.ts) | [ST-DIAG-03](test-spec.ja.md#st-diag-03) | ✅ |
 
 ### EXPORT — 書き出し
 
 | 要求 | 仕様 | 実装 | テスト | 状態 |
 |---|---|---|---|---|
 | [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.ja.md#spec-export-001)** 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.ja.md#st-export-01) | ✅ |
-| [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.ja.md#spec-export-002)** 書き出したファイルでも、レーザーポインターと強調を使える | [exportHtml](../../src/app/export.ts) | [ST-LASER-06](test-spec.ja.md#st-laser-06)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.ja.md#spec-export-002)** 書き出したファイルでも、レーザーポインターと強調を使える | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.ja.md#st-diag-06)<br>[ST-LASER-06](test-spec.ja.md#st-laser-06)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
 
 ### PRIVACY — ファイルを外へ送らない
 
@@ -210,12 +214,16 @@
 | [SPEC-POINT-005](#spec-point-005) |  |  |  |  | ● |  | 3 |  |
 | [SPEC-POINT-006](#spec-point-006) |  |  |  |  | ● |  | 1 |  |
 | [SPEC-POINT-007](#spec-point-007) |  |  |  |  | ● |  | 2 |  |
-| [SPEC-POINT-008](#spec-point-008) |  |  |  |  | ● |  | 1 |  |
+| [SPEC-POINT-008](#spec-point-008) |  |  |  |  | ● |  | 2 |  |
 | [SPEC-POINT-009](#spec-point-009) |  |  | ● |  |  | 1 | 1 |  |
 | [SPEC-POINT-010](#spec-point-010) |  | ● |  |  |  |  | 2 |  |
 | [SPEC-POINT-011](#spec-point-011) |  | ● |  |  |  |  | 1 |  |
 | [SPEC-POINT-012](#spec-point-012) | ● |  |  |  |  |  | 1 |  |
 | [SPEC-POINT-013](#spec-point-013) |  | ● |  |  |  |  | 1 |  |
+| [SPEC-POINT-014](#spec-point-014) |  |  |  |  | ● |  | 3 |  |
+| [SPEC-POINT-015](#spec-point-015) |  |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-016](#spec-point-016) |  |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-017](#spec-point-017) |  |  |  |  | ● |  | 1 |  |
 
 ### EXPORT — 書き出し
 
@@ -224,7 +232,7 @@
 | 仕様 | [export.ts](../../src/app/export.ts) | UT | ST | SA |
 |---|---|---|---|---|
 | [SPEC-EXPORT-001](#spec-export-001) | ● |  | 1 |  |
-| [SPEC-EXPORT-002](#spec-export-002) | ● |  | 2 |  |
+| [SPEC-EXPORT-002](#spec-export-002) | ● |  | 3 |  |
 
 ### PRIVACY — ファイルを外へ送らない
 
@@ -285,5 +293,5 @@
 | [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006)、[SPEC-POINT-009](#spec-point-009)、[SPEC-SCENE-001](#spec-scene-001)、[SPEC-SCENE-002](#spec-scene-002)、[SPEC-SCENE-003](#spec-scene-003)、[SPEC-SCENE-005](#spec-scene-005)、[SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-016](#spec-point-016)、[SPEC-POINT-017](#spec-point-017)、[SPEC-SCENE-004](#spec-scene-004) |
 | [vite.config.ts](../../vite.config.ts) | [SPEC-PRIVACY-001](#spec-privacy-001)、[SPEC-PRIVACY-002](#spec-privacy-002) |

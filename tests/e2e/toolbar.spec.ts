@@ -19,6 +19,7 @@ test('ST-MOVE-09 使っている機能のボタンだけを塗りつぶし、キ
   for (const [id, key] of [
     ['overview', 'o'],
     ['spotlight', 's'],
+    ['diagram-spotlight', 'd'],
     ['laser', 'l'],
     ['notes', 'p'],
     ['fullscreen', 'f'],

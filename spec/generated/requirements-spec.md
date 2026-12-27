@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 4 | 14 | Implemented |
-| [POINT Pointing and emphasis](#point) | 4 | 13 | Partly planned (requirements: 1) |
+| [POINT Pointing and emphasis](#point) | 5 | 17 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
 | [PLACE Other places to use it](#place) | 2 | 0 | Planned |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -183,7 +183,7 @@ Moves a camera across the canvas.
 | Reason |  | Buttons and browser frames distract listeners |  |
 | Specification | [SPEC-MOVE-012](specification.md#spec-move-012) | Switches to full screen and back with F |  |
 | Specification | [SPEC-MOVE-013](specification.md#spec-move-013) | Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) |  |
-| Specification | [SPEC-MOVE-014](specification.md#spec-move-014) | Fills the buttons of the features in use (overview, spotlight, laser pointer, notes, full screen), also when they are switched with keys |  |
+| Specification | [SPEC-MOVE-014](specification.md#spec-move-014) | Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, notes, full screen), also when they are switched with keys |  |
 
 <a id="point"></a>
 
@@ -235,6 +235,17 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-011](specification.md#spec-point-011) | Keys and buttons in the notes window also control the presentation |  |
 | Specification | [SPEC-POINT-012](specification.md#spec-point-012) | Exported files do not contain the notes |  |
 | Specification | [SPEC-POINT-013](specification.md#spec-point-013) | The text size of the notes can be changed and is remembered |  |
+
+### REQ-POINT-05 You can highlight one block of a diagram at a time
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-POINT-05** | **You can highlight one block of a diagram at a time** | ✅ Implemented |
+| Reason |  | A diagram has many elements, and listeners cannot tell which one is being explained. It is separate from the text spotlight because diagrams are often not explained in order |  |
+| Specification | [SPEC-POINT-014](specification.md#spec-point-014) | Turns the diagram spotlight on and off with D. It is off at first, and it is never on together with the text spotlight |  |
+| Specification | [SPEC-POINT-015](specification.md#spec-point-015) | While it is on, goes through the blocks in the order they are defined and moves to the next scene after the last one. A diagram whose blocks cannot be told apart counts as one block |  |
+| Specification | [SPEC-POINT-016](specification.md#spec-point-016) | Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded |  |
+| Specification | [SPEC-POINT-017](specification.md#spec-point-017) | Clicking a block highlights it |  |
 
 <a id="export"></a>
 

@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 81 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 50 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 56 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -51,6 +51,12 @@
 | <a id="st-content-02"></a>ST-CONTENT-02 | フォルダを開くと、手元の画像を表示し、ない画像は知らせる | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-03"></a>ST-CONTENT-03 | Markdown の中のスクリプトは動かさない | [SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-04"></a>ST-CONTENT-04 | コードに色を付け、リンクは新しいタブで開く | [SPEC-CONTENT-003](traceability-matrix.ja.md#spec-content-003)<br>[SPEC-CONTENT-004](traceability-matrix.ja.md#spec-content-004) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-diag-01"></a>ST-DIAG-01 | → でブロックを定義の順に強調し、終わると次の場面へ移る。← で逆にたどる | [SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)<br>[SPEC-POINT-015](traceability-matrix.ja.md#spec-point-015) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
+| <a id="st-diag-02"></a>ST-DIAG-02 | いまのブロックへ入る矢印とその文字だけを残し、図の外の文章は薄くしない | [SPEC-POINT-016](traceability-matrix.ja.md#spec-point-016) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
+| <a id="st-diag-03"></a>ST-DIAG-03 | ブロックをクリックすると強調し、ドラッグでは変わらない | [SPEC-POINT-017](traceability-matrix.ja.md#spec-point-017) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
+| <a id="st-diag-04"></a>ST-DIAG-04 | 文章の強調とは同時に使わず、全体の表示と自由な移動では、すべて濃く戻る | [SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)<br>[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
+| <a id="st-diag-05"></a>ST-DIAG-05 | 状態遷移図・クラス図・ER 図でもたどれ、見分けられない図は全体で 1 つにする | [SPEC-POINT-015](traceability-matrix.ja.md#spec-point-015)<br>[SPEC-POINT-016](traceability-matrix.ja.md#spec-point-016) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
+| <a id="st-diag-06"></a>ST-DIAG-06 | 図の強調を、ボタンでも切り替えられ、書き出した HTML でも使える | [SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-docs-01"></a>ST-DOCS-01 | 最初の画面から、同じ言語の文書へ進める | [SPEC-LANG-004](traceability-matrix.ja.md#spec-lang-004)<br>[SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-export-01"></a>ST-EXPORT-01 | 書き出した HTML だけで、図も画像もそのまま発表できる | [SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-free-01"></a>ST-FREE-01 | ドラッグした分だけ動き、→ で次の場面へ、← で元の大きさの場面へ戻る | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
