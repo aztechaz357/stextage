@@ -10,7 +10,7 @@ import {
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { paginate } from '../core/paginate.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
-import type { RenderedDeck, RenderedScene } from './deck.ts';
+import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { createLaser } from './laser.ts';
 import { createPen, type PenState } from './pen.ts';
@@ -19,6 +19,9 @@ import { createPen, type PenState } from './pen.ts';
 const PAGE_HEIGHT = 540;
 /** これより短い動きは、ドラッグではなくクリックとみなす（画面の上の長さ） */
 const DRAG_START = 4;
+/** 指をこの時間より短く、この長さより長く横へ払ったら、スワイプとみなす */
+const SWIPE_TIME = 300;
+const SWIPE_DISTANCE = 50;
 /** + と - のキーで、1 回に変える倍率 */
 const KEY_ZOOM = 1.4;
 
@@ -41,9 +44,6 @@ interface Detail {
 
 /** 切り替えて使う機能。操作の欄に、使っているかどうかを出す */
 export type Mode = 'overview' | 'spotlight' | 'diagram-spotlight' | 'laser' | 'pen';
-
-/** 強調の種類。文章の項目をたどるか、図のブロックをたどるか */
-export type Spotlight = 'text' | 'diagram';
 
 /** 文書を直して作り直すときに、引き継ぐもの */
 export interface PlayerState extends Place {
@@ -111,7 +111,7 @@ export async function startPlayer(
   let index = 0;
   let overview = false;
   /** 使っている強調。使う間は、ページの中の項目 step を濃く見せる */
-  let spotlight: Spotlight | undefined;
+  let spotlight = deck.spotlight;
   let step = 0;
   /** クリックで選んだ矢印。順番には入れず、次に進むと外れる */
   let arrow: Element | undefined;
@@ -410,7 +410,9 @@ export async function startPlayer(
     if (amount) zoom(Math.exp(-amount), { x: event.clientX, y: event.clientY });
   }
 
-  let press: { x: number; y: number; dragging: boolean } | undefined;
+  let press:
+    | { x: number; y: number; dragging: boolean; start: { x: number; y: number; time: number } }
+    | undefined;
   /** ドラッグを終えたときに届くクリックを、リンクや場面に渡さない */
   let dragged = false;
 
@@ -419,7 +421,8 @@ export async function startPlayer(
     dragged = false;
     // Shift を押している間は、文字を選ぶ操作に使う
     if (event.button !== 0 || !event.isPrimary || event.shiftKey) return;
-    press = { x: event.clientX, y: event.clientY, dragging: false };
+    const [x, y] = [event.clientX, event.clientY];
+    press = { x, y, dragging: false, start: { x, y, time: event.timeStamp } };
   }
 
   function onPointerMove(event: PointerEvent): void {
@@ -440,8 +443,34 @@ export async function startPlayer(
 
   function onPointerEnd(event: PointerEvent): void {
     if (!event.isPrimary) return;
+    const start = press?.dragging ? press.start : undefined;
     press = undefined;
     delete viewport.dataset.dragging;
+    if (start && event.type === 'pointerup') swipe(event, start);
+  }
+
+  /** ブラウザの機能で、画面ごと拡大しているか */
+  const pinched = () => (visualViewport?.scale ?? 1) > 1.01;
+
+  // @trace SPEC-MOVE-015
+  /**
+   * 1 本の指の動きを、ブラウザのスクロールに使わせない。使わせると、
+   * 払った後の慣性が止まるまで、次のタップを Chrome が無視する
+   */
+  function onTouchMove(event: TouchEvent): void {
+    if (event.touches.length === 1 && event.cancelable && !pinched()) event.preventDefault();
+  }
+
+  // @trace SPEC-MOVE-015
+  /** 指で素早く横へ払ったら、次か前へ進む。ゆっくり動かしたときは、動かした所に止まる */
+  function swipe(event: PointerEvent, start: { x: number; y: number; time: number }): void {
+    // ブラウザで拡大している間は、見る所を変える動きと区別できない
+    if (event.pointerType !== 'touch' || pinched()) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (event.timeStamp - start.time > SWIPE_TIME) return;
+    if (Math.abs(dx) < SWIPE_DISTANCE || Math.abs(dx) < Math.abs(dy) * 2) return;
+    advance(dx < 0 ? 1 : -1);
   }
 
   // @trace SPEC-MOVE-011
@@ -491,6 +520,7 @@ export async function startPlayer(
   viewport.addEventListener('pointermove', onPointerMove);
   viewport.addEventListener('pointerup', onPointerEnd);
   viewport.addEventListener('pointercancel', onPointerEnd);
+  viewport.addEventListener('touchmove', onTouchMove, { passive: false });
   viewport.addEventListener('mousedown', onMouseDown);
   // リンクや画像を持ち出す、ブラウザのドラッグと重ならないようにする
   viewport.addEventListener('dragstart', (event) => event.preventDefault());

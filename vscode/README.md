@@ -23,7 +23,7 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
 - **Shows your speaker notes.** Press P to open them in a separate window with the next scene and the elapsed time. Put it on your own screen while the audience sees the presentation.
 - **Lets you draw as you talk.** Press W and circle a word or sketch on the canvas with a mouse or a pen tablet. What you draw stays with its scene until you close the presentation, and your Markdown does not change.
-- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd.
+- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd. If the spotlight is on when you export, the file starts with it on.
 
 ![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
 

@@ -116,8 +116,8 @@ test('ST-SPOT-04 もう一度 S を押す、全体を表示する、自由に動
   expect(await lit(page)).toEqual(everything);
 });
 
-// @verifies SPEC-POINT-005 SPEC-EXPORT-002
-test('ST-SPOT-05 ボタンでも切り替えられ、書き出した HTML でも使える', async ({
+// @verifies SPEC-POINT-005 SPEC-EXPORT-002 SPEC-EXPORT-003
+test('ST-SPOT-05 ボタンでも切り替えられ、書き出した HTML でも最初から使える', async ({
   page,
   context,
 }, info) => {
@@ -134,7 +134,8 @@ test('ST-SPOT-05 ボタンでも切り替えられ、書き出した HTML でも
   await exported.goto(pathToFileURL(path).href);
   await expect(viewport(exported)).toBeVisible();
   await exported.keyboard.press('ArrowRight');
-  await exported.keyboard.press('s');
   await exported.keyboard.press('ArrowRight');
   expect(await lit(exported)).toEqual(['項目', 'りんご']);
+  await exported.keyboard.press('s');
+  expect(await lit(exported)).toEqual(everything);
 });

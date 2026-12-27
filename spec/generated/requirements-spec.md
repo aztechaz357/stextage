@@ -16,9 +16,9 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [OPEN Opening a document](#open) | 3 | 6 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
-| [MOVE Moving around](#move) | 4 | 14 | Implemented |
+| [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 6 | 27 | Partly planned (requirements: 1) |
-| [EXPORT Export](#export) | 1 | 2 | Implemented |
+| [EXPORT Export](#export) | 1 | 4 | Implemented |
 | [PLACE Other places to use it](#place) | 3 | 9 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
@@ -142,6 +142,8 @@ Moves a camera across the canvas.
 | `minTime` | 500 ms | Shortest time to move between scenes |
 | `maxTime` | 1800 ms | Longest time to move between scenes |
 | `hideAfter` | 2500 ms | Time until the buttons are hidden |
+| `swipeTime` | 300 ms | Longest time of a swipe |
+| `swipeDistance` | 50 px | Shortest distance of a swipe |
 
 ### REQ-MOVE-01 You can present in order with one key
 
@@ -184,6 +186,14 @@ Moves a camera across the canvas.
 | Specification | [SPEC-MOVE-012](specification.md#spec-move-012) | Switches to full screen and back with F |  |
 | Specification | [SPEC-MOVE-013](specification.md#spec-move-013) | Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) |  |
 | Specification | [SPEC-MOVE-014](specification.md#spec-move-014) | Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, pen, notes, full screen), also when they are switched with keys |  |
+
+### REQ-MOVE-05 You can go through the scenes on a phone
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-MOVE-05** | **You can go through the scenes on a phone** | ✅ Implemented |
+| Reason |  | A phone has no keys, and an exported file has no buttons |  |
+| Specification | [SPEC-MOVE-015](specification.md#spec-move-015) | Moves on with a swipe to the left and back with a swipe to the right: a sideways move of one finger within `swipeTime` (300 ms) and of at least `swipeDistance` (50 px). Other moves pan the canvas. Does not switch scenes while the page is zoomed in with two fingers |  |
 
 <a id="point"></a>
 
@@ -270,6 +280,10 @@ Shows listeners where to look.
 
 Saves a presentation as a file you can hand to others.
 
+| Constant | Value | Meaning |
+|---|---|---|
+| `guideTime` | 8000 ms | Time the guide to the controls is shown |
+
 ### REQ-EXPORT-01 You can hand over a presentation as one file
 
 | Type | ID | Content | Status |
@@ -279,6 +293,8 @@ Saves a presentation as a file you can hand to others.
 | Notes |  | Images from the web are not embedded. They are loaded when the file is opened. |  |
 | Specification | [SPEC-EXPORT-001](specification.md#spec-export-001) | Saves one HTML file that contains the diagrams and the local images and works without a network |  |
 | Specification | [SPEC-EXPORT-002](specification.md#spec-export-002) | The laser pointer and the spotlight also work in the exported file |  |
+| Specification | [SPEC-EXPORT-003](specification.md#spec-export-003) | The exported file starts with the spotlight that was in use when it was exported, so it also works on a phone, which has no keys |  |
+| Specification | [SPEC-EXPORT-004](specification.md#spec-export-004) | Shows a guide to the main keys for `guideTime` (8000 ms) when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English |  |
 
 <a id="place"></a>
 

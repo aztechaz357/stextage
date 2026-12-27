@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 99 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 75 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 81 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -62,7 +62,7 @@
 | <a id="st-diag-03"></a>ST-DIAG-03 | ブロックをクリックすると強調し、ドラッグでは変わらない | [SPEC-POINT-017](traceability-matrix.ja.md#spec-point-017) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-04"></a>ST-DIAG-04 | 文章の強調とは同時に使わず、全体の表示と自由な移動では、すべて濃く戻る | [SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)<br>[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-05"></a>ST-DIAG-05 | 状態遷移図・クラス図・ER 図でもたどれ、見分けられない図は全体で 1 つにする | [SPEC-POINT-015](traceability-matrix.ja.md#spec-point-015)<br>[SPEC-POINT-016](traceability-matrix.ja.md#spec-point-016) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
-| <a id="st-diag-06"></a>ST-DIAG-06 | 図の強調を、ボタンでも切り替えられ、書き出した HTML でも使える | [SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
+| <a id="st-diag-06"></a>ST-DIAG-06 | 図の強調を、ボタンでも切り替えられ、書き出した HTML でも最初から使える | [SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)<br>[SPEC-EXPORT-003](traceability-matrix.ja.md#spec-export-003) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-07"></a>ST-DIAG-07 | シーケンス図では、メッセージとメモを上から順にたどり、クリックでも選べる | [SPEC-POINT-018](traceability-matrix.ja.md#spec-point-018)<br>[SPEC-POINT-017](traceability-matrix.ja.md#spec-point-017) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-08"></a>ST-DIAG-08 | 状態遷移図では、入れ子の枠も中の状態の前にたどり、中も一緒に強調する | [SPEC-POINT-019](traceability-matrix.ja.md#spec-point-019) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-09"></a>ST-DIAG-09 | 矢印かその文字をクリックすると、両端と一緒に強調し、順番は変えない | [SPEC-POINT-020](traceability-matrix.ja.md#spec-point-020) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
@@ -76,6 +76,7 @@
 | <a id="st-free-05"></a>ST-FREE-05 | リンクはクリックで開き、リンクの上からドラッグしても開かない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-06"></a>ST-FREE-06 | 文字は、Shift を押しながらのドラッグで選べる | [SPEC-MOVE-011](traceability-matrix.ja.md#spec-move-011) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
 | <a id="st-free-07"></a>ST-FREE-07 | 全体の表示でもドラッグとズームができ、その後のクリックで場面へ移る | [SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)<br>[SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
+| <a id="st-guide-01"></a>ST-GUIDE-01 | 書き出した HTML を開くと、操作の案内を少しの間だけ出す | [SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | 画面・見本・知らせを、すべて英語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | 日本語のブラウザでは、画面も見本も日本語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-03"></a>ST-LANG-03 | 表示する文書と、書き出した HTML には、文書の言語を付ける | [SPEC-LANG-006](traceability-matrix.ja.md#spec-lang-006) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
@@ -120,7 +121,12 @@
 | <a id="st-spot-02"></a>ST-SPOT-02 | → で項目を順に強調し、終わると次の場面へ移る。← で逆にたどる | [SPEC-POINT-006](traceability-matrix.ja.md#spec-point-006)<br>[SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-03"></a>ST-SPOT-03 | 薄くした所は、実際に薄く見える | [SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-04"></a>ST-SPOT-04 | もう一度 S を押す、全体を表示する、自由に動かす、のどれでも、すべて濃く戻る | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)<br>[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
-| <a id="st-spot-05"></a>ST-SPOT-05 | ボタンでも切り替えられ、書き出した HTML でも使える | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
+| <a id="st-spot-05"></a>ST-SPOT-05 | ボタンでも切り替えられ、書き出した HTML でも最初から使える | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)<br>[SPEC-EXPORT-003](traceability-matrix.ja.md#spec-export-003) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
+| <a id="st-swipe-01"></a>ST-SWIPE-01 | 左へ払うと次、右へ払うと前の場面へ移り、最後の次の全体の表示では、タップした場面へ移る | [SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
+| <a id="st-swipe-02"></a>ST-SWIPE-02 | 書き出した HTML でも、払って進める | [SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
+| <a id="st-swipe-03"></a>ST-SWIPE-03 | ゆっくり動かしたときと、縦や短い動きでは、場面を変えずに動かした所に止まる | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
+| <a id="st-swipe-04"></a>ST-SWIPE-04 | 2 本の指で拡大でき、拡大している間は、払っても場面を変えない | [SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
+| <a id="st-swipe-05"></a>ST-SWIPE-05 | ペンを使っている間は、払っても線を引くだけで、場面を変えない | [SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015)<br>[SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
 | <a id="st-vscode-01"></a>ST-VSCODE-01 | エディタの上のボタンで横に開き、キーとボタンで発表できる | [SPEC-PLACE-001](traceability-matrix.ja.md#spec-place-001)<br>[SPEC-PLACE-005](traceability-matrix.ja.md#spec-place-005) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-02"></a>ST-VSCODE-02 | 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-03"></a>ST-VSCODE-03 | フォルダの中の画像だけを出し、外へは通信できない | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003)<br>[SPEC-PLACE-006](traceability-matrix.ja.md#spec-place-006) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |

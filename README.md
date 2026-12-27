@@ -27,6 +27,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 | Home / End | First / last scene |
 | O / Esc | Switch between the overview and the current scene (in the overview, click a scene to go there) |
 | Drag | Move around freely |
+| Swipe left / right (touch screen) | Next / previous scene (swipe quickly; a slow drag moves around) |
 | Wheel, + / − | Zoom in and out (the wheel zooms at the pointer) |
 | 0 / Esc after moving freely | Back to the current scene |
 | Shift + drag, double-click | Select text |
@@ -39,7 +40,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 | P | Open or close the speaker notes window |
 | F | Full screen |
 
-"Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web.
+"Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web. If you export while the spotlight or the diagram spotlight is on, the file starts with it on. The keys above also work in the file, except P. A short guide to the main controls appears when the file is opened.
 
 The interface follows your browser's language: Japanese or English. You can switch at the top right of the start page, or open a link with `?lang=en` or `?lang=ja`.
 
