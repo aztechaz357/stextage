@@ -161,3 +161,6 @@
 "状態遷移図・クラス図・ER 図でもたどれ、見分けられない図は全体で 1 つにする": "Also works in state, class and ER diagrams, and treats a diagram whose blocks cannot be told apart as one"
 "図の強調を、ボタンでも切り替えられ、書き出した HTML でも使える": "A button also switches the diagram spotlight, and it works in the exported HTML"
 "シーケンス図では、メッセージとメモを上から順にたどり、クリックでも選べる": "Goes through the messages and notes of a sequence diagram from top to bottom, and clicking selects one"
+"状態遷移図では、入れ子の枠も中の状態の前にたどり、中も一緒に強調する": "In a state diagram, also goes through nested frames before the states inside them, and highlights the inside together"
+"矢印かその文字をクリックすると、両端と一緒に強調し、順番は変えない": "Clicking an arrow or its text highlights it with both ends, without changing the order"
+"状態遷移図のメモを強調すると、つなぐ線も濃くなる": "Highlighting a note in a state diagram also highlights its line"

@@ -97,6 +97,9 @@
 | <a id="spec-point-016"></a>**[SPEC-POINT-016](traceability-matrix.ja.md#spec-point-016)** | 図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.ja.md#spec-point-017)** | ブロックをクリックすると、そのブロックを強調する | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-018"></a>**[SPEC-POINT-018](traceability-matrix.ja.md#spec-point-018)** | シーケンス図では、メッセージとメモの 1 つずつをブロックとし、上から順にたどる。参加者と、まとまりを囲む枠は薄くしない | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-019"></a>**[SPEC-POINT-019](traceability-matrix.ja.md#spec-point-019)** | 状態遷移図では、入れ子の状態の枠も 1 つのブロックとし、中の状態の前にたどる。枠を強調するときは、中も濃く見せる。いまのブロックを含まない枠は薄くする | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-020"></a>**[SPEC-POINT-020](traceability-matrix.ja.md#spec-point-020)** | 矢印かその文字をクリックすると、矢印と両端のブロックを強調する。→ と ← は、クリックする前のブロックから続ける | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-021"></a>**[SPEC-POINT-021](traceability-matrix.ja.md#spec-point-021)** | 状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 
 ## EXPORT — 書き出し
 
