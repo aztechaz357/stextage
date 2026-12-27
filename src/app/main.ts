@@ -1,4 +1,5 @@
-import demo from '../../examples/demo.md?raw';
+import japaneseDemo from '../../examples/demo.ja.md?raw';
+import englishDemo from '../../examples/demo.md?raw';
 import { parseDeck } from '../core/parse.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/player.css';
@@ -6,6 +7,7 @@ import { type Player, startPlayer, toggleFullscreen } from '../viewer/player.ts'
 import './app.css';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
+import { japanesePage, messagesFor, pickLanguage } from './messages.ts';
 import { renderDeck } from './render.ts';
 
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -17,6 +19,16 @@ const choices = find('choices');
 const fileInput = find<HTMLInputElement>('file-input');
 const folderInput = find<HTMLInputElement>('folder-input');
 
+const language = pickLanguage(navigator.language);
+const messages = messagesFor(language);
+if (language === 'ja') {
+  document.documentElement.lang = 'ja';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-text]'))
+    el.textContent = japanesePage[el.dataset.text ?? ''] ?? el.textContent;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-label]'))
+    el.ariaLabel = japanesePage[el.dataset.label ?? ''] ?? el.ariaLabel;
+}
+
 let player: Player | undefined;
 let current: { deck: RenderedDeck; name: string } | undefined;
 
@@ -25,11 +37,11 @@ function openFiles(files: FileSet): void {
   choices.replaceChildren();
   message.textContent = '';
   if (paths.length === 0) {
-    message.textContent = 'Markdown のファイル（.md）が見つかりません。';
+    message.textContent = messages.noMarkdown;
   } else if (paths.length === 1) {
     void present(paths[0] as string, files);
   } else {
-    message.textContent = '発表するファイルを選んでください。';
+    message.textContent = messages.choose;
     choices.append(
       ...paths.map((path) => {
         const button = document.createElement('button');
@@ -42,14 +54,14 @@ function openFiles(files: FileSet): void {
 }
 
 async function present(path: string, files: FileSet): Promise<void> {
-  message.textContent = '準備しています…';
+  message.textContent = messages.preparing;
   try {
     const deck = parseDeck((await files.get(path)?.text()) ?? '');
     if (deck.scenes.length === 0) {
-      message.textContent = 'このファイルには、表示する内容がありません。';
+      message.textContent = messages.empty;
       return;
     }
-    const rendered = await renderDeck(deck, path, files);
+    const rendered = await renderDeck(deck, { path, files, messages });
     player?.destroy();
     home.hidden = true;
     stage.hidden = false;
@@ -61,7 +73,9 @@ async function present(path: string, files: FileSet): Promise<void> {
     wakeToolbar();
   } catch (error) {
     close();
-    message.textContent = `開けませんでした: ${error instanceof Error ? error.message : error}`;
+    message.textContent = messages.openFailed(
+      error instanceof Error ? error.message : String(error),
+    );
   }
 }
 
@@ -94,7 +108,10 @@ function onClick(id: string, action: () => void): void {
 }
 onClick('open-file', () => fileInput.click());
 onClick('open-folder', () => folderInput.click());
-onClick('open-demo', () => openFiles(new Map([['demo.md', new File([demo], 'demo.md')]])));
+onClick('open-demo', () => {
+  const demo = language === 'ja' ? japaneseDemo : englishDemo;
+  openFiles(new Map([['demo.md', new File([demo], 'demo.md')]]));
+});
 onClick('close', close);
 onClick('overview', () => player?.toggleOverview());
 onClick('fullscreen', toggleFullscreen);
@@ -124,6 +141,6 @@ addEventListener('drop', (event) => {
   if (!event.dataTransfer) return;
   close();
   fromDrop(event.dataTransfer).then(openFiles, () => {
-    message.textContent = 'ファイルを読めませんでした。';
+    message.textContent = messages.readFailed;
   });
 });

@@ -5,20 +5,29 @@ import type { Deck, Scene } from '../core/parse.ts';
 import { resolveLocalPath } from '../core/paths.ts';
 import type { RenderedDeck, RenderedScene } from '../viewer/deck.ts';
 import type { FileSet } from './files.ts';
+import type { Messages } from './messages.ts';
 
-export function renderDeck(deck: Deck, path: string, files: FileSet): Promise<RenderedDeck> {
-  const renderScene = async (scene: Scene): Promise<RenderedScene> => ({
-    title: scene.title,
-    pages: await Promise.all(scene.pages.map((tokens) => renderPage(tokens, path, files))),
-    children: await Promise.all(scene.children.map(renderScene)),
-  });
-  return Promise.all(deck.scenes.map(renderScene)).then((scenes) => ({
-    title: deck.title || path.replace(/^.*\//, ''),
-    scenes,
-  }));
+/** 1 つの文書を HTML にする間、共通で使うもの */
+interface Context {
+  path: string;
+  files: FileSet;
+  messages: Messages;
 }
 
-async function renderPage(tokens: Token[], path: string, files: FileSet): Promise<string> {
+export async function renderDeck(deck: Deck, context: Context): Promise<RenderedDeck> {
+  const renderScene = async (scene: Scene): Promise<RenderedScene> => ({
+    title: scene.title,
+    pages: await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context))),
+    children: await Promise.all(scene.children.map(renderScene)),
+  });
+  return {
+    title: deck.title || context.path.replace(/^.*\//, ''),
+    ...(deck.lang && { lang: deck.lang }),
+    scenes: await Promise.all(deck.scenes.map(renderScene)),
+  };
+}
+
+async function renderPage(tokens: Token[], context: Context): Promise<string> {
   const html = DOMPurify.sanitize(parser(tokens), {
     FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select'],
     FORBID_ATTR: ['style', 'id', 'srcset'],
@@ -32,8 +41,10 @@ async function renderPage(tokens: Token[], path: string, files: FileSet): Promis
   }
   for (const code of body.querySelectorAll('pre > code:not(.language-mermaid)')) highlight(code);
   await Promise.all([
-    ...[...body.querySelectorAll('img')].map((img) => embedImage(img, path, files)),
-    ...[...body.querySelectorAll('code.language-mermaid')].map(drawDiagram),
+    ...[...body.querySelectorAll('img')].map((img) => embedImage(img, context)),
+    ...[...body.querySelectorAll('code.language-mermaid')].map((code) =>
+      drawDiagram(code, context),
+    ),
   ]);
   return body.innerHTML;
 }
@@ -54,13 +65,16 @@ function highlight(code: Element): void {
     code.innerHTML = hljs.highlight(code.textContent ?? '', { language }).value;
 }
 
-async function embedImage(img: HTMLImageElement, path: string, files: FileSet): Promise<void> {
+async function embedImage(
+  img: HTMLImageElement,
+  { path, files, messages }: Context,
+): Promise<void> {
   const src = img.getAttribute('src') ?? '';
   const local = resolveLocalPath(path, src);
   if (local === null) return;
   const file = files.get(local);
   if (file) img.src = await toDataUrl(file);
-  else img.replaceWith(notice(img.ownerDocument, `画像が見つかりません: ${src}`));
+  else img.replaceWith(notice(img.ownerDocument, messages.imageMissing(src)));
 }
 
 const toDataUrl = (file: File): Promise<string> =>
@@ -73,7 +87,7 @@ const toDataUrl = (file: File): Promise<string> =>
 
 let diagramCount = 0;
 
-async function drawDiagram(code: Element): Promise<void> {
+async function drawDiagram(code: Element, { messages }: Context): Promise<void> {
   const block = code.parentElement ?? code;
   const { default: mermaid } = await import('mermaid');
   mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral' });
@@ -85,7 +99,7 @@ async function drawDiagram(code: Element): Promise<void> {
     block.replaceWith(figure);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    block.before(notice(code.ownerDocument, `Mermaid の図を描けません: ${reason}`));
+    block.before(notice(code.ownerDocument, messages.diagramFailed(reason)));
   }
 }
 

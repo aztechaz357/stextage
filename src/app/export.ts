@@ -8,7 +8,7 @@ export function exportHtml(deck: RenderedDeck): string {
   const data = JSON.stringify(deck).replaceAll('<', '\\u003c');
   const script = playerScript.replaceAll('</script', '<\\/script');
   return `<!doctype html>
-<html lang="ja">
+<html${deck.lang ? ` lang="${escapeHtml(deck.lang)}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

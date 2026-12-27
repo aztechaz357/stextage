@@ -1,53 +1,53 @@
 ---
-title: zoomd の見本
+title: zoomd demo
 ---
 
 # zoomd
 
-Markdown を、広い 1 枚の面でたどる発表にします。
+Turn Markdown into a journey across one big canvas.
 
-## 見出しが場面になる
+## Every heading is a scene
 
-- `#` は中央の題名
-- `##` はその周りの場面
-- `###` は場面の中の、さらに小さな場面
+- `#` is the title in the center
+- `##` headings are placed around it
+- `###` headings sit inside, even smaller
 
-### 近づくと読める
+### Zoom in to read
 
-全体では小さく見えていた内容に、ズームして近づきます。
+What looked tiny from afar becomes clear as you get closer.
 
-### 書いた順に進む
+### Follow your own order
 
-→ キーで次へ、← キーで前へ移ります。
+Press → to go on and ← to go back, in the order you wrote.
 
-## コードと表
+## Code and tables
 
 ```ts
 const deck = parseDeck(markdown);
 startPlayer(document.body, deck);
 ```
 
-| キー | 動き |
+| Key | Action |
 | --- | --- |
-| → / スペース | 次の場面へ |
-| ← | 前の場面へ |
-| O / Esc | 全体を表示 |
+| → / Space | Next scene |
+| ← | Previous scene |
+| O / Esc | See everything |
 
-## Mermaid の図
+## Mermaid diagrams
 
 ```mermaid
 flowchart LR
-  A[Markdown] --> B[見出しを読む]
-  B --> C[面に並べる]
-  C --> D[ズームで見せる]
+  A[Markdown] --> B[Read headings]
+  B --> C[Lay out scenes]
+  C --> D[Zoom through]
 ```
 
-## 長い内容はページに分ける
+## Long content becomes pages
 
-区切り線を書くと、同じ場面の中でページが変わります。
+A horizontal rule starts a new page in the same scene.
 
 ---
 
-書かなくても、1 画面に収まらない内容は自動で分かれます。
+Even without one, content that does not fit on the screen is split for you.
 
-> 普通の文書を、そのまま発表に使えます。
+> Present the documents you already have.

@@ -1,61 +1,63 @@
 # zoomd
 
+English | [日本語](README.ja.md)
+
 > Spatial, zooming presentations from Markdown.
 
-Markdown のファイルを、広い 1 枚の面をズームと移動でたどる発表にする、ブラウザのアプリです。座標は書かなくてよく、見出しの階層から自動で並べます。
+zoomd turns the Markdown you already have into a presentation that zooms and pans across one big canvas. No coordinates to write: scenes are laid out from your headings.
 
-**使う: https://aztechaz357.github.io/zoomd/**
+**Try it: https://aztechaz357.github.io/zoomd/**
 
-## ファイルは、外へ送りません
+## Your files never leave your device
 
-読み込みから書き出しまで、ブラウザの中だけで行います。公開しているページでは、外への送信を CSP（ブラウザの仕組み）でも止めています。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。
+Everything, from opening to exporting, happens inside your browser. On the published page, a Content Security Policy also blocks the page from sending data out. Only when your document uses images from the web are those images loaded from their sites.
 
-## 使い方
+## Usage
 
-上の URL を開きます。手元で動かすときは、次のようにします。
+Open the link above and drop a Markdown file. If your document uses local images, drop the whole folder.
+
+| Key | Action |
+| --- | --- |
+| → ↓ / Space / Enter / PageDown | Next scene |
+| ← ↑ / Shift + Space / PageUp | Previous scene |
+| Home / End | First / last scene |
+| O / Esc | Switch between the overview and the current scene (in the overview, click a scene to go there) |
+| F | Full screen |
+
+"Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web.
+
+The interface is in Japanese when your browser is set to Japanese, and in English otherwise.
+
+## Writing Markdown
+
+- Each heading is one scene. The top heading sits large in the center, the next level is placed around it, and deeper levels sit small inside their parent.
+- `---` starts a new page within the same scene. Content that does not fit on one screen is also split into pages.
+- Front matter is not shown. `title` sets the document title, and `lang` (such as `en`) sets its language.
+- ` ```mermaid ` code blocks are drawn as diagrams.
+
+Example: [examples/demo.md](examples/demo.md)
+
+## Development
 
 ```sh
 npm install
 npm run dev
 ```
 
-表示された URL を Chrome などで開き、Markdown のファイルをドロップします。手元の画像を使っている文書は、画像ごとフォルダをドロップします。
-
-| キー | 動き |
+| Command | What it does |
 | --- | --- |
-| → ↓ / スペース / Enter / PageDown | 次の場面へ |
-| ← ↑ / Shift + スペース / PageUp | 前の場面へ |
-| Home / End | 最初 / 最後の場面へ |
-| O / Esc | 全体の表示と、いまの場面を切り替える（全体では、クリックした場面へ移る） |
-| F | 全画面 |
+| `npm run check` | Check formatting and lint |
+| `npm run typecheck` | Check types |
+| `npm test` | Test parsing, layout, and camera math |
+| `npm run e2e` | Test the app in Chrome |
+| `npm run build` | Build into `dist/` |
 
-「HTML に書き出す」を押すと、発表を 1 つの HTML ファイルにします。Web 上の画像を除き、ネットワークがなくても開けます。
+GitHub runs all of these on pull requests and on pushes to `main`. When they pass on `main`, the app is published to GitHub Pages.
 
-## Markdown の書き方
+- `src/core`: Markdown parsing, layout, and camera math. Independent of the screen.
+- `src/viewer`: The player, shared by the app and exported HTML files.
+- `src/app`: Opening files, converting to HTML, and exporting.
 
-- 見出し 1 つが 1 場面です。いちばん浅い見出しが中央に大きく、その下の見出しが周りに、さらに下の見出しは場面の中に小さく置かれます。
-- `---` で、同じ場面の中のページを分けます。1 画面に収まらない内容は、自動でもページに分かれます。
-- 先頭の front matter は表示しません。`title` は文書の題名に使います。
-- ` ```mermaid ` のコードは、図として表示します。
-
-例: [examples/demo.md](examples/demo.md)
-
-## 開発
-
-| コマンド | 内容 |
-| --- | --- |
-| `npm run check` | 書式と書き方の検査 |
-| `npm run typecheck` | 型の検査 |
-| `npm test` | 解析・配置・カメラの計算のテスト |
-| `npm run e2e` | Chrome での操作のテスト |
-| `npm run build` | `dist/` に作る |
-
-PR と `main` への push で、これらを GitHub でも動かします。`main` で通ると、GitHub Pages に公開します。
-
-- `src/core`: Markdown の解析、面への配置、カメラの計算。画面に依存しません。
-- `src/viewer`: 発表の再生。アプリと、書き出した HTML の両方で使います。
-- `src/app`: ファイルを選ぶ画面、HTML への変換、書き出し。
-
-## ライセンス
+## License
 
 [MIT](LICENSE)

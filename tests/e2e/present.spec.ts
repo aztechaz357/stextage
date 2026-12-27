@@ -127,6 +127,7 @@ test('書き出した HTML だけで、図も画像もそのまま発表でき�
   exported.on('pageerror', (error) => errors.push(error.message));
   await context.setOffline(true);
   await exported.goto(`file:///${path.replaceAll('\\', '/')}`);
+  await expect(viewport(exported)).toBeVisible();
   await expect(exported.locator('.page img')).toHaveJSProperty('naturalWidth', 320);
   await expect(exported.locator('.diagram svg')).toContainText('X');
   await exported.keyboard.press('ArrowRight');
