@@ -21,7 +21,7 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Shows your images.** Images in your workspace appear as they are.
 - **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
-- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd.
+- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd. If the spotlight is on when you export, the file starts with it on.
 
 ![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
 

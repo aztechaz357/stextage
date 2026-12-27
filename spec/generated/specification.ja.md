@@ -18,7 +18,10 @@
 | `minTime` | 500 | ms | 場面を移る時間の下限 | MOVE |
 | `maxTime` | 1800 | ms | 場面を移る時間の上限 | MOVE |
 | `hideAfter` | 2500 | ms | ボタンを隠すまでの時間 | MOVE |
+| `swipeTime` | 300 | ms | スワイプとみなす時間の上限 | MOVE |
+| `swipeDistance` | 50 | px | スワイプとみなす長さの下限 | MOVE |
 | `trail` | 450 | ms | 軌跡が消えるまでの時間 | POINT |
+| `guideTime` | 8000 | ms | 操作の案内を出しておく時間 | EXPORT |
 
 ## OPEN — 文書を開く
 
@@ -66,7 +69,7 @@
 | <a id="spec-move-004"></a>**[SPEC-MOVE-004](traceability-matrix.ja.md#spec-move-004)** | 同じ場面のほかのページは薄くする | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-005"></a>**[SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005)** | 動きを減らす設定のパソコンでは、動かさずに切り替える | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-006"></a>**[SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)** | キーで全体を表示し、クリックした場面へ移る | [REQ-MOVE-02](requirements-spec.ja.md#move) | 機能 | ST 2 | ✅ 実装済 |
-| <a id="spec-move-007"></a>**[SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)** | ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-move-007"></a>**[SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)** | ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1、ST 4 | ✅ 実装済 |
 | <a id="spec-move-008"></a>**[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)** | ホイールではマウスの位置を、+ と - では画面の中央を中心にズームする | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1、ST 3 | ✅ 実装済 |
 | <a id="spec-move-009"></a>**[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009)** | 0 か Esc でいまの場面に戻り、矢印キーで順番の続きに戻る | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-move-010"></a>**[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010)** | 内容を見失わないように、動ける範囲とズームの範囲を限る | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1 | ✅ 実装済 |
@@ -74,6 +77,7 @@
 | <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012)** | F で全画面にし、もう一度押すと戻す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013)** | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014)** | 使っている機能（全体・強調・図の強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-015"></a>**[SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015)** | 左へのスワイプで次へ、右へのスワイプで前へ進む。1 本の指で、`swipeTime`（300 ms）以内に `swipeDistance`（50 px）以上、横へ払ったらスワイプとみなし、ほかの動きでは面を動かす。2 本の指で拡大している間は、場面を変えない | [REQ-MOVE-05](requirements-spec.ja.md#move) | 機能 | ST 4 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 
@@ -107,6 +111,8 @@
 |---|---|---|---|---|---|
 | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-export-003"></a>**[SPEC-EXPORT-003](traceability-matrix.ja.md#spec-export-003)** | 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-export-004"></a>**[SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004)** | 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
 
 ## PLACE — ほかの使い方
 

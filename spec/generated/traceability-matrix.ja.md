@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 82 | 82 |
-| 実装済みの仕様 → 実装（制約を除く） | 81 | 81 |
-| テスト → 仕様 | 93 | 93 |
+| 実装済みの仕様 → テスト | 85 | 85 |
+| 実装済みの仕様 → 実装（制約を除く） | 84 | 84 |
+| テスト → 仕様 | 98 | 98 |
 | 計画中の要求 | 4 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -66,7 +66,7 @@
 | [REQ-MOVE-01](requirements-spec.ja.md#move) | <a id="spec-move-004"></a>**[SPEC-MOVE-004](specification.ja.md#spec-move-004)** 同じ場面のほかのページは薄くする | [updateState](../../src/viewer/player.ts) | [ST-MOVE-03](test-spec.ja.md#st-move-03) | ✅ |
 | [REQ-MOVE-01](requirements-spec.ja.md#move) | <a id="spec-move-005"></a>**[SPEC-MOVE-005](specification.ja.md#spec-move-005)** 動きを減らす設定のパソコンでは、動かさずに切り替える | [animate](../../src/viewer/player.ts) | [ST-MOVE-06](test-spec.ja.md#st-move-06) | ✅ |
 | [REQ-MOVE-02](requirements-spec.ja.md#move) | <a id="spec-move-006"></a>**[SPEC-MOVE-006](specification.ja.md#spec-move-006)** キーで全体を表示し、クリックした場面へ移る | [toggleOverview](../../src/viewer/player.ts)<br>[onClick](../../src/viewer/player.ts) | [ST-FREE-07](test-spec.ja.md#st-free-07)<br>[ST-MOVE-05](test-spec.ja.md#st-move-05) | ✅ |
-| [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-007"></a>**[SPEC-MOVE-007](specification.ja.md#spec-move-007)** ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない | [panBy](../../src/core/camera.ts)<br>[pan](../../src/viewer/player.ts)<br>[onPointerDown](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.ja.md#st-free-01)<br>[ST-FREE-05](test-spec.ja.md#st-free-05)<br>[ST-FREE-07](test-spec.ja.md#st-free-07)<br>[UT-FREE](test-spec.ja.md#ut-free) | ✅ |
+| [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-007"></a>**[SPEC-MOVE-007](specification.ja.md#spec-move-007)** ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない | [panBy](../../src/core/camera.ts)<br>[pan](../../src/viewer/player.ts)<br>[onPointerDown](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.ja.md#st-free-01)<br>[ST-FREE-05](test-spec.ja.md#st-free-05)<br>[ST-FREE-07](test-spec.ja.md#st-free-07)<br>[ST-SWIPE-03](test-spec.ja.md#st-swipe-03)<br>[UT-FREE](test-spec.ja.md#ut-free) | ✅ |
 | [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-008"></a>**[SPEC-MOVE-008](specification.ja.md#spec-move-008)** ホイールではマウスの位置を、+ と - では画面の中央を中心にズームする | [zoomAt](../../src/core/camera.ts)<br>[zoom](../../src/viewer/player.ts) | [ST-FREE-02](test-spec.ja.md#st-free-02)<br>[ST-FREE-03](test-spec.ja.md#st-free-03)<br>[ST-FREE-07](test-spec.ja.md#st-free-07)<br>[UT-FREE](test-spec.ja.md#ut-free) | ✅ |
 | [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-009"></a>**[SPEC-MOVE-009](specification.ja.md#spec-move-009)** 0 か Esc でいまの場面に戻り、矢印キーで順番の続きに戻る | [moveCamera](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.ja.md#st-free-01)<br>[ST-FREE-03](test-spec.ja.md#st-free-03)<br>[ST-FREE-04](test-spec.ja.md#st-free-04) | ✅ |
 | [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-010"></a>**[SPEC-MOVE-010](specification.ja.md#spec-move-010)** 内容を見失わないように、動ける範囲とズームの範囲を限る | [limitsFor](../../src/core/camera.ts) | [UT-FREE](test-spec.ja.md#ut-free) | ✅ |
@@ -74,6 +74,7 @@
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.ja.md#spec-move-012)** F で全画面にし、もう一度押すと戻す | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.ja.md#st-move-07) | ✅ |
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.ja.md#spec-move-013)** マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [wakeToolbar](../../src/app/toolbar.ts) | [ST-MOVE-08](test-spec.ja.md#st-move-08) | ✅ |
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.ja.md#spec-move-014)** 使っている機能（全体・強調・図の強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [setPressed](../../src/app/toolbar.ts) | [ST-MOVE-09](test-spec.ja.md#st-move-09) | ✅ |
+| [REQ-MOVE-05](requirements-spec.ja.md#move) | <a id="spec-move-015"></a>**[SPEC-MOVE-015](specification.ja.md#spec-move-015)** 左へのスワイプで次へ、右へのスワイプで前へ進む。1 本の指で、`swipeTime`（300 ms）以内に `swipeDistance`（50 px）以上、横へ払ったらスワイプとみなし、ほかの動きでは面を動かす。2 本の指で拡大している間は、場面を変えない | [onTouchMove](../../src/viewer/player.ts)<br>[swipe](../../src/viewer/player.ts) | [ST-SWIPE-01](test-spec.ja.md#st-swipe-01)<br>[ST-SWIPE-02](test-spec.ja.md#st-swipe-02)<br>[ST-SWIPE-03](test-spec.ja.md#st-swipe-03)<br>[ST-SWIPE-04](test-spec.ja.md#st-swipe-04) | ✅ |
 
 ### POINT — 指す・強調する
 
@@ -107,6 +108,8 @@
 |---|---|---|---|---|
 | [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.ja.md#spec-export-001)** 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.ja.md#st-export-01) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.ja.md#spec-export-002)** 書き出したファイルでも、レーザーポインターと強調を使える | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.ja.md#st-diag-06)<br>[ST-LASER-06](test-spec.ja.md#st-laser-06)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](specification.ja.md#spec-export-003)** 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.ja.md#st-diag-06)<br>[ST-SPOT-05](test-spec.ja.md#st-spot-05) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.ja.md#export) | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](specification.ja.md#spec-export-004)** 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする | [showGuide](../../src/viewer/exported.ts) | [ST-GUIDE-01](test-spec.ja.md#st-guide-01) | ✅ |
 
 ### PLACE — ほかの使い方
 
@@ -210,7 +213,7 @@
 | [SPEC-MOVE-004](#spec-move-004) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-005](#spec-move-005) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-006](#spec-move-006) |  |  | ● |  | 2 |  |
-| [SPEC-MOVE-007](#spec-move-007) |  | ● | ● | 1 | 3 |  |
+| [SPEC-MOVE-007](#spec-move-007) |  | ● | ● | 1 | 4 |  |
 | [SPEC-MOVE-008](#spec-move-008) |  | ● | ● | 1 | 3 |  |
 | [SPEC-MOVE-009](#spec-move-009) |  |  | ● |  | 3 |  |
 | [SPEC-MOVE-010](#spec-move-010) |  | ● |  | 1 |  |  |
@@ -218,6 +221,7 @@
 | [SPEC-MOVE-012](#spec-move-012) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-013](#spec-move-013) | ● |  |  |  | 1 |  |
 | [SPEC-MOVE-014](#spec-move-014) | ● |  |  |  | 1 |  |
+| [SPEC-MOVE-015](#spec-move-015) |  |  | ● |  | 4 |  |
 
 ### POINT — 指す・強調する
 
@@ -251,10 +255,12 @@
 
 <!-- matrix -->
 
-| 仕様 | [export.ts](../../src/app/export.ts) | UT | ST | SA |
-|---|---|---|---|---|
-| [SPEC-EXPORT-001](#spec-export-001) | ● |  | 1 |  |
-| [SPEC-EXPORT-002](#spec-export-002) | ● |  | 3 |  |
+| 仕様 | [export.ts](../../src/app/export.ts) | [exported.ts](../../src/viewer/exported.ts) | UT | ST | SA |
+|---|---|---|---|---|---|
+| [SPEC-EXPORT-001](#spec-export-001) | ● |  |  | 1 |  |
+| [SPEC-EXPORT-002](#spec-export-002) | ● |  |  | 3 |  |
+| [SPEC-EXPORT-003](#spec-export-003) | ● |  |  | 2 |  |
+| [SPEC-EXPORT-004](#spec-export-004) |  | ● |  | 1 |  |
 
 ### PLACE — ほかの使い方
 
@@ -320,7 +326,7 @@
 | [spec/tools/pages.ts](../../spec/tools/pages.ts) | [SPEC-ARCH-003](#spec-arch-003)、[SPEC-ARCH-005](#spec-arch-005)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-OPEN-006](#spec-open-006) |
 | [spec/tools/release.ts](../../spec/tools/release.ts) | [SPEC-ARCH-007](#spec-arch-007) |
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
-| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-LANG-006](#spec-lang-006)、[SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-012](#spec-point-012) |
+| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-EXPORT-003](#spec-export-003)、[SPEC-LANG-006](#spec-lang-006)、[SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-002](#spec-open-002)、[SPEC-OPEN-003](#spec-open-003) |
 | [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-003](#spec-open-003)、[SPEC-OPEN-004](#spec-open-004)、[SPEC-OPEN-005](#spec-open-005) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001)、[SPEC-LANG-003](#spec-lang-003)、[SPEC-PRIVACY-003](#spec-privacy-003) |
@@ -334,8 +340,9 @@
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
 | [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-007](#spec-place-007) |
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-016](#spec-point-016)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-018](#spec-point-018)、[SPEC-POINT-019](#spec-point-019)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-021](#spec-point-021) |
+| [src/viewer/exported.ts](../../src/viewer/exported.ts) | [SPEC-EXPORT-004](#spec-export-004) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-MOVE-015](#spec-move-015)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-SCENE-004](#spec-scene-004) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-004](#spec-place-004)、[SPEC-PLACE-005](#spec-place-005)、[SPEC-PLACE-006](#spec-place-006)、[SPEC-PLACE-007](#spec-place-007)、[SPEC-PLACE-008](#spec-place-008) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
 | [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-008](#spec-place-008) |

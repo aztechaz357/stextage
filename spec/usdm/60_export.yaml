@@ -5,6 +5,13 @@ title:
 summary:
   en: "Saves a presentation as a file you can hand to others."
   ja: "発表を、人に渡せるファイルにする。"
+parameters:
+  - name: guideTime
+    value: 8000
+    unit: ms
+    text:
+      en: "Time the guide to the controls is shown"
+      ja: "操作の案内を出しておく時間"
 requirements:
   - id: REQ-EXPORT-01
     text:
@@ -26,3 +33,12 @@ requirements:
         text:
           en: "The laser pointer and the spotlight also work in the exported file"
           ja: "書き出したファイルでも、レーザーポインターと強調を使える"
+      - id: SPEC-EXPORT-003
+        text:
+          en: "The exported file starts with the spotlight that was in use when it was exported, so it also works on a phone, which has no keys"
+          ja: "書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える"
+      - id: SPEC-EXPORT-004
+        text:
+          en: "Shows a guide to the main keys for guideTime when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English"
+          ja: "書き出したファイルを開くと、guideTime の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする"
+        params: [guideTime]

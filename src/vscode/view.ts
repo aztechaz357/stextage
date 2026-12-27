@@ -51,7 +51,8 @@ addEventListener('keydown', (event) => {
   editScene();
 });
 onClick('export', () => {
-  if (deck) vscode.postMessage({ type: 'export', html: exportHtml(deck) });
+  if (!deck) return;
+  vscode.postMessage({ type: 'export', html: exportHtml(deck, player?.place().spotlight) });
 });
 
 // @trace SPEC-PLACE-008

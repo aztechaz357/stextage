@@ -24,6 +24,18 @@ parameters:
     text:
       en: "Time until the buttons are hidden"
       ja: "ボタンを隠すまでの時間"
+  - name: swipeTime
+    value: 300
+    unit: ms
+    text:
+      en: "Longest time of a swipe"
+      ja: "スワイプとみなす時間の上限"
+  - name: swipeDistance
+    value: 50
+    unit: px
+    text:
+      en: "Shortest distance of a swipe"
+      ja: "スワイプとみなす長さの下限"
 requirements:
   - id: REQ-MOVE-01
     text:
@@ -119,3 +131,17 @@ requirements:
         text:
           en: "Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, notes, full screen), also when they are switched with keys"
           ja: "使っている機能（全体・強調・図の強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ"
+  - id: REQ-MOVE-05
+    text:
+      en: "You can go through the scenes on a phone"
+      ja: "スマホでも、場面を順に見られること"
+    reason:
+      en: "A phone has no keys, and an exported file has no buttons"
+      ja: "スマホにはキーがなく、書き出した HTML にはボタンもないため"
+    status: implemented
+    specs:
+      - id: SPEC-MOVE-015
+        text:
+          en: "Moves on with a swipe to the left and back with a swipe to the right: a sideways move of one finger within swipeTime and of at least swipeDistance. Other moves pan the canvas. Does not switch scenes while the page is zoomed in with two fingers"
+          ja: "左へのスワイプで次へ、右へのスワイプで前へ進む。1 本の指で、swipeTime 以内に swipeDistance 以上、横へ払ったらスワイプとみなし、ほかの動きでは面を動かす。2 本の指で拡大している間は、場面を変えない"
+        params: [swipeTime, swipeDistance]

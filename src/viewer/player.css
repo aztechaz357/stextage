@@ -93,6 +93,29 @@
 .viewport[data-mode="overview"] .counter {
   visibility: hidden;
 }
+/* 書き出した HTML を開いた直後の案内。下にある発表の操作は、妨げない */
+.guide {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgb(23 38 43 / 88%);
+  color: #fff;
+  font:
+    15px / 1.6 "Segoe UI",
+    "Hiragino Sans",
+    "Yu Gothic UI",
+    "Noto Sans JP",
+    sans-serif;
+  text-align: center;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
 
 .page {
   display: flow-root;
