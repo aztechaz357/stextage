@@ -416,12 +416,23 @@ function textItems(page: HTMLElement): Element[] {
 
 /** Mermaid が図の要素に付ける印。ブロックは「n:名前」、矢印は「e:元>先」（同じ組の 2 本目からは「#2」が続く） */
 const BLOCKS = '.nodes > .node[data-ast]';
+/** シーケンス図では、メッセージとメモをブロックとする */
+const STEPS = '.mermaid-sequence > :is(.messages, .notes) > [data-ast]';
+
+// @trace SPEC-POINT-015 SPEC-POINT-018
+function blocksOf(diagram: Element): Element[] {
+  const steps = [...diagram.querySelectorAll(STEPS)];
+  if (steps.length === 0) return [...diagram.querySelectorAll(BLOCKS)];
+  // メモはメッセージと別にまとめて描かれているので、時間の順、つまり上からの順に混ぜる
+  const top = new Map(steps.map((step) => [step, step.getBoundingClientRect().top]));
+  return steps.sort((a, b) => (top.get(a) ?? 0) - (top.get(b) ?? 0));
+}
 
 // @trace SPEC-POINT-015
-/** 図のブロックを、定義に書いた順に並べる。ブロックを見分けられない図は、全体で 1 つにする */
+/** ページの中の図のブロックを、順に並べる。ブロックを見分けられない図は、全体で 1 つにする */
 function diagramItems(page: HTMLElement): Element[] {
   return [...page.querySelectorAll('.diagram')].flatMap((diagram) => {
-    const blocks = [...diagram.querySelectorAll(BLOCKS)];
+    const blocks = blocksOf(diagram);
     return blocks.length > 0 ? blocks : [diagram];
   });
 }

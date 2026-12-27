@@ -18,7 +18,7 @@ The terms used in the documents of this repository. When you use a new term, add
 | Free movement | Moving by dragging and zooming, away from the order |
 | Spotlight | Showing only the current item normally and fading the rest |
 | Diagram spotlight | Showing only the current block of a diagram and the arrows into it normally |
-| Block | One element of a diagram, such as a box or a circle |
+| Block | One element of a diagram, such as a box or a circle. In a sequence diagram, one message or note |
 | Laser pointer | A point of light at the mouse position. The trail is the line it leaves when moved |
 | Speaker notes | Reminders of what to say, shown in a separate window that only the presenter sees |
 | Export | Saving a presentation as one HTML file that opens on its own |

@@ -67,8 +67,12 @@
 .viewport[data-mode="overview"] :is(.frame, .page) {
   cursor: pointer;
 }
-.viewport[data-mode="scene"][data-spotlight="diagram"] .page[data-current] .nodes > .node {
+.viewport[data-mode="scene"][data-spotlight="diagram"]
+  .page[data-current]
+  :is(.nodes > .node, .mermaid-sequence > :is(.messages, .notes) > *) {
   cursor: pointer;
+  /* 細い線のメッセージも、文字と線の間を含めてクリックできるようにする */
+  pointer-events: bounding-box;
 }
 .counter {
   position: absolute;
@@ -104,7 +108,7 @@
 }
 .page > *,
 .page > :is(ul, ol) > li,
-.page .diagram :is(.nodes, .edgePaths, .edgeLabels) > * {
+.page .diagram :is(.nodes, .edgePaths, .edgeLabels, .messages, .notes) > * {
   transition: opacity 0.3s;
 }
 .page [data-shade] {

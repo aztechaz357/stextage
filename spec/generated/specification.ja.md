@@ -95,7 +95,8 @@
 | <a id="spec-point-014"></a>**[SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)** | D で図の強調を使う・やめる。最初は使わない。文章の強調とは、同時に使わない | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-point-015"></a>**[SPEC-POINT-015](traceability-matrix.ja.md#spec-point-015)** | 使っている間は、ブロックを定義に書いた順にたどり、最後まで進むと次の場面へ移る。ブロックを見分けられない図は、全体で 1 つとする | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-016"></a>**[SPEC-POINT-016](traceability-matrix.ja.md#spec-point-016)** | 図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
-| <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.ja.md#spec-point-017)** | ブロックをクリックすると、そのブロックを強調する | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.ja.md#spec-point-017)** | ブロックをクリックすると、そのブロックを強調する | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-018"></a>**[SPEC-POINT-018](traceability-matrix.ja.md#spec-point-018)** | シーケンス図では、メッセージとメモの 1 つずつをブロックとし、上から順にたどる。参加者と、まとまりを囲む枠は薄くしない | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 
 ## EXPORT — 書き出し
 

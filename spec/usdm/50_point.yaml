@@ -127,3 +127,7 @@ requirements:
         text:
           en: "Clicking a block highlights it"
           ja: "ブロックをクリックすると、そのブロックを強調する"
+      - id: SPEC-POINT-018
+        text:
+          en: "In a sequence diagram, each message and note counts as a block, in order from top to bottom. Participants and the boxes around groups are not faded"
+          ja: "シーケンス図では、メッセージとメモの 1 つずつをブロックとし、上から順にたどる。参加者と、まとまりを囲む枠は薄くしない"

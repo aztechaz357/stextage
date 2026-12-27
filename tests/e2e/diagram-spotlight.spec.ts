@@ -192,3 +192,42 @@ test('ST-DIAG-06 図の強調を、ボタンでも切り替えられ、書き出
   await exported.keyboard.press('ArrowRight');
   expect(await blocks(exported)).toEqual(['n:C']);
 });
+
+// @verifies SPEC-POINT-018 SPEC-POINT-017
+test('ST-DIAG-07 シーケンス図では、メッセージとメモを上から順にたどり、クリックでも選べる', async ({
+  page,
+}) => {
+  await open(
+    page,
+    `# 通信\n\n${diagram(`sequenceDiagram
+  participant A
+  participant B
+  A->>B: 一回目
+  Note over A,B: 待つ
+  loop 繰り返す
+    A->>B: 二回目
+  end
+  B-->>A: 返事`)}\n# 次\n\nここは次\n`,
+  );
+  const steps = () => lit(page, ':is(.messages, .notes) > *');
+  await expect(viewport(page)).not.toHaveAttribute('data-moving');
+  expect(await steps()).toHaveLength(4);
+  await page.keyboard.press('d');
+  expect(await steps()).toEqual(['m:A>B']);
+  for (const expected of ['note:1', 'm:A>B#2', 'm:B>A']) {
+    await page.keyboard.press('ArrowRight');
+    expect(await steps()).toEqual([expected]);
+  }
+  await expect(page.locator('[data-ast="m:A>B"]')).toHaveCSS('opacity', '0.2');
+  await expect(page.locator('[data-ast="m:B>A"]')).toHaveCSS('opacity', '1');
+  await expect(page.locator(':is(.participant, .fragment)[data-shade]')).toHaveCount(0);
+
+  // 真ん中は、文字と線の間にあたる
+  await page.locator('[data-ast="m:A>B#2"]').click();
+  expect(await steps()).toEqual(['m:A>B#2']);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(viewport(page)).toHaveAttribute('data-stop', '1');
+  await page.keyboard.press('ArrowLeft');
+  expect(await steps()).toEqual(['m:B>A']);
+});

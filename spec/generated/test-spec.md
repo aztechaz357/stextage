@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 81 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 56 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 57 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -57,6 +57,7 @@ A test repeated with different values counts as one.
 | <a id="st-diag-04"></a>ST-DIAG-04 | Is never on together with the text spotlight, and the overview and free movement show everything normally | [SPEC-POINT-014](traceability-matrix.md#spec-point-014)<br>[SPEC-POINT-008](traceability-matrix.md#spec-point-008) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-05"></a>ST-DIAG-05 | Also works in state, class and ER diagrams, and treats a diagram whose blocks cannot be told apart as one | [SPEC-POINT-015](traceability-matrix.md#spec-point-015)<br>[SPEC-POINT-016](traceability-matrix.md#spec-point-016) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-diag-06"></a>ST-DIAG-06 | A button also switches the diagram spotlight, and it works in the exported HTML | [SPEC-POINT-014](traceability-matrix.md#spec-point-014)<br>[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
+| <a id="st-diag-07"></a>ST-DIAG-07 | Goes through the messages and notes of a sequence diagram from top to bottom, and clicking selects one | [SPEC-POINT-018](traceability-matrix.md#spec-point-018)<br>[SPEC-POINT-017](traceability-matrix.md#spec-point-017) | [diagram-spotlight.spec.ts](../../tests/e2e/diagram-spotlight.spec.ts) |
 | <a id="st-docs-01"></a>ST-DOCS-01 | The start page links to the documents in the same language | [SPEC-LANG-004](traceability-matrix.md#spec-lang-004)<br>[SPEC-ARCH-006](traceability-matrix.md#spec-arch-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-export-01"></a>ST-EXPORT-01 | The exported HTML alone presents diagrams and images as they are | [SPEC-EXPORT-001](traceability-matrix.md#spec-export-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-free-01"></a>ST-FREE-01 | Dragging moves by the same distance, → goes to the next scene and ← returns to the scene at its original size | [SPEC-MOVE-007](traceability-matrix.md#spec-move-007)<br>[SPEC-MOVE-009](traceability-matrix.md#spec-move-009) | [free.spec.ts](../../tests/e2e/free.spec.ts) |
