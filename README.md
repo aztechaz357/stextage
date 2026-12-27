@@ -43,13 +43,9 @@ The interface follows your browser's language: Japanese or English. You can swit
 
 ## VS Code extension
 
-Shows the Markdown you are editing as a presentation beside the editor, and follows your edits. It is not on the Marketplace yet, so build and install it yourself:
+Shows the Markdown you are editing as a presentation beside the editor, and follows your edits.
 
-```sh
-npm install
-npm run vscode
-code --install-extension vscode/zoomd.vsix
-```
+Install [zoomd from the Marketplace](https://marketplace.visualstudio.com/items?itemName=aztechaz357.zoomd), or search for "zoomd" in the Extensions view of VS Code.
 
 Open a Markdown file and click **Open with zoomd** above the editor. See [the extension's page](vscode/README.md) for more. Speaker notes are not available in VS Code yet.
 
