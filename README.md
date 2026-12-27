@@ -35,6 +35,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 | L | Turn the laser pointer on or off |
 | C (while the laser is on) | Change its color: red, green, blue, pink |
 | W | Turn the pen on or off. While it is on, drag to draw on the canvas. A pen tablet changes the thickness with pressure |
+| T | Write a text: click the canvas and type. Enter starts a new line, Esc finishes. Click a text to edit it |
 | C / X / Z (while the pen is on) | Change the color / use the eraser / undo |
 | P | Open or close the speaker notes window |
 | F | Full screen |

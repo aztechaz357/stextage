@@ -1,5 +1,15 @@
-import { hits, type Ink, type InkPoint, moveInk, outline, type Stroke } from '../core/ink.ts';
+import {
+  hits,
+  type Ink,
+  type InkPoint,
+  type Mark,
+  type Memo,
+  moveInk,
+  outline,
+  type Stroke,
+} from '../core/ink.ts';
 import type { Rect } from '../core/layout.ts';
+import { drawMemo, editMemo, type MemoEditor, styleMemo } from './memo.ts';
 import { load, save } from './storage.ts';
 
 // @trace SPEC-POINT-024
@@ -10,11 +20,30 @@ const COLORS = [
   { name: 'green', value: '#1a9c4b', en: 'Green', ja: '緑' },
   { name: 'yellow', value: '#ffc400', en: 'Yellow', ja: '黄' },
 ] as const;
-/** 引いたときの、画面の上での太さ */
-const WIDTHS = [
-  { name: 'thin', value: 3, en: 'Thin', ja: '細い' },
-  { name: 'medium', value: 6, en: 'Medium', ja: 'ふつう' },
-  { name: 'thick', value: 14, en: 'Thick', ja: '太い' },
+// @trace SPEC-POINT-029
+/** 書いたときの、画面の上での線の太さと、文字の大きさ */
+const SIZES = [
+  {
+    name: 'thin',
+    line: 3,
+    text: 18,
+    pen: { en: 'Thin', ja: '細い' },
+    memo: { en: 'Small', ja: '小さい' },
+  },
+  {
+    name: 'medium',
+    line: 6,
+    text: 28,
+    pen: { en: 'Medium', ja: 'ふつう' },
+    memo: { en: 'Medium', ja: 'ふつう' },
+  },
+  {
+    name: 'thick',
+    line: 14,
+    text: 44,
+    pen: { en: 'Thick', ja: '太い' },
+    memo: { en: 'Large', ja: '大きい' },
+  },
 ] as const;
 /** 消しゴムの半径（画面の上の長さ） */
 const ERASER = 8;
@@ -30,16 +59,21 @@ export interface InkPage {
   scale: number;
 }
 
+/** 使う道具。線・消しゴム・文字 */
+type Tool = 'pen' | 'eraser' | 'text';
+
 /** 文書を直して作り直すときに、引き継ぐもの */
 export interface PenState extends Ink {
   on: boolean;
-  erasing: boolean;
+  tool: Tool;
 }
 
 export interface Pen {
   isOn(): boolean;
   toggle(): void;
   toggleEraser(): void;
+  /** 文字を書く道具にする。使っていれば、線に戻す */
+  toggleText(): void;
   nextColor(): void;
   undo(): void;
   state(): PenState;
@@ -53,7 +87,7 @@ interface Point {
 
 // @trace SPEC-POINT-022
 /**
- * 面の上に線を書く。使っている間は、押す・動かす・クリックを先に受け取り、発表の操作に渡さない。
+ * 面の上に線と文字を書く。使っている間は、押す・動かす・クリックを先に受け取り、発表の操作に渡さない。
  * そのため、発表の操作より前に作る
  */
 export function createPen(
@@ -61,7 +95,7 @@ export function createPen(
   world: HTMLElement,
   pages: InkPage[],
   /** 画面の上の点を、面の上の位置と、いまの倍率にする */
-  locate: (event: PointerEvent) => Point & { k: number },
+  locate: (event: MouseEvent) => Point & { k: number },
   onToggle: (on: boolean) => void,
 ): Pen {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -69,26 +103,36 @@ export function createPen(
   world.append(svg);
 
   let on = false;
-  let erasing = false;
+  let tool: Tool = 'pen';
   let color = Math.max(
     0,
     COLORS.findIndex(({ name }) => name === load('pen.color')),
   );
-  let width = WIDTHS.findIndex(({ name }) => name === load('pen.width'));
+  let width = SIZES.findIndex(({ name }) => name === load('pen.width'));
   if (width < 0) width = 1;
-  let ink: Ink = { strokes: [], past: [] };
-  const paths = new Map<Stroke, SVGPathElement>();
+  let ink: Ink = { marks: [], past: [] };
+  const drawn = new Map<Mark, SVGPathElement | HTMLElement>();
   /** 押している間の操作。書いている線か、消しゴムの前の位置と消す前の状態 */
   let action:
     | { id: number; stroke: Stroke }
-    | { id: number; at: Point; before: Stroke[] }
+    | { id: number; at: Point; before: Mark[] }
     | undefined;
+  /** 打っている文字。before は、直す前の文字 */
+  let editing:
+    | { memo: Memo; before: Memo | undefined; element: HTMLElement; editor: MemoEditor }
+    | undefined;
+  /** 打ち終えるためのクリックで、次の文字を作らない */
+  let closing = false;
   let penUsed = false;
 
   const tools = createTools();
   viewport.append(tools.element);
 
-  function draw(stroke: Stroke): SVGPathElement {
+  function draw(mark: Mark): SVGPathElement | HTMLElement {
+    return 'text' in mark ? drawMemo(mark, pages[mark.index]) : drawStroke(mark);
+  }
+
+  function drawStroke(stroke: Stroke): SVGPathElement {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     const page = pages[stroke.index];
     if (page)
@@ -101,29 +145,29 @@ export function createPen(
     return path;
   }
 
-  /** ink に合わせて、線を足し引きする */
+  /** ink に合わせて、線と文字を足し引きする */
   function render(): void {
-    const kept = new Set(ink.strokes);
-    for (const [stroke, path] of paths)
-      if (!kept.has(stroke)) {
-        path.remove();
-        paths.delete(stroke);
+    const kept = new Set(ink.marks);
+    for (const [mark, element] of drawn)
+      if (!kept.has(mark)) {
+        element.remove();
+        drawn.delete(mark);
       }
-    for (const stroke of ink.strokes) {
-      const path = paths.get(stroke) ?? draw(stroke);
-      paths.set(stroke, path);
-      svg.append(path);
+    for (const mark of ink.marks) {
+      const element = drawn.get(mark) ?? draw(mark);
+      drawn.set(mark, element);
+      ('text' in mark ? world : svg).append(element);
     }
     tools.update();
   }
 
-  function change(strokes: Stroke[], before = ink.strokes): void {
-    ink = { strokes, past: [...ink.past, before].slice(-MAX_UNDO) };
+  function change(marks: Mark[], before = ink.marks): void {
+    ink = { marks, past: [...ink.past, before].slice(-MAX_UNDO) };
     render();
   }
 
   function update(): void {
-    if (on) viewport.dataset.pen = erasing ? 'eraser' : (COLORS[color]?.name ?? '');
+    if (on) viewport.dataset.pen = tool === 'pen' ? (COLORS[color]?.name ?? '') : tool;
     else delete viewport.dataset.pen;
     tools.update();
   }
@@ -145,6 +189,15 @@ export function createPen(
     return { x: (x - rect.x) / scale, y: (y - rect.y) / scale };
   }
 
+  /** 消しゴムが、線か文字の札に触れるか */
+  function touches(mark: Mark, at: Point, radius: number): boolean {
+    if (!('text' in mark)) return hits(mark, at, radius);
+    const element = drawn.get(mark) as HTMLElement;
+    const dx = Math.max(mark.x - at.x, 0, at.x - mark.x - element.offsetWidth);
+    const dy = Math.max(mark.y - at.y, 0, at.y - mark.y - element.offsetHeight);
+    return Math.hypot(dx, dy) <= radius;
+  }
+
   function inkPoint(event: PointerEvent, index: number): InkPoint {
     // 筆圧を測れない機器の値は使わない
     const pressure = event.pointerType === 'pen' ? event.pressure : 0.5;
@@ -152,22 +205,22 @@ export function createPen(
   }
 
   // @trace SPEC-POINT-025
-  /** from から to まで動かした消しゴムに触れた線を消す */
+  /** from から to まで動かした消しゴムに触れたものを消す */
   function erase(from: Point, to: Point, radius: number): void {
     const count = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / radius));
-    const left = ink.strokes.filter((stroke) => {
-      const scale = pages[stroke.index]?.scale ?? 1;
+    const left = ink.marks.filter((mark) => {
+      const scale = pages[mark.index]?.scale ?? 1;
       for (let i = 0; i <= count; i++) {
         const at = {
           x: from.x + ((to.x - from.x) * i) / count,
           y: from.y + ((to.y - from.y) * i) / count,
         };
-        if (hits(stroke, toPage(at, stroke.index), radius / scale)) return false;
+        if (touches(mark, toPage(at, mark.index), radius / scale)) return false;
       }
       return true;
     });
-    if (left.length === ink.strokes.length) return;
-    ink = { ...ink, strokes: left };
+    if (left.length === ink.marks.length) return;
+    ink = { ...ink, marks: left };
     render();
   }
 
@@ -180,10 +233,13 @@ export function createPen(
     if (event.button !== 0 && !eraserEnd) return;
     event.stopImmediatePropagation();
     if (!event.isPrimary || action) return;
+    closing = commit();
+    // 文字は、クリックで書く
+    if (tool === 'text' && !eraserEnd) return;
     viewport.setPointerCapture(event.pointerId);
     const { x, y, k } = locate(event);
-    if (erasing || eraserEnd) {
-      action = { id: event.pointerId, at: { x, y }, before: ink.strokes };
+    if (tool === 'eraser' || eraserEnd) {
+      action = { id: event.pointerId, at: { x, y }, before: ink.marks };
       erase({ x, y }, { x, y }, ERASER / k);
       return;
     }
@@ -194,12 +250,12 @@ export function createPen(
       index,
       title: page.title,
       color: COLORS[color]?.name ?? '',
-      width: (WIDTHS[width]?.value ?? 0) / k / page.scale,
+      width: (SIZES[width]?.line ?? 0) / k / page.scale,
       points: [inkPoint(event, index)],
     };
     action = { id: event.pointerId, stroke };
     const path = draw(stroke);
-    paths.set(stroke, path);
+    drawn.set(stroke, path);
     svg.append(path);
   }
 
@@ -218,7 +274,7 @@ export function createPen(
     }
     if ('stroke' in action) {
       const { points, width } = action.stroke;
-      paths.get(action.stroke)?.setAttribute('d', outline(points, width));
+      drawn.get(action.stroke)?.setAttribute('d', outline(points, width));
     }
   }
 
@@ -234,8 +290,8 @@ export function createPen(
     action = undefined;
     if (!done) return;
     if ('before' in done) {
-      if (done.before !== ink.strokes) change(ink.strokes, done.before);
-    } else if (keep) change([...ink.strokes, done.stroke]);
+      if (done.before !== ink.marks) change(ink.marks, done.before);
+    } else if (keep) change([...ink.marks, done.stroke]);
     else render();
   }
 
@@ -243,6 +299,61 @@ export function createPen(
     if (!on) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    // detail が 0 なら、キーボードでリンクを開いた操作
+    if (tool !== 'text' || closing || event.detail === 0) return;
+    if (penUsed && event instanceof PointerEvent && event.pointerType === 'touch') return;
+    const element = (event.target as Element).closest<HTMLElement>('.memo');
+    const [clicked] = [...drawn].find(([, each]) => each === element) ?? [];
+    if (clicked && 'text' in clicked) edit(clicked, clicked);
+    else writeAt(event);
+  }
+
+  // @trace SPEC-POINT-028
+  function writeAt(event: MouseEvent): void {
+    const { x, y, k } = locate(event);
+    const index = pageAt({ x, y });
+    const page = pages[index];
+    if (!page) return;
+    const size = sizeOf(k, page);
+    // クリックした所が、1 行目の始まりになるようにする
+    const at = toPage({ x, y }, index);
+    edit({
+      index,
+      title: page.title,
+      color: COLORS[color]?.name ?? '',
+      size,
+      text: '',
+      x: at.x - size * 0.4,
+      y: at.y - size * 0.9,
+    });
+  }
+
+  const sizeOf = (k: number, page: InkPage) => (SIZES[width]?.text ?? 0) / k / page.scale;
+
+  function edit(memo: Memo, before?: Memo): void {
+    const element =
+      (before && (drawn.get(before) as HTMLElement)) ?? drawMemo(memo, pages[memo.index]);
+    world.append(element);
+    editing = { memo: { ...memo }, before, element, editor: editMemo(element, commit) };
+  }
+
+  /** 打っている文字を決める。打っていなければ false */
+  function commit(): boolean {
+    if (!editing) return false;
+    const { memo, before, element, editor } = editing;
+    // 入力欄を外すと、もう一度ここへ来る
+    editing = undefined;
+    const text = editor.text();
+    editor.close();
+    element.remove();
+    if (before) drawn.delete(before);
+    const after = text ? [{ ...memo, text }] : [];
+    const same =
+      before && text === before.text && memo.color === before.color && memo.size === before.size;
+    if (same || (!before && !text)) render();
+    else if (before) change(ink.marks.flatMap((mark) => (mark === before ? after : [mark])));
+    else change([...ink.marks, ...after]);
+    return true;
   }
 
   function onMouseDown(event: MouseEvent): void {
@@ -259,33 +370,49 @@ export function createPen(
 
   function setColor(next: number): void {
     color = next;
-    erasing = false;
+    if (tool === 'eraser') tool = 'pen';
     save('pen.color', COLORS[color]?.name ?? '');
+    // 打っている途中なら、その文字の色も変える
+    if (editing) {
+      editing.memo.color = COLORS[color]?.name ?? '';
+      styleMemo(editing.element, editing.memo);
+    }
     update();
   }
 
   function setWidth(next: number): void {
     width = next;
-    erasing = false;
-    save('pen.width', WIDTHS[width]?.name ?? '');
+    if (tool === 'eraser') tool = 'pen';
+    save('pen.width', SIZES[width]?.name ?? '');
+    const page = editing && pages[editing.memo.index];
+    if (editing && page) {
+      editing.memo.size = sizeOf(locate(new MouseEvent('click')).k, page);
+      styleMemo(editing.element, editing.memo);
+    }
+    update();
+  }
+
+  function choose(next: Tool): void {
+    commit();
+    tool = tool === next ? 'pen' : next;
     update();
   }
 
   function toggleEraser(): void {
-    if (!on) return;
-    erasing = !erasing;
-    update();
+    if (on) choose('eraser');
   }
 
   function undo(): void {
+    commit();
     const before = ink.past.at(-1);
     if (!on || action || !before) return;
-    ink = { strokes: before, past: ink.past.slice(0, -1) };
+    ink = { marks: before, past: ink.past.slice(0, -1) };
     render();
   }
 
   function clear(): void {
-    if (!action && ink.strokes.length) change([]);
+    commit();
+    if (!action && ink.marks.length) change([]);
   }
 
   // @trace SPEC-POINT-027
@@ -299,6 +426,10 @@ export function createPen(
     // ボタンの上では、書いたり動かしたりしない
     for (const type of ['pointerdown', 'mousedown', 'click'])
       element.addEventListener(type, (event) => event.stopPropagation());
+    // 色や大きさを選んでも、続けて打てるようにする
+    element.addEventListener('mousedown', (event) => {
+      if (editing) event.preventDefault();
+    });
 
     const add = (label: { en: string; ja: string }, className: string, action: () => void) => {
       const button = document.createElement('button');
@@ -319,31 +450,37 @@ export function createPen(
       button.style.setProperty('--ink', item.value);
       return button;
     });
-    const widths = WIDTHS.map((item, i) => {
-      const button = add(item, 'width', () => setWidth(i));
-      button.style.setProperty('--size', `${item.value + 2}px`);
+    const widths = SIZES.map((item, i) => {
+      const button = add(item.pen, 'width', () => setWidth(i));
+      button.style.setProperty('--size', `${item.line + 2}px`);
       return button;
     });
     const words = [
+      [{ en: 'Text', ja: '文字' }, () => choose('text')],
       [{ en: 'Eraser', ja: '消しゴム' }, toggleEraser],
       [{ en: 'Undo', ja: '元に戻す' }, undo],
       [{ en: 'Clear all', ja: '全部消す' }, clear],
     ] as const;
-    const [eraser, back, all] = words.map(([label, run]) => {
+    const [text, eraser, back, all] = words.map(([label, run]) => {
       const button = add(label, 'word', run);
       button.textContent = label[language];
       return button;
-    }) as [HTMLButtonElement, HTMLButtonElement, HTMLButtonElement];
+    }) as [HTMLButtonElement, HTMLButtonElement, HTMLButtonElement, HTMLButtonElement];
     return {
       element,
       update() {
         for (const [i, button] of colors.entries())
-          button.ariaPressed = String(!erasing && i === color);
-        for (const [i, button] of widths.entries())
-          button.ariaPressed = String(!erasing && i === width);
-        eraser.ariaPressed = String(erasing);
+          button.ariaPressed = String(tool !== 'eraser' && i === color);
+        for (const [i, button] of widths.entries()) {
+          const label = SIZES[i]?.[tool === 'text' ? 'memo' : 'pen'][language] ?? '';
+          button.ariaLabel = label;
+          button.title = label;
+          button.ariaPressed = String(tool !== 'eraser' && i === width);
+        }
+        text.ariaPressed = String(tool === 'text');
+        eraser.ariaPressed = String(tool === 'eraser');
         back.disabled = ink.past.length === 0;
-        all.disabled = ink.strokes.length === 0;
+        all.disabled = ink.marks.length === 0;
       },
     };
   }
@@ -353,22 +490,28 @@ export function createPen(
     isOn: () => on,
     toggle() {
       finish(true);
+      commit();
       on = !on;
-      erasing = false;
+      tool = 'pen';
       update();
       onToggle(on);
     },
     toggleEraser,
+    toggleText: () => choose('text'),
     nextColor: () => setColor((color + 1) % COLORS.length),
     undo,
-    state: () => ({ ...ink, on, erasing }),
+    state() {
+      // 作り直しても、打っている文字を失わない
+      commit();
+      return { ...ink, on, tool };
+    },
     resume(state) {
       ink = moveInk(
         state,
         pages.map(({ title }) => title),
       );
       on = state.on;
-      erasing = state.erasing;
+      tool = state.tool;
       render();
       update();
       if (on) onToggle(on);

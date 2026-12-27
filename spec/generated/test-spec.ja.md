@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 99 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 75 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 79 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -89,6 +89,10 @@
 | <a id="st-laser-04"></a>ST-LASER-04 | 出したままでも、場面の移動・ドラッグ・全体の表示とクリックができる | [SPEC-POINT-004](traceability-matrix.ja.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
 | <a id="st-laser-05"></a>ST-LASER-05 | ボタンでも出せ、指している間は、上の端へ行くまで操作の欄を出さない | [SPEC-POINT-001](traceability-matrix.ja.md#spec-point-001)<br>[SPEC-POINT-004](traceability-matrix.ja.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
 | <a id="st-laser-06"></a>ST-LASER-06 | 書き出した HTML でも使える | [SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-memo-01"></a>ST-MEMO-01 | T を押してクリックした所に文字を書き、打っている間はキーで発表を動かさない | [SPEC-POINT-028](traceability-matrix.ja.md#spec-point-028) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
+| <a id="st-memo-02"></a>ST-MEMO-02 | 書いた文字をクリックして直し、空にすると消え、どちらも元に戻せる | [SPEC-POINT-028](traceability-matrix.ja.md#spec-point-028) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
+| <a id="st-memo-03"></a>ST-MEMO-03 | 色と大きさを選べ、打っている途中でも変えられる | [SPEC-POINT-029](traceability-matrix.ja.md#spec-point-029) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
+| <a id="st-memo-04"></a>ST-MEMO-04 | 消しゴムと全部消すが文字にも効き、ズームしても書いた所に残る | [SPEC-POINT-029](traceability-matrix.ja.md#spec-point-029) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
 | <a id="st-move-01"></a>ST-MOVE-01 | 矢印キーで場面を順にたどり、いまの場面が画面に収まる | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-02"></a>ST-MOVE-02 | 場面の間を、途中の位置を通って滑らかに移る | [SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-03"></a>ST-MOVE-03 | 同じ場面のほかのページは薄くし、全体の表示では元に戻す | [SPEC-MOVE-004](traceability-matrix.ja.md#spec-move-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
@@ -122,7 +126,7 @@
 | <a id="st-spot-04"></a>ST-SPOT-04 | もう一度 S を押す、全体を表示する、自由に動かす、のどれでも、すべて濃く戻る | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)<br>[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-05"></a>ST-SPOT-05 | ボタンでも切り替えられ、書き出した HTML でも使える | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-vscode-01"></a>ST-VSCODE-01 | エディタの上のボタンで横に開き、キーとボタンで発表できる | [SPEC-PLACE-001](traceability-matrix.ja.md#spec-place-001)<br>[SPEC-PLACE-005](traceability-matrix.ja.md#spec-place-005) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
-| <a id="st-vscode-02"></a>ST-VSCODE-02 | 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-02"></a>ST-VSCODE-02 | 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026)<br>[SPEC-POINT-028](traceability-matrix.ja.md#spec-point-028)<br>[SPEC-POINT-029](traceability-matrix.ja.md#spec-point-029) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-03"></a>ST-VSCODE-03 | フォルダの中の画像だけを出し、外へは通信できない | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003)<br>[SPEC-PLACE-006](traceability-matrix.ja.md#spec-place-006) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-04"></a>ST-VSCODE-04 | 保存する場所を聞いて、HTML に書き出す | [SPEC-PLACE-004](traceability-matrix.ja.md#spec-place-004) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-05"></a>ST-VSCODE-05 | カーソルのある所の場面を開き、開いた後もボタンでそこへ移る | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |

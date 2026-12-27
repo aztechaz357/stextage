@@ -37,11 +37,11 @@ describe('UT-INK ペンの線', () => {
   });
 
   test('場面が増えても、題名が変わっても、書いた場面に付いていく', () => {
-    const ink = { strokes: [stroke()], past: [[], [stroke()]] };
+    const ink = { marks: [stroke()], past: [[], [stroke()]] };
     const moved = moveInk(ink, ['A', 'new', 'B']);
-    expect(moved.strokes[0]).toMatchObject({ index: 2, title: 'B' });
+    expect(moved.marks[0]).toMatchObject({ index: 2, title: 'B' });
     expect(moved.past[1]?.[0]).toMatchObject({ index: 2, title: 'B' });
     const renamed = moveInk(ink, ['A', 'B2', 'C']);
-    expect(renamed.strokes[0]).toMatchObject({ index: 1, title: 'B2' });
+    expect(renamed.marks[0]).toMatchObject({ index: 1, title: 'B2' });
   });
 });

@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 4 | 14 | Implemented |
-| [POINT Pointing and emphasis](#point) | 6 | 27 | Partly planned (requirements: 1) |
+| [POINT Pointing and emphasis](#point) | 7 | 29 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
 | [PLACE Other places to use it](#place) | 3 | 9 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -257,12 +257,21 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-020](specification.md#spec-point-020) | Clicking an arrow or its text highlights the arrow and the blocks at both ends. → and ← continue from the block before the click |  |
 | Specification | [SPEC-POINT-021](specification.md#spec-point-021) | Highlighting a note in a state diagram also highlights the line that connects it to the state |  |
 
-### REQ-POINT-06 You can write short texts on the canvas and keep what you wrote
+### REQ-POINT-06 You can write short texts on the canvas
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-POINT-06** | **You can write short texts on the canvas and keep what you wrote** | 📝 Planned [#12](https://github.com/aztechaz357/zoomd/issues/12) |
-| Reason |  | Not everyone has a pen, and some notes are needed again at the next talk |  |
+| **Requirement** | **REQ-POINT-06** | **You can write short texts on the canvas** | ✅ Implemented |
+| Reason |  | Not everyone has a pen, and handwriting with a mouse is hard to read |  |
+| Specification | [SPEC-POINT-028](specification.md#spec-point-028) | Pressing T (or the button) and clicking the canvas writes a text there. Enter starts a new line, and Esc or a click elsewhere finishes. Clicking a text edits it, and emptying it removes it. Keys do not control the presentation while typing |  |
+| Specification | [SPEC-POINT-029](specification.md#spec-point-029) | Texts use the chosen color and one of three sizes. The eraser, undo and clearing work on them, and they stay with their scene, as lines do |  |
+
+### REQ-POINT-07 You can keep what you wrote on the canvas
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-POINT-07** | **You can keep what you wrote on the canvas** | 📝 Planned [#12](https://github.com/aztechaz357/zoomd/issues/12) |
+| Reason |  | Some notes are needed again at the next talk |  |
 
 <a id="export"></a>
 

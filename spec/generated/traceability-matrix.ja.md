@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 89 | 89 |
-| 実装済みの仕様 → 実装（制約を除く） | 88 | 88 |
-| テスト → 仕様 | 103 | 103 |
+| 実装済みの仕様 → テスト | 91 | 91 |
+| 実装済みの仕様 → 実装（制約を除く） | 90 | 90 |
+| テスト → 仕様 | 107 | 107 |
 | 計画中の要求 | 4 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -106,6 +106,8 @@
 | [REQ-POINT-05](requirements-spec.ja.md#point) | <a id="spec-point-019"></a>**[SPEC-POINT-019](specification.ja.md#spec-point-019)** 状態遷移図では、入れ子の状態の枠も 1 つのブロックとし、中の状態の前にたどる。枠を強調するときは、中も濃く見せる。いまのブロックを含まない枠は薄くする | [blocksOf](../../src/viewer/diagram.ts)<br>[shadeDiagrams](../../src/viewer/diagram.ts) | [ST-DIAG-08](test-spec.ja.md#st-diag-08) | ✅ |
 | [REQ-POINT-05](requirements-spec.ja.md#point) | <a id="spec-point-020"></a>**[SPEC-POINT-020](specification.ja.md#spec-point-020)** 矢印かその文字をクリックすると、矢印と両端のブロックを強調する。→ と ← は、クリックする前のブロックから続ける | [shadeDiagrams](../../src/viewer/diagram.ts)<br>[partAt](../../src/viewer/diagram.ts)<br>[onClick](../../src/viewer/player.ts) | [ST-DIAG-09](test-spec.ja.md#st-diag-09) | ✅ |
 | [REQ-POINT-05](requirements-spec.ja.md#point) | <a id="spec-point-021"></a>**[SPEC-POINT-021](specification.ja.md#spec-point-021)** 状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる | [shadeDiagrams](../../src/viewer/diagram.ts) | [ST-DIAG-10](test-spec.ja.md#st-diag-10) | ✅ |
+| [REQ-POINT-06](requirements-spec.ja.md#point) | <a id="spec-point-028"></a>**[SPEC-POINT-028](specification.ja.md#spec-point-028)** T（かボタン）を押して面をクリックすると、そこに文字を書ける。Enter で改行し、Esc かほかの所のクリックで終える。書いた文字をクリックすると直せ、空にすると消える。打っている間は、キーで発表を動かさない | [drawMemo](../../src/viewer/memo.ts)<br>[writeAt](../../src/viewer/pen.ts)<br>[toggleText](../../src/viewer/player.ts) | [ST-MEMO-01](test-spec.ja.md#st-memo-01)<br>[ST-MEMO-02](test-spec.ja.md#st-memo-02)<br>[ST-VSCODE-02](test-spec.ja.md#st-vscode-02) | ✅ |
+| [REQ-POINT-06](requirements-spec.ja.md#point) | <a id="spec-point-029"></a>**[SPEC-POINT-029](specification.ja.md#spec-point-029)** 文字は、選んだ色と、3 つの大きさで書く。線と同じように、消しゴム・元に戻す・全部消すが効き、書いた場面に付いていく | [drawMemo](../../src/viewer/memo.ts)<br>[SIZES](../../src/viewer/pen.ts) | [ST-MEMO-03](test-spec.ja.md#st-memo-03)<br>[ST-MEMO-04](test-spec.ja.md#st-memo-04)<br>[ST-VSCODE-02](test-spec.ja.md#st-vscode-02) | ✅ |
 
 ### EXPORT — 書き出し
 
@@ -230,35 +232,37 @@
 
 <!-- matrix -->
 
-| 仕様 | [export.ts](../../src/app/export.ts) | [notes.ts](../../src/app/notes.ts) | [ink.ts](../../src/core/ink.ts) | [parse.ts](../../src/core/parse.ts) | [diagram.ts](../../src/viewer/diagram.ts) | [laser.ts](../../src/viewer/laser.ts) | [pen.ts](../../src/viewer/pen.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| [SPEC-POINT-001](#spec-point-001) |  |  |  |  |  | ● |  |  |  | 2 |  |
-| [SPEC-POINT-002](#spec-point-002) |  |  |  |  |  | ● |  |  |  | 1 |  |
-| [SPEC-POINT-003](#spec-point-003) |  |  |  |  |  | ● |  |  |  | 1 |  |
-| [SPEC-POINT-004](#spec-point-004) |  |  |  |  |  | ● |  |  |  | 2 |  |
-| [SPEC-POINT-005](#spec-point-005) |  |  |  |  |  |  |  | ● |  | 3 |  |
-| [SPEC-POINT-006](#spec-point-006) |  |  |  |  |  |  |  | ● |  | 1 |  |
-| [SPEC-POINT-007](#spec-point-007) |  |  |  |  |  |  |  | ● |  | 2 |  |
-| [SPEC-POINT-008](#spec-point-008) |  |  |  |  |  |  |  | ● |  | 2 |  |
-| [SPEC-POINT-022](#spec-point-022) |  |  |  |  |  |  | ● | ● |  | 3 |  |
-| [SPEC-POINT-023](#spec-point-023) |  |  | ● |  |  |  |  |  | 1 | 1 |  |
-| [SPEC-POINT-024](#spec-point-024) |  |  |  |  |  |  | ● |  |  | 1 |  |
-| [SPEC-POINT-025](#spec-point-025) |  |  | ● |  |  |  | ● |  | 1 | 1 |  |
-| [SPEC-POINT-026](#spec-point-026) |  |  | ● |  |  |  | ● |  | 1 | 2 |  |
-| [SPEC-POINT-027](#spec-point-027) |  |  |  |  |  |  | ● |  |  | 1 |  |
-| [SPEC-POINT-009](#spec-point-009) |  |  |  | ● |  |  |  |  | 1 | 1 |  |
-| [SPEC-POINT-010](#spec-point-010) |  | ● |  |  |  |  |  |  |  | 2 |  |
-| [SPEC-POINT-011](#spec-point-011) |  | ● |  |  |  |  |  |  |  | 1 |  |
-| [SPEC-POINT-012](#spec-point-012) | ● |  |  |  |  |  |  |  |  | 1 |  |
-| [SPEC-POINT-013](#spec-point-013) |  | ● |  |  |  |  |  |  |  | 1 |  |
-| [SPEC-POINT-014](#spec-point-014) |  |  |  |  |  |  |  | ● |  | 3 |  |
-| [SPEC-POINT-015](#spec-point-015) |  |  |  |  | ● |  |  | ● |  | 2 |  |
-| [SPEC-POINT-016](#spec-point-016) |  |  |  |  | ● |  |  |  |  | 2 |  |
-| [SPEC-POINT-017](#spec-point-017) |  |  |  |  | ● |  |  | ● |  | 2 |  |
-| [SPEC-POINT-018](#spec-point-018) |  |  |  |  | ● |  |  |  |  | 1 |  |
-| [SPEC-POINT-019](#spec-point-019) |  |  |  |  | ● |  |  |  |  | 1 |  |
-| [SPEC-POINT-020](#spec-point-020) |  |  |  |  | ● |  |  | ● |  | 1 |  |
-| [SPEC-POINT-021](#spec-point-021) |  |  |  |  | ● |  |  |  |  | 1 |  |
+| 仕様 | [export.ts](../../src/app/export.ts) | [notes.ts](../../src/app/notes.ts) | [ink.ts](../../src/core/ink.ts) | [parse.ts](../../src/core/parse.ts) | [diagram.ts](../../src/viewer/diagram.ts) | [laser.ts](../../src/viewer/laser.ts) | [memo.ts](../../src/viewer/memo.ts) | [pen.ts](../../src/viewer/pen.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-POINT-001](#spec-point-001) |  |  |  |  |  | ● |  |  |  |  | 2 |  |
+| [SPEC-POINT-002](#spec-point-002) |  |  |  |  |  | ● |  |  |  |  | 1 |  |
+| [SPEC-POINT-003](#spec-point-003) |  |  |  |  |  | ● |  |  |  |  | 1 |  |
+| [SPEC-POINT-004](#spec-point-004) |  |  |  |  |  | ● |  |  |  |  | 2 |  |
+| [SPEC-POINT-005](#spec-point-005) |  |  |  |  |  |  |  |  | ● |  | 3 |  |
+| [SPEC-POINT-006](#spec-point-006) |  |  |  |  |  |  |  |  | ● |  | 1 |  |
+| [SPEC-POINT-007](#spec-point-007) |  |  |  |  |  |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-008](#spec-point-008) |  |  |  |  |  |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-022](#spec-point-022) |  |  |  |  |  |  |  | ● | ● |  | 3 |  |
+| [SPEC-POINT-023](#spec-point-023) |  |  | ● |  |  |  |  |  |  | 1 | 1 |  |
+| [SPEC-POINT-024](#spec-point-024) |  |  |  |  |  |  |  | ● |  |  | 1 |  |
+| [SPEC-POINT-025](#spec-point-025) |  |  | ● |  |  |  |  | ● |  | 1 | 1 |  |
+| [SPEC-POINT-026](#spec-point-026) |  |  | ● |  |  |  |  | ● |  | 1 | 2 |  |
+| [SPEC-POINT-027](#spec-point-027) |  |  |  |  |  |  |  | ● |  |  | 1 |  |
+| [SPEC-POINT-009](#spec-point-009) |  |  |  | ● |  |  |  |  |  | 1 | 1 |  |
+| [SPEC-POINT-010](#spec-point-010) |  | ● |  |  |  |  |  |  |  |  | 2 |  |
+| [SPEC-POINT-011](#spec-point-011) |  | ● |  |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-POINT-012](#spec-point-012) | ● |  |  |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-POINT-013](#spec-point-013) |  | ● |  |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-POINT-014](#spec-point-014) |  |  |  |  |  |  |  |  | ● |  | 3 |  |
+| [SPEC-POINT-015](#spec-point-015) |  |  |  |  | ● |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-016](#spec-point-016) |  |  |  |  | ● |  |  |  |  |  | 2 |  |
+| [SPEC-POINT-017](#spec-point-017) |  |  |  |  | ● |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-018](#spec-point-018) |  |  |  |  | ● |  |  |  |  |  | 1 |  |
+| [SPEC-POINT-019](#spec-point-019) |  |  |  |  | ● |  |  |  |  |  | 1 |  |
+| [SPEC-POINT-020](#spec-point-020) |  |  |  |  | ● |  |  |  | ● |  | 1 |  |
+| [SPEC-POINT-021](#spec-point-021) |  |  |  |  | ● |  |  |  |  |  | 1 |  |
+| [SPEC-POINT-028](#spec-point-028) |  |  |  |  |  |  | ● | ● | ● |  | 3 |  |
+| [SPEC-POINT-029](#spec-point-029) |  |  |  |  |  |  | ● | ● |  |  | 3 |  |
 
 ### EXPORT — 書き出し
 
@@ -350,8 +354,9 @@
 | [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-007](#spec-place-007) |
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-016](#spec-point-016)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-018](#spec-point-018)、[SPEC-POINT-019](#spec-point-019)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
-| [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-024](#spec-point-024)、[SPEC-POINT-025](#spec-point-025)、[SPEC-POINT-026](#spec-point-026)、[SPEC-POINT-027](#spec-point-027) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-022](#spec-point-022)、[SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-029](#spec-point-029) |
+| [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-024](#spec-point-024)、[SPEC-POINT-025](#spec-point-025)、[SPEC-POINT-026](#spec-point-026)、[SPEC-POINT-027](#spec-point-027)、[SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-029](#spec-point-029) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-028](#spec-point-028)、[SPEC-SCENE-004](#spec-scene-004) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-004](#spec-place-004)、[SPEC-PLACE-005](#spec-place-005)、[SPEC-PLACE-006](#spec-place-006)、[SPEC-PLACE-007](#spec-place-007)、[SPEC-PLACE-008](#spec-place-008)、[SPEC-PLACE-009](#spec-place-009) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
 | [src/vscode/notes.ts](../../src/vscode/notes.ts) | [SPEC-PLACE-009](#spec-place-009) |

@@ -169,10 +169,27 @@ requirements:
           ja: "状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる"
   - id: REQ-POINT-06
     text:
-      en: "You can write short texts on the canvas and keep what you wrote"
-      ja: "面の上に短い文字も書け、書いたものを残せること"
+      en: "You can write short texts on the canvas"
+      ja: "面の上に、短い文字を書けること"
     reason:
-      en: "Not everyone has a pen, and some notes are needed again at the next talk"
-      ja: "ペンを持たない人もいて、次の発表でまた使いたい書き込みもあるため"
+      en: "Not everyone has a pen, and handwriting with a mouse is hard to read"
+      ja: "ペンを持たない人もいて、マウスで書いた文字は読みにくいため"
+    status: implemented
+    specs:
+      - id: SPEC-POINT-028
+        text:
+          en: "Pressing T (or the button) and clicking the canvas writes a text there. Enter starts a new line, and Esc or a click elsewhere finishes. Clicking a text edits it, and emptying it removes it. Keys do not control the presentation while typing"
+          ja: "T（かボタン）を押して面をクリックすると、そこに文字を書ける。Enter で改行し、Esc かほかの所のクリックで終える。書いた文字をクリックすると直せ、空にすると消える。打っている間は、キーで発表を動かさない"
+      - id: SPEC-POINT-029
+        text:
+          en: "Texts use the chosen color and one of three sizes. The eraser, undo and clearing work on them, and they stay with their scene, as lines do"
+          ja: "文字は、選んだ色と、3 つの大きさで書く。線と同じように、消しゴム・元に戻す・全部消すが効き、書いた場面に付いていく"
+  - id: REQ-POINT-07
+    text:
+      en: "You can keep what you wrote on the canvas"
+      ja: "面の上に書いたものを、残せること"
+    reason:
+      en: "Some notes are needed again at the next talk"
+      ja: "次の発表でまた使いたい書き込みもあるため"
     status: planned
     issue: 12

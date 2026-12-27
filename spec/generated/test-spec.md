@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 99 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 75 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 79 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -89,6 +89,10 @@ A test repeated with different values counts as one.
 | <a id="st-laser-04"></a>ST-LASER-04 | Moving between scenes, dragging, the overview and clicks work while the point is shown | [SPEC-POINT-004](traceability-matrix.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
 | <a id="st-laser-05"></a>ST-LASER-05 | A button also shows it, and while pointing the controls stay hidden until the mouse reaches the top edge | [SPEC-POINT-001](traceability-matrix.md#spec-point-001)<br>[SPEC-POINT-004](traceability-matrix.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
 | <a id="st-laser-06"></a>ST-LASER-06 | Also works in the exported HTML | [SPEC-EXPORT-002](traceability-matrix.md#spec-export-002) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-memo-01"></a>ST-MEMO-01 | T and a click write a text there, and keys do not control the presentation while typing | [SPEC-POINT-028](traceability-matrix.md#spec-point-028) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
+| <a id="st-memo-02"></a>ST-MEMO-02 | Clicking a text edits it, emptying it removes it, and both can be undone | [SPEC-POINT-028](traceability-matrix.md#spec-point-028) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
+| <a id="st-memo-03"></a>ST-MEMO-03 | The color and the size can be chosen, also while typing | [SPEC-POINT-029](traceability-matrix.md#spec-point-029) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
+| <a id="st-memo-04"></a>ST-MEMO-04 | The eraser and clearing work on texts, and texts stay where they were written when zooming | [SPEC-POINT-029](traceability-matrix.md#spec-point-029) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
 | <a id="st-move-01"></a>ST-MOVE-01 | The arrow keys go through the scenes in order, and the current scene fits in the screen | [SPEC-MOVE-001](traceability-matrix.md#spec-move-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-02"></a>ST-MOVE-02 | Moves smoothly between scenes through places on the way | [SPEC-MOVE-002](traceability-matrix.md#spec-move-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-move-03"></a>ST-MOVE-03 | Fades the other pages of the same scene, and shows them normally in the overview | [SPEC-MOVE-004](traceability-matrix.md#spec-move-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
@@ -122,7 +126,7 @@ A test repeated with different values counts as one.
 | <a id="st-spot-04"></a>ST-SPOT-04 | Pressing S again, showing the overview or moving freely each shows everything normally | [SPEC-POINT-005](traceability-matrix.md#spec-point-005)<br>[SPEC-POINT-008](traceability-matrix.md#spec-point-008) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-05"></a>ST-SPOT-05 | A button also switches it, and it works in the exported HTML | [SPEC-POINT-005](traceability-matrix.md#spec-point-005)<br>[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-vscode-01"></a>ST-VSCODE-01 | Opens beside the editor from the button above it, and can be presented with keys and buttons | [SPEC-PLACE-001](traceability-matrix.md#spec-place-001)<br>[SPEC-PLACE-005](traceability-matrix.md#spec-place-005) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
-| <a id="st-vscode-02"></a>ST-VSCODE-02 | Follows edits without saving, and keeps the current scene and the features in use | [SPEC-PLACE-002](traceability-matrix.md#spec-place-002)<br>[SPEC-POINT-026](traceability-matrix.md#spec-point-026) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-02"></a>ST-VSCODE-02 | Follows edits without saving, and keeps the current scene and the features in use | [SPEC-PLACE-002](traceability-matrix.md#spec-place-002)<br>[SPEC-POINT-026](traceability-matrix.md#spec-point-026)<br>[SPEC-POINT-028](traceability-matrix.md#spec-point-028)<br>[SPEC-POINT-029](traceability-matrix.md#spec-point-029) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-03"></a>ST-VSCODE-03 | Shows only images in the folder, and cannot communicate with other sites | [SPEC-PLACE-003](traceability-matrix.md#spec-place-003)<br>[SPEC-PLACE-006](traceability-matrix.md#spec-place-006) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-04"></a>ST-VSCODE-04 | Asks where to save, and exports to HTML | [SPEC-PLACE-004](traceability-matrix.md#spec-place-004) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-05"></a>ST-VSCODE-05 | Opens the scene at the cursor, and the button moves there even after opening | [SPEC-PLACE-007](traceability-matrix.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |

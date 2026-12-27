@@ -2,6 +2,11 @@
 
 **English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.5.0
+
+- Texts on the canvas: press T, click and type. Colors, sizes, the eraser and undo work as they do for the pen
+- A colored icon for **Open with zoomd**, so that you can tell it from the Markdown preview
+
 ## 0.4.0
 
 - Pen: press W in the presentation and drag to draw on the canvas, with a mouse or a pen tablet. Four colors, three widths, an eraser and undo

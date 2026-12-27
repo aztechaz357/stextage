@@ -351,6 +351,12 @@ export async function startPlayer(
     pen.toggle();
   }
 
+  // @trace SPEC-POINT-028
+  function toggleText(): void {
+    if (!pen.isOn()) togglePen();
+    pen.toggleText();
+  }
+
   function backToOrder(): void {
     if (free) moveCamera();
   }
@@ -393,6 +399,7 @@ export async function startPlayer(
       l: toggleLaser,
       w: togglePen,
       c: () => (pen.isOn() ? pen.nextColor() : laser.nextColor()),
+      t: toggleText,
       x: pen.toggleEraser,
       z: pen.undo,
     };
