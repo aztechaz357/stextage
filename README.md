@@ -78,6 +78,7 @@ npm run dev
 | `npm run e2e:vscode` | Test the extension in the real VS Code |
 | `npm run build` | Build into `dist/` |
 | `npm run demo` | Record the demo above again (needs [ffmpeg](https://ffmpeg.org/)) |
+| `npm run demo:vscode` | Record the demo of the VS Code extension again, in the real VS Code (needs ffmpeg and the Japanese language pack) |
 | `npm run logo` | Make the PNG images again from `src/app/icon.svg` |
 | `npm run trace` | Regenerate the requirements, test cases and other documents from `spec/usdm/*.yaml` and the tags in the code |
 | `npm run site` | Build the app and the documents into `dist/`, as they are published |

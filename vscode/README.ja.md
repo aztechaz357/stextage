@@ -4,7 +4,7 @@
 
 編集中の Markdown を、1 枚の広い面をズームでたどる発表にします。スライドのデザインは要りません。見出しを書けば、zoomd が並べて、つないで、移動します。
 
-![左に Markdown、右にその発表を表示した VS Code](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/vscode.ja.png)
+![VS Code で Markdown を開くと、エディタの横に発表が出る。場面にズームし、エディタで足した行がすぐに発表に出て、図へ移り、全体に戻る様子](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/vscode.ja.gif)
 
 ## 使い始める
 

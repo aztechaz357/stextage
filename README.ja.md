@@ -80,6 +80,7 @@ Markdown を開き、エディタの上の「zoomd で開く」を押します�
 | `npm run e2e:vscode` | 本物の VS Code での、拡張機能のテスト |
 | `npm run build` | `dist/` に作る |
 | `npm run demo` | 先頭のデモを撮り直す（[ffmpeg](https://ffmpeg.org/) が要る） |
+| `npm run demo:vscode` | 拡張機能のデモを、本物の VS Code で撮り直す（ffmpeg と、日本語の言語パックが要る） |
 | `npm run logo` | `src/app/icon.svg` から、PNG の画像を作り直す |
 | `npm run trace` | 要求仕様書・テスト仕様書などを、`spec/usdm/*.yaml` とコードの印から作り直す |
 | `npm run site` | アプリと文書を、公開するものと同じ形で `dist/` に作る |

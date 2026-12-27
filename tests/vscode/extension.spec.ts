@@ -1,7 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
   test as base,
   type ElectronApplication,
@@ -10,22 +9,9 @@ import {
   type FrameLocator,
   type Page,
 } from '@playwright/test';
-import { downloadAndUnzipVSCode } from '@vscode/test-electron';
+import { cleanEnv, findVSCode } from './launch.ts';
 
 const root = resolve(import.meta.dirname, '../..');
-
-/** CI では、対応するいちばん古い版を取り寄せる。手元では、入っている VS Code を別の設定で動かす */
-async function findVSCode(): Promise<string> {
-  if (process.env.CI) {
-    const { engines } = JSON.parse(await readFile(join(root, 'vscode/package.json'), 'utf8'));
-    return downloadAndUnzipVSCode(engines.vscode.replace('^', ''));
-  }
-  if (process.env.VSCODE_PATH) return process.env.VSCODE_PATH;
-  if (process.platform !== 'win32')
-    throw new Error('VSCODE_PATH に VS Code の場所を入れてください');
-  const [command] = execFileSync('where.exe', ['code'], { encoding: 'utf8' }).split(/\r?\n/);
-  return join(dirname(command ?? ''), '../Code.exe');
-}
 
 interface Fixtures {
   app: ElectronApplication;
@@ -54,12 +40,9 @@ const test = base.extend<Fixtures>({
     };
     await mkdir(join(folder, 'user/User'), { recursive: true });
     await writeFile(join(folder, 'user/User/settings.json'), JSON.stringify(settings));
-    const env = Object.fromEntries(
-      Object.entries(process.env).filter(([key]) => !/^(ELECTRON_|VSCODE_)/.test(key)),
-    ) as Record<string, string>;
     const app = await electron.launch({
       executablePath: await findVSCode(),
-      env,
+      env: cleanEnv(),
       args: [
         `--extensionDevelopmentPath=${join(root, 'vscode/dist')}`,
         `--user-data-dir=${join(folder, 'user')}`,
