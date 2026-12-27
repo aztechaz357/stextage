@@ -23,6 +23,18 @@
   cursor: grabbing !important;
   user-select: none;
 }
+/* 光の点を矢印の代わりにする。ドラッグ中も同じ */
+.viewport[data-laser],
+.viewport[data-laser] * {
+  cursor: none !important;
+}
+.laser {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 /* 移動中は文字を描き直さずに動かす。止まると外れて、文字がくっきり描き直される */
 .viewport:is([data-moving], [data-dragging]) .world {
   will-change: transform;
