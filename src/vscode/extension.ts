@@ -61,7 +61,10 @@ function open(document: vscode.TextDocument, extension: vscode.Uri): void {
 
   panel.webview.onDidReceiveMessage(async (message: FromView) => {
     if (message.type === 'ready') update();
-    else if (message.type === 'export') await saveHtml(uri, message.html);
+    else if (message.type === 'shown') {
+      // 開いたときのフォーカスは、届かないことがある。ほかへ移っていたら奪わない
+      if (panel.active) panel.reveal();
+    } else if (message.type === 'export') await saveHtml(uri, message.html);
     else {
       const image = await readImage(folder, message.path);
       post({ type: 'image', id: message.id, ...(image && { image }) });
