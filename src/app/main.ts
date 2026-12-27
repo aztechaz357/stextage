@@ -186,7 +186,8 @@ onClick('open-demo', () => {
 });
 onClick('close', close);
 onClick('overview', () => player?.toggleOverview());
-onClick('spotlight', () => player?.toggleSpotlight());
+onClick('spotlight', () => player?.toggleSpotlight('text'));
+onClick('diagram-spotlight', () => player?.toggleSpotlight('diagram'));
 onClick('laser', () => player?.toggleLaser());
 onClick('notes', toggleNotes);
 onClick('fullscreen', toggleFullscreen);

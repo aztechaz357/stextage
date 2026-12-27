@@ -73,7 +73,7 @@
 | <a id="spec-move-011"></a>**[SPEC-MOVE-011](traceability-matrix.ja.md#spec-move-011)** | Shift を押しながらドラッグすると、文字を選べる | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012)** | F で全画面にし、もう一度押すと戻す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013)** | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014)** | 使っている機能（全体・強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014)** | 使っている機能（全体・強調・図の強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 
@@ -86,19 +86,23 @@
 | <a id="spec-point-005"></a>**[SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005)** | S で強調を使う・やめる。最初は使わない | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-point-006"></a>**[SPEC-POINT-006](traceability-matrix.ja.md#spec-point-006)** | 使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-007"></a>**[SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007)** | いまの項目と見出しのほかを薄くする | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
-| <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008)** | 全体の表示と、自由に動かしている間は、すべて濃く見せる | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008)** | 全体の表示と、自由に動かしている間は、すべて濃く見せる | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-009"></a>**[SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009)** | <!-- note: 話す内容 --> を、書いたページのノートにする。聞く人の画面には出さない。ほかのコメントは使わない | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-point-010"></a>**[SPEC-POINT-010](traceability-matrix.ja.md#spec-point-010)** | P で別の窓を開き、いまのノート・次の場面・何番目か・経過時間を出し、発表に合わせて変える | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-011"></a>**[SPEC-POINT-011](traceability-matrix.ja.md#spec-point-011)** | ノートの窓のキーとボタンでも、発表を動かせる | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-012"></a>**[SPEC-POINT-012](traceability-matrix.ja.md#spec-point-012)** | 書き出したファイルには、ノートを入れない | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-013"></a>**[SPEC-POINT-013](traceability-matrix.ja.md#spec-point-013)** | ノートの文字の大きさを変えられ、次に開いたときも覚えている | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-014"></a>**[SPEC-POINT-014](traceability-matrix.ja.md#spec-point-014)** | D で図の強調を使う・やめる。最初は使わない。文章の強調とは、同時に使わない | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-point-015"></a>**[SPEC-POINT-015](traceability-matrix.ja.md#spec-point-015)** | 使っている間は、ブロックを定義に書いた順にたどり、最後まで進むと次の場面へ移る。ブロックを見分けられない図は、全体で 1 つとする | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-016"></a>**[SPEC-POINT-016](traceability-matrix.ja.md#spec-point-016)** | 図のうち、いまのブロック・そこへ入る矢印・まとまりを囲む枠のほかを薄くする。図の外の文章は薄くしない | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.ja.md#spec-point-017)** | ブロックをクリックすると、そのブロックを強調する | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 
 ## EXPORT — 書き出し
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
 | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
 
 ## PRIVACY — ファイルを外へ送らない
 

@@ -73,7 +73,7 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-move-011"></a>**[SPEC-MOVE-011](traceability-matrix.md#spec-move-011)** | Selects text when dragging with Shift | [REQ-MOVE-03](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.md#spec-move-012)** | Switches to full screen and back with F | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.md#spec-move-013)** | Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
-| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.md#spec-move-014)** | Fills the buttons of the features in use (overview, spotlight, laser pointer, notes, full screen), also when they are switched with keys | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.md#spec-move-014)** | Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, notes, full screen), also when they are switched with keys | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 
 ## POINT — Pointing and emphasis
 
@@ -86,19 +86,23 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-point-005"></a>**[SPEC-POINT-005](traceability-matrix.md#spec-point-005)** | Turns the spotlight on and off with S. It is off at first | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 3 | ✅ Implemented |
 | <a id="spec-point-006"></a>**[SPEC-POINT-006](traceability-matrix.md#spec-point-006)** | While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-point-007"></a>**[SPEC-POINT-007](traceability-matrix.md#spec-point-007)** | Fades everything except the current item and the heading | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
-| <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.md#spec-point-008)** | Shows everything normally in the overview and while moving freely | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.md#spec-point-008)** | Shows everything normally in the overview and while moving freely | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-point-009"></a>**[SPEC-POINT-009](traceability-matrix.md#spec-point-009)** | Uses <!-- note: text --> as the note of the page where it is written. The audience screen never shows it. Other comments are ignored | [REQ-POINT-04](requirements-spec.md#point) | Functional | UT 1, ST 1 | ✅ Implemented |
 | <a id="spec-point-010"></a>**[SPEC-POINT-010](traceability-matrix.md#spec-point-010)** | Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-point-011"></a>**[SPEC-POINT-011](traceability-matrix.md#spec-point-011)** | Keys and buttons in the notes window also control the presentation | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-point-012"></a>**[SPEC-POINT-012](traceability-matrix.md#spec-point-012)** | Exported files do not contain the notes | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-point-013"></a>**[SPEC-POINT-013](traceability-matrix.md#spec-point-013)** | The text size of the notes can be changed and is remembered | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-014"></a>**[SPEC-POINT-014](traceability-matrix.md#spec-point-014)** | Turns the diagram spotlight on and off with D. It is off at first, and it is never on together with the text spotlight | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 3 | ✅ Implemented |
+| <a id="spec-point-015"></a>**[SPEC-POINT-015](traceability-matrix.md#spec-point-015)** | While it is on, goes through the blocks in the order they are defined and moves to the next scene after the last one. A diagram whose blocks cannot be told apart counts as one block | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-point-016"></a>**[SPEC-POINT-016](traceability-matrix.md#spec-point-016)** | Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-point-017"></a>**[SPEC-POINT-017](traceability-matrix.md#spec-point-017)** | Clicking a block highlights it | [REQ-POINT-05](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 
 ## EXPORT — Export
 
 | Specification | Content | Requirement | Kind | Verified by | Status |
 |---|---|---|---|---|---|
 | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.md#spec-export-001)** | Saves one HTML file that contains the diagrams and the local images and works without a network | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 1 | ✅ Implemented |
-| <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002)** | The laser pointer and the spotlight also work in the exported file | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002)** | The laser pointer and the spotlight also work in the exported file | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 3 | ✅ Implemented |
 
 ## PRIVACY — Privacy
 

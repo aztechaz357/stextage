@@ -121,7 +121,7 @@ test('ST-SPOT-05 ボタンでも切り替えられ、書き出した HTML でも
   context,
 }, info) => {
   await page.keyboard.press('ArrowRight');
-  await page.getByRole('button', { name: '強調' }).click();
+  await page.getByRole('button', { name: '強調', exact: true }).click();
   expect(await lit(page)).toEqual(['項目', 'はじめの段落']);
   const [file] = await Promise.all([
     page.waitForEvent('download'),
