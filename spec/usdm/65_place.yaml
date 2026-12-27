@@ -55,5 +55,13 @@ requirements:
     reason:
       en: "Finding the place to edit in a long document takes time"
       ja: "長い文書で、直す場所を探すのは手間がかかるため"
-    status: planned
-    issue: 14
+    status: implemented
+    specs:
+      - id: SPEC-PLACE-007
+        text:
+          en: "Opens the scene at the cursor in the editor. If the presentation is already open, the same button or command moves it there"
+          ja: "エディタのカーソルがある所の場面を開く。発表がもう開いていれば、同じボタンやコマンドでそこへ移る"
+      - id: SPEC-PLACE-008
+        text:
+          en: "Moves to the line where the current scene is written, with E or a button in the presentation"
+          ja: "発表の画面の E かボタンで、いまの場面を書いた行へ移る"

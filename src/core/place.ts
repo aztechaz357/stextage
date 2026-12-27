@@ -12,3 +12,10 @@ export function findPlace(titles: string[], { index, title }: Place): number {
     .sort((a, b) => distance(a) - distance(b));
   return nearest ?? Math.max(0, Math.min(index, titles.length - 1));
 }
+
+// @trace SPEC-PLACE-007
+/** その行を含む場面の順番。lines は、場面ごとの最初の行を順に並べたもの */
+export function findStop(lines: number[], line: number): number {
+  const start = lines.findLast((first) => first <= line);
+  return start === undefined ? 0 : lines.indexOf(start);
+}

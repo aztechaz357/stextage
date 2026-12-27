@@ -10,48 +10,69 @@ const UPDATE_DELAY = 300;
 const language = pickLanguage(null, null, vscode.env.language);
 const messages: Messages = messagesFor(language);
 
-const views = new Map<string, vscode.WebviewPanel>();
+/** 開いている発表。文書の URI から、その行の場面へ移る処理を引く */
+const views = new Map<string, (line: number | undefined) => void>();
 
 // @trace SPEC-PLACE-001
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand('zoomd.open', async (target?: vscode.Uri) => {
       const uri = target ?? vscode.window.activeTextEditor?.document.uri;
-      if (uri) open(await vscode.workspace.openTextDocument(uri), context.extensionUri);
-      else void vscode.window.showInformationMessage(messages.noMarkdown);
+      if (!uri) {
+        void vscode.window.showInformationMessage(messages.noMarkdown);
+        return;
+      }
+      const line = editorOf(uri)?.selection.active.line;
+      const show = views.get(uri.toString());
+      if (show) show(line);
+      else open(await vscode.workspace.openTextDocument(uri), line, context.extensionUri);
     }),
   );
 }
 
-function open(document: vscode.TextDocument, extension: vscode.Uri): void {
+/** その文書のエディタ。同じ文書をいくつも開いていれば、使っているほう */
+function editorOf(uri: vscode.Uri): vscode.TextEditor | undefined {
+  const { activeTextEditor, visibleTextEditors } = vscode.window;
+  return [activeTextEditor, ...visibleTextEditors].find(
+    (editor) => editor?.document.uri.toString() === uri.toString(),
+  );
+}
+
+function open(
+  document: vscode.TextDocument,
+  start: number | undefined,
+  extension: vscode.Uri,
+): void {
   const { uri } = document;
-  const existing = views.get(uri.toString());
-  if (existing) {
-    existing.reveal();
-    return;
-  }
   const panel = vscode.window.createWebviewPanel(
     'zoomd',
     `zoomd: ${uri.path.replace(/^.*\//, '')}`,
     vscode.ViewColumn.Beside,
     { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [extension] },
   );
-  views.set(uri.toString(), panel);
   panel.iconPath = vscode.Uri.joinPath(extension, 'icon.png');
 
   const folder = vscode.workspace.getWorkspaceFolder(uri)?.uri ?? vscode.Uri.joinPath(uri, '..');
   const path = ROOT + uri.path.slice(folder.path.replace(/\/$/, '').length + 1);
   const post = (message: ToView) => void panel.webview.postMessage(message);
   let text = document.getText();
-  const update = () => post({ type: 'document', path, text, language });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const update = (line?: number) => {
+    clearTimeout(timer);
+    post({ type: 'document', path, text, language, ...(line !== undefined && { line }) });
+  };
+  // @trace SPEC-PLACE-007
+  views.set(uri.toString(), (line) => {
+    panel.reveal();
+    if (line !== undefined) update(line);
+  });
 
   // @trace SPEC-PLACE-002
-  let timer: ReturnType<typeof setTimeout> | undefined;
   const changes = vscode.workspace.onDidChangeTextDocument((event) => {
     if (event.document.uri.toString() !== uri.toString() || !event.contentChanges.length) return;
     text = event.document.getText();
     clearTimeout(timer);
-    timer = setTimeout(update, UPDATE_DELAY);
+    timer = setTimeout(() => update(), UPDATE_DELAY);
   });
   panel.onDidDispose(() => {
     clearTimeout(timer);
@@ -60,10 +81,14 @@ function open(document: vscode.TextDocument, extension: vscode.Uri): void {
   });
 
   panel.webview.onDidReceiveMessage(async (message: FromView) => {
-    if (message.type === 'ready') update();
+    if (message.type === 'ready') update(start);
+    else if (message.type === 'edit') await editAt(uri, message.line);
     else if (message.type === 'shown') {
       // 開いたときのフォーカスは、届かないことがある。ほかへ移っていたら奪わない
-      if (panel.active) panel.reveal();
+      if (panel.active) {
+        panel.reveal();
+        post({ type: 'focus' });
+      }
     } else if (message.type === 'export') await saveHtml(uri, message.html);
     else {
       const image = await readImage(folder, message.path);
@@ -71,6 +96,22 @@ function open(document: vscode.TextDocument, extension: vscode.Uri): void {
     }
   });
   panel.webview.html = pageHtml(panel.webview, extension);
+}
+
+// @trace SPEC-PLACE-008
+/** 文書を開いている列があれば、新しく作らずにそこを使う */
+async function editAt(uri: vscode.Uri, line: number): Promise<void> {
+  const group = vscode.window.tabGroups.all.find(({ tabs }) =>
+    tabs.some(
+      ({ input }) =>
+        input instanceof vscode.TabInputText && input.uri.toString() === uri.toString(),
+    ),
+  );
+  const editor = await vscode.window.showTextDocument(uri, {
+    viewColumn: editorOf(uri)?.viewColumn ?? group?.viewColumn ?? vscode.ViewColumn.One,
+    selection: new vscode.Range(line, 0, line, 0),
+  });
+  editor.revealRange(editor.selection, vscode.TextEditorRevealType.InCenterIfOutsideViewport);
 }
 
 // @trace SPEC-PLACE-003

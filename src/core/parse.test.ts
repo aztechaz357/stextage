@@ -116,3 +116,30 @@ describe('UT-NOTE 発表者ノートを読み取る', () => {
     expect(notesOf('# A\n\n<!-- TODO: 直す -->\n<!-- notes -->\n')).toEqual([['']]);
   });
 });
+
+// @verifies SPEC-PLACE-007 SPEC-PLACE-008
+describe('UT-LINE 場面を書いた行を覚える', () => {
+  const linesOf = (source: string) => {
+    const visit = (scenes: Scene[]): number[][] =>
+      scenes.flatMap((scene) => [scene.lines, ...visit(scene.children)]);
+    return visit(parseDeck(source).scenes);
+  };
+
+  it('見出しの行と、区切り線で分けたページの最初の行を、0 から数える', () => {
+    expect(linesOf('# A\n\n文\n\n---\n\n次\n\n## B\n\n- 一\n- 二\n\n# C\n')).toEqual([
+      [0, 6],
+      [8],
+      [13],
+    ]);
+  });
+
+  it('front matter・改行の種類・コードの中の見出しがあっても、ずれない', () => {
+    const source = '---\ntitle: 題\n---\n\n# A\n\n```md\n# 例\n```\n\n\n題\n===\n';
+    expect(linesOf(source)).toEqual([[4], [11]]);
+    expect(linesOf(source.replaceAll('\n', '\r\n'))).toEqual([[4], [11]]);
+  });
+
+  it('見出しの前の文と、空のページを消した後も、合っている', () => {
+    expect(linesOf('\n\n前の文\n\n# A\n\n---\n\n---\n\n文\n')).toEqual([[2], [4, 10]]);
+  });
+});

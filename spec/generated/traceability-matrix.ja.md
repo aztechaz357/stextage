@@ -13,10 +13,10 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 79 | 79 |
-| 実装済みの仕様 → 実装（制約を除く） | 78 | 78 |
-| テスト → 仕様 | 88 | 88 |
-| 計画中の要求 | 5 | — |
+| 実装済みの仕様 → テスト | 81 | 81 |
+| 実装済みの仕様 → 実装（制約を除く） | 80 | 80 |
+| テスト → 仕様 | 92 | 92 |
+| 計画中の要求 | 4 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
 
@@ -113,11 +113,13 @@
 | 要求 | 仕様 | 実装 | テスト | 状態 |
 |---|---|---|---|---|
 | [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-001"></a>**[SPEC-PLACE-001](specification.ja.md#spec-place-001)** エディタの上のボタンかコマンドで、開いている Markdown を横に表示する | [activate](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.ja.md#st-vscode-01) | ✅ |
-| [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-002"></a>**[SPEC-PLACE-002](specification.ja.md#spec-place-002)** 保存を待たずに、直した内容を反映する。いま見ている場面と、使っている機能は変えない | [findPlace](../../src/core/place.ts)<br>[resume](../../src/viewer/player.ts)<br>[](../../src/vscode/extension.ts)<br>[show](../../src/vscode/view.ts) | [ST-VSCODE-02](test-spec.ja.md#st-vscode-02)<br>[UT-PLACE](test-spec.ja.md#ut-place) | ✅ |
+| [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-002"></a>**[SPEC-PLACE-002](specification.ja.md#spec-place-002)** 保存を待たずに、直した内容を反映する。いま見ている場面と、使っている機能は変えない | [findPlace](../../src/core/place.ts)<br>[resume](../../src/viewer/player.ts)<br>[changes](../../src/vscode/extension.ts)<br>[show](../../src/vscode/view.ts) | [ST-VSCODE-02](test-spec.ja.md#st-vscode-02)<br>[UT-PLACE](test-spec.ja.md#ut-place) | ✅ |
 | [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-003"></a>**[SPEC-PLACE-003](specification.ja.md#spec-place-003)** ワークスペースのフォルダ（なければ文書のあるフォルダ）の中の画像を表示し、外のファイルは読まない | [readImage](../../src/vscode/extension.ts)<br>[imageIn](../../src/vscode/images.ts) | [ST-VSCODE-03](test-spec.ja.md#st-vscode-03)<br>[UT-IMAGE](test-spec.ja.md#ut-image) | ✅ |
 | [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-004"></a>**[SPEC-PLACE-004](specification.ja.md#spec-place-004)** 保存する場所を聞いて、HTML に書き出す | [saveHtml](../../src/vscode/extension.ts) | [ST-VSCODE-04](test-spec.ja.md#st-vscode-04) | ✅ |
 | [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-005"></a>**[SPEC-PLACE-005](specification.ja.md#spec-place-005)** 画面の言葉を、VS Code の表示言語に合わせる | [language](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.ja.md#st-vscode-01) | ✅ |
 | [REQ-PLACE-02](requirements-spec.ja.md#place) | <a id="spec-place-006"></a>**[SPEC-PLACE-006](specification.ja.md#spec-place-006)** 発表の画面からは、外へ送れない。Web 上の画像だけは、元のサイトから読み込む | [pageHtml](../../src/vscode/extension.ts) | [ST-VSCODE-03](test-spec.ja.md#st-vscode-03) | ✅ |
+| [REQ-PLACE-03](requirements-spec.ja.md#place) | <a id="spec-place-007"></a>**[SPEC-PLACE-007](specification.ja.md#spec-place-007)** エディタのカーソルがある所の場面を開く。発表がもう開いていれば、同じボタンやコマンドでそこへ移る | [findStop](../../src/core/place.ts)<br>[](../../src/vscode/extension.ts) | [ST-VSCODE-05](test-spec.ja.md#st-vscode-05)<br>[UT-LINE](test-spec.ja.md#ut-line)<br>[UT-STOP](test-spec.ja.md#ut-stop) | ✅ |
+| [REQ-PLACE-03](requirements-spec.ja.md#place) | <a id="spec-place-008"></a>**[SPEC-PLACE-008](specification.ja.md#spec-place-008)** 発表の画面の E かボタンで、いまの場面を書いた行へ移る | [editAt](../../src/vscode/extension.ts)<br>[editScene](../../src/vscode/view.ts) | [ST-VSCODE-06](test-spec.ja.md#st-vscode-06)<br>[UT-LINE](test-spec.ja.md#ut-line) | ✅ |
 
 ### PRIVACY — ファイルを外へ送らない
 
@@ -265,6 +267,8 @@
 | [SPEC-PLACE-004](#spec-place-004) |  |  | ● |  |  |  | 1 |  |
 | [SPEC-PLACE-005](#spec-place-005) |  |  | ● |  |  |  | 1 |  |
 | [SPEC-PLACE-006](#spec-place-006) |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-007](#spec-place-007) | ● |  | ● |  |  | 2 | 1 |  |
+| [SPEC-PLACE-008](#spec-place-008) |  |  | ● |  | ● | 1 | 1 |  |
 
 ### PRIVACY — ファイルを外へ送らない
 
@@ -325,11 +329,11 @@
 | [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
 | [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006)、[SPEC-POINT-009](#spec-point-009)、[SPEC-SCENE-001](#spec-scene-001)、[SPEC-SCENE-002](#spec-scene-002)、[SPEC-SCENE-003](#spec-scene-003)、[SPEC-SCENE-005](#spec-scene-005)、[SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
-| [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002) |
+| [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-007](#spec-place-007) |
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-016](#spec-point-016)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-018](#spec-point-018)、[SPEC-POINT-019](#spec-point-019)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-SCENE-004](#spec-scene-004) |
-| [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-004](#spec-place-004)、[SPEC-PLACE-005](#spec-place-005)、[SPEC-PLACE-006](#spec-place-006) |
+| [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-004](#spec-place-004)、[SPEC-PLACE-005](#spec-place-005)、[SPEC-PLACE-006](#spec-place-006)、[SPEC-PLACE-007](#spec-place-007)、[SPEC-PLACE-008](#spec-place-008) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
-| [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002) |
+| [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-008](#spec-place-008) |
 | [vite.config.ts](../../vite.config.ts) | [SPEC-PRIVACY-001](#spec-privacy-001)、[SPEC-PRIVACY-002](#spec-privacy-002) |

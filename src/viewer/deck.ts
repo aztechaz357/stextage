@@ -4,6 +4,8 @@ export interface RenderedScene {
   pages: string[];
   /** ページごとの発表者ノート。書き出すときは付けない */
   notes?: string[];
+  /** ページごとの、元の文書での最初の行（0 から）。書き出すときは付けない */
+  lines?: number[];
   children: RenderedScene[];
 }
 export interface RenderedDeck {

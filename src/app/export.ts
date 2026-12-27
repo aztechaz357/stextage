@@ -28,8 +28,9 @@ export function exportHtml(deck: RenderedDeck): string {
 }
 
 // @trace SPEC-POINT-012
-/** 渡した相手に、話す人だけのメモを見せない */
-const withoutNotes = (key: string, value: unknown) => (key === 'notes' ? undefined : value);
+/** 渡した相手に、話す人だけのメモを見せない。再生に使わない行の番号も除く */
+const withoutNotes = (key: string, value: unknown) =>
+  key === 'notes' || key === 'lines' ? undefined : value;
 
 const escapeHtml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

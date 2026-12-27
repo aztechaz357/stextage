@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 87 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 64 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 92 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 66 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -30,6 +30,7 @@
 | <a id="ut-image"></a>UT-IMAGE | **拡張機能が読んでよい画像を決める**<br>・フォルダの中の画像を、フォルダからのパスと種類にする<br>・フォルダの外は読まない: …<br>・画像でないものは読まない: … | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003) | [images.test.ts](../../src/vscode/images.test.ts) |
 | <a id="ut-lang"></a>UT-LANG | **言語を決める**<br>・ブラウザの表示言語が … なら … で出す<br>・URL の指定 …、前に選んだ言語 …、ブラウザ … の順に見て … | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001) | [messages.test.ts](../../src/app/messages.test.ts) |
 | <a id="ut-layout"></a>UT-LAYOUT | **場面の配置**<br>・# の周りに置いた … 個の ## は、重ならない<br>・# の題名は、周りの ## より大きく見せる<br>・### は ## の枠の中に、小さく、本文と重ならずに置く<br>・文書に書いた順に、ページごとに止まる<br>・1 ページの場面は子を含む枠全体を、複数ページの場面は 1 ページずつ映す<br>・複数の # も重ならず、全体の範囲に収まる<br>・横に空きがあれば、子は縦に積まずに横へ並べる<br>・同じ入力からは、いつも同じ配置になる | [SPEC-SCENE-007](traceability-matrix.ja.md#spec-scene-007)<br>[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)<br>[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)<br>[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010) | [layout.test.ts](../../src/core/layout.test.ts) |
+| <a id="ut-line"></a>UT-LINE | **場面を書いた行を覚える**<br>・見出しの行と、区切り線で分けたページの最初の行を、0 から数える<br>・front matter・改行の種類・コードの中の見出しがあっても、ずれない<br>・見出しの前の文と、空のページを消した後も、合っている | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007)<br>[SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008) | [parse.test.ts](../../src/core/parse.test.ts) |
 | <a id="ut-matrix"></a>UT-MATRIX | **仕様とファイルの表**<br>・仕様とファイルの交わる所に、実装の印とテストの数を書く<br>・ほかのグループのファイルを、列に出さない<br>・同じ名前のファイルは、場所まで書く | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-matrixpage"></a>UT-MATRIXPAGE | **サイトの、仕様とファイルの表**<br>・その表だけに、見出しを固定する印を付ける | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-note"></a>UT-NOTE | **発表者ノートを読み取る**<br>・note: で始まるコメントを、書いた場面とページのノートにする<br>・1 つのページに書いた複数のノートは、順につなぐ<br>・最初の見出しより前のノートは、最初の場面に付ける<br>・ノートしかないページは作らず、前のページに付ける<br>・段落や箇条書きの中に書いたノートも拾い、コードの中は拾わない<br>・ほかのコメントは、ノートにしない | [SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009) | [parse.test.ts](../../src/core/parse.test.ts) |
@@ -40,6 +41,7 @@
 | <a id="ut-parse"></a>UT-PARSE | **見出しから場面を作る**<br>・見出し 1 つを 1 場面にし、階層を入れ子にする<br>・見出しの段が飛んでいても、直前の浅い見出しの中に入れる<br>・最初の見出しより前の内容も、場面として残す<br>・見出しのない文書も、1 つの場面にする<br>・コードの中の # は見出しとして扱わない<br>・区切り線で、同じ場面の中のページを分ける<br>・見出しの直前の区切り線で、空のページを作らない<br>・先頭の front matter は表示せず、title を文書の題名に使う<br>・front matter がなければ、最初の見出しを題名に使い、飾りは外す<br>・改行が CRLF でも、BOM が付いていても読める<br>・表示する内容がなければ、場面は 0 になる<br>・文書の後ろで定義したリンク先も使える<br>・文書の言語を、front matter か、かなの有無から決める: … | [SPEC-SCENE-001](traceability-matrix.ja.md#spec-scene-001)<br>[SPEC-SCENE-002](traceability-matrix.ja.md#spec-scene-002)<br>[SPEC-SCENE-003](traceability-matrix.ja.md#spec-scene-003)<br>[SPEC-SCENE-005](traceability-matrix.ja.md#spec-scene-005)<br>[SPEC-SCENE-006](traceability-matrix.ja.md#spec-scene-006)<br>[SPEC-LANG-006](traceability-matrix.ja.md#spec-lang-006) | [parse.test.ts](../../src/core/parse.test.ts) |
 | <a id="ut-path"></a>UT-PATH | **手元の画像の場所**<br>・… から見た … は …<br>・… は手元のファイルではない | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **直した後も、いまの場面にとどまる**<br>・前に場面が増えても減っても、同じ題名の場面を選ぶ<br>・同じ題名がいくつもあれば、いちばん近い場面を選ぶ<br>・題名を直したときは、同じ順番の場面を選び、最後を越えない | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
+| <a id="ut-stop"></a>UT-STOP | **カーソルのある行の場面を選ぶ**<br>・… 行目なら … 番目<br>・最初の場面より前の行なら、最初の場面を選ぶ | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-testlink"></a>UT-TESTLINK | **テストの番号のリンク**<br>・マトリクスから、同じ言語のテスト仕様書の行へ移れる<br>・1 つの番号を分け合うテストでは、移る先を 1 つだけにする | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-text"></a>UT-TEXT | **画面の文の英語と日本語**<br>・index.html の文は、すべて日本語があり、使っていない日本語もない | [SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003) | [messages.test.ts](../../src/app/messages.test.ts) |
 | <a id="ut-trace"></a>UT-TRACE | **要求・仕様・テストのつながりの検査**<br>・そろっていれば、何も言わない<br>・…を見つける<br>・ブラウザのテストの番号が重なっていれば見つける<br>・まだ作っていない仕様には、実装もテストも求めない<br>・制約には、実装の印を求めない<br>・印を、すぐ後ろの宣言と結び付ける | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [trace.test.ts](../../tests/trace/trace.test.ts) |
@@ -113,6 +115,8 @@
 | <a id="st-vscode-02"></a>ST-VSCODE-02 | 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-03"></a>ST-VSCODE-03 | フォルダの中の画像だけを出し、外へは通信できない | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003)<br>[SPEC-PLACE-006](traceability-matrix.ja.md#spec-place-006) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-04"></a>ST-VSCODE-04 | 保存する場所を聞いて、HTML に書き出す | [SPEC-PLACE-004](traceability-matrix.ja.md#spec-place-004) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-05"></a>ST-VSCODE-05 | カーソルのある所の場面を開き、開いた後もボタンでそこへ移る | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-06"></a>ST-VSCODE-06 | E キーとボタンで、場面を書いた行へ移る | [SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 

@@ -12,7 +12,7 @@ Turn the Markdown you are editing into a presentation that zooms across one big 
 2. Click **Open with zoomd** at the top right of the editor. You can also run it from the Command Palette, or right-click a file in the Explorer.
 3. Press → to move to the next scene, and O to see everything at once.
 
-The presentation opens beside the editor. Keep writing: it follows your edits without saving and stays on the scene you are looking at.
+The presentation opens beside the editor. Keep writing: it follows your edits without saving and stays on the scene you are looking at. To see the scene at your cursor, click **Open with zoomd** again. To fix the scene on screen, press E.
 
 ## What it does
 
@@ -20,6 +20,7 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Draws Mermaid diagrams.** Walk through a flowchart, a state diagram or a sequence diagram one block at a time.
 - **Shows your images.** Images in your workspace appear as they are.
 - **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
+- **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
 - **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd.
 
 ![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
@@ -36,6 +37,7 @@ Click the presentation first if you were typing in the editor.
 | O / Esc | See everything, or go back to the scene |
 | Drag, wheel, + / − | Look around freely |
 | 0 | Return to the scene after looking around |
+| E | Edit this scene: move to its line in the editor |
 | S | Spotlight one paragraph or list item at a time |
 | D | Spotlight one diagram block at a time |
 | L | Laser pointer |
@@ -75,7 +77,6 @@ Your files never leave your computer. The extension reads only images inside you
 ## Not available yet
 
 - Showing speaker notes and full screen in VS Code. Use the [browser version](https://aztechaz357.github.io/zoomd/) for these.
-- Jumping between a heading in the editor and its scene.
 
 ## More
 
