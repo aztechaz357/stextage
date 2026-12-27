@@ -202,3 +202,4 @@
 "消しゴムで触れた線を消し、消したことも元に戻せる": "The eraser removes lines it touches, and erasing can be undone"
 "ボタンでも使え、レーザーとは同時に使わない": "A button also turns it on, and it is never on together with the laser pointer"
 "書き出した HTML でも書けるが、発表で書いたものは入れない": "The exported HTML can be drawn on, but does not contain what was drawn in the presentation"
+"中心が … だけ違うときも、止まらずに滑らかに移る": "Moves smoothly without stopping when the centers differ by only …"

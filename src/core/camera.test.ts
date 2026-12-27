@@ -31,6 +31,32 @@ describe('UT-CAMERA 場面を映すカメラ', () => {
     expect(at(0.5).cx).toBeCloseTo(4500);
   });
 
+  // 動き始めた直後に、同じ中心の広い所へ行き先を変えると、中心の差がごくわずかになる
+  it.each([1e-9, 1e-7, 1e-5, 1e-3, 0.1, 1, 10])(
+    '中心が %f だけ違うときも、止まらずに滑らかに移る',
+    (gap) => {
+      const near = { cx: 0, cy: 0, w: 1000 };
+      const wide = { cx: gap, cy: gap, w: 4000 };
+      for (const [from, to] of [
+        [near, wide],
+        [wide, near],
+      ] as const) {
+        const { duration, at } = flight(from, to);
+        expect(duration).toBeGreaterThanOrEqual(500);
+        let before = from;
+        for (let i = 1; i <= 100; i++) {
+          const view = at(i / 100);
+          // 1 回で飛ばない。大きさは、行き先へ向かってだけ変わる
+          expect(Math.abs(view.cx - before.cx)).toBeLessThanOrEqual(gap / 5);
+          expect((view.w - before.w) * (to.w - from.w)).toBeGreaterThan(0);
+          expect(Math.abs(Math.log(view.w / before.w))).toBeLessThan(0.05);
+          before = view;
+        }
+        expect(before).toEqual(to);
+      }
+    },
+  );
+
   it('時間は、長すぎも短すぎもしない', () => {
     const start = { cx: 0, cy: 0, w: 1000 };
     expect(flight(start, { cx: 1, cy: 0, w: 1000 }).duration).toBeGreaterThanOrEqual(500);

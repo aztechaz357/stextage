@@ -12,7 +12,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
-| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 98 |
+| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 99 |
 | `ST-` | System tests | Use in the real Chrome. Run with Playwright | 75 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
@@ -22,7 +22,7 @@ A test repeated with different values counts as one.
 
 | ID | What it checks | Specifications | Test code |
 |---|---|---|---|
-| <a id="ut-camera"></a>UT-CAMERA | **The camera that shows a scene**<br>• On a … screen, the scene is centered and fits<br>• A movement starts and ends exactly at the given places<br>• A movement to a distant place zooms out and then in<br>• The time is neither too long nor too short | [SPEC-MOVE-001](traceability-matrix.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
+| <a id="ut-camera"></a>UT-CAMERA | **The camera that shows a scene**<br>• On a … screen, the scene is centered and fits<br>• A movement starts and ends exactly at the given places<br>• A movement to a distant place zooms out and then in<br>• Moves smoothly without stopping when the centers differ by only …<br>• The time is neither too long nor too short | [SPEC-MOVE-001](traceability-matrix.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-doc"></a>UT-DOC | **Contents of the specification and the matrix**<br>• Lists the requirement, constants, kind and verification of each specification<br>• Specification numbers link to the same specification in the specification and the matrix<br>• Shows the progress of each group in the overview<br>• Writes the same contents in English | [SPEC-ARCH-002](traceability-matrix.md#spec-arch-002) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-facts"></a>UT-FACTS | **What is shown only on the site**<br>• Links to code lead to the line of the declaration<br>• Shows the result next to the test number in the language of the page, and nothing if there is no result<br>• Does not show "Passed" if any test with the same number failed or did not run | [SPEC-ARCH-005](traceability-matrix.md#spec-arch-005) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-files"></a>UT-FILES | **Files in the chosen folder**<br>• Offers only .md and .markdown files, in order of name<br>• Ignores node_modules and .git | [SPEC-OPEN-001](traceability-matrix.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.md#spec-open-003) | [files.test.ts](../../src/app/files.test.ts) |

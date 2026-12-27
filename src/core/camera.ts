@@ -10,6 +10,8 @@ export interface View {
 
 /** 画面の端に残す余白の割合 */
 const MARGIN = 0.04;
+/** 中心が同じとみなす差の、映す幅に対する割合 */
+const NEAR = 1e-4;
 
 // @trace SPEC-MOVE-001
 export function fitRect(rect: Rect, viewport: Size): View {
@@ -25,14 +27,18 @@ export function cameraTransform({ cx, cy, w }: View, viewport: Size) {
 // @trace SPEC-MOVE-002
 /** 遠いほど大きく引いてから寄る移動。at には 0〜1 の進み具合を渡す */
 export function flight(from: View, to: View): { duration: number; at: (t: number) => View } {
-  const zoom = interpolateZoom([from.cx, from.cy, from.w], [to.cx, to.cy, to.w]);
+  const [dx, dy] = [from.cx - to.cx, from.cy - to.cy];
+  // 中心の差がごくわずかだと、d3 の計算が桁落ちして NaN になる。大きさだけを d3 で変え、差は少しずつ詰める
+  const near = Math.hypot(dx, dy) < NEAR * Math.max(from.w, to.w);
+  const start = near ? to : from;
+  const zoom = interpolateZoom([start.cx, start.cy, from.w], [to.cx, to.cy, to.w]);
   return {
     duration: Math.min(1800, Math.max(500, Math.abs(zoom.duration) * 0.7)),
     at: (t) => {
       if (t <= 0) return from;
       if (t >= 1) return to;
       const [cx, cy, w] = zoom(t);
-      return { cx, cy, w };
+      return near ? { cx: cx + dx * (1 - t), cy: cy + dy * (1 - t), w } : { cx, cy, w };
     },
   };
 }
