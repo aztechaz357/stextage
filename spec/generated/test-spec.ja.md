@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 75 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 44 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 81 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 49 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -31,6 +31,7 @@
 | <a id="ut-layout"></a>UT-LAYOUT | **場面の配置**<br>・# の周りに置いた … 個の ## は、重ならない<br>・# の題名は、周りの ## より大きく見せる<br>・### は ## の枠の中に、小さく、本文と重ならずに置く<br>・文書に書いた順に、ページごとに止まる<br>・1 ページの場面は子を含む枠全体を、複数ページの場面は 1 ページずつ映す<br>・複数の # も重ならず、全体の範囲に収まる<br>・横に空きがあれば、子は縦に積まずに横へ並べる<br>・同じ入力からは、いつも同じ配置になる | [SPEC-SCENE-007](traceability-matrix.ja.md#spec-scene-007)<br>[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)<br>[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)<br>[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010) | [layout.test.ts](../../src/core/layout.test.ts) |
 | <a id="ut-matrix"></a>UT-MATRIX | **仕様とファイルの表**<br>・仕様とファイルの交わる所に、実装の印とテストの数を書く<br>・ほかのグループのファイルを、列に出さない<br>・同じ名前のファイルは、場所まで書く | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-matrixpage"></a>UT-MATRIXPAGE | **サイトの、仕様とファイルの表**<br>・その表だけに、見出しを固定する印を付ける | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [pages.test.ts](../../tests/trace/pages.test.ts) |
+| <a id="ut-note"></a>UT-NOTE | **発表者ノートを読み取る**<br>・note: で始まるコメントを、書いた場面とページのノートにする<br>・1 つのページに書いた複数のノートは、順につなぐ<br>・最初の見出しより前のノートは、最初の場面に付ける<br>・ノートしかないページは作らず、前のページに付ける<br>・段落や箇条書きの中に書いたノートも拾い、コードの中は拾わない<br>・ほかのコメントは、ノートにしない | [SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009) | [parse.test.ts](../../src/core/parse.test.ts) |
 | <a id="ut-overview"></a>UT-OVERVIEW | **文書の入口になる、概要のページ**<br>・すべての文書と、同じ言語のアプリへ進める<br>・どの文書からも、左上の名前でアプリへ戻れる | [SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-page"></a>UT-PAGE | **文書をサイトのページにする**<br>・…へのリンクを、サイトで開ける先にする<br>・図を描き、見出しから目次を作る<br>・どのページにも、ロゴを出す<br>・どのページの上の並びからも、カバレッジを開ける | [SPEC-ARCH-003](traceability-matrix.ja.md#spec-arch-003)<br>[SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-pagelang"></a>UT-PAGELANG | **文書の言語を切り替える**<br>・英語のページから、同じページの日本語版へ移れる<br>・日本語のページからも戻れ、文書の間のリンクは同じ言語の中でつながる | [SPEC-LANG-004](traceability-matrix.ja.md#spec-lang-004) | [pages.test.ts](../../tests/trace/pages.test.ts) |
@@ -80,6 +81,11 @@
 | <a id="st-move-06"></a>ST-MOVE-06 | 動きを減らす設定では、すぐに切り替える | [SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-move-07"></a>ST-MOVE-07 | F で全画面にし、もう一度押すと戻す | [SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-move-08"></a>ST-MOVE-08 | マウスが止まるとボタンを隠し、動かすとまた出す | [SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-note-01"></a>ST-NOTE-01 | P で別の窓に、いまのノートと次の場面を出し、発表に合わせて変える | [SPEC-POINT-010](traceability-matrix.ja.md#spec-point-010) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
+| <a id="st-note-02"></a>ST-NOTE-02 | ノートの窓のキーとボタンでも、発表を進められる | [SPEC-POINT-011](traceability-matrix.ja.md#spec-point-011) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
+| <a id="st-note-03"></a>ST-NOTE-03 | 聞く人の画面と、書き出した HTML には、ノートを入れない | [SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009)<br>[SPEC-POINT-012](traceability-matrix.ja.md#spec-point-012) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
+| <a id="st-note-04"></a>ST-NOTE-04 | 発表を閉じるとノートの窓も閉じ、ボタンで開き直せる | [SPEC-POINT-010](traceability-matrix.ja.md#spec-point-010) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
+| <a id="st-note-05"></a>ST-NOTE-05 | ノートの文字の大きさを変え、次に開いたときも覚えている | [SPEC-POINT-013](traceability-matrix.ja.md#spec-point-013) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-open-01"></a>ST-OPEN-01 | 複数の Markdown があれば選べ、なければ知らせる | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-open-02"></a>ST-OPEN-02 | ファイルやフォルダをドロップすると開く | [SPEC-OPEN-002](traceability-matrix.ja.md#spec-open-002) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-open-03"></a>ST-OPEN-03 | タブと最初の画面にロゴを出し、書き出した HTML にも入れる | [SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |

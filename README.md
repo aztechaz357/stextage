@@ -33,6 +33,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 | S | Spotlight on or off: → highlights one paragraph or list item at a time and fades the rest |
 | L | Turn the laser pointer on or off |
 | C (while the laser is on) | Change its color: red, green, blue, pink |
+| P | Open or close the speaker notes window |
 | F | Full screen |
 
 "Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web.
@@ -44,6 +45,7 @@ The interface follows your browser's language: Japanese or English. You can swit
 - Each heading is one scene. The top heading sits large in the center, the next level is placed around it, and deeper levels sit small inside their parent.
 - `---` starts a new page within the same scene. Content that does not fit on one screen is also split into pages.
 - Front matter is not shown. `title` sets the document title, and `lang` (such as `en`) sets its language.
+- `<!-- note: what to say -->` becomes the speaker note of that scene. It appears only in the separate window opened with P, never on the audience screen or in exported HTML.
 - ` ```mermaid ` code blocks are drawn as diagrams.
 
 Example: [examples/demo.md](examples/demo.md)

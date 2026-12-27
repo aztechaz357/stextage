@@ -86,6 +86,11 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-point-006"></a>**[SPEC-POINT-006](traceability-matrix.md#spec-point-006)** | While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-point-007"></a>**[SPEC-POINT-007](traceability-matrix.md#spec-point-007)** | Fades everything except the current item and the heading | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.md#spec-point-008)** | Shows everything normally in the overview and while moving freely | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-009"></a>**[SPEC-POINT-009](traceability-matrix.md#spec-point-009)** | Uses <!-- note: text --> as the note of the page where it is written. The audience screen never shows it. Other comments are ignored | [REQ-POINT-04](requirements-spec.md#point) | Functional | UT 1, ST 1 | ✅ Implemented |
+| <a id="spec-point-010"></a>**[SPEC-POINT-010](traceability-matrix.md#spec-point-010)** | Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-point-011"></a>**[SPEC-POINT-011](traceability-matrix.md#spec-point-011)** | Keys and buttons in the notes window also control the presentation | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-012"></a>**[SPEC-POINT-012](traceability-matrix.md#spec-point-012)** | Exported files do not contain the notes | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-point-013"></a>**[SPEC-POINT-013](traceability-matrix.md#spec-point-013)** | The text size of the notes can be changed and is remembered | [REQ-POINT-04](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 
 ## EXPORT — Export
 

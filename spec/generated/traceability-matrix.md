@@ -13,10 +13,10 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 59 | 59 |
-| Implemented specifications → code (constraints excluded) | 58 | 58 |
-| Tests → specifications | 65 | 65 |
-| Planned requirements | 6 | — |
+| Implemented specifications → tests | 64 | 64 |
+| Implemented specifications → code (constraints excluded) | 63 | 63 |
+| Tests → specifications | 71 | 71 |
+| Planned requirements | 5 | — |
 
 ## 2. Requirement → specification → code → test
 
@@ -86,6 +86,11 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-006"></a>**[SPEC-POINT-006](specification.md#spec-point-006)** While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one | [advance](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02) | ✅ |
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.md#spec-point-007)** Fades everything except the current item and the heading | [shade](../../src/viewer/player.ts)<br>[spotlightItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02)<br>[ST-SPOT-03](test-spec.md#st-spot-03) | ✅ |
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.md#spec-point-008)** Shows everything normally in the overview and while moving freely | [shade](../../src/viewer/player.ts) | [ST-SPOT-04](test-spec.md#st-spot-04) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-009"></a>**[SPEC-POINT-009](specification.md#spec-point-009)** Uses <!-- note: text --> as the note of the page where it is written. The audience screen never shows it. Other comments are ignored | [noteOf](../../src/core/parse.ts) | [ST-NOTE-03](test-spec.md#st-note-03)<br>[UT-NOTE](test-spec.md#ut-note) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-010"></a>**[SPEC-POINT-010](specification.md#spec-point-010)** Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation | [openNotes](../../src/app/notes.ts) | [ST-NOTE-01](test-spec.md#st-note-01)<br>[ST-NOTE-04](test-spec.md#st-note-04) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-011"></a>**[SPEC-POINT-011](specification.md#spec-point-011)** Keys and buttons in the notes window also control the presentation | [openNotes](../../src/app/notes.ts) | [ST-NOTE-02](test-spec.md#st-note-02) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-012"></a>**[SPEC-POINT-012](specification.md#spec-point-012)** Exported files do not contain the notes | [withoutNotes](../../src/app/export.ts) | [ST-NOTE-03](test-spec.md#st-note-03) | ✅ |
+| [REQ-POINT-04](requirements-spec.md#point) | <a id="spec-point-013"></a>**[SPEC-POINT-013](specification.md#spec-point-013)** The text size of the notes can be changed and is remembered | [openNotes](../../src/app/notes.ts) | [ST-NOTE-05](test-spec.md#st-note-05) | ✅ |
 
 ### EXPORT — Export
 
@@ -194,16 +199,21 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [laser.ts](../../src/viewer/laser.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
-|---|---|---|---|---|---|
-| [SPEC-POINT-001](#spec-point-001) | ● |  |  | 2 |  |
-| [SPEC-POINT-002](#spec-point-002) | ● |  |  | 1 |  |
-| [SPEC-POINT-003](#spec-point-003) | ● |  |  | 1 |  |
-| [SPEC-POINT-004](#spec-point-004) | ● |  |  | 2 |  |
-| [SPEC-POINT-005](#spec-point-005) |  | ● |  | 3 |  |
-| [SPEC-POINT-006](#spec-point-006) |  | ● |  | 1 |  |
-| [SPEC-POINT-007](#spec-point-007) |  | ● |  | 2 |  |
-| [SPEC-POINT-008](#spec-point-008) |  | ● |  | 1 |  |
+| Specification | [export.ts](../../src/app/export.ts) | [notes.ts](../../src/app/notes.ts) | [parse.ts](../../src/core/parse.ts) | [laser.ts](../../src/viewer/laser.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|
+| [SPEC-POINT-001](#spec-point-001) |  |  |  | ● |  |  | 2 |  |
+| [SPEC-POINT-002](#spec-point-002) |  |  |  | ● |  |  | 1 |  |
+| [SPEC-POINT-003](#spec-point-003) |  |  |  | ● |  |  | 1 |  |
+| [SPEC-POINT-004](#spec-point-004) |  |  |  | ● |  |  | 2 |  |
+| [SPEC-POINT-005](#spec-point-005) |  |  |  |  | ● |  | 3 |  |
+| [SPEC-POINT-006](#spec-point-006) |  |  |  |  | ● |  | 1 |  |
+| [SPEC-POINT-007](#spec-point-007) |  |  |  |  | ● |  | 2 |  |
+| [SPEC-POINT-008](#spec-point-008) |  |  |  |  | ● |  | 1 |  |
+| [SPEC-POINT-009](#spec-point-009) |  |  | ● |  |  | 1 | 1 |  |
+| [SPEC-POINT-010](#spec-point-010) |  | ● |  |  |  |  | 2 |  |
+| [SPEC-POINT-011](#spec-point-011) |  | ● |  |  |  |  | 1 |  |
+| [SPEC-POINT-012](#spec-point-012) | ● |  |  |  |  |  | 1 |  |
+| [SPEC-POINT-013](#spec-point-013) |  | ● |  |  |  |  | 1 |  |
 
 ### EXPORT — Export
 
@@ -261,15 +271,16 @@ Look up which specifications a file affects before changing it.
 | [spec/tools/overview.ts](../../spec/tools/overview.ts) | [SPEC-ARCH-006](#spec-arch-006) |
 | [spec/tools/pages.ts](../../spec/tools/pages.ts) | [SPEC-ARCH-003](#spec-arch-003), [SPEC-ARCH-005](#spec-arch-005), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-006](#spec-open-006) |
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
-| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006) |
+| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |
 | [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-MOVE-013](#spec-move-013), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
+| [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005) |
 | [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-010](#spec-move-010) |
 | [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007), [SPEC-SCENE-008](#spec-scene-008), [SPEC-SCENE-009](#spec-scene-009), [SPEC-SCENE-010](#spec-scene-010) |
 | [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
-| [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
+| [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-SCENE-004](#spec-scene-004) |

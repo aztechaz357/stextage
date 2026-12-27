@@ -7,7 +7,7 @@ import icon from './icon.svg?raw';
 /** 発表を、ネットワークなしで開ける 1 つの HTML にする（Web 上の画像だけは、開くときに読む） */
 export function exportHtml(deck: RenderedDeck): string {
   // </script> で途切れないように、< を JSON の書き方で逃がす
-  const data = JSON.stringify(deck).replaceAll('<', '\\u003c');
+  const data = JSON.stringify(deck, withoutNotes).replaceAll('<', '\\u003c');
   const script = playerScript.replaceAll('</script', '<\\/script');
   return `<!doctype html>
 <html${deck.lang ? ` lang="${escapeHtml(deck.lang)}"` : ''}>
@@ -26,6 +26,10 @@ export function exportHtml(deck: RenderedDeck): string {
 </html>
 `;
 }
+
+// @trace SPEC-POINT-012
+/** 渡した相手に、話す人だけのメモを見せない */
+const withoutNotes = (key: string, value: unknown) => (key === 'notes' ? undefined : value);
 
 const escapeHtml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

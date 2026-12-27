@@ -77,3 +77,42 @@ describe('UT-PARSE 見出しから場面を作る', () => {
     expect(parseDeck(source).lang).toBe(expected);
   });
 });
+
+// @verifies SPEC-POINT-009
+describe('UT-NOTE 発表者ノートを読み取る', () => {
+  const notesOf = (source: string) => {
+    const visit = (scenes: ReturnType<typeof parseDeck>['scenes']): string[][] =>
+      scenes.flatMap((scene) => [scene.notes, ...visit(scene.children)]);
+    return visit(parseDeck(source).scenes);
+  };
+
+  it('note: で始まるコメントを、書いた場面とページのノートにする', () => {
+    const source =
+      '# A\n\n<!-- note: はじめ -->\n\n文\n\n---\n\n<!-- Note: 二ページ目\n\n続き -->\n\n文\n\n## B\n\n文\n';
+    expect(notesOf(source)).toEqual([['はじめ', '二ページ目\n\n続き'], ['']]);
+  });
+
+  it('1 つのページに書いた複数のノートは、順につなぐ', () => {
+    expect(
+      notesOf('# A\n\n<!-- note: 一 -->\n<!-- note: 二 -->\n\n文\n\n<!-- note: 三 -->\n'),
+    ).toEqual([['一\n\n二\n\n三']]);
+  });
+
+  it('最初の見出しより前のノートは、最初の場面に付ける', () => {
+    expect(notesOf('<!-- note: 前 -->\n\n# A\n')).toEqual([['前']]);
+  });
+
+  it('ノートしかないページは作らず、前のページに付ける', () => {
+    expect(notesOf('# A\n\n---\n\n<!-- note: 後 -->\n')).toEqual([['後']]);
+  });
+
+  it('段落や箇条書きの中に書いたノートも拾い、コードの中は拾わない', () => {
+    const source =
+      '# A\n\n文 <!-- note: 一 --> 続き\n\n- 項目\n  <!-- note: 二 -->\n\n`<!-- note: 例 -->`\n\n```html\n<!-- note: 例 -->\n```\n';
+    expect(notesOf(source)).toEqual([['一\n\n二']]);
+  });
+
+  it('ほかのコメントは、ノートにしない', () => {
+    expect(notesOf('# A\n\n<!-- TODO: 直す -->\n<!-- notes -->\n')).toEqual([['']]);
+  });
+});

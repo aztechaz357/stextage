@@ -18,6 +18,7 @@ The terms used in the documents of this repository. When you use a new term, add
 | Free movement | Moving by dragging and zooming, away from the order |
 | Spotlight | Showing only the current item normally and fading the rest |
 | Laser pointer | A point of light at the mouse position. The trail is the line it leaves when moved |
+| Speaker notes | Reminders of what to say, shown in a separate window that only the presenter sees |
 | Export | Saving a presentation as one HTML file that opens on its own |
 | front matter | Settings written between `---` lines at the top of a document |
 | Mermaid | A tool that draws diagrams from definitions written as text |

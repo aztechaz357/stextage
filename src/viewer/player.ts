@@ -19,14 +19,29 @@ const DRAG_START = 4;
 /** + と - のキーで、1 回に変える倍率 */
 const KEY_ZOOM = 1.4;
 
+/** いまの場所。発表者用の窓に出す */
+export interface Position {
+  index: number;
+  total: number;
+  title: string;
+  note: string;
+  /** 次に映すものの題名。最後なら undefined */
+  next: string | undefined;
+}
+
 export interface Player {
+  advance(direction: 1 | -1): void;
   toggleOverview(): void;
   toggleLaser(): void;
   toggleSpotlight(): void;
   destroy(): void;
 }
 
-export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promise<Player> {
+export async function startPlayer(
+  host: HTMLElement,
+  deck: RenderedDeck,
+  onChange?: (position: Position) => void,
+): Promise<Player> {
   const viewport = element('div', 'viewport');
   if (deck.lang) viewport.lang = deck.lang;
   const world = element('div', 'world');
@@ -37,7 +52,9 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   host.replaceChildren(viewport);
 
   const pageElements = new Map<string, HTMLElement[]>();
-  const sized = await buildPages(deck.scenes, world, pageElements);
+  /** ノートは聞く人の画面に入れないよう、要素とは別に持つ */
+  const details = new Map<HTMLElement, { title: string; note: string }>();
+  const sized = await buildPages(deck.scenes, world, pageElements, details);
   const layout = layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements);
 
@@ -65,10 +82,28 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     world.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
   }
 
+  function pageOf(stop: number): HTMLElement | undefined {
+    const { id, page } = layout.stops[stop] ?? {};
+    return pageElements.get(id ?? '')?.[page ?? 0];
+  }
+
+  function notify(): void {
+    const at = (stop: number) => {
+      const page = pageOf(stop);
+      return page && details.get(page);
+    };
+    onChange?.({
+      index,
+      total: layout.stops.length,
+      title: at(index)?.title ?? '',
+      note: at(index)?.note ?? '',
+      next: at(index + 1)?.title,
+    });
+  }
+
   /** ページの中の、強調する単位 */
   function itemsOf(stop: number): HTMLElement[] {
-    const { id, page } = layout.stops[stop] ?? {};
-    const element = pageElements.get(id ?? '')?.[page ?? 0];
+    const element = pageOf(stop);
     return element ? spotlightItems(element) : [];
   }
 
@@ -86,6 +121,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
     shade();
+    notify();
     counter.textContent = `${index + 1} / ${layout.stops.length}`;
     const stop = layout.stops[index];
     for (const [id, pages] of pageElements)
@@ -327,6 +363,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   viewport.style.visibility = '';
 
   return {
+    advance,
     toggleOverview,
     toggleLaser: laser.toggle,
     toggleSpotlight,
@@ -363,8 +400,9 @@ async function buildPages(
   scenes: RenderedScene[],
   world: HTMLElement,
   pageElements: Map<string, HTMLElement[]>,
+  details: Map<HTMLElement, { title: string; note: string }>,
 ): Promise<SizedScene[]> {
-  const drafts: { id: string; sections: HTMLElement[] }[] = [];
+  const drafts: { id: string; scene: RenderedScene; sections: HTMLElement[] }[] = [];
   const visit = (scene: RenderedScene): SizedScene => {
     const id = String(drafts.length);
     const sections = scene.pages.map((html) => {
@@ -372,7 +410,7 @@ async function buildPages(
       section.innerHTML = html;
       return section;
     });
-    drafts.push({ id, sections });
+    drafts.push({ id, scene, sections });
     world.append(...sections);
     return { id, pages: [], children: scene.children.map(visit) };
   };
@@ -382,7 +420,18 @@ async function buildPages(
   // 読めない画像があっても、残りは表示する
   await Promise.all([...world.querySelectorAll('img')].map((img) => img.decode().catch(() => {})));
 
-  for (const { id, sections } of drafts) pageElements.set(id, sections.flatMap(splitPage));
+  for (const { id, scene, sections } of drafts) {
+    // 高さで分けたページには、元のページのノートを付ける
+    const pages = sections.flatMap((section, i) =>
+      splitPage(section).map((page) => ({ page, note: scene.notes?.[i] ?? '' })),
+    );
+    for (const [i, { page, note }] of pages.entries())
+      details.set(page, { title: i ? `${scene.title} (${i + 1})` : scene.title, note });
+    pageElements.set(
+      id,
+      pages.map(({ page }) => page),
+    );
+  }
   const fill = (scene: SizedScene) => {
     scene.pages = (pageElements.get(scene.id) ?? []).map((page) => ({
       w: page.offsetWidth,

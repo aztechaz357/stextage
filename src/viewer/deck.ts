@@ -2,6 +2,8 @@
 export interface RenderedScene {
   title: string;
   pages: string[];
+  /** ページごとの発表者ノート。書き出すときは付けない */
+  notes?: string[];
   children: RenderedScene[];
 }
 export interface RenderedDeck {

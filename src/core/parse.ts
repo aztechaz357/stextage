@@ -1,9 +1,11 @@
-import { lexer, type Token, type Tokens } from 'marked';
+import { lexer, type Token, type Tokens, walkTokens } from 'marked';
 
 export interface Scene {
   title: string;
   /** 区切り線で分けたページごとの、Markdown のブロック */
   pages: Token[][];
+  /** ページごとの発表者ノート。なければ空の文字列 */
+  notes: string[];
   children: Scene[];
 }
 
@@ -22,20 +24,33 @@ export function parseDeck(source: string): Deck {
   /** いまの場面までの、見出しの階層 */
   const path: { level: number; scene: Scene }[] = [];
   let current: Scene | undefined;
+  /** 最初の場面ができる前に書かれたノート */
+  let early = '';
 
   for (const token of lexer(body)) {
+    const note = noteOf(token);
+    if (note && current) current.notes.push(joinNotes(current.notes.pop(), note));
+    else early = joinNotes(early, note);
     if (token.type === 'space' || token.type === 'def' || isComment(token)) continue;
     if (token.type === 'heading') {
       const heading = token as Tokens.Heading;
       while ((path.at(-1)?.level ?? 0) >= heading.depth) path.pop();
-      current = { title: plainText(heading.tokens), pages: [[token]], children: [] };
+      current = {
+        title: plainText(heading.tokens),
+        pages: [[token]],
+        notes: [early],
+        children: [],
+      };
+      early = '';
       (path.at(-1)?.scene.children ?? scenes).push(current);
       path.push({ level: heading.depth, scene: current });
     } else if (token.type === 'hr') {
       current?.pages.push([]);
+      current?.notes.push('');
     } else {
       if (!current) {
-        current = { title: '', pages: [[]], children: [] };
+        current = { title: '', pages: [[]], notes: [early], children: [] };
+        early = '';
         scenes.push(current);
       }
       current.pages.at(-1)?.push(token);
@@ -78,6 +93,21 @@ function splitFrontMatter(text: string): FrontMatter {
 const isComment = (token: Token) =>
   token.type === 'html' && token.raw.replace(/<!--[\s\S]*?-->/g, '').trim() === '';
 
+// @trace SPEC-POINT-009
+/** `<!-- note: 話す内容 -->` の中身。ほかのコメントは、作業のメモかもしれないので使わない */
+function noteOf(token: Token): string {
+  const notes: string[] = [];
+  // 渡す処理は同期なので、戻り値を待つ必要はない
+  void walkTokens([token], ({ type, raw }) => {
+    if (type !== 'html') return;
+    for (const [, text] of raw.matchAll(/<!--\s*note:([\s\S]*?)-->/gi))
+      notes.push(text?.trim() ?? '');
+  });
+  return joinNotes(...notes);
+}
+
+const joinNotes = (...notes: (string | undefined)[]) => notes.filter(Boolean).join('\n\n');
+
 function plainText(tokens: Token[]): string {
   return tokens
     .map((token) => {
@@ -98,6 +128,20 @@ const decodeEntities = (text: string) =>
 
 function dropEmptyPages(scenes: Scene[]): void {
   for (const scene of scenes) {
+    const notes: string[] = [];
+    let lost = '';
+    for (const [i, page] of scene.pages.entries()) {
+      const note = scene.notes[i];
+      if (page.length > 0) notes.push(joinNotes(lost, note));
+      // 消すページのノートは、前のページに付ける。前がなければ次に付ける
+      else if (notes.length > 0) notes.push(joinNotes(notes.pop(), note));
+      else {
+        lost = joinNotes(lost, note);
+        continue;
+      }
+      lost = '';
+    }
+    scene.notes = notes;
     scene.pages = scene.pages.filter((page) => page.length > 0);
     dropEmptyPages(scene.children);
   }

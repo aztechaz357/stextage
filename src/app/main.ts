@@ -3,12 +3,13 @@ import englishDemo from '../../examples/demo.md?raw';
 import { parseDeck } from '../core/parse.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/player.css';
-import { type Player, startPlayer, toggleFullscreen } from '../viewer/player.ts';
+import { type Player, type Position, startPlayer, toggleFullscreen } from '../viewer/player.ts';
 import { load, save } from '../viewer/storage.ts';
 import './app.css';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
 import { japanesePage, messagesFor, pickLanguage } from './messages.ts';
+import { type NotesWindow, openNotes } from './notes.ts';
 import { renderDeck } from './render.ts';
 
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -43,6 +44,8 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('#language a')) 
 }
 
 let player: Player | undefined;
+let position: Position | undefined;
+let notes: NotesWindow | undefined;
 let current: { deck: RenderedDeck; name: string } | undefined;
 
 // @trace SPEC-OPEN-001 SPEC-OPEN-003 SPEC-OPEN-004
@@ -79,7 +82,10 @@ async function present(path: string, files: FileSet): Promise<void> {
     player?.destroy();
     home.hidden = true;
     stage.hidden = false;
-    player = await startPlayer(stage, rendered);
+    player = await startPlayer(stage, rendered, (next) => {
+      position = next;
+      notes?.show(next);
+    });
     current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
     toolbar.hidden = false;
     document.title = `${rendered.title} - zoomd`;
@@ -94,6 +100,8 @@ async function present(path: string, files: FileSet): Promise<void> {
 }
 
 function close(): void {
+  notes?.close();
+  position = undefined;
   player?.destroy();
   player = undefined;
   current = undefined;
@@ -102,6 +110,26 @@ function close(): void {
   home.hidden = false;
   document.title = 'zoomd';
 }
+
+function toggleNotes(): void {
+  if (!position) return;
+  if (notes) {
+    notes.close();
+    return;
+  }
+  const move = (direction: 1 | -1) => player?.advance(direction);
+  notes = openNotes(messages, language, move, () => {
+    notes = undefined;
+  });
+  if (notes) notes.show(position);
+  else alert(messages.notesBlocked);
+}
+addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  if (event.key.toLowerCase() === 'p') toggleNotes();
+});
+// 発表のページを離れたら、動かせなくなる窓を残さない
+addEventListener('pagehide', () => notes?.close());
 
 /** 発表の邪魔にならないよう、マウスが止まったら操作の欄を隠す */
 let idle: ReturnType<typeof setTimeout> | undefined;
@@ -136,6 +164,7 @@ onClick('close', close);
 onClick('overview', () => player?.toggleOverview());
 onClick('spotlight', () => player?.toggleSpotlight());
 onClick('laser', () => player?.toggleLaser());
+onClick('notes', toggleNotes);
 onClick('fullscreen', toggleFullscreen);
 onClick('export', () => {
   if (current) download(`${current.name}.html`, exportHtml(current.deck));

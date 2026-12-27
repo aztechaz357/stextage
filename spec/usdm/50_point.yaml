@@ -80,5 +80,25 @@ requirements:
     reason:
       en: "So that the presenter does not have to memorize everything"
       ja: "話す内容を、すべて覚えなくても済むようにするため"
-    status: planned
-    issue: 13
+    status: implemented
+    specs:
+      - id: SPEC-POINT-009
+        text:
+          en: "Uses <!-- note: text --> as the note of the page where it is written. The audience screen never shows it. Other comments are ignored"
+          ja: "<!-- note: 話す内容 --> を、書いたページのノートにする。聞く人の画面には出さない。ほかのコメントは使わない"
+      - id: SPEC-POINT-010
+        text:
+          en: "Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation"
+          ja: "P で別の窓を開き、いまのノート・次の場面・何番目か・経過時間を出し、発表に合わせて変える"
+      - id: SPEC-POINT-011
+        text:
+          en: "Keys and buttons in the notes window also control the presentation"
+          ja: "ノートの窓のキーとボタンでも、発表を動かせる"
+      - id: SPEC-POINT-012
+        text:
+          en: "Exported files do not contain the notes"
+          ja: "書き出したファイルには、ノートを入れない"
+      - id: SPEC-POINT-013
+        text:
+          en: "The text size of the notes can be changed and is remembered"
+          ja: "ノートの文字の大きさを変えられ、次に開いたときも覚えている"
