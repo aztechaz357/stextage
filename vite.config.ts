@@ -3,7 +3,7 @@ import { build, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 /** 書き出す HTML に入れる再生のプログラムを、1 つの文字列にまとめて渡す */
-function playerScript(): Plugin {
+export function playerScript(): Plugin {
   const id = '\0virtual:player';
   const entry = fileURLToPath(new URL('src/viewer/exported.ts', import.meta.url));
   return {

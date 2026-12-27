@@ -48,6 +48,18 @@ npm run dev
 
 画面は、ブラウザの表示言語が日本語なら日本語、それ以外は英語で出ます。最初の画面の右上で切り替えられ、`?lang=en` や `?lang=ja` を付けた URL でも指定できます。
 
+## VS Code の拡張機能
+
+編集中の Markdown を、エディタの横に発表として出し、直した内容をすぐに反映します。Marketplace にはまだ出していないので、手元で作って入れます。
+
+```sh
+npm install
+npm run vscode
+code --install-extension vscode/zoomd.vsix
+```
+
+Markdown を開き、エディタの上の「zoomd で開く」を押します。発表者ノートは、VS Code ではまだ使えません。
+
 ## Markdown の書き方
 
 - 見出し 1 つが 1 場面です。いちばん浅い見出しが中央に大きく、その下の見出しが周りに、さらに下の見出しは場面の中に小さく置かれます。
@@ -68,6 +80,8 @@ npm run dev
 | `npm run typecheck` | 型の検査 |
 | `npm test` | 解析・配置・カメラの計算のテスト |
 | `npm run e2e` | Chrome での操作のテスト |
+| `npm run vscode` | VS Code の拡張機能を `vscode/zoomd.vsix` に作る |
+| `npm run e2e:vscode` | 本物の VS Code での、拡張機能のテスト |
 | `npm run build` | `dist/` に作る |
 | `npm run demo` | 先頭のデモを撮り直す（[ffmpeg](https://ffmpeg.org/) が要る） |
 | `npm run logo` | `src/app/icon.svg` から、PNG の画像を作り直す |
@@ -79,6 +93,7 @@ PR と `main` への push で、これらを GitHub でも動かします。`mai
 - `src/core`: Markdown の解析、面への配置、カメラの計算。画面に依存しません。
 - `src/viewer`: 発表の再生。アプリと、書き出した HTML の両方で使います。
 - `src/app`: ファイルを選ぶ画面、HTML への変換、書き出し。
+- `src/vscode`: VS Code の拡張機能。
 
 ## ライセンス
 

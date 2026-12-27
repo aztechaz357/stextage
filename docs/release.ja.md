@@ -28,6 +28,10 @@ flowchart LR
 3. PR を作り、テストが通ったら Squash でマージする。
 4. [GitHub Actions](https://github.com/aztechaz357/zoomd/actions) の `deploy` が終わったら、公開されたページを開いて確かめる。
 
+## VS Code の拡張機能
+
+Marketplace には、まだ出していない。`npm run vscode` で `vscode/zoomd.vsix` ができる。GitHub Actions でも、実行ごとに `zoomd-vsix` として残る。
+
 ## 手元で、公開と同じものを見る
 
 ```powershell

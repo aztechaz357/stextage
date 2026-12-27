@@ -28,6 +28,10 @@ flowchart LR
 3. Create a PR and squash-merge it when the tests have passed.
 4. When `deploy` in [GitHub Actions](https://github.com/aztechaz357/zoomd/actions) has finished, open the published page and check it.
 
+## VS Code extension
+
+It is not on the Marketplace yet. `npm run vscode` makes `vscode/zoomd.vsix`, and GitHub Actions keeps the file of each run as `zoomd-vsix`.
+
 ## See the same thing on your computer
 
 ```powershell

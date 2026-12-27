@@ -96,7 +96,11 @@ async function playwrightCases(config: string): Promise<TestCase[]> {
 }
 
 async function readTests(): Promise<TestCase[]> {
-  const found = await Promise.all([vitestCases(), playwrightCases('playwright.config.ts')]);
+  const found = await Promise.all([
+    vitestCases(),
+    playwrightCases('playwright.config.ts'),
+    playwrightCases('playwright.vscode.config.ts'),
+  ]);
   return found
     .flat()
     .sort((a, b) => a.id.localeCompare(b.id, 'en') || a.file.localeCompare(b.file, 'en'));

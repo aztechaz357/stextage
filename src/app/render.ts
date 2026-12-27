@@ -4,13 +4,13 @@ import { parser, type Token } from 'marked';
 import type { Deck, Scene } from '../core/parse.ts';
 import { resolveLocalPath } from '../core/paths.ts';
 import type { RenderedDeck, RenderedScene } from '../viewer/deck.ts';
-import type { FileSet } from './files.ts';
 import type { Messages } from './messages.ts';
 
 /** 1 つの文書を HTML にする間、共通で使うもの */
 interface Context {
   path: string;
-  files: FileSet;
+  /** 文書から参照しているファイルを読む。なければ undefined */
+  readFile: (path: string) => Promise<Blob | undefined>;
   messages: Messages;
 }
 
@@ -71,17 +71,17 @@ function highlight(code: Element): void {
 // @trace SPEC-CONTENT-002
 async function embedImage(
   img: HTMLImageElement,
-  { path, files, messages }: Context,
+  { path, readFile, messages }: Context,
 ): Promise<void> {
   const src = img.getAttribute('src') ?? '';
   const local = resolveLocalPath(path, src);
   if (local === null) return;
-  const file = files.get(local);
+  const file = await readFile(local);
   if (file) img.src = await toDataUrl(file);
   else img.replaceWith(notice(img.ownerDocument, messages.imageMissing(src)));
 }
 
-const toDataUrl = (file: File): Promise<string> =>
+const toDataUrl = (file: Blob): Promise<string> =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));

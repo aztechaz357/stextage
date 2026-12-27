@@ -108,6 +108,17 @@
 | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
 
+## PLACE — ほかの使い方
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-place-001"></a>**[SPEC-PLACE-001](traceability-matrix.ja.md#spec-place-001)** | エディタの上のボタンかコマンドで、開いている Markdown を横に表示する | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-002"></a>**[SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002)** | 保存を待たずに、直した内容を反映する。いま見ている場面と、使っている機能は変えない | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-place-003"></a>**[SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003)** | ワークスペースのフォルダ（なければ文書のあるフォルダ）の中の画像を表示し、外のファイルは読まない | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-place-004"></a>**[SPEC-PLACE-004](traceability-matrix.ja.md#spec-place-004)** | 保存する場所を聞いて、HTML に書き出す | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-005"></a>**[SPEC-PLACE-005](traceability-matrix.ja.md#spec-place-005)** | 画面の言葉を、VS Code の表示言語に合わせる | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-006"></a>**[SPEC-PLACE-006](traceability-matrix.ja.md#spec-place-006)** | 発表の画面からは、外へ送れない。Web 上の画像だけは、元のサイトから読み込む | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+
 ## PRIVACY — ファイルを外へ送らない
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |

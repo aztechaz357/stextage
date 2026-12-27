@@ -70,9 +70,10 @@ flowchart TD
 |---|---|---|
 | `src/core` | Calculations. The same input always gives the same result | Only libraries that do not touch the screen |
 | `src/viewer` | Plays the presentation. Also goes into exported files | `core` |
-| `src/app` | The browser app | `core` and `viewer` |
+| `src/app` | The browser app. The extension also uses its conversion, export and controls | `core` and `viewer` |
+| `src/vscode` | The VS Code extension. `extension.ts` runs in VS Code and `view.ts` in the presentation view | `core`, `viewer` and `app` |
 
-`SA-LAYER` finds violations. A VS Code extension would replace `app` and use `core` and `viewer` as they are.
+`SA-LAYER` finds violations.
 
 ### 4.3 Arrangement
 
@@ -91,6 +92,10 @@ Page heights are measured by actually drawing the page, because they depend on f
 ### 4.5 Export
 
 The build bundles `src/viewer/exported.ts` into one script, and the app keeps it as a string. Exporting puts that script, the CSS and the JSON of `RenderedDeck` into one HTML file.
+
+### 4.6 VS Code extension
+
+The presentation runs in a webview, which cannot read files. It asks the extension for each image, and the extension reads only images inside the workspace folder. After an edit, the new presentation is prepared out of sight and then replaces the old one, so the screen does not go blank. The current scene is found again by its title.
 
 ## 5. Safety
 

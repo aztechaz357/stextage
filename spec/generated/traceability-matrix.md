@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 73 | 73 |
-| Implemented specifications → code (constraints excluded) | 72 | 72 |
-| Tests → specifications | 82 | 82 |
+| Implemented specifications → tests | 79 | 79 |
+| Implemented specifications → code (constraints excluded) | 78 | 78 |
+| Tests → specifications | 88 | 88 |
 | Planned requirements | 5 | — |
 
 ## 2. Requirement → specification → code → test
@@ -72,8 +72,8 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-010"></a>**[SPEC-MOVE-010](specification.md#spec-move-010)** Limits moving and zooming so that the content is never lost | [limitsFor](../../src/core/camera.ts) | [UT-FREE](test-spec.md#ut-free) | ✅ |
 | [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-011"></a>**[SPEC-MOVE-011](specification.md#spec-move-011)** Selects text when dragging with Shift | [onPointerDown](../../src/viewer/player.ts)<br>[onMouseDown](../../src/viewer/player.ts) | [ST-FREE-06](test-spec.md#st-free-06) | ✅ |
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.md#spec-move-012)** Switches to full screen and back with F | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.md#st-move-07) | ✅ |
-| [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.md#spec-move-013)** Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [wakeToolbar](../../src/app/main.ts) | [ST-MOVE-08](test-spec.md#st-move-08) | ✅ |
-| [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.md#spec-move-014)** Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, notes, full screen), also when they are switched with keys | [setPressed](../../src/app/main.ts) | [ST-MOVE-09](test-spec.md#st-move-09) | ✅ |
+| [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.md#spec-move-013)** Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [wakeToolbar](../../src/app/toolbar.ts) | [ST-MOVE-08](test-spec.md#st-move-08) | ✅ |
+| [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.md#spec-move-014)** Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, notes, full screen), also when they are switched with keys | [setPressed](../../src/app/toolbar.ts) | [ST-MOVE-09](test-spec.md#st-move-09) | ✅ |
 
 ### POINT — Pointing and emphasis
 
@@ -107,6 +107,17 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 |---|---|---|---|---|
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.md#spec-export-001)** Saves one HTML file that contains the diagrams and the local images and works without a network | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.md#st-export-01) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.md#spec-export-002)** The laser pointer and the spotlight also work in the exported file | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.md#st-diag-06)<br>[ST-LASER-06](test-spec.md#st-laser-06)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
+
+### PLACE — Other places to use it
+
+| Requirement | Specification | Code | Tests | Status |
+|---|---|---|---|---|
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-001"></a>**[SPEC-PLACE-001](specification.md#spec-place-001)** Shows the open Markdown beside the editor, from a button above the editor or a command | [activate](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.md#st-vscode-01) | ✅ |
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-002"></a>**[SPEC-PLACE-002](specification.md#spec-place-002)** Follows edits without waiting for a save, and keeps the current scene and the features in use | [findPlace](../../src/core/place.ts)<br>[resume](../../src/viewer/player.ts)<br>[](../../src/vscode/extension.ts)<br>[show](../../src/vscode/view.ts) | [ST-VSCODE-02](test-spec.md#st-vscode-02)<br>[UT-PLACE](test-spec.md#ut-place) | ✅ |
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-003"></a>**[SPEC-PLACE-003](specification.md#spec-place-003)** Shows images in the workspace folder (or in the folder of the document if there is none), and never reads files outside it | [readImage](../../src/vscode/extension.ts)<br>[imageIn](../../src/vscode/images.ts) | [ST-VSCODE-03](test-spec.md#st-vscode-03)<br>[UT-IMAGE](test-spec.md#ut-image) | ✅ |
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-004"></a>**[SPEC-PLACE-004](specification.md#spec-place-004)** Exports to HTML, asking where to save | [saveHtml](../../src/vscode/extension.ts) | [ST-VSCODE-04](test-spec.md#st-vscode-04) | ✅ |
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-005"></a>**[SPEC-PLACE-005](specification.md#spec-place-005)** Uses the display language of VS Code | [language](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.md#st-vscode-01) | ✅ |
+| [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-006"></a>**[SPEC-PLACE-006](specification.md#spec-place-006)** The presentation view cannot send data out. Only images on the web are loaded from their sites | [pageHtml](../../src/vscode/extension.ts) | [ST-VSCODE-03](test-spec.md#st-vscode-03) | ✅ |
 
 ### PRIVACY — Privacy
 
@@ -188,7 +199,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [main.ts](../../src/app/main.ts) | [camera.ts](../../src/core/camera.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+| Specification | [toolbar.ts](../../src/app/toolbar.ts) | [camera.ts](../../src/core/camera.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
 |---|---|---|---|---|---|---|
 | [SPEC-MOVE-001](#spec-move-001) |  | ● | ● | 1 | 1 |  |
 | [SPEC-MOVE-002](#spec-move-002) |  | ● | ● | 1 | 1 |  |
@@ -242,6 +253,19 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-EXPORT-001](#spec-export-001) | ● |  | 1 |  |
 | [SPEC-EXPORT-002](#spec-export-002) | ● |  | 3 |  |
 
+### PLACE — Other places to use it
+
+<!-- matrix -->
+
+| Specification | [place.ts](../../src/core/place.ts) | [player.ts](../../src/viewer/player.ts) | [extension.ts](../../src/vscode/extension.ts) | [images.ts](../../src/vscode/images.ts) | [view.ts](../../src/vscode/view.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|
+| [SPEC-PLACE-001](#spec-place-001) |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-002](#spec-place-002) | ● | ● | ● |  | ● | 1 | 1 |  |
+| [SPEC-PLACE-003](#spec-place-003) |  |  | ● | ● |  | 1 | 1 |  |
+| [SPEC-PLACE-004](#spec-place-004) |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-005](#spec-place-005) |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-006](#spec-place-006) |  |  | ● |  |  |  | 1 |  |
+
 ### PRIVACY — Privacy
 
 <!-- matrix -->
@@ -291,16 +315,21 @@ Look up which specifications a file affects before changing it.
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |
-| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-MOVE-013](#spec-move-013), [SPEC-MOVE-014](#spec-move-014), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005) |
+| [src/app/toolbar.ts](../../src/app/toolbar.ts) | [SPEC-MOVE-013](#spec-move-013), [SPEC-MOVE-014](#spec-move-014) |
 | [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-010](#spec-move-010) |
 | [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007), [SPEC-SCENE-008](#spec-scene-008), [SPEC-SCENE-009](#spec-scene-009), [SPEC-SCENE-010](#spec-scene-010) |
 | [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
 | [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
+| [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002) |
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-016](#spec-point-016), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-018](#spec-point-018), [SPEC-POINT-019](#spec-point-019), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-SCENE-004](#spec-scene-004) |
+| [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006) |
+| [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
+| [src/vscode/view.ts](../../src/vscode/view.ts) | [SPEC-PLACE-002](#spec-place-002) |
 | [vite.config.ts](../../vite.config.ts) | [SPEC-PRIVACY-001](#spec-privacy-001), [SPEC-PRIVACY-002](#spec-privacy-002) |

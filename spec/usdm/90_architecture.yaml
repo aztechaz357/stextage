@@ -11,8 +11,8 @@ requirements:
       en: "The calculations and the player can be used in other places"
       ja: "計算と再生の部分を、ほかの場所でも使えること"
     reason:
-      en: "The exported file uses the same player, and a VS Code extension is planned"
-      ja: "書き出したファイルも同じ再生のプログラムを使い、VS Code の拡張機能も作る予定のため"
+      en: "The exported file uses the same player, and so does the VS Code extension"
+      ja: "書き出したファイルと VS Code の拡張機能も、同じ再生のプログラムを使うため"
     status: implemented
     specs:
       - id: SPEC-ARCH-001
