@@ -36,15 +36,25 @@ for (const { name, options, expected } of [
       ]);
       const path = info.outputPath('a.html');
       await file.saveAs(path);
+      // 確かめている間に消えないよう、始まった所で止めておく
+      await page.addInitScript(() => {
+        const { animate } = Element.prototype;
+        Element.prototype.animate = function (...args) {
+          const animation = animate.apply(this, args);
+          animation.pause();
+          return animation;
+        };
+      });
       await page.goto(pathToFileURL(path).href);
       const guide = page.locator('.guide');
       await expect(guide).toHaveText(expected);
       await expect(guide).toBeInViewport({ ratio: 1 });
-      await page.screenshot({ path: info.outputPath('guide.png') });
       // 終わりの近くまで進めて、待つ時間を省く
       await guide.evaluate((el) => {
         const [animation] = el.getAnimations();
-        if (animation) animation.currentTime = 7900;
+        if (!animation) throw new Error('案内が動いていない');
+        animation.currentTime = 7900;
+        animation.play();
       });
       await expect(guide).toHaveCount(0);
     });

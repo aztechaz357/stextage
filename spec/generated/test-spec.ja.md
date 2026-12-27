@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 95 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 71 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 72 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -123,6 +123,7 @@
 | <a id="st-vscode-04"></a>ST-VSCODE-04 | 保存する場所を聞いて、HTML に書き出す | [SPEC-PLACE-004](traceability-matrix.ja.md#spec-place-004) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-05"></a>ST-VSCODE-05 | カーソルのある所の場面を開き、開いた後もボタンでそこへ移る | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-06"></a>ST-VSCODE-06 | E キーとボタンで、場面を書いた行へ移る | [SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-07"></a>ST-VSCODE-07 | ノートを別の窓に出し、そこからも発表を進められる | [SPEC-PLACE-009](traceability-matrix.ja.md#spec-place-009) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 

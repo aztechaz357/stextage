@@ -99,6 +99,8 @@ The presentation runs in a webview, which cannot read files. It asks the extensi
 
 Each page remembers the line where it starts in the document. Moving between the cursor and a scene uses this line. The lines are left out of exported files.
 
+The speaker notes are a second webview, which the extension moves to its own window. The two views cannot reach each other, so the extension passes the current scene to the notes, and keys and buttons back to the presentation. The notes are drawn by the same code as in the browser.
+
 ## 5. Safety
 
 | Risk | Protection |

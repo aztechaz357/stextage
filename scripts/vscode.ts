@@ -46,7 +46,21 @@ const view = build({
     },
   },
 });
-await Promise.all([extension, view]);
+/** 発表者ノートの画面 */
+const notes = build({
+  ...shared,
+  build: {
+    outDir: out,
+    emptyOutDir: false,
+    lib: {
+      entry: 'src/vscode/notes.ts',
+      formats: ['iife'],
+      name: 'zoomdNotes',
+      fileName: () => 'notes.js',
+    },
+  },
+});
+await Promise.all([extension, view, notes]);
 
 const files = ['package.json', 'package.nls.json', 'package.nls.ja.json'];
 for (const file of [...files, 'README.md', 'CHANGELOG.md'])

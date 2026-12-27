@@ -19,7 +19,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 5 | 21 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 4 | Implemented |
-| [PLACE Other places to use it](#place) | 3 | 8 | Partly planned (requirements: 1) |
+| [PLACE Other places to use it](#place) | 3 | 9 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
 | [ARCH Structure and development](#arch) | 2 | 7 | Implemented |
@@ -308,6 +308,7 @@ Ways to use it outside the browser page.
 | Specification | [SPEC-PLACE-004](specification.md#spec-place-004) | Exports to HTML, asking where to save |  |
 | Specification | [SPEC-PLACE-005](specification.md#spec-place-005) | Uses the display language of VS Code |  |
 | Specification | [SPEC-PLACE-006](specification.md#spec-place-006) | The presentation view cannot send data out. Only images on the web are loaded from their sites |  |
+| Specification | [SPEC-PLACE-009](specification.md#spec-place-009) | Opens the speaker notes in a separate window with P or a button. Keys and buttons there also control the presentation, and closing the presentation closes the notes |  |
 
 ### REQ-PLACE-03 You can go back and forth between a scene and its heading in the editor
 

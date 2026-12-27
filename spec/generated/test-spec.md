@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 95 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 71 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 72 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -123,6 +123,7 @@ A test repeated with different values counts as one.
 | <a id="st-vscode-04"></a>ST-VSCODE-04 | Asks where to save, and exports to HTML | [SPEC-PLACE-004](traceability-matrix.md#spec-place-004) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-05"></a>ST-VSCODE-05 | Opens the scene at the cursor, and the button moves there even after opening | [SPEC-PLACE-007](traceability-matrix.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-06"></a>ST-VSCODE-06 | The E key and the button move to the line where the scene is written | [SPEC-PLACE-008](traceability-matrix.md#spec-place-008) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-07"></a>ST-VSCODE-07 | Shows the notes in a separate window, which also controls the presentation | [SPEC-PLACE-009](traceability-matrix.md#spec-place-009) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## Static checks (SA)
 

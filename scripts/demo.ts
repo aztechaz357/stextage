@@ -1,15 +1,13 @@
 /** 使い方: `npm run demo`。README に置くデモの GIF を、英語と日本語で撮り直す。ffmpeg が要る。 */
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium, type Page } from '@playwright/test';
+import { recordGif } from './record.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const app = join(root, 'node_modules/.cache/demo');
 const ORIGIN = 'http://zoomd.test';
 const SIZE = { width: 960, height: 540 };
-const FPS = 20;
 
 const WORDS = {
   en: {
@@ -99,7 +97,6 @@ async function record(language: keyof typeof WORDS): Promise<void> {
     /^---[\s\S]*?---\s*/,
     '',
   );
-  const frames = mkdtempSync(join(tmpdir(), 'zoomd-demo-'));
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     const page = await browser.newPage({ viewport: SIZE });
@@ -126,37 +123,9 @@ async function record(language: keyof typeof WORDS): Promise<void> {
     }, source);
     await page.waitForTimeout(2200);
 
-    const client = await page.context().newCDPSession(page);
-    const times: number[] = [];
-    client.on('Page.screencastFrame', ({ data, metadata, sessionId }) => {
-      writeFileSync(join(frames, `${times.length}.png`), data, 'base64');
-      times.push(metadata.timestamp ?? 0);
-      void client.send('Page.screencastFrameAck', { sessionId });
-    });
-    await client.send('Page.startScreencast', { format: 'png' });
-    await perform(page, texts);
-    await client.send('Page.stopScreencast');
-    const end = Date.now() / 1000;
-
-    // 画面が変わったときだけ届くので、次が届くまでの時間だけ、同じ絵を見せる
-    const list = times.map((t, i) => {
-      const duration = Math.max(0.001, (times[i + 1] ?? end) - t);
-      return `file '${i}.png'\nduration ${duration.toFixed(4)}`;
-    });
-    writeFileSync(join(frames, 'list.txt'), `${list.join('\n')}\nfile '${times.length - 1}.png'\n`);
-    const target = join(root, 'docs/images', out);
-    const filter = `fps=${FPS},split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`;
-    execFileSync('ffmpeg', [
-      ...['-y', '-loglevel', 'error', '-f', 'concat', '-i', join(frames, 'list.txt')],
-      ...['-vf', filter, target],
-    ]);
-    const seconds = end - (times[0] ?? end);
-    console.log(
-      `${out}: ${seconds.toFixed(1)} 秒、${times.length} 枚、${(statSync(target).size / 1e6).toFixed(2)} MB`,
-    );
+    await recordGif(page, join(root, 'docs/images', out), () => perform(page, texts));
   } finally {
     await browser.close();
-    rmSync(frames, { recursive: true });
   }
 }
 

@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.3.0
+
+- Speaker notes: press P in the presentation to open the notes, the next scene and the elapsed time in a separate window. You can also move between scenes from there
+
 ## 0.2.1
 
 First release on the Marketplace.

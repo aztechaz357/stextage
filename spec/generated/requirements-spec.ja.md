@@ -19,7 +19,7 @@
 | [MOVE 発表中の移動](#move) | 5 | 15 | 実装済 |
 | [POINT 指す・強調する](#point) | 5 | 21 | 一部は計画（1 件の要求） |
 | [EXPORT 書き出し](#export) | 1 | 4 | 実装済 |
-| [PLACE ほかの使い方](#place) | 3 | 8 | 一部は計画（1 件の要求） |
+| [PLACE ほかの使い方](#place) | 3 | 9 | 一部は計画（1 件の要求） |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
 | [LANG 表示する言語](#lang) | 2 | 6 | 実装済 |
 | [ARCH 構造と開発](#arch) | 2 | 7 | 実装済 |
@@ -308,6 +308,7 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-PLACE-004](specification.ja.md#spec-place-004) | 保存する場所を聞いて、HTML に書き出す |  |
 | 仕様 | [SPEC-PLACE-005](specification.ja.md#spec-place-005) | 画面の言葉を、VS Code の表示言語に合わせる |  |
 | 仕様 | [SPEC-PLACE-006](specification.ja.md#spec-place-006) | 発表の画面からは、外へ送れない。Web 上の画像だけは、元のサイトから読み込む |  |
+| 仕様 | [SPEC-PLACE-009](specification.ja.md#spec-place-009) | P かボタンで、発表者ノートを別の窓に出す。その窓のキーとボタンでも発表を動かせ、発表を閉じるとノートも閉じる |  |
 
 ### REQ-PLACE-03 場面と、エディタの中の見出しを行き来できること
 

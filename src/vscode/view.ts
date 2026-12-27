@@ -26,8 +26,8 @@ let deck: RenderedDeck | undefined;
 const toolbar = new DOMParser()
   .parseFromString(indexHtml, 'text/html')
   .getElementById('toolbar') as HTMLElement;
-// 別の窓を開けないのでノートは出さず、閉じるのは VS Code のタブで行う
-for (const id of ['notes', 'close', ...(document.fullscreenEnabled ? [] : ['fullscreen'])])
+// 閉じるのは、VS Code のタブで行う
+for (const id of ['close', ...(document.fullscreenEnabled ? [] : ['fullscreen'])])
   toolbar.querySelector(`#${id}`)?.remove();
 document.body.append(toolbar);
 const pageLanguage = pickLanguage(document.documentElement.lang, null, '');
@@ -43,12 +43,14 @@ onClick('diagram-spotlight', () => player?.toggleSpotlight('diagram'));
 onClick('laser', () => player?.toggleLaser());
 if (document.fullscreenEnabled) onClick('fullscreen', toggleFullscreen);
 onClick('edit', editScene);
+onClick('notes', toggleNotes);
 addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-  if (event.key.toLowerCase() !== 'e') return;
-  // 移った先のエディタに、この文字を入れない
+  const action = { e: editScene, p: toggleNotes }[event.key.toLowerCase()];
+  if (!action) return;
+  // 移った先に、この文字を入れない
   event.preventDefault();
-  editScene();
+  action();
 });
 onClick('export', () => {
   if (!deck) return;
@@ -58,6 +60,12 @@ onClick('export', () => {
 // @trace SPEC-PLACE-008
 function editScene(): void {
   if (player) vscode.postMessage({ type: 'edit', line: player.place().line });
+}
+
+// @trace SPEC-PLACE-009
+/** 発表の画面からは窓を開けないので、VS Code に頼む */
+function toggleNotes(): void {
+  if (player) vscode.postMessage({ type: 'notes' });
 }
 
 const reading = new Map<number, (image: Blob | undefined) => void>();
@@ -82,7 +90,13 @@ async function show({ path, text, language, line }: Source): Promise<void> {
     const rendered = await renderDeck(parsed, { path, messages, readFile: readImage });
     const next = document.createElement('div');
     toolbar.before(next);
-    const started = await startPlayer(next, rendered, undefined, setPressed, () => player?.place());
+    const started = await startPlayer(
+      next,
+      rendered,
+      (position) => vscode.postMessage({ type: 'position', position }),
+      setPressed,
+      () => player?.place(),
+    );
     player?.destroy();
     stage?.remove();
     player = started;
@@ -122,6 +136,9 @@ async function update(source: Source): Promise<void> {
 addEventListener('message', ({ data }: MessageEvent<ToView>) => {
   if (data.type === 'document') void update(data);
   else if (data.type === 'focus') focus();
+  else if (data.type === 'notes') setPressed('notes', data.open);
+  else if (data.type === 'move') player?.advance(data.direction);
+  else if (data.type === 'press') dispatchEvent(new KeyboardEvent('keydown', data.init));
   else if (data.type === 'image') {
     const { image } = data;
     reading.get(data.id)?.(image && new Blob([image.data], { type: image.type }));

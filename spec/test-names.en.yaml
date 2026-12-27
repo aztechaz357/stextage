@@ -194,3 +194,4 @@
 "書き出した HTML でも、払って進める": "Swiping also works in the exported HTML"
 "ゆっくり動かしたときと、縦や短い動きでは、場面を変えずに動かした所に止まる": "Slow, vertical and short moves pan the canvas without changing the scene"
 "2 本の指で拡大でき、拡大している間は、払っても場面を変えない": "Two fingers zoom in, and swiping while zoomed in does not change the scene"
+"ノートを別の窓に出し、そこからも発表を進められる": "Shows the notes in a separate window, which also controls the presentation"

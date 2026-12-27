@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
-const port = 5211;
+/** 同じパソコンで 2 つ同時に動かすときは、片方の番号を変える */
+const port = Number(process.env.E2E_PORT ?? 5211);
 const outDir = 'node_modules/.cache/e2e';
 
 export default defineConfig({

@@ -55,7 +55,7 @@ npm run dev
 
 [Marketplace の zoomd](https://marketplace.visualstudio.com/items?itemName=aztechaz357.zoomd) から入れるか、VS Code の拡張機能の画面で「zoomd」を検索して入れます。
 
-Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。発表者ノートは、VS Code ではまだ使えません。
+Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。
 
 ## Markdown の書き方
 
@@ -81,6 +81,7 @@ Markdown を開き、エディタの上の「zoomd で開く」を押します�
 | `npm run e2e:vscode` | 本物の VS Code での、拡張機能のテスト |
 | `npm run build` | `dist/` に作る |
 | `npm run demo` | 先頭のデモを撮り直す（[ffmpeg](https://ffmpeg.org/) が要る） |
+| `npm run demo:vscode` | 拡張機能のデモを、本物の VS Code で撮り直す（ffmpeg と、日本語の言語パックが要る） |
 | `npm run logo` | `src/app/icon.svg` から、PNG の画像を作り直す |
 | `npm run trace` | 要求仕様書・テスト仕様書などを、`spec/usdm/*.yaml` とコードの印から作り直す |
 | `npm run site` | アプリと文書を、公開するものと同じ形で `dist/` に作る |
