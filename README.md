@@ -51,7 +51,7 @@ npm run vscode
 code --install-extension vscode/zoomd.vsix
 ```
 
-Open a Markdown file and click **Open with zoomd** above the editor. Speaker notes are not available in VS Code yet.
+Open a Markdown file and click **Open with zoomd** above the editor. See [the extension's page](vscode/README.md) for more. Speaker notes are not available in VS Code yet.
 
 ## Writing Markdown
 
