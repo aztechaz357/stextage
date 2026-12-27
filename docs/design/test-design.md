@@ -25,6 +25,7 @@ flowchart LR
 
 - Whether it is easy to see and pleasant to use. Look at the screen after a change
 - Smoothness (frames per second). It depends on how busy the computer is, so it does not decide pass or fail
+- How drawing feels on a real pen tablet. Pressure is tested by sending it with Chrome's developer commands
 - Browsers other than Chrome, Mac, and touch
 - How text and the laser look on a projector
 

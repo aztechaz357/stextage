@@ -29,8 +29,8 @@ export function wakeToolbar(): void {
   idle = setTimeout(() => document.body.classList.add('idle'), 2500);
 }
 addEventListener('mousemove', (event) => {
-  // レーザーポインターで指している間は、上の端へ行ったときだけ出す
-  const pointing = document.querySelector('[data-laser]') && event.clientY > 80;
+  // レーザーポインターで指している間と、ペンで書いている間は、上の端へ行ったときだけ出す
+  const pointing = document.querySelector('[data-laser], [data-pen]') && event.clientY > 80;
   if (pointing) document.body.classList.add('idle');
   else wakeToolbar();
 });
