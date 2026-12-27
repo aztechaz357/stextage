@@ -1,0 +1,21 @@
+{
+  "name": "zoomd",
+  "version": "0.1.0",
+  "description": "Open a Markdown file as a zooming presentation, and see it change each time you save.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aztechaz357/zoomd.git"
+  },
+  "homepage": "https://aztechaz357.github.io/zoomd/",
+  "bugs": {
+    "url": "https://github.com/aztechaz357/zoomd/issues"
+  },
+  "bin": {
+    "zoomd": "zoomd.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

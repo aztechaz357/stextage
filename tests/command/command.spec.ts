@@ -1,0 +1,145 @@
+import { type ChildProcess, execFile, spawn } from 'node:child_process';
+import { cp, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { get } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { promisify } from 'node:util';
+import { test as base, expect } from '@playwright/test';
+
+const root = resolve(import.meta.dirname, '../..');
+const command = join(root, 'command/dist/zoomd.js');
+
+interface Fixtures {
+  folder: string;
+  /** docs/talk.md を開いたコマンドの、発表のアドレス */
+  url: string;
+}
+
+const test = base.extend<Fixtures>({
+  // biome-ignore lint/correctness/noEmptyPattern: Playwright は、最初の引数に分割代入を求める
+  folder: async ({}, use) => {
+    const dir = await mkdtemp(join(tmpdir(), 'zoomd-command-'));
+    await cp(join(root, 'tests/vscode/fixtures'), dir, { recursive: true });
+    await use(dir);
+    await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  },
+  url: async ({ folder }, use) => {
+    const running = spawn(process.execPath, [command, 'docs/talk.md', '--no-open'], {
+      cwd: join(folder, 'workspace'),
+    });
+    await use(await addressOf(running));
+    running.kill();
+  },
+});
+
+const addressOf = (running: ChildProcess) =>
+  new Promise<string>((done, fail) => {
+    let said = '';
+    const read = (data: Buffer) => {
+      said += data;
+      const [address] = /http:\S+/.exec(said) ?? [];
+      if (address) done(address);
+    };
+    running.stdout?.on('data', read);
+    running.stderr?.on('data', read);
+    running.on('exit', () => fail(new Error(said)));
+  });
+
+// @verifies SPEC-PLACE-010 SPEC-PLACE-011 SPEC-PLACE-012
+test('ST-COMMAND-01 コマンドで開き、保存するたびに、いまの場面のまま新しい内容に変わる', async ({
+  page,
+  folder,
+  url,
+}) => {
+  const file = join(folder, 'workspace/docs/talk.md');
+  const memo = { index: 0, title: 'Talk', color: 'red', size: 28, text: 'kept', x: 10, y: 10 };
+  await writeFile(
+    join(folder, 'workspace/docs/talk.ink.json'),
+    JSON.stringify({ version: 1, marks: [memo] }),
+  );
+  await page.goto(url);
+  const viewport = page.locator('.viewport');
+  await expect(page.locator('[data-current] h1')).toHaveText('Talk');
+  await expect(page.locator('.memo')).toHaveText('kept');
+  // フォルダの中の画像だけを出す
+  await expect(page.locator('img[alt="inside"]')).toHaveAttribute('src', /^data:image\/svg/);
+  await expect(page.locator('.notice')).toContainText('outside.svg');
+
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('l');
+  await expect(page.locator('[data-current] h2')).toHaveText('Second');
+  const text = await readFile(file, 'utf8');
+  await writeFile(file, text.replace('## Second', '## Added\n\n## Second\n\nChanged.'));
+  await expect(page.locator('[data-current] p').first()).toHaveText('Changed.');
+  await expect(page.locator('[data-current] h2')).toHaveText('Second');
+  await expect(viewport).toHaveCount(1);
+  await expect(viewport).toHaveAttribute('data-stop', '2');
+  await expect(viewport).toHaveAttribute('data-laser');
+  await expect(page.locator('#laser')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.memo')).toHaveText('kept');
+
+  // 別のファイルに書いてから置き換えるエディタもある
+  await writeFile(`${file}.tmp`, text.replace('## Second', '## Second\n\nReplaced.'));
+  await rename(`${file}.tmp`, file);
+  await expect(page.locator('[data-current] p').first()).toHaveText('Replaced.');
+  await expect(viewport).toHaveAttribute('data-stop', '1');
+});
+
+const ask = (url: string, path?: string, host?: string) =>
+  new Promise<number | undefined>((done, fail) => {
+    const { hostname, port, pathname } = new URL(url);
+    // URL を整えずに送り、.. をそのまま届ける
+    const options = { hostname, port, path: path ?? pathname, headers: host ? { host } : {} };
+    get(options, (response) => {
+      response.resume();
+      done(response.statusCode);
+    }).on('error', fail);
+  });
+
+// @verifies SPEC-PLACE-012 SPEC-PLACE-013
+test('ST-COMMAND-02 合言葉のない URL・ほかの名前での接続・フォルダの外のファイルを断る', async ({
+  url,
+}) => {
+  const { hostname, port, pathname } = new URL(url);
+  expect(hostname).toBe('127.0.0.1');
+  expect(await ask(url)).toBe(200);
+  expect(await ask(url, pathname, `localhost:${port}`)).toBe(200);
+  expect(await ask(url, pathname, `example.com:${port}`)).toBe(403);
+  expect(await ask(url, '/')).toBe(404);
+  expect(await ask(url, '/index.html')).toBe(404);
+  const files = `${pathname}files/root`;
+  expect(await ask(url, `${files}/images/dot.svg`)).toBe(200);
+  for (const path of [
+    `${files}/docs/talk.md`,
+    `${files}/images/none.svg`,
+    `${files}/../outside.svg`,
+    `${files}/%2e%2e/outside.svg`,
+    `${files}/..%2foutside.svg`,
+    `${files}/..%5coutside.svg`,
+    `${files}/%`,
+    `${pathname}../package.json`,
+    `${pathname}%2e%2e/zoomd.js`,
+  ])
+    expect([path, await ask(url, path)]).toEqual([path, 404]);
+});
+
+// @verifies SPEC-PLACE-010
+test('ST-COMMAND-03 使い方と版を出し、開けないファイルのときは理由を出して終わる', async ({
+  folder,
+}) => {
+  const run = async (...args: string[]) => {
+    const env = { ...process.env, LC_ALL: 'en_US.UTF-8', LANG: 'en_US.UTF-8' };
+    const options = { cwd: folder, env, timeout: 10_000 };
+    return promisify(execFile)(process.execPath, [command, ...args], options).then(
+      ({ stdout }) => ({ code: 0, said: stdout }),
+      (error) => ({ code: error.code, said: error.stderr }),
+    );
+  };
+  const { version } = JSON.parse(await readFile(join(root, 'command/package.json'), 'utf8'));
+  expect(await run('--version')).toEqual({ code: 0, said: `${version}\n` });
+  expect(await run('--help')).toEqual({ code: 0, said: expect.stringContaining('--no-open') });
+  expect(await run()).toEqual({ code: 1, said: expect.stringContaining('zoomd') });
+  expect(await run('none.md')).toEqual({ code: 1, said: expect.stringContaining('none.md') });
+  expect(await run('workspace')).toEqual({ code: 1, said: expect.stringContaining('workspace') });
+  expect(await run('--wrong')).toEqual({ code: 1, said: expect.stringContaining('--wrong') });
+});

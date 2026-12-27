@@ -62,6 +62,24 @@ npm run dev
 
 Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。
 
+## コマンド
+
+いつものエディタで書きながら、発表の見え方をブラウザで確かめられます。保存するたびに、いまの場面のまま新しい内容に変わります。
+
+npm では、まだ公開していません。このリポジトリから作って入れます（動かすには Node.js 22 以上、作るには 24 以上が要ります）。
+
+```sh
+npm install
+npm run command
+npm install --global ./command/zoomd.tgz
+```
+
+```sh
+zoomd talk.md
+```
+
+コマンドを動かしたフォルダの中の画像も表示します。出てくるアドレスを開けるのは、このパソコンだけです。Ctrl+C で終わります。オプションは `zoomd --help` で見られます。
+
 ## Markdown の書き方
 
 - 見出し 1 つが 1 場面です。いちばん浅い見出しが中央に大きく、その下の見出しが周りに、さらに下の見出しは場面の中に小さく置かれます。
@@ -84,6 +102,8 @@ Markdown を開き、エディタの上の「zoomd で開く」を押します�
 | `npm run e2e` | Chrome での操作のテスト |
 | `npm run vscode` | VS Code の拡張機能を `vscode/zoomd.vsix` に作る |
 | `npm run e2e:vscode` | 本物の VS Code での、拡張機能のテスト |
+| `npm run command` | コマンドを `command/zoomd.tgz` に作る |
+| `npm run e2e:command` | Chrome での、コマンドのテスト |
 | `npm run build` | `dist/` に作る |
 | `npm run demo` | 先頭のデモを撮り直す（[ffmpeg](https://ffmpeg.org/) が要る） |
 | `npm run demo:vscode` | 拡張機能のデモを、本物の VS Code で撮り直す（ffmpeg と、日本語の言語パックが要る） |
@@ -97,6 +117,7 @@ PR と `main` への push で、これらを GitHub でも動かします。`mai
 - `src/viewer`: 発表の再生。アプリと、書き出した HTML の両方で使います。
 - `src/app`: ファイルを選ぶ画面、HTML への変換、書き出し。
 - `src/vscode`: VS Code の拡張機能。
+- `src/command`: `zoomd` コマンド。
 
 ## ライセンス
 

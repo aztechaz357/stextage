@@ -55,6 +55,24 @@ Install [zoomd from the Marketplace](https://marketplace.visualstudio.com/items?
 
 Open a Markdown file and click **Open with zoomd** above the editor. See [the extension's page](vscode/README.md) for more.
 
+## Command
+
+Write in your usual editor and watch the presentation in the browser. Each time you save, it shows the new content and stays on the same scene.
+
+It is not on npm yet. Build it from this repository and install it (Node.js 22 or later runs it; building needs 24 or later):
+
+```sh
+npm install
+npm run command
+npm install --global ./command/zoomd.tgz
+```
+
+```sh
+zoomd talk.md
+```
+
+Images in the folder where you run the command are shown too. Only your computer can open the address it prints. Press Ctrl+C to stop. `zoomd --help` lists the options.
+
 ## Writing Markdown
 
 - Each heading is one scene. The top heading sits large in the center, the next level is placed around it, and deeper levels sit small inside their parent.
@@ -82,6 +100,8 @@ npm run dev
 | `npm run e2e` | Test the app in Chrome |
 | `npm run vscode` | Build the VS Code extension into `vscode/zoomd.vsix` |
 | `npm run e2e:vscode` | Test the extension in the real VS Code |
+| `npm run command` | Build the command into `command/zoomd.tgz` |
+| `npm run e2e:command` | Test the command with Chrome |
 | `npm run build` | Build into `dist/` |
 | `npm run demo` | Record the demo above again (needs [ffmpeg](https://ffmpeg.org/)) |
 | `npm run demo:vscode` | Record the demo of the VS Code extension again, in the real VS Code (needs ffmpeg and the Japanese language pack) |
@@ -95,6 +115,7 @@ GitHub runs all of these on pull requests and on pushes to `main`. When they pas
 - `src/viewer`: The player, shared by the app and exported HTML files.
 - `src/app`: Opening files, converting to HTML, and exporting.
 - `src/vscode`: The VS Code extension.
+- `src/command`: The `zoomd` command.
 
 ## License
 

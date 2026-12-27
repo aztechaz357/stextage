@@ -19,7 +19,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
 | [EXPORT Export](#export) | 1 | 4 | Implemented |
-| [PLACE Other places to use it](#place) | 3 | 9 | Partly planned (requirements: 1) |
+| [PLACE Other places to use it](#place) | 4 | 13 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
 | [ARCH Structure and development](#arch) | 2 | 7 | Implemented |
@@ -323,8 +323,19 @@ Ways to use it outside the browser page.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-PLACE-01** | **You can open a file from the command line and see changes when you save** | 📝 Planned [#7](https://github.com/aztechaz357/zoomd/issues/7) |
+| **Requirement** | **REQ-PLACE-01** | **You can open a file from the command line and see changes when you save** | ✅ Implemented |
 | Reason |  | Choosing the file again after every edit takes time |  |
+| Specification | [SPEC-PLACE-010](specification.md#spec-place-010) | zoomd talk.md opens the presentation in the browser and prints its address. If the file cannot be opened, it says why and ends |  |
+| Specification | [SPEC-PLACE-011](specification.md#spec-place-011) | Shows the new content each time the file is saved, and keeps the current scene and the features in use |  |
+| Specification | [SPEC-PLACE-012](specification.md#spec-place-012) | Shows images in the folder where the command was run (or in the folder of the document if it is elsewhere), and never gives the browser any other file. What was saved in talk.ink.json also comes back |  |
+| Specification | [SPEC-PLACE-013](specification.md#spec-place-013) | Only this computer can open the presentation, and other web pages cannot read it |  |
+
+### REQ-PLACE-04 You can export to HTML from the command line
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-PLACE-04** | **You can export to HTML from the command line** | 📝 Planned [#7](https://github.com/aztechaz357/zoomd/issues/7) |
+| Reason |  | To make the file again automatically each time the document changes |  |
 
 ### REQ-PLACE-02 You can present from VS Code
 

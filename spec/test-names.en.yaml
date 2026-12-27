@@ -226,3 +226,6 @@
 "長い一覧を項目の間で分け、番号を続ける": "A long list is split between items, and the numbers continue"
 "長いコードを行の間で分け、色付けを保つ": "Long code is split between lines and keeps its colors"
 "収まる表と一覧は分けず、分けた一覧も順に強調できる": "Tables and lists that fit are not split, and the spotlight goes through a split list in order"
+"コマンドで開き、保存するたびに、いまの場面のまま新しい内容に変わる": "Opens from the command, and each save shows the new content on the same scene"
+"合言葉のない URL・ほかの名前での接続・フォルダの外のファイルを断る": "Refuses addresses without the key, connections under another name, and files outside the folder"
+"使い方と版を出し、開けないファイルのときは理由を出して終わる": "Prints the usage and the version, and ends with the reason when a file cannot be opened"

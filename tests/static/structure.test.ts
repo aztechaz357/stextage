@@ -8,6 +8,7 @@ const ALLOWED: Record<string, string[]> = {
   viewer: ['core', 'viewer'],
   app: ['core', 'viewer', 'app'],
   vscode: ['core', 'viewer', 'app', 'vscode'],
+  command: ['core', 'viewer', 'app', 'command'],
 };
 const sources = find('src/*/*.ts').filter((file) => !file.endsWith('.test.ts'));
 

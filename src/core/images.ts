@@ -14,7 +14,7 @@ const TYPES: Record<string, string> = {
   webp: 'image/webp',
 };
 
-// @trace SPEC-PLACE-003
+// @trace SPEC-PLACE-003 SPEC-PLACE-012
 /** 人からもらった文書で手元のファイルを読まれないよう、フォルダの中の画像だけを通す */
 export function imageIn(path: string): { path: string; type: string } | undefined {
   const inside = path.slice(ROOT.length);
