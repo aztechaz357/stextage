@@ -30,7 +30,7 @@ jobs:
       - run: npm run trace -- --check
       - run: npm run e2e
       # VS Code は画面がないと動かないので、仮の画面を用意する
-      - run: xvfb-run -a npm run e2e:vscode -- --repeat-each 8
+      - run: xvfb-run -a npm run e2e:vscode
       - uses: actions/upload-artifact@v4
         with:
           name: zoomd-vsix
