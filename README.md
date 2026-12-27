@@ -58,7 +58,7 @@ Open a Markdown file and click **Open with zoomd** above the editor. See [the ex
 ## Writing Markdown
 
 - Each heading is one scene. The top heading sits large in the center, the next level is placed around it, and deeper levels sit small inside their parent.
-- `---` starts a new page within the same scene. Content that does not fit on one screen is also split into pages.
+- `---` starts a new page within the same scene. Content that does not fit on one screen is also split into pages. Long tables, lists and code are split between rows, items and lines, and the header row and the numbers continue on the next page.
 - Front matter is not shown. `title` sets the document title, and `lang` (such as `en`) sets its language.
 - `<!-- note: what to say -->` becomes the speaker note of that scene. It appears only in the separate window opened with P, never on the audience screen or in exported HTML.
 - ` ```mermaid ` code blocks are drawn as diagrams. D highlights one block at a time in flowcharts, state, class and ER diagrams, and one message or note at a time in sequence diagrams. Click an arrow to highlight it.

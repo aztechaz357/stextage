@@ -1,6 +1,8 @@
 export interface Extent {
   top: number;
   bottom: number;
+  /** ここから新しいページを始めるときに、上に繰り返すものの高さ */
+  lead?: number;
 }
 
 // @trace SPEC-SCENE-004
@@ -15,7 +17,7 @@ export function paginate(blocks: Extent[], max: number, keepWithNext = 0): numbe
     const page = pages.at(-1);
     if (page?.length && i > keepWithNext && block.bottom - start > max) {
       pages.push([i]);
-      start = block.top;
+      start = block.top - (block.lead ?? 0);
     } else {
       page?.push(i);
     }

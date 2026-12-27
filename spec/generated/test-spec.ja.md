@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 101 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 89 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 102 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 93 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -38,7 +38,7 @@
 | <a id="ut-overview"></a>UT-OVERVIEW | **文書の入口になる、概要のページ**<br>・すべての文書と、同じ言語のアプリへ進める<br>・どの文書からも、左上の名前でアプリへ戻れる | [SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-page"></a>UT-PAGE | **文書をサイトのページにする**<br>・…へのリンクを、サイトで開ける先にする<br>・図を描き、見出しから目次を作る<br>・どのページにも、ロゴを出す<br>・どのページの上の並びからも、カバレッジを開ける | [SPEC-ARCH-003](traceability-matrix.ja.md#spec-arch-003)<br>[SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-pagelang"></a>UT-PAGELANG | **文書の言語を切り替える**<br>・英語のページから、同じページの日本語版へ移れる<br>・日本語のページからも戻れ、文書の間のリンクは同じ言語の中でつながる | [SPEC-LANG-004](traceability-matrix.ja.md#spec-lang-004) | [pages.test.ts](../../tests/trace/pages.test.ts) |
-| <a id="ut-paginate"></a>UT-PAGINATE | **高さでのページ分け**<br>・収まる内容は 1 ページのままにする<br>・高さを超えたら、ブロックの切れ目で次のページへ送る<br>・1 つで高さを超えるブロックは、途中で切らない<br>・先頭の見出しだけをページに残さない<br>・ブロックがなければ、空の 1 ページにする | [SPEC-SCENE-004](traceability-matrix.ja.md#spec-scene-004) | [paginate.test.ts](../../src/core/paginate.test.ts) |
+| <a id="ut-paginate"></a>UT-PAGINATE | **高さでのページ分け**<br>・収まる内容は 1 ページのままにする<br>・高さを超えたら、ブロックの切れ目で次のページへ送る<br>・1 つで高さを超えるブロックは、途中で切らない<br>・先頭の見出しだけをページに残さない<br>・続きのページで繰り返すもの（見出しの行）の高さも数える<br>・ブロックがなければ、空の 1 ページにする | [SPEC-SCENE-004](traceability-matrix.ja.md#spec-scene-004) | [paginate.test.ts](../../src/core/paginate.test.ts) |
 | <a id="ut-parse"></a>UT-PARSE | **見出しから場面を作る**<br>・見出し 1 つを 1 場面にし、階層を入れ子にする<br>・見出しの段が飛んでいても、直前の浅い見出しの中に入れる<br>・最初の見出しより前の内容も、場面として残す<br>・見出しのない文書も、1 つの場面にする<br>・コードの中の # は見出しとして扱わない<br>・区切り線で、同じ場面の中のページを分ける<br>・見出しの直前の区切り線で、空のページを作らない<br>・先頭の front matter は表示せず、title を文書の題名に使う<br>・front matter がなければ、最初の見出しを題名に使い、飾りは外す<br>・改行が CRLF でも、BOM が付いていても読める<br>・表示する内容がなければ、場面は 0 になる<br>・文書の後ろで定義したリンク先も使える<br>・文書の言語を、front matter か、かなの有無から決める: … | [SPEC-SCENE-001](traceability-matrix.ja.md#spec-scene-001)<br>[SPEC-SCENE-002](traceability-matrix.ja.md#spec-scene-002)<br>[SPEC-SCENE-003](traceability-matrix.ja.md#spec-scene-003)<br>[SPEC-SCENE-005](traceability-matrix.ja.md#spec-scene-005)<br>[SPEC-SCENE-006](traceability-matrix.ja.md#spec-scene-006)<br>[SPEC-LANG-006](traceability-matrix.ja.md#spec-lang-006) | [parse.test.ts](../../src/core/parse.test.ts) |
 | <a id="ut-path"></a>UT-PATH | **手元の画像の場所**<br>・… から見た … は …<br>・… は手元のファイルではない | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **直した後も、いまの場面にとどまる**<br>・前に場面が増えても減っても、同じ題名の場面を選ぶ<br>・同じ題名がいくつもあれば、いちばん近い場面を選ぶ<br>・題名を直したときは、同じ順番の場面を選び、最後を越えない | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
@@ -125,6 +125,10 @@
 | <a id="st-save-01"></a>ST-SAVE-01 | 線と文字を保存し、文書と一緒に開くと同じ場面に戻る | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
 | <a id="st-save-02"></a>ST-SAVE-02 | 読めないファイルのときは知らせて、書いたものなしで開く | [SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
 | <a id="st-save-03"></a>ST-SAVE-03 | 書いたものがあるときだけ、書き出す HTML に含めるかを選べる | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-033](traceability-matrix.ja.md#spec-point-033) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
+| <a id="st-split-01"></a>ST-SPLIT-01 | 長い表を行の間で分け、見出しの行と列の幅をそろえる | [SPEC-SCENE-011](traceability-matrix.ja.md#spec-scene-011)<br>[SPEC-SCENE-012](traceability-matrix.ja.md#spec-scene-012) | [split.spec.ts](../../tests/e2e/split.spec.ts) |
+| <a id="st-split-02"></a>ST-SPLIT-02 | 長い一覧を項目の間で分け、番号を続ける | [SPEC-SCENE-011](traceability-matrix.ja.md#spec-scene-011)<br>[SPEC-SCENE-013](traceability-matrix.ja.md#spec-scene-013) | [split.spec.ts](../../tests/e2e/split.spec.ts) |
+| <a id="st-split-03"></a>ST-SPLIT-03 | 長いコードを行の間で分け、色付けを保つ | [SPEC-SCENE-011](traceability-matrix.ja.md#spec-scene-011)<br>[SPEC-SCENE-014](traceability-matrix.ja.md#spec-scene-014) | [split.spec.ts](../../tests/e2e/split.spec.ts) |
+| <a id="st-split-04"></a>ST-SPLIT-04 | 収まる表と一覧は分けず、分けた一覧も順に強調できる | [SPEC-SCENE-011](traceability-matrix.ja.md#spec-scene-011) | [split.spec.ts](../../tests/e2e/split.spec.ts) |
 | <a id="st-spot-01"></a>ST-SPOT-01 | S を押すまでは、これまでどおり場面ごとに進む | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-02"></a>ST-SPOT-02 | → で項目を順に強調し、終わると次の場面へ移る。← で逆にたどる | [SPEC-POINT-006](traceability-matrix.ja.md#spec-point-006)<br>[SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-03"></a>ST-SPOT-03 | 薄くした所は、実際に薄く見える | [SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |

@@ -14,7 +14,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | Group | Requirements | Specifications | Status |
 |---|---|---|---|
 | [OPEN Opening a document](#open) | 3 | 6 | Implemented |
-| [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
+| [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
@@ -96,8 +96,12 @@ Splits a document into scenes and arranges them on one big canvas.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-SCENE-03** | **Long tables and lists stay readable** | 📝 Planned [#6](https://github.com/aztechaz357/zoomd/issues/6) |
-| Reason |  | A single tall block is not split today, so its text becomes small |  |
+| **Requirement** | **REQ-SCENE-03** | **Long tables and lists stay readable** | ✅ Implemented |
+| Reason |  | Fitting a tall table or list on one screen would make its text small |  |
+| Specification | [SPEC-SCENE-011](specification.md#spec-scene-011) | Splits a table, a list or a code block taller than `pageHeight` (540 px) between its rows, items or lines. Shorter ones are not split, and neither are single rows and items |  |
+| Specification | [SPEC-SCENE-012](specification.md#spec-scene-012) | Repeats the header row of a table on each page and keeps the column widths the same. A table with merged cells is not split |  |
+| Specification | [SPEC-SCENE-013](specification.md#spec-scene-013) | Continues the numbers of a list on the next page |  |
+| Specification | [SPEC-SCENE-014](specification.md#spec-scene-014) | Keeps the syntax colors of code on every page |  |
 
 <a id="content"></a>
 

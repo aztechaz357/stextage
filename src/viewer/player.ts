@@ -9,13 +9,13 @@ import {
 } from '../core/camera.ts';
 import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
-import { paginate } from '../core/paginate.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
 import { parseInk } from '../core/saved.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { createLaser } from './laser.ts';
 import { createPen, type PenState } from './pen.ts';
+import { splitBlocks } from './split.ts';
 
 /** 1 ページの高さの上限（player.css の .page の幅と合わせて、およそ 16:9） */
 const PAGE_HEIGHT = 540;
@@ -647,16 +647,15 @@ async function buildPages(
   return sized;
 }
 
-// @trace SPEC-SCENE-004
 function splitPage(section: HTMLElement): HTMLElement[] {
-  const blocks = [...section.children];
-  const extents = blocks.map((block) => block.getBoundingClientRect());
-  const groups = paginate(extents, PAGE_HEIGHT, blocks[0]?.matches('h1,h2,h3,h4,h5,h6') ? 1 : 0);
-  const pages = groups.slice(1).map((group) => {
+  const [first = [], ...others] = splitBlocks([...section.children], PAGE_HEIGHT);
+  if (others.length === 0) return [section];
+  const pages = others.map((blocks) => {
     const page = element('section', 'page');
-    page.append(...group.map((i) => blocks[i] as Element));
+    page.append(...blocks);
     return page;
   });
+  section.replaceChildren(...first);
   section.after(...pages);
   return [section, ...pages];
 }
