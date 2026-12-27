@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cameraTransform, fitRect, flight } from './camera.ts';
+import { cameraTransform, fitRect, flight, limitsFor, panBy, zoomAt } from './camera.ts';
 
 describe('camera', () => {
   it.each([
@@ -34,5 +34,43 @@ describe('camera', () => {
     const start = { cx: 0, cy: 0, w: 1000 };
     expect(flight(start, { cx: 1, cy: 0, w: 1000 }).duration).toBeGreaterThanOrEqual(500);
     expect(flight(start, { cx: 1e7, cy: 0, w: 1 }).duration).toBeLessThanOrEqual(1800);
+  });
+});
+
+describe('自由な移動とズーム', () => {
+  const viewport = { w: 1000, h: 500 };
+  const bounds = { x: 0, y: 0, w: 10_000, h: 5000 };
+  const limits = limitsFor(bounds, [{ x: 0, y: 0, w: 1000, h: 500 }], viewport);
+  const view = { cx: 5000, cy: 2500, w: 2000 };
+  const worldAt = (v: typeof view, x: number, y: number) => {
+    const t = cameraTransform(v, viewport);
+    return { x: (x - t.x) / t.k, y: (y - t.y) / t.k };
+  };
+
+  it.each([2, 0.5])('%f 倍にしても、マウスの下の場所は動かない', (factor) => {
+    const next = zoomAt(view, factor, { x: 800, y: 100 }, viewport, limits);
+    expect(next.w).toBeCloseTo(view.w / factor);
+    expect(worldAt(next, 800, 100).x).toBeCloseTo(worldAt(view, 800, 100).x);
+    expect(worldAt(next, 800, 100).y).toBeCloseTo(worldAt(view, 800, 100).y);
+  });
+
+  it('引ける限界でも全体が見え、寄れる限界でも、いちばん小さな場面より近くまで寄れる', () => {
+    const far = zoomAt(view, 1e-9, { x: 500, y: 250 }, viewport, limits);
+    const near = zoomAt(view, 1e9, { x: 500, y: 250 }, viewport, limits);
+    expect(far.w).toBeGreaterThanOrEqual(bounds.w);
+    expect(far.w).toBeLessThan(bounds.w * 3);
+    expect(near.w).toBeLessThan(500);
+    expect(near.w).toBeGreaterThan(10);
+  });
+
+  it('ドラッグした分だけ、中身がマウスに付いて動く', () => {
+    const next = panBy(view, 100, -50, viewport, limits);
+    expect(worldAt(next, 600, 200)).toEqual(worldAt(view, 500, 250));
+  });
+
+  it('どれだけ動かしても、内容を見失わない', () => {
+    const next = panBy(view, 1e9, -1e9, viewport, limits);
+    expect(next.cx).toBe(0);
+    expect(next.cy).toBe(5000);
   });
 });

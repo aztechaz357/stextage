@@ -39,7 +39,7 @@ export const japanesePage: Record<string, string> = {
   privacyTitle: 'ファイルは、外へ送りません',
   privacy:
     '読み込みから書き出しまで、このブラウザの中だけで行います。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。',
-  keys: '→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　F: 全画面',
+  keys: '→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　ドラッグ / ホイール / + −: 自由に見る　F: 全画面',
   overview: '全体',
   fullscreen: '全画面',
   export: 'HTML に書き出す',

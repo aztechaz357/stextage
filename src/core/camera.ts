@@ -34,3 +34,51 @@ export function flight(from: View, to: View): { duration: number; at: (t: number
     },
   };
 }
+
+/** 自由に動かすときに、内容を見失わないための範囲 */
+export interface Limits {
+  bounds: Rect;
+  minW: number;
+  maxW: number;
+}
+
+/** いちばん小さな場面の 8 倍まで寄れ、全体が 1.5 倍の広さに収まるまで引ける */
+export function limitsFor(bounds: Rect, scenes: Rect[], viewport: Size): Limits {
+  const smallest = Math.min(...scenes.map((scene) => fitRect(scene, viewport).w));
+  return { bounds, minW: smallest / 8, maxW: fitRect(bounds, viewport).w * 1.5 };
+}
+
+/** 画面の上の点 at の下にある場所を動かさずに、factor 倍に拡大する */
+export function zoomAt(
+  view: View,
+  factor: number,
+  at: { x: number; y: number },
+  viewport: Size,
+  limits: Limits,
+): View {
+  const w = clamp(view.w / factor, limits.minW, limits.maxW);
+  // 画面の中心から点までの、面の上での長さの変化を打ち消す
+  const shift = (view.w - w) / viewport.w;
+  return keepInside(
+    {
+      cx: view.cx + (at.x - viewport.w / 2) * shift,
+      cy: view.cy + (at.y - viewport.h / 2) * shift,
+      w,
+    },
+    limits.bounds,
+  );
+}
+
+/** 中身を、画面の上で (dx, dy) だけ動かす */
+export function panBy(view: View, dx: number, dy: number, viewport: Size, limits: Limits): View {
+  const unit = view.w / viewport.w;
+  return keepInside({ ...view, cx: view.cx - dx * unit, cy: view.cy - dy * unit }, limits.bounds);
+}
+
+const keepInside = (view: View, { x, y, w, h }: Rect): View => ({
+  ...view,
+  cx: clamp(view.cx, x, x + w),
+  cy: clamp(view.cy, y, y + h),
+});
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
