@@ -1,6 +1,7 @@
 /**
  * 使い方: `node spec/tools/release.ts v0.2.0`（VS Code の拡張機能）か `npm-v0.2.0`（コマンド）。
  * 公開してよい版かを確かめ、変更点を標準出力に出す。
+ * タグを書かなければ、両方の版と変更履歴がそろっているかを確かめる。
  */
 import { readFileSync } from 'node:fs';
 
@@ -50,11 +51,12 @@ export function targetOf(tag: string): { folder: string; prefix: string } {
 }
 
 if (import.meta.main) {
-  const tag = process.argv[2] ?? '';
-  const { folder, prefix } = targetOf(tag);
-  const read = (file: string) => readFileSync(`${folder}/${file}`, 'utf8');
-  const { version } = JSON.parse(read('package.json'));
-  const files = ['CHANGELOG.md', 'CHANGELOG.ja.md'];
-  const changelogs = Object.fromEntries(files.map((file) => [file, read(file)]));
-  process.stdout.write(releaseNotes(tag, version, changelogs, prefix));
+  const tag = process.argv[2];
+  for (const { folder, prefix } of tag === undefined ? TARGETS : [targetOf(tag)]) {
+    const read = (file: string) => readFileSync(`${folder}/${file}`, 'utf8');
+    const { version } = JSON.parse(read('package.json'));
+    const files = ['CHANGELOG.md', 'CHANGELOG.ja.md'];
+    const changelogs = Object.fromEntries(files.map((file) => [file, read(file)]));
+    process.stdout.write(releaseNotes(tag ?? `${prefix}${version}`, version, changelogs, prefix));
+  }
 }
