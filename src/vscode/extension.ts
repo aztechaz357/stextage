@@ -6,6 +6,8 @@ import type { FromNotes, FromView, ToNotes, ToView } from './protocol.ts';
 
 /** 入力が続く間は待ち、描き直しすぎないようにする（ミリ秒） */
 const UPDATE_DELAY = 300;
+/** 画面が前に出るのを待つ、いちばん長い時間（ミリ秒） */
+const FRONT_TIMEOUT = 5000;
 
 // @trace SPEC-PLACE-005
 const language = pickLanguage(null, null, vscode.env.language);
@@ -136,9 +138,11 @@ function notesFor(uri: vscode.Uri, extension: vscode.Uri, post: (message: ToView
         return;
       }
       // 別の窓に移すと画面は読み込み直され、もう一度 ready が届く
-      if (!moved && opened.active) {
+      if (!moved) {
         moved = true;
-        await vscode.commands.executeCommand('workbench.action.moveEditorToNewWindow');
+        // 移すのは、前に出ている画面。ほかを移さないよう、前に出たことを確かめる
+        if (await bringToFront(opened))
+          await vscode.commands.executeCommand('workbench.action.moveEditorToNewWindow');
       }
       update();
       if (opened.active) send({ type: 'focus' });
@@ -155,6 +159,22 @@ function notesFor(uri: vscode.Uri, extension: vscode.Uri, post: (message: ToView
     },
     close: () => panel?.dispose(),
   };
+}
+
+/** 画面を前に出す。前に出たという知らせは、作った後や画面の用意ができた後に、遅れて届くことがある */
+async function bringToFront(panel: vscode.WebviewPanel): Promise<boolean> {
+  if (panel.active) return true;
+  let changes: vscode.Disposable | undefined;
+  const front = new Promise<void>((resolve) => {
+    changes = panel.onDidChangeViewState(() => {
+      if (panel.active) resolve();
+    });
+    setTimeout(resolve, FRONT_TIMEOUT);
+  });
+  panel.reveal();
+  await front;
+  changes?.dispose();
+  return panel.active;
 }
 
 const nameOf = (uri: vscode.Uri) => uri.path.replace(/^.*\//, '');

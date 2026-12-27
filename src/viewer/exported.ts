@@ -15,8 +15,8 @@ function showGuide(): void {
   if (touch) guide.textContent = japanese ? '左右に払う: 次へ / 前へ' : 'Swipe: next / previous';
   else
     guide.textContent = japanese
-      ? '→ / ←: 次へ / 前へ　O: 全体　S: 強調　D: 図の強調　L: レーザー　F: 全画面'
-      : '→ / ←: next / previous · O: overview · S: spotlight · D: diagram spotlight · L: laser · F: full screen';
+      ? '→ / ←: 次へ / 前へ　O: 全体　S: 強調　D: 図の強調　L: レーザー　W: ペン　F: 全画面'
+      : '→ / ←: next / previous · O: overview · S: spotlight · D: diagram spotlight · L: laser · W: pen · F: full screen';
   document.body.append(guide);
   guide.animate({ opacity: [1, 1, 0], offset: [0, 0.9, 1] }, GUIDE_MS).onfinish = () =>
     guide.remove();

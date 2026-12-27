@@ -81,8 +81,9 @@ async function present(path: string, files: FileSet): Promise<void> {
     player?.destroy();
     home.hidden = true;
     stage.hidden = false;
-    // レーザーポインターは、文書を開くたびに消えた状態から始まる
+    // レーザーポインターとペンは、文書を開くたびに使わない状態から始まる
     setPressed('laser', false);
+    setPressed('pen', false);
     player = await startPlayer(
       stage,
       rendered,
@@ -150,6 +151,7 @@ onClick('overview', () => player?.toggleOverview());
 onClick('spotlight', () => player?.toggleSpotlight('text'));
 onClick('diagram-spotlight', () => player?.toggleSpotlight('diagram'));
 onClick('laser', () => player?.toggleLaser());
+onClick('pen', () => player?.togglePen());
 onClick('notes', toggleNotes);
 onClick('fullscreen', toggleFullscreen);
 onClick('export', () => {

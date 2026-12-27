@@ -41,6 +41,7 @@ onClick('overview', () => player?.toggleOverview());
 onClick('spotlight', () => player?.toggleSpotlight('text'));
 onClick('diagram-spotlight', () => player?.toggleSpotlight('diagram'));
 onClick('laser', () => player?.toggleLaser());
+onClick('pen', () => player?.togglePen());
 if (document.fullscreenEnabled) onClick('fullscreen', toggleFullscreen);
 onClick('edit', editScene);
 onClick('notes', toggleNotes);

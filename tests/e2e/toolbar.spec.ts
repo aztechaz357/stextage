@@ -21,6 +21,7 @@ test('ST-MOVE-09 使っている機能のボタンだけを塗りつぶし、キ
     ['spotlight', 's'],
     ['diagram-spotlight', 'd'],
     ['laser', 'l'],
+    ['pen', 'w'],
     ['notes', 'p'],
     ['fullscreen', 'f'],
   ] as const) {

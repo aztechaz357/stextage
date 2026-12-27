@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 95 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 72 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 98 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 81 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -28,6 +28,7 @@
 | <a id="ut-files"></a>UT-FILES | **選んだフォルダの中のファイル**<br>・.md と .markdown だけを、名前の順に候補にする<br>・node_modules と .git の中は見ない | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003) | [files.test.ts](../../src/app/files.test.ts) |
 | <a id="ut-free"></a>UT-FREE | **自由な移動とズーム**<br>・… 倍にしても、マウスの下の場所は動かない<br>・引ける限界でも全体が見え、寄れる限界でも、いちばん小さな場面より近くまで寄れる<br>・ドラッグした分だけ、中身がマウスに付いて動く<br>・どれだけ動かしても、内容を見失わない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-image"></a>UT-IMAGE | **拡張機能が読んでよい画像を決める**<br>・フォルダの中の画像を、フォルダからのパスと種類にする<br>・フォルダの外は読まない: …<br>・画像でないものは読まない: … | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003) | [images.test.ts](../../src/vscode/images.test.ts) |
+| <a id="ut-ink"></a>UT-INK | **ペンの線**<br>・筆圧が強いほど太くし、マウスでは選んだ太さにする<br>・消しゴムは、点の間の線に触れても当たる<br>・場面が増えても、題名が変わっても、書いた場面に付いていく | [SPEC-POINT-023](traceability-matrix.ja.md#spec-point-023)<br>[SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [ink.test.ts](../../src/core/ink.test.ts) |
 | <a id="ut-lang"></a>UT-LANG | **言語を決める**<br>・ブラウザの表示言語が … なら … で出す<br>・URL の指定 …、前に選んだ言語 …、ブラウザ … の順に見て … | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001) | [messages.test.ts](../../src/app/messages.test.ts) |
 | <a id="ut-layout"></a>UT-LAYOUT | **場面の配置**<br>・# の周りに置いた … 個の ## は、重ならない<br>・# の題名は、周りの ## より大きく見せる<br>・### は ## の枠の中に、小さく、本文と重ならずに置く<br>・文書に書いた順に、ページごとに止まる<br>・1 ページの場面は子を含む枠全体を、複数ページの場面は 1 ページずつ映す<br>・複数の # も重ならず、全体の範囲に収まる<br>・横に空きがあれば、子は縦に積まずに横へ並べる<br>・同じ入力からは、いつも同じ配置になる | [SPEC-SCENE-007](traceability-matrix.ja.md#spec-scene-007)<br>[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)<br>[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)<br>[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010) | [layout.test.ts](../../src/core/layout.test.ts) |
 | <a id="ut-line"></a>UT-LINE | **場面を書いた行を覚える**<br>・見出しの行と、区切り線で分けたページの最初の行を、0 から数える<br>・front matter・改行の種類・コードの中の見出しがあっても、ずれない<br>・見出しの前の文と、空のページを消した後も、合っている | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007)<br>[SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008) | [parse.test.ts](../../src/core/parse.test.ts) |
@@ -106,6 +107,14 @@
 | <a id="st-open-01"></a>ST-OPEN-01 | 複数の Markdown があれば選べ、なければ知らせる | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-open-02"></a>ST-OPEN-02 | ファイルやフォルダをドロップすると開く | [SPEC-OPEN-002](traceability-matrix.ja.md#spec-open-002) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-open-03"></a>ST-OPEN-03 | タブと最初の画面にロゴを出し、書き出した HTML にも入れる | [SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-pen-01"></a>ST-PEN-01 | W で、ドラッグした所に線を引き、もう一度押すと移動に戻る | [SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-02"></a>ST-PEN-02 | 使っている間も → で場面を移れ、クリックでは移らず、Esc で終える | [SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-03"></a>ST-PEN-03 | 場面を移ってもズームしても、書いた所に残る | [SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-04"></a>ST-PEN-04 | ペンタブレットでは、筆圧で太さが変わる | [SPEC-POINT-023](traceability-matrix.ja.md#spec-point-023) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-05"></a>ST-PEN-05 | 色と太さを変えられ、次に開いたときも覚えている | [SPEC-POINT-024](traceability-matrix.ja.md#spec-point-024) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-06"></a>ST-PEN-06 | 消しゴムで触れた線を消し、消したことも元に戻せる | [SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-07"></a>ST-PEN-07 | ボタンでも使え、レーザーとは同時に使わない | [SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-08"></a>ST-PEN-08 | 書き出した HTML でも書けるが、発表で書いたものは入れない | [SPEC-POINT-027](traceability-matrix.ja.md#spec-point-027) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-privacy-01"></a>ST-PRIVACY-01 | 最初の画面に、ファイルを外へ送らないことを示す | [SPEC-PRIVACY-003](traceability-matrix.ja.md#spec-privacy-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-privacy-02"></a>ST-PRIVACY-02 | 文書を開いて書き出しても、外と通信せず、通信しようとしても止める | [SPEC-PRIVACY-001](traceability-matrix.ja.md#spec-privacy-001)<br>[SPEC-PRIVACY-002](traceability-matrix.ja.md#spec-privacy-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-spot-01"></a>ST-SPOT-01 | S を押すまでは、これまでどおり場面ごとに進む | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
@@ -117,8 +126,9 @@
 | <a id="st-swipe-02"></a>ST-SWIPE-02 | 書き出した HTML でも、払って進める | [SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
 | <a id="st-swipe-03"></a>ST-SWIPE-03 | ゆっくり動かしたときと、縦や短い動きでは、場面を変えずに動かした所に止まる | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
 | <a id="st-swipe-04"></a>ST-SWIPE-04 | 2 本の指で拡大でき、拡大している間は、払っても場面を変えない | [SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
+| <a id="st-swipe-05"></a>ST-SWIPE-05 | ペンを使っている間は、払っても線を引くだけで、場面を変えない | [SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015)<br>[SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [swipe.spec.ts](../../tests/e2e/swipe.spec.ts) |
 | <a id="st-vscode-01"></a>ST-VSCODE-01 | エディタの上のボタンで横に開き、キーとボタンで発表できる | [SPEC-PLACE-001](traceability-matrix.ja.md#spec-place-001)<br>[SPEC-PLACE-005](traceability-matrix.ja.md#spec-place-005) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
-| <a id="st-vscode-02"></a>ST-VSCODE-02 | 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-02"></a>ST-VSCODE-02 | 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-03"></a>ST-VSCODE-03 | フォルダの中の画像だけを出し、外へは通信できない | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003)<br>[SPEC-PLACE-006](traceability-matrix.ja.md#spec-place-006) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-04"></a>ST-VSCODE-04 | 保存する場所を聞いて、HTML に書き出す | [SPEC-PLACE-004](traceability-matrix.ja.md#spec-place-004) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-05"></a>ST-VSCODE-05 | カーソルのある所の場面を開き、開いた後もボタンでそこへ移る | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |

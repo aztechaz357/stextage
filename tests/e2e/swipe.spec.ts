@@ -123,3 +123,19 @@ test('ST-SWIPE-04 2 本の指で拡大でき、拡大している間は、払っ
   );
   await expect(viewport(page)).toHaveAttribute('data-stop', '0');
 });
+
+// @verifies SPEC-MOVE-015 SPEC-POINT-022
+test('ST-SWIPE-05 ペンを使っている間は、払っても線を引くだけで、場面を変えない', async ({
+  page,
+}) => {
+  await open(page);
+  await page.keyboard.press('w');
+  const before = await transform(page);
+  await move(page, -120, 0, 100);
+  await expect(page.locator('.ink path')).toHaveCount(1);
+  await expect(viewport(page)).toHaveAttribute('data-stop', '0');
+  expect(await transform(page)).toBe(before);
+  await page.keyboard.press('w');
+  await move(page, -120, 0, 100);
+  await expect(viewport(page)).toHaveAttribute('data-stop', '1');
+});

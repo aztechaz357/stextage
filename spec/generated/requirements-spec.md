@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [POINT Pointing and emphasis](#point) | 5 | 21 | Partly planned (requirements: 1) |
+| [POINT Pointing and emphasis](#point) | 6 | 27 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 4 | Implemented |
 | [PLACE Other places to use it](#place) | 3 | 9 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -185,7 +185,7 @@ Moves a camera across the canvas.
 | Reason |  | Buttons and browser frames distract listeners |  |
 | Specification | [SPEC-MOVE-012](specification.md#spec-move-012) | Switches to full screen and back with F |  |
 | Specification | [SPEC-MOVE-013](specification.md#spec-move-013) | Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) |  |
-| Specification | [SPEC-MOVE-014](specification.md#spec-move-014) | Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, notes, full screen), also when they are switched with keys |  |
+| Specification | [SPEC-MOVE-014](specification.md#spec-move-014) | Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, pen, notes, full screen), also when they are switched with keys |  |
 
 ### REQ-MOVE-05 You can go through the scenes on a phone
 
@@ -231,8 +231,14 @@ Shows listeners where to look.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-POINT-03** | **You can write on the canvas** | 📝 Planned [#12](https://github.com/aztechaz357/zoomd/issues/12) |
+| **Requirement** | **REQ-POINT-03** | **You can write on the canvas** | ✅ Implemented |
 | Reason |  | Some people explain by drawing with a pen tablet |  |
+| Specification | [SPEC-POINT-022](specification.md#spec-point-022) | Turns the pen on and off with W. While it is on, dragging draws a line instead of moving the view, and clicks do not follow links or go to scenes. Keys and the wheel still move and zoom. The pen and the laser pointer are never on together |  |
+| Specification | [SPEC-POINT-023](specification.md#spec-point-023) | On a pen tablet, the line gets thicker with pressure |  |
+| Specification | [SPEC-POINT-024](specification.md#spec-point-024) | Has four colors (red, blue, green, yellow; C changes them) and three widths, and remembers the choice |  |
+| Specification | [SPEC-POINT-025](specification.md#spec-point-025) | The eraser (X, or the eraser end of the pen) removes each line it touches. Z undoes drawing and erasing one step at a time. All lines can be removed at once |  |
+| Specification | [SPEC-POINT-026](specification.md#spec-point-026) | Lines stay where they were drawn when the view moves or zooms, and stay with their scene when the document is edited |  |
+| Specification | [SPEC-POINT-027](specification.md#spec-point-027) | The pen also works in the exported file. Lines are not put in the exported file and disappear when the presentation is closed |  |
 
 ### REQ-POINT-04 You can see speaker notes that listeners cannot
 
@@ -260,6 +266,13 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-019](specification.md#spec-point-019) | In a state diagram, the frame of a nested state also counts as a block, placed before the states inside it. Highlighting it also highlights what is inside. Frames that do not contain the current block are faded |  |
 | Specification | [SPEC-POINT-020](specification.md#spec-point-020) | Clicking an arrow or its text highlights the arrow and the blocks at both ends. → and ← continue from the block before the click |  |
 | Specification | [SPEC-POINT-021](specification.md#spec-point-021) | Highlighting a note in a state diagram also highlights the line that connects it to the state |  |
+
+### REQ-POINT-06 You can write short texts on the canvas and keep what you wrote
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-POINT-06** | **You can write short texts on the canvas and keep what you wrote** | 📝 Planned [#12](https://github.com/aztechaz357/zoomd/issues/12) |
+| Reason |  | Not everyone has a pen, and some notes are needed again at the next talk |  |
 
 <a id="export"></a>
 
