@@ -108,6 +108,9 @@ body.dropping::after {
   top: 12px;
   right: 12px;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100% - 24px);
   gap: 8px;
   transition: opacity 0.3s;
 }

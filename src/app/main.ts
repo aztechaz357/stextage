@@ -130,6 +130,7 @@ onClick('open-demo', () => {
 });
 onClick('close', close);
 onClick('overview', () => player?.toggleOverview());
+onClick('spotlight', () => player?.toggleSpotlight());
 onClick('laser', () => player?.toggleLaser());
 onClick('fullscreen', toggleFullscreen);
 onClick('export', () => {

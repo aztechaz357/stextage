@@ -45,8 +45,9 @@ export const japanesePage: Record<string, string> = {
   privacyTitle: 'ファイルは、外へ送りません',
   privacy:
     '読み込みから書き出しまで、このブラウザの中だけで行います。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。',
-  keys: '→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　ドラッグ / ホイール / + −: 自由に見る　L: レーザーポインター（C: 色）　F: 全画面',
+  keys: '→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　ドラッグ / ホイール / + −: 自由に見る　S: 話している所を強調　L: レーザーポインター（C: 色）　F: 全画面',
   overview: '全体',
+  spotlight: '強調',
   laser: 'レーザー',
   fullscreen: '全画面',
   export: 'HTML に書き出す',
