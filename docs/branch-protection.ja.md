@@ -4,27 +4,42 @@
 
 `main` を守る決まりと、鍵の置き場所、困ったときの戻し方。設定の変更はリポジトリの持ち主が行う。
 
-## 今の状態
+## 保護の内容
 
-**GitHub の設定での保護は、まだかけていない。** 今は、次の決まりを人が守っている。設定を入れたら、この節を直す。
+GitHub の[ルールセット](https://github.com/aztechaz357/zoomd/rules/30601994)「main の保護」で守る。持ち主も例外にしない。
 
-| 決まり | 内容 | 設定での強制 |
-|---|---|---|
-| PR を通す | `main` に直接 push しない | なし |
-| テストを通す | GitHub Actions の `test` が成功してからマージする | なし |
-| 履歴を書き換えない | `main` に強制 push しない | なし |
-| テストに失敗したものを公開しない | `main` でもテストを動かし、通ったものだけを公開する | あり（`ci.yml`） |
+| ルール | 内容 |
+|---|---|
+| PR が必須 | `main` に直接 push できない。必要な承認は 0 件（自分の PR は自分で承認できないため） |
+| テストが必須 | GitHub Actions の `test` が成功するまで、マージできない |
+| 強制 push の禁止 | `main` の履歴を書き換えられない |
+| 削除の禁止 | `main` を消せない |
 
-## 保護をかけるとき
+`.github/workflows/ci.yml` の処理の名前 `test` を変えるときは、ルールセットの名前も変える。違ったままだと、どの PR もマージできない。
 
-リポジトリの **Settings → Rules → Rulesets** で、`main` を対象にしたルールセットを作り、次を有効にする。
+公開の前にも、`main` でもう一度テストを動かし、通ったものだけを公開する。
 
-- Restrict deletions（削除の禁止）
-- Block force pushes（強制 push の禁止）
-- Require a pull request before merging（PR が必須。必要な承認は 0 件。自分の PR は自分で承認できないため）
-- Require status checks to pass（`test` の成功が必須）
+## 保護を止めるとき
 
-`ci.yml` の処理の名前 `test` を変えるときは、ルールセットの名前も変える。違ったままだと、どの PR もマージできない。
+PR では直せないときだけにし、直したらすぐに戻す。画面では、リポジトリの **Settings → Rules → Rulesets** で切り替える。
+
+コマンドで止めるとき:
+
+```powershell
+gh api -X PUT repos/aztechaz357/zoomd/rulesets/30601994 -f enforcement=disabled
+```
+
+元に戻すとき:
+
+```powershell
+gh api -X PUT repos/aztechaz357/zoomd/rulesets/30601994 -f enforcement=active
+```
+
+効いているルールを確かめるとき（4 つ出ればよい）:
+
+```powershell
+gh api repos/aztechaz357/zoomd/rules/branches/main --jq '.[].type'
+```
 
 ## 鍵の管理
 
@@ -52,4 +67,4 @@ flowchart TD
 |---|---|
 | 誤った変更をマージした | PR の画面の **Revert** で取り消しの PR を作り、マージする |
 | 鍵が漏れたかもしれない | 履歴から消すより先に、発行元で無効にする。使われた形跡を調べ、新しい鍵を作る |
-| `main` に直接 push してしまった | そのコミットを取り消す PR を作る。履歴は書き換えない |
+| `main` への直接の push が断られた | そのコミットを feature ブランチに移して PR を作る |
