@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 99 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 81 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 82 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -104,6 +104,7 @@ A test repeated with different values counts as one.
 | <a id="st-note-03"></a>ST-NOTE-03 | Keeps the notes out of the audience screen and the exported HTML | [SPEC-POINT-009](traceability-matrix.md#spec-point-009)<br>[SPEC-POINT-012](traceability-matrix.md#spec-point-012) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-04"></a>ST-NOTE-04 | Closing the presentation closes the notes window, and a button opens it again | [SPEC-POINT-010](traceability-matrix.md#spec-point-010) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-05"></a>ST-NOTE-05 | Changes the text size of the notes and remembers it next time | [SPEC-POINT-013](traceability-matrix.md#spec-point-013) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
+| <a id="st-note-06"></a>ST-NOTE-06 | Shows the logo in the notes window too | [SPEC-OPEN-006](traceability-matrix.md#spec-open-006) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-open-01"></a>ST-OPEN-01 | Lets you choose if there are several Markdown files, and says so if there are none | [SPEC-OPEN-001](traceability-matrix.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.md#spec-open-003)<br>[SPEC-OPEN-004](traceability-matrix.md#spec-open-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-open-02"></a>ST-OPEN-02 | Opens a dropped file or folder | [SPEC-OPEN-002](traceability-matrix.md#spec-open-002) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-open-03"></a>ST-OPEN-03 | Shows the logo in the tab and on the start page, and puts it in the exported HTML | [SPEC-OPEN-006](traceability-matrix.md#spec-open-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |

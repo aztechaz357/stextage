@@ -107,3 +107,17 @@ test('ST-NOTE-05 ノートの文字の大きさを変え、次に開いたとき
   await Promise.all([notes.waitForEvent('close'), page.keyboard.press('p')]);
   expect(await size(await openNotes(page))).toBe(after);
 });
+
+// @verifies SPEC-OPEN-006
+test('ST-NOTE-06 ノートの窓にも、ロゴを出す', async ({ page }) => {
+  const notes = await openNotes(page);
+  const width = await notes
+    .locator('link[rel="icon"]')
+    .evaluate(async ({ href }: HTMLLinkElement) => {
+      const image = new Image();
+      image.src = href;
+      await image.decode();
+      return image.naturalWidth;
+    });
+  expect(width).toBeGreaterThan(0);
+});
