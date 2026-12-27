@@ -169,8 +169,8 @@ test('ST-DIAG-05 状態遷移図・クラス図・ER 図でもたどれ、見分
   await expect(page.locator('[data-shade]')).toHaveCount(0);
 });
 
-// @verifies SPEC-POINT-014 SPEC-EXPORT-002
-test('ST-DIAG-06 図の強調を、ボタンでも切り替えられ、書き出した HTML でも使える', async ({
+// @verifies SPEC-POINT-014 SPEC-EXPORT-002 SPEC-EXPORT-003
+test('ST-DIAG-06 図の強調を、ボタンでも切り替えられ、書き出した HTML でも最初から使える', async ({
   page,
   context,
 }, info) => {
@@ -188,7 +188,6 @@ test('ST-DIAG-06 図の強調を、ボタンでも切り替えられ、書き出
   await exported.goto(pathToFileURL(path).href);
   await expect(viewport(exported)).toBeVisible();
   await exported.keyboard.press('ArrowRight');
-  await exported.keyboard.press('d');
   await exported.keyboard.press('ArrowRight');
   expect(await blocks(exported)).toEqual(['n:C']);
 });

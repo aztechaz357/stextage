@@ -155,7 +155,8 @@ onClick('pen', () => player?.togglePen());
 onClick('notes', toggleNotes);
 onClick('fullscreen', toggleFullscreen);
 onClick('export', () => {
-  if (current) download(`${current.name}.html`, exportHtml(current.deck));
+  if (!current) return;
+  download(`${current.name}.html`, exportHtml(current.deck, player?.place().spotlight));
 });
 
 for (const input of [fileInput, folderInput]) {

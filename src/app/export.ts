@@ -1,13 +1,13 @@
 import playerScript from 'virtual:player';
-import type { RenderedDeck } from '../viewer/deck.ts';
+import type { RenderedDeck, Spotlight } from '../viewer/deck.ts';
 import playerCss from '../viewer/player.css?inline';
 import icon from './icon.svg?raw';
 
-// @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-LANG-006 SPEC-OPEN-006
+// @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-EXPORT-003 SPEC-LANG-006 SPEC-OPEN-006
 /** 発表を、ネットワークなしで開ける 1 つの HTML にする（Web 上の画像だけは、開くときに読む） */
-export function exportHtml(deck: RenderedDeck): string {
+export function exportHtml(deck: RenderedDeck, spotlight: Spotlight | undefined): string {
   // </script> で途切れないように、< を JSON の書き方で逃がす
-  const data = JSON.stringify(deck, withoutNotes).replaceAll('<', '\\u003c');
+  const data = JSON.stringify({ ...deck, spotlight }, withoutNotes).replaceAll('<', '\\u003c');
   const script = playerScript.replaceAll('</script', '<\\/script');
   return `<!doctype html>
 <html${deck.lang ? ` lang="${escapeHtml(deck.lang)}"` : ''}>

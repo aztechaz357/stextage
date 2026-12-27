@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 91 | 91 |
-| Implemented specifications → code (constraints excluded) | 90 | 90 |
-| Tests → specifications | 107 | 107 |
+| Implemented specifications → tests | 94 | 94 |
+| Implemented specifications → code (constraints excluded) | 93 | 93 |
+| Tests → specifications | 113 | 113 |
 | Planned requirements | 4 | — |
 
 ## 2. Requirement → specification → code → test
@@ -66,7 +66,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-MOVE-01](requirements-spec.md#move) | <a id="spec-move-004"></a>**[SPEC-MOVE-004](specification.md#spec-move-004)** Fades the other pages of the same scene | [updateState](../../src/viewer/player.ts) | [ST-MOVE-03](test-spec.md#st-move-03) | ✅ |
 | [REQ-MOVE-01](requirements-spec.md#move) | <a id="spec-move-005"></a>**[SPEC-MOVE-005](specification.md#spec-move-005)** Switches scenes without motion when the system is set to reduce motion | [animate](../../src/viewer/player.ts) | [ST-MOVE-06](test-spec.md#st-move-06) | ✅ |
 | [REQ-MOVE-02](requirements-spec.md#move) | <a id="spec-move-006"></a>**[SPEC-MOVE-006](specification.md#spec-move-006)** Shows the whole canvas with a key and moves to a scene when it is clicked | [toggleOverview](../../src/viewer/player.ts)<br>[onClick](../../src/viewer/player.ts) | [ST-FREE-07](test-spec.md#st-free-07)<br>[ST-MOVE-05](test-spec.md#st-move-05) | ✅ |
-| [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-007"></a>**[SPEC-MOVE-007](specification.md#spec-move-007)** Dragging moves the canvas by the same distance. A drag that starts on a link does not open it | [panBy](../../src/core/camera.ts)<br>[pan](../../src/viewer/player.ts)<br>[onPointerDown](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.md#st-free-01)<br>[ST-FREE-05](test-spec.md#st-free-05)<br>[ST-FREE-07](test-spec.md#st-free-07)<br>[UT-FREE](test-spec.md#ut-free) | ✅ |
+| [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-007"></a>**[SPEC-MOVE-007](specification.md#spec-move-007)** Dragging moves the canvas by the same distance. A drag that starts on a link does not open it | [panBy](../../src/core/camera.ts)<br>[pan](../../src/viewer/player.ts)<br>[onPointerDown](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.md#st-free-01)<br>[ST-FREE-05](test-spec.md#st-free-05)<br>[ST-FREE-07](test-spec.md#st-free-07)<br>[ST-SWIPE-03](test-spec.md#st-swipe-03)<br>[UT-FREE](test-spec.md#ut-free) | ✅ |
 | [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-008"></a>**[SPEC-MOVE-008](specification.md#spec-move-008)** Zooms with the wheel around the pointer, and with + and - around the center of the screen | [zoomAt](../../src/core/camera.ts)<br>[zoom](../../src/viewer/player.ts) | [ST-FREE-02](test-spec.md#st-free-02)<br>[ST-FREE-03](test-spec.md#st-free-03)<br>[ST-FREE-07](test-spec.md#st-free-07)<br>[UT-FREE](test-spec.md#ut-free) | ✅ |
 | [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-009"></a>**[SPEC-MOVE-009](specification.md#spec-move-009)** Returns to the current scene with 0 or Esc, and continues in order with the arrow keys | [moveCamera](../../src/viewer/player.ts) | [ST-FREE-01](test-spec.md#st-free-01)<br>[ST-FREE-03](test-spec.md#st-free-03)<br>[ST-FREE-04](test-spec.md#st-free-04) | ✅ |
 | [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-010"></a>**[SPEC-MOVE-010](specification.md#spec-move-010)** Limits moving and zooming so that the content is never lost | [limitsFor](../../src/core/camera.ts) | [UT-FREE](test-spec.md#ut-free) | ✅ |
@@ -74,6 +74,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.md#spec-move-012)** Switches to full screen and back with F | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.md#st-move-07) | ✅ |
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.md#spec-move-013)** Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [wakeToolbar](../../src/app/toolbar.ts) | [ST-MOVE-08](test-spec.md#st-move-08) | ✅ |
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.md#spec-move-014)** Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, pen, notes, full screen), also when they are switched with keys | [setPressed](../../src/app/toolbar.ts) | [ST-MOVE-09](test-spec.md#st-move-09) | ✅ |
+| [REQ-MOVE-05](requirements-spec.md#move) | <a id="spec-move-015"></a>**[SPEC-MOVE-015](specification.md#spec-move-015)** Moves on with a swipe to the left and back with a swipe to the right: a sideways move of one finger within `swipeTime` (300 ms) and of at least `swipeDistance` (50 px). Other moves pan the canvas. Does not switch scenes while the page is zoomed in with two fingers | [onTouchMove](../../src/viewer/player.ts)<br>[swipe](../../src/viewer/player.ts) | [ST-SWIPE-01](test-spec.md#st-swipe-01)<br>[ST-SWIPE-02](test-spec.md#st-swipe-02)<br>[ST-SWIPE-03](test-spec.md#st-swipe-03)<br>[ST-SWIPE-04](test-spec.md#st-swipe-04)<br>[ST-SWIPE-05](test-spec.md#st-swipe-05) | ✅ |
 
 ### POINT — Pointing and emphasis
 
@@ -87,7 +88,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-006"></a>**[SPEC-POINT-006](specification.md#spec-point-006)** While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one | [advance](../../src/viewer/player.ts)<br>[textItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02) | ✅ |
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-007"></a>**[SPEC-POINT-007](specification.md#spec-point-007)** Fades everything except the current item and the heading | [shade](../../src/viewer/player.ts)<br>[textItems](../../src/viewer/player.ts) | [ST-SPOT-02](test-spec.md#st-spot-02)<br>[ST-SPOT-03](test-spec.md#st-spot-03) | ✅ |
 | [REQ-POINT-02](requirements-spec.md#point) | <a id="spec-point-008"></a>**[SPEC-POINT-008](specification.md#spec-point-008)** Shows everything normally in the overview and while moving freely | [shade](../../src/viewer/player.ts) | [ST-DIAG-04](test-spec.md#st-diag-04)<br>[ST-SPOT-04](test-spec.md#st-spot-04) | ✅ |
-| [REQ-POINT-03](requirements-spec.md#point) | <a id="spec-point-022"></a>**[SPEC-POINT-022](specification.md#spec-point-022)** Turns the pen on and off with W. While it is on, dragging draws a line instead of moving the view, and clicks do not follow links or go to scenes. Keys and the wheel still move and zoom. The pen and the laser pointer are never on together | [createPen](../../src/viewer/pen.ts)<br>[toggleLaser](../../src/viewer/player.ts) | [ST-PEN-01](test-spec.md#st-pen-01)<br>[ST-PEN-02](test-spec.md#st-pen-02)<br>[ST-PEN-07](test-spec.md#st-pen-07) | ✅ |
+| [REQ-POINT-03](requirements-spec.md#point) | <a id="spec-point-022"></a>**[SPEC-POINT-022](specification.md#spec-point-022)** Turns the pen on and off with W. While it is on, dragging draws a line instead of moving the view, and clicks do not follow links or go to scenes. Keys and the wheel still move and zoom. The pen and the laser pointer are never on together | [createPen](../../src/viewer/pen.ts)<br>[toggleLaser](../../src/viewer/player.ts) | [ST-PEN-01](test-spec.md#st-pen-01)<br>[ST-PEN-02](test-spec.md#st-pen-02)<br>[ST-PEN-07](test-spec.md#st-pen-07)<br>[ST-SWIPE-05](test-spec.md#st-swipe-05) | ✅ |
 | [REQ-POINT-03](requirements-spec.md#point) | <a id="spec-point-023"></a>**[SPEC-POINT-023](specification.md#spec-point-023)** On a pen tablet, the line gets thicker with pressure | [outline](../../src/core/ink.ts) | [ST-PEN-04](test-spec.md#st-pen-04)<br>[UT-INK](test-spec.md#ut-ink) | ✅ |
 | [REQ-POINT-03](requirements-spec.md#point) | <a id="spec-point-024"></a>**[SPEC-POINT-024](specification.md#spec-point-024)** Has four colors (red, blue, green, yellow; C changes them) and three widths, and remembers the choice | [COLORS](../../src/viewer/pen.ts) | [ST-PEN-05](test-spec.md#st-pen-05) | ✅ |
 | [REQ-POINT-03](requirements-spec.md#point) | <a id="spec-point-025"></a>**[SPEC-POINT-025](specification.md#spec-point-025)** The eraser (X, or the eraser end of the pen) removes each line it touches. Z undoes drawing and erasing one step at a time. All lines can be removed at once | [hits](../../src/core/ink.ts)<br>[erase](../../src/viewer/pen.ts) | [ST-PEN-06](test-spec.md#st-pen-06)<br>[UT-INK](test-spec.md#ut-ink) | ✅ |
@@ -115,6 +116,8 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 |---|---|---|---|---|
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.md#spec-export-001)** Saves one HTML file that contains the diagrams and the local images and works without a network | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.md#st-export-01) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.md#spec-export-002)** The laser pointer and the spotlight also work in the exported file | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.md#st-diag-06)<br>[ST-LASER-06](test-spec.md#st-laser-06)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](specification.md#spec-export-003)** The exported file starts with the spotlight that was in use when it was exported, so it also works on a phone, which has no keys | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.md#st-diag-06)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](specification.md#spec-export-004)** Shows a guide to the main keys for `guideTime` (8000 ms) when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English | [showGuide](../../src/viewer/exported.ts) | [ST-GUIDE-01](test-spec.md#st-guide-01) | ✅ |
 
 ### PLACE — Other places to use it
 
@@ -219,7 +222,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-MOVE-004](#spec-move-004) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-005](#spec-move-005) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-006](#spec-move-006) |  |  | ● |  | 2 |  |
-| [SPEC-MOVE-007](#spec-move-007) |  | ● | ● | 1 | 3 |  |
+| [SPEC-MOVE-007](#spec-move-007) |  | ● | ● | 1 | 4 |  |
 | [SPEC-MOVE-008](#spec-move-008) |  | ● | ● | 1 | 3 |  |
 | [SPEC-MOVE-009](#spec-move-009) |  |  | ● |  | 3 |  |
 | [SPEC-MOVE-010](#spec-move-010) |  | ● |  | 1 |  |  |
@@ -227,6 +230,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-MOVE-012](#spec-move-012) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-013](#spec-move-013) | ● |  |  |  | 1 |  |
 | [SPEC-MOVE-014](#spec-move-014) | ● |  |  |  | 1 |  |
+| [SPEC-MOVE-015](#spec-move-015) |  |  | ● |  | 5 |  |
 
 ### POINT — Pointing and emphasis
 
@@ -242,7 +246,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-POINT-006](#spec-point-006) |  |  |  |  |  |  |  |  | ● |  | 1 |  |
 | [SPEC-POINT-007](#spec-point-007) |  |  |  |  |  |  |  |  | ● |  | 2 |  |
 | [SPEC-POINT-008](#spec-point-008) |  |  |  |  |  |  |  |  | ● |  | 2 |  |
-| [SPEC-POINT-022](#spec-point-022) |  |  |  |  |  |  |  | ● | ● |  | 3 |  |
+| [SPEC-POINT-022](#spec-point-022) |  |  |  |  |  |  |  | ● | ● |  | 4 |  |
 | [SPEC-POINT-023](#spec-point-023) |  |  | ● |  |  |  |  |  |  | 1 | 1 |  |
 | [SPEC-POINT-024](#spec-point-024) |  |  |  |  |  |  |  | ● |  |  | 1 |  |
 | [SPEC-POINT-025](#spec-point-025) |  |  | ● |  |  |  |  | ● |  | 1 | 1 |  |
@@ -268,10 +272,12 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [export.ts](../../src/app/export.ts) | UT | ST | SA |
-|---|---|---|---|---|
-| [SPEC-EXPORT-001](#spec-export-001) | ● |  | 1 |  |
-| [SPEC-EXPORT-002](#spec-export-002) | ● |  | 3 |  |
+| Specification | [export.ts](../../src/app/export.ts) | [exported.ts](../../src/viewer/exported.ts) | UT | ST | SA |
+|---|---|---|---|---|---|
+| [SPEC-EXPORT-001](#spec-export-001) | ● |  |  | 1 |  |
+| [SPEC-EXPORT-002](#spec-export-002) | ● |  |  | 3 |  |
+| [SPEC-EXPORT-003](#spec-export-003) | ● |  |  | 2 |  |
+| [SPEC-EXPORT-004](#spec-export-004) |  | ● |  | 1 |  |
 
 ### PLACE — Other places to use it
 
@@ -338,7 +344,7 @@ Look up which specifications a file affects before changing it.
 | [spec/tools/pages.ts](../../spec/tools/pages.ts) | [SPEC-ARCH-003](#spec-arch-003), [SPEC-ARCH-005](#spec-arch-005), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-006](#spec-open-006) |
 | [spec/tools/release.ts](../../spec/tools/release.ts) | [SPEC-ARCH-007](#spec-arch-007) |
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
-| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
+| [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-EXPORT-003](#spec-export-003), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |
 | [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
@@ -353,10 +359,11 @@ Look up which specifications a file affects before changing it.
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002) |
 | [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-007](#spec-place-007) |
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-016](#spec-point-016), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-018](#spec-point-018), [SPEC-POINT-019](#spec-point-019), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-021](#spec-point-021) |
+| [src/viewer/exported.ts](../../src/viewer/exported.ts) | [SPEC-EXPORT-004](#spec-export-004) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029) |
 | [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-024](#spec-point-024), [SPEC-POINT-025](#spec-point-025), [SPEC-POINT-026](#spec-point-026), [SPEC-POINT-027](#spec-point-027), [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028), [SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028), [SPEC-SCENE-004](#spec-scene-004) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008), [SPEC-PLACE-009](#spec-place-009) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
 | [src/vscode/notes.ts](../../src/vscode/notes.ts) | [SPEC-PLACE-009](#spec-place-009) |

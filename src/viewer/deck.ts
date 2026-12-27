@@ -8,9 +8,14 @@ export interface RenderedScene {
   lines?: number[];
   children: RenderedScene[];
 }
+/** 強調の種類。文章の項目をたどるか、図のブロックをたどるか */
+export type Spotlight = 'text' | 'diagram';
+
 export interface RenderedDeck {
   title: string;
   /** 文書の言語。分からなければ付けない */
   lang?: string;
   scenes: RenderedScene[];
+  /** 最初から使う強調。書き出すときに、使っていれば付ける */
+  spotlight?: Spotlight | undefined;
 }

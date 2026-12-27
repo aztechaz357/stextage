@@ -2,10 +2,16 @@
 
 **English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
 
-## 0.5.0
+## 0.6.0
 
 - Texts on the canvas: press T, click and type. Colors, sizes, the eraser and undo work as they do for the pen
-- A colored icon for **Open with zoomd**, so that you can tell it from the Markdown preview
+
+## 0.5.0
+
+- The "Open with zoomd" button at the top right of the editor now has its own color icon
+- If you export while highlighting is on, the exported HTML also starts with highlighting on
+- The exported HTML shows a guide to the main controls for 8 seconds after it opens
+- On a touch screen, swipe left in the exported HTML for the next scene and right for the previous one
 
 ## 0.4.0
 

@@ -18,7 +18,10 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | `minTime` | 500 | ms | Shortest time to move between scenes | MOVE |
 | `maxTime` | 1800 | ms | Longest time to move between scenes | MOVE |
 | `hideAfter` | 2500 | ms | Time until the buttons are hidden | MOVE |
+| `swipeTime` | 300 | ms | Longest time of a swipe | MOVE |
+| `swipeDistance` | 50 | px | Shortest distance of a swipe | MOVE |
 | `trail` | 450 | ms | Time until the trail disappears | POINT |
+| `guideTime` | 8000 | ms | Time the guide to the controls is shown | EXPORT |
 
 ## OPEN — Opening a document
 
@@ -66,7 +69,7 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-move-004"></a>**[SPEC-MOVE-004](traceability-matrix.md#spec-move-004)** | Fades the other pages of the same scene | [REQ-MOVE-01](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-005"></a>**[SPEC-MOVE-005](traceability-matrix.md#spec-move-005)** | Switches scenes without motion when the system is set to reduce motion | [REQ-MOVE-01](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-006"></a>**[SPEC-MOVE-006](traceability-matrix.md#spec-move-006)** | Shows the whole canvas with a key and moves to a scene when it is clicked | [REQ-MOVE-02](requirements-spec.md#move) | Functional | ST 2 | ✅ Implemented |
-| <a id="spec-move-007"></a>**[SPEC-MOVE-007](traceability-matrix.md#spec-move-007)** | Dragging moves the canvas by the same distance. A drag that starts on a link does not open it | [REQ-MOVE-03](requirements-spec.md#move) | Functional | UT 1, ST 3 | ✅ Implemented |
+| <a id="spec-move-007"></a>**[SPEC-MOVE-007](traceability-matrix.md#spec-move-007)** | Dragging moves the canvas by the same distance. A drag that starts on a link does not open it | [REQ-MOVE-03](requirements-spec.md#move) | Functional | UT 1, ST 4 | ✅ Implemented |
 | <a id="spec-move-008"></a>**[SPEC-MOVE-008](traceability-matrix.md#spec-move-008)** | Zooms with the wheel around the pointer, and with + and - around the center of the screen | [REQ-MOVE-03](requirements-spec.md#move) | Functional | UT 1, ST 3 | ✅ Implemented |
 | <a id="spec-move-009"></a>**[SPEC-MOVE-009](traceability-matrix.md#spec-move-009)** | Returns to the current scene with 0 or Esc, and continues in order with the arrow keys | [REQ-MOVE-03](requirements-spec.md#move) | Functional | ST 3 | ✅ Implemented |
 | <a id="spec-move-010"></a>**[SPEC-MOVE-010](traceability-matrix.md#spec-move-010)** | Limits moving and zooming so that the content is never lost | [REQ-MOVE-03](requirements-spec.md#move) | Functional | UT 1 | ✅ Implemented |
@@ -74,6 +77,7 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.md#spec-move-012)** | Switches to full screen and back with F | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.md#spec-move-013)** | Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.md#spec-move-014)** | Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, pen, notes, full screen), also when they are switched with keys | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-move-015"></a>**[SPEC-MOVE-015](traceability-matrix.md#spec-move-015)** | Moves on with a swipe to the left and back with a swipe to the right: a sideways move of one finger within `swipeTime` (300 ms) and of at least `swipeDistance` (50 px). Other moves pan the canvas. Does not switch scenes while the page is zoomed in with two fingers | [REQ-MOVE-05](requirements-spec.md#move) | Functional | ST 5 | ✅ Implemented |
 
 ## POINT — Pointing and emphasis
 
@@ -87,7 +91,7 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-point-006"></a>**[SPEC-POINT-006](traceability-matrix.md#spec-point-006)** | While it is on, goes through paragraphs and list items in order and moves to the next scene after the last one | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-point-007"></a>**[SPEC-POINT-007](traceability-matrix.md#spec-point-007)** | Fades everything except the current item and the heading | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.md#spec-point-008)** | Shows everything normally in the overview and while moving freely | [REQ-POINT-02](requirements-spec.md#point) | Functional | ST 2 | ✅ Implemented |
-| <a id="spec-point-022"></a>**[SPEC-POINT-022](traceability-matrix.md#spec-point-022)** | Turns the pen on and off with W. While it is on, dragging draws a line instead of moving the view, and clicks do not follow links or go to scenes. Keys and the wheel still move and zoom. The pen and the laser pointer are never on together | [REQ-POINT-03](requirements-spec.md#point) | Functional | ST 3 | ✅ Implemented |
+| <a id="spec-point-022"></a>**[SPEC-POINT-022](traceability-matrix.md#spec-point-022)** | Turns the pen on and off with W. While it is on, dragging draws a line instead of moving the view, and clicks do not follow links or go to scenes. Keys and the wheel still move and zoom. The pen and the laser pointer are never on together | [REQ-POINT-03](requirements-spec.md#point) | Functional | ST 4 | ✅ Implemented |
 | <a id="spec-point-023"></a>**[SPEC-POINT-023](traceability-matrix.md#spec-point-023)** | On a pen tablet, the line gets thicker with pressure | [REQ-POINT-03](requirements-spec.md#point) | Functional | UT 1, ST 1 | ✅ Implemented |
 | <a id="spec-point-024"></a>**[SPEC-POINT-024](traceability-matrix.md#spec-point-024)** | Has four colors (red, blue, green, yellow; C changes them) and three widths, and remembers the choice | [REQ-POINT-03](requirements-spec.md#point) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-point-025"></a>**[SPEC-POINT-025](traceability-matrix.md#spec-point-025)** | The eraser (X, or the eraser end of the pen) removes each line it touches. Z undoes drawing and erasing one step at a time. All lines can be removed at once | [REQ-POINT-03](requirements-spec.md#point) | Functional | UT 1, ST 1 | ✅ Implemented |
@@ -115,6 +119,8 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 |---|---|---|---|---|---|
 | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.md#spec-export-001)** | Saves one HTML file that contains the diagrams and the local images and works without a network | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002)** | The laser pointer and the spotlight also work in the exported file | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 3 | ✅ Implemented |
+| <a id="spec-export-003"></a>**[SPEC-EXPORT-003](traceability-matrix.md#spec-export-003)** | The exported file starts with the spotlight that was in use when it was exported, so it also works on a phone, which has no keys | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-export-004"></a>**[SPEC-EXPORT-004](traceability-matrix.md#spec-export-004)** | Shows a guide to the main keys for `guideTime` (8000 ms) when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 1 | ✅ Implemented |
 
 ## PLACE — Other places to use it
 

@@ -35,6 +35,9 @@ const CONSTANTS: Record<string, [file: string, code: (value: number) => string]>
   minTime: ['src/core/camera.ts', (v) => `Math.max(${v}, Math.abs(`],
   maxTime: ['src/core/camera.ts', (v) => `Math.min(${v}, Math.max(`],
   hideAfter: ['src/app/toolbar.ts', (v) => `classList.add('idle'), ${v})`],
+  swipeTime: ['src/viewer/player.ts', (v) => `SWIPE_TIME = ${v};`],
+  swipeDistance: ['src/viewer/player.ts', (v) => `SWIPE_DISTANCE = ${v};`],
+  guideTime: ['src/viewer/exported.ts', (v) => `GUIDE_MS = ${v};`],
   trail: ['src/viewer/laser.ts', (v) => `TRAIL_MS = ${v};`],
 };
 
