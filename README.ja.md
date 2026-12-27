@@ -8,6 +8,8 @@ Markdown のファイルを、広い 1 枚の面をズームと移動でたど�
 
 **使う: https://aztechaz357.github.io/zoomd/?lang=ja**
 
+![Markdown が 1 枚の広い面になり、場面に寄って項目を 1 つずつ強調し、図へ移ってレーザーポインターで指し、最後に全体を見せる様子](docs/images/demo.ja.gif)
+
 ## ファイルは、外へ送りません
 
 読み込みから書き出しまで、ブラウザの中だけで行います。公開しているページでは、外への送信を CSP（ブラウザの仕組み）でも止めています。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。
@@ -62,6 +64,7 @@ npm run dev
 | `npm test` | 解析・配置・カメラの計算のテスト |
 | `npm run e2e` | Chrome での操作のテスト |
 | `npm run build` | `dist/` に作る |
+| `npm run demo` | 先頭のデモを撮り直す（[ffmpeg](https://ffmpeg.org/) が要る） |
 | `npm run trace` | 要求仕様書・テスト仕様書などを、`spec/usdm/*.yaml` とコードの印から作り直す |
 | `npm run site` | アプリと文書を、公開するものと同じ形で `dist/` に作る |
 

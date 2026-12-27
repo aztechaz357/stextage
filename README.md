@@ -8,6 +8,8 @@ zoomd turns the Markdown you already have into a presentation that zooms and pan
 
 **Try it: https://aztechaz357.github.io/zoomd/?lang=en**
 
+![A Markdown file becomes one big canvas. The view zooms into a scene, highlights list items one by one, jumps to a diagram, points at it with a laser, and zooms back out.](docs/images/demo.gif)
+
 ## Your files never leave your device
 
 Everything, from opening to exporting, happens inside your browser. On the published page, a Content Security Policy also blocks the page from sending data out. Only when your document uses images from the web are those images loaded from their sites.
@@ -60,6 +62,7 @@ npm run dev
 | `npm test` | Test parsing, layout, and camera math |
 | `npm run e2e` | Test the app in Chrome |
 | `npm run build` | Build into `dist/` |
+| `npm run demo` | Record the demo above again (needs [ffmpeg](https://ffmpeg.org/)) |
 | `npm run trace` | Regenerate the requirements, test cases and other documents from `spec/usdm/*.yaml` and the tags in the code |
 | `npm run site` | Build the app and the documents into `dist/`, as they are published |
 
