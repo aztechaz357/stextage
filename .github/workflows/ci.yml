@@ -28,6 +28,8 @@ jobs:
       - run: npm run check
       - run: npm run typecheck
       - run: npm run trace -- --check
+      # 拡張機能の版に、変更履歴があるか
+      - run: node spec/tools/release.ts
       - run: npm run e2e
       # VS Code は画面がないと動かないので、仮の画面を用意する
       - run: xvfb-run -a npm run e2e:vscode

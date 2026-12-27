@@ -22,7 +22,7 @@
 | [PLACE ほかの使い方](#place) | 3 | 8 | 一部は計画（1 件の要求） |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
 | [LANG 表示する言語](#lang) | 2 | 6 | 実装済 |
-| [ARCH 構造と開発](#arch) | 2 | 6 | 実装済 |
+| [ARCH 構造と開発](#arch) | 2 | 7 | 実装済 |
 
 <a id="open"></a>
 
@@ -371,3 +371,4 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-ARCH-004](specification.ja.md#spec-arch-004) | マトリクスで、仕様ごとに実装しているファイルも分かる |  |
 | 仕様 | [SPEC-ARCH-005](specification.ja.md#spec-arch-005) | リンクから、コードの行とテストの行へ移れ、テストの結果も分かる |  |
 | 仕様 | [SPEC-ARCH-006](specification.ja.md#spec-arch-006) | サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める |  |
+| 仕様 | [SPEC-ARCH-007](specification.ja.md#spec-arch-007) | 拡張機能は、タグ・版の番号・英日の変更履歴がそろったときだけ公開する |  |

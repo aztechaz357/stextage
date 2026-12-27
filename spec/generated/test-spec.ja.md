@@ -12,7 +12,7 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 92 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 95 |
 | `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 66 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
@@ -41,6 +41,7 @@
 | <a id="ut-parse"></a>UT-PARSE | **見出しから場面を作る**<br>・見出し 1 つを 1 場面にし、階層を入れ子にする<br>・見出しの段が飛んでいても、直前の浅い見出しの中に入れる<br>・最初の見出しより前の内容も、場面として残す<br>・見出しのない文書も、1 つの場面にする<br>・コードの中の # は見出しとして扱わない<br>・区切り線で、同じ場面の中のページを分ける<br>・見出しの直前の区切り線で、空のページを作らない<br>・先頭の front matter は表示せず、title を文書の題名に使う<br>・front matter がなければ、最初の見出しを題名に使い、飾りは外す<br>・改行が CRLF でも、BOM が付いていても読める<br>・表示する内容がなければ、場面は 0 になる<br>・文書の後ろで定義したリンク先も使える<br>・文書の言語を、front matter か、かなの有無から決める: … | [SPEC-SCENE-001](traceability-matrix.ja.md#spec-scene-001)<br>[SPEC-SCENE-002](traceability-matrix.ja.md#spec-scene-002)<br>[SPEC-SCENE-003](traceability-matrix.ja.md#spec-scene-003)<br>[SPEC-SCENE-005](traceability-matrix.ja.md#spec-scene-005)<br>[SPEC-SCENE-006](traceability-matrix.ja.md#spec-scene-006)<br>[SPEC-LANG-006](traceability-matrix.ja.md#spec-lang-006) | [parse.test.ts](../../src/core/parse.test.ts) |
 | <a id="ut-path"></a>UT-PATH | **手元の画像の場所**<br>・… から見た … は …<br>・… は手元のファイルではない | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **直した後も、いまの場面にとどまる**<br>・前に場面が増えても減っても、同じ題名の場面を選ぶ<br>・同じ題名がいくつもあれば、いちばん近い場面を選ぶ<br>・題名を直したときは、同じ順番の場面を選び、最後を越えない | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
+| <a id="ut-release"></a>UT-RELEASE | **公開してよい版か**<br>・タグ・版の番号・英日の変更履歴がそろえば、英語の変更点を返す<br>・タグと版の番号が違えば断る<br>・片方の変更履歴にその版がないか、中身が空なら断る | [SPEC-ARCH-007](traceability-matrix.ja.md#spec-arch-007) | [release.test.ts](../../tests/trace/release.test.ts) |
 | <a id="ut-stop"></a>UT-STOP | **カーソルのある行の場面を選ぶ**<br>・… 行目なら … 番目<br>・最初の場面より前の行なら、最初の場面を選ぶ | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-testlink"></a>UT-TESTLINK | **テストの番号のリンク**<br>・マトリクスから、同じ言語のテスト仕様書の行へ移れる<br>・1 つの番号を分け合うテストでは、移る先を 1 つだけにする | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-text"></a>UT-TEXT | **画面の文の英語と日本語**<br>・index.html の文は、すべて日本語があり、使っていない日本語もない | [SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003) | [messages.test.ts](../../src/app/messages.test.ts) |

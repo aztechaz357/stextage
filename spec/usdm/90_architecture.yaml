@@ -49,3 +49,7 @@ requirements:
         text:
           en: "The site opens the app first. The overview of the documents links to every document and back to the app"
           ja: "サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める"
+      - id: SPEC-ARCH-007
+        text:
+          en: "An extension is published only when its tag, its version and both changelogs agree"
+          ja: "拡張機能は、タグ・版の番号・英日の変更履歴がそろったときだけ公開する"

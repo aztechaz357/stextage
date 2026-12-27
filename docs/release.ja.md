@@ -2,7 +2,7 @@
 
 [English](release.md) | **日本語**
 
-`main` にマージすると、自動で公開される。手で行う作業はない。
+アプリと文書は、`main` にマージすると自動で公開される。VS Code の拡張機能は、タグを付けて公開する。
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,36 @@ flowchart LR
 
 ## VS Code の拡張機能
 
-Marketplace には、まだ出していない。`npm run vscode` で `vscode/zoomd.vsix` ができる。GitHub Actions でも、実行ごとに `zoomd-vsix` として残る。
+一度公開した版は差し替えられず、消した拡張機能の名前は二度と使えない。小さな直しでも、版の番号を上げる。0.x の間は、機能を足したら minor、直しただけなら patch を上げる。
+
+### はじめて公開する前に 1 度だけ
+
+[Marketplace の管理画面](https://marketplace.visualstudio.com/manage/publishers/aztechaz357)で **Trusted Publishing** を開き、下の値で登録する。GitHub Actions が、鍵を保存せずに公開できるようになる。
+
+| 欄 | 値 |
+|---|---|
+| Policy name | `zoomd` |
+| Repository owner | `aztechaz357` |
+| Repository | `zoomd` |
+| Workflow | `release.yml` |
+| Environment | 空のまま |
+
+### 公開するたびに
+
+1. `vscode/package.json` の版の番号を上げ、`vscode/CHANGELOG.md` と `CHANGELOG.ja.md` に変更点を書いて、PR をマージする。
+2. `npm run vscode` で作り、`code --install-extension vscode/zoomd.vsix` で入れて試す。
+3. `main` のコミットに、`v` と版の番号を付けたタグを付けて push する。**これで公開される。**
+
+```powershell
+git tag v0.2.1 origin/main
+```
+
+```powershell
+git push origin v0.2.1
+```
+
+4. [GitHub Actions の Release](https://github.com/aztechaz357/zoomd/actions/workflows/release.yml) が、テストを通してから Marketplace に公開し、GitHub Releases にも残す。
+5. Marketplace の確認が終わったら、VS Code から入れて動くことを確かめる。
 
 ## 手元で、公開と同じものを見る
 
@@ -48,4 +77,6 @@ npx vite preview
 
 - テストが失敗したときは公開されず、前の版が残る。直す PR を作る。
 - 公開したものに誤りがあったときは、GitHub の PR の画面の **Revert** で取り消しの PR を作り、マージする。
-- 公開の処理だけが失敗したときは、GitHub Actions で失敗した処理をやり直す。
+- 公開の処理だけが失敗したときは、GitHub Actions で失敗した処理をやり直す。拡張機能なら、先に Trusted Publishing の登録を確かめる。公開済みの版は飛ばす。
+- タグ・版の番号・変更履歴がそろっていないか、`main` にないコミットなら、拡張機能は公開されない。PR で直し、新しいコミットにタグを付ける。
+- GitHub Actions を使わずに拡張機能を公開するときは、管理画面の **New extension** から `vscode/zoomd.vsix` を上げる。

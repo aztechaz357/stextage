@@ -22,7 +22,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [PLACE Other places to use it](#place) | 3 | 8 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
-| [ARCH Structure and development](#arch) | 2 | 6 | Implemented |
+| [ARCH Structure and development](#arch) | 2 | 7 | Implemented |
 
 <a id="open"></a>
 
@@ -371,3 +371,4 @@ Constraints that keep the code easy to change.
 | Specification | [SPEC-ARCH-004](specification.md#spec-arch-004) | The matrix also shows which files implement each specification |  |
 | Specification | [SPEC-ARCH-005](specification.md#spec-arch-005) | Links lead to the line of the code and to the row of the test, and show the test result |  |
 | Specification | [SPEC-ARCH-006](specification.md#spec-arch-006) | The site opens the app first. The overview of the documents links to every document and back to the app |  |
+| Specification | [SPEC-ARCH-007](specification.md#spec-arch-007) | An extension is published only when its tag, its version and both changelogs agree |  |

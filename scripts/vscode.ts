@@ -48,7 +48,8 @@ const view = build({
 });
 await Promise.all([extension, view]);
 
-for (const file of ['package.json', 'package.nls.json', 'package.nls.ja.json', 'README.md'])
+const files = ['package.json', 'package.nls.json', 'package.nls.ja.json'];
+for (const file of [...files, 'README.md', 'CHANGELOG.md'])
   cpSync(join(source, file), join(out, file));
 cpSync(join(root, 'LICENSE'), join(out, 'LICENSE'));
 cpSync(join(root, 'public/icon.png'), join(out, 'icon.png'));

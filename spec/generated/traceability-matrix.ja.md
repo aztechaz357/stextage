@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 81 | 81 |
-| 実装済みの仕様 → 実装（制約を除く） | 80 | 80 |
-| テスト → 仕様 | 92 | 92 |
+| 実装済みの仕様 → テスト | 82 | 82 |
+| 実装済みの仕様 → 実装（制約を除く） | 81 | 81 |
+| テスト → 仕様 | 93 | 93 |
 | 計画中の要求 | 4 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -150,6 +150,7 @@
 | [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-004"></a>**[SPEC-ARCH-004](specification.ja.md#spec-arch-004)** マトリクスで、仕様ごとに実装しているファイルも分かる | [filesTable](../../spec/tools/documents.ts) | [UT-MATRIX](test-spec.ja.md#ut-matrix)<br>[UT-MATRIXPAGE](test-spec.ja.md#ut-matrixpage) | ✅ |
 | [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-005"></a>**[SPEC-ARCH-005](specification.ja.md#spec-arch-005)** リンクから、コードの行とテストの行へ移れ、テストの結果も分かる | [renderPage](../../spec/tools/pages.ts) | [UT-FACTS](test-spec.ja.md#ut-facts)<br>[UT-TESTLINK](test-spec.ja.md#ut-testlink) | ✅ |
 | [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-006"></a>**[SPEC-ARCH-006](specification.ja.md#spec-arch-006)** サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める | [overview](../../spec/tools/overview.ts) | [ST-DOCS-01](test-spec.ja.md#st-docs-01)<br>[UT-OVERVIEW](test-spec.ja.md#ut-overview) | ✅ |
+| [REQ-ARCH-02](requirements-spec.ja.md#arch) | <a id="spec-arch-007"></a>**[SPEC-ARCH-007](specification.ja.md#spec-arch-007)** 拡張機能は、タグ・版の番号・英日の変更履歴がそろったときだけ公開する | [releaseNotes](../../spec/tools/release.ts) | [UT-RELEASE](test-spec.ja.md#ut-release) | ✅ |
 
 ## 3. 仕様 × ファイル（XDDP 形式）
 
@@ -297,14 +298,15 @@
 
 <!-- matrix -->
 
-| 仕様 | [documents.ts](../../spec/tools/documents.ts) | [overview.ts](../../spec/tools/overview.ts) | [pages.ts](../../spec/tools/pages.ts) | [trace.ts](../../spec/tools/trace.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|
-| [SPEC-ARCH-001](#spec-arch-001) |  |  |  |  |  |  | 1 |
-| [SPEC-ARCH-002](#spec-arch-002) |  |  |  | ● | 2 |  | 1 |
-| [SPEC-ARCH-003](#spec-arch-003) |  |  | ● |  | 1 |  |  |
-| [SPEC-ARCH-004](#spec-arch-004) | ● |  |  |  | 2 |  |  |
-| [SPEC-ARCH-005](#spec-arch-005) |  |  | ● |  | 2 |  |  |
-| [SPEC-ARCH-006](#spec-arch-006) |  | ● |  |  | 1 | 1 |  |
+| 仕様 | [documents.ts](../../spec/tools/documents.ts) | [overview.ts](../../spec/tools/overview.ts) | [pages.ts](../../spec/tools/pages.ts) | [release.ts](../../spec/tools/release.ts) | [trace.ts](../../spec/tools/trace.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|
+| [SPEC-ARCH-001](#spec-arch-001) |  |  |  |  |  |  |  | 1 |
+| [SPEC-ARCH-002](#spec-arch-002) |  |  |  |  | ● | 2 |  | 1 |
+| [SPEC-ARCH-003](#spec-arch-003) |  |  | ● |  |  | 1 |  |  |
+| [SPEC-ARCH-004](#spec-arch-004) | ● |  |  |  |  | 2 |  |  |
+| [SPEC-ARCH-005](#spec-arch-005) |  |  | ● |  |  | 2 |  |  |
+| [SPEC-ARCH-006](#spec-arch-006) |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-ARCH-007](#spec-arch-007) |  |  |  | ● |  | 1 |  |  |
 
 ## 4. 実装 → 仕様
 
@@ -316,6 +318,7 @@
 | [spec/tools/languages.ts](../../spec/tools/languages.ts) | [SPEC-LANG-005](#spec-lang-005) |
 | [spec/tools/overview.ts](../../spec/tools/overview.ts) | [SPEC-ARCH-006](#spec-arch-006) |
 | [spec/tools/pages.ts](../../spec/tools/pages.ts) | [SPEC-ARCH-003](#spec-arch-003)、[SPEC-ARCH-005](#spec-arch-005)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-OPEN-006](#spec-open-006) |
+| [spec/tools/release.ts](../../spec/tools/release.ts) | [SPEC-ARCH-007](#spec-arch-007) |
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-LANG-006](#spec-lang-006)、[SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-002](#spec-open-002)、[SPEC-OPEN-003](#spec-open-003) |
