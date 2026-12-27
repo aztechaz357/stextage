@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 102 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 94 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 97 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -27,7 +27,7 @@
 | <a id="ut-facts"></a>UT-FACTS | **サイトにだけ出すもの**<br>・実装のリンクを、宣言の行へ向ける<br>・テストの番号の横に、ページの言語で結果を出す。結果のないものには何も付けない<br>・同じ番号のテストが 1 つでも失敗か未実行なら、合格にしない | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-files"></a>UT-FILES | **選んだフォルダの中のファイル**<br>・.md と .markdown だけを、名前の順に候補にする<br>・node_modules と .git の中は見ない | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003) | [files.test.ts](../../src/app/files.test.ts) |
 | <a id="ut-free"></a>UT-FREE | **自由な移動とズーム**<br>・… 倍にしても、マウスの下の場所は動かない<br>・引ける限界でも全体が見え、寄れる限界でも、いちばん小さな場面より近くまで寄れる<br>・ドラッグした分だけ、中身がマウスに付いて動く<br>・どれだけ動かしても、内容を見失わない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010) | [camera.test.ts](../../src/core/camera.test.ts) |
-| <a id="ut-image"></a>UT-IMAGE | **拡張機能が読んでよい画像を決める**<br>・フォルダの中の画像を、フォルダからのパスと種類にする<br>・フォルダの外は読まない: …<br>・画像でないものは読まない: … | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003) | [images.test.ts](../../src/vscode/images.test.ts) |
+| <a id="ut-image"></a>UT-IMAGE | **拡張機能が読んでよい画像を決める**<br>・フォルダの中の画像を、フォルダからのパスと種類にする<br>・フォルダの外は読まない: …<br>・画像でないものは読まない: … | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003) | [images.test.ts](../../src/core/images.test.ts) |
 | <a id="ut-ink"></a>UT-INK | **ペンの線**<br>・筆圧が強いほど太くし、マウスでは選んだ太さにする<br>・消しゴムは、点の間の線に触れても当たる<br>・場面が増えても、題名が変わっても、書いた場面に付いていく | [SPEC-POINT-023](traceability-matrix.ja.md#spec-point-023)<br>[SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [ink.test.ts](../../src/core/ink.test.ts) |
 | <a id="ut-lang"></a>UT-LANG | **言語を決める**<br>・ブラウザの表示言語が … なら … で出す<br>・URL の指定 …、前に選んだ言語 …、ブラウザ … の順に見て … | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001) | [messages.test.ts](../../src/app/messages.test.ts) |
 | <a id="ut-layout"></a>UT-LAYOUT | **場面の配置**<br>・# の周りに置いた … 個の ## は、重ならない<br>・# の題名は、周りの ## より大きく見せる<br>・### は ## の枠の中に、小さく、本文と重ならずに置く<br>・文書に書いた順に、ページごとに止まる<br>・1 ページの場面は子を含む枠全体を、複数ページの場面は 1 ページずつ映す<br>・複数の # も重ならず、全体の範囲に収まる<br>・横に空きがあれば、子は縦に積まずに横へ並べる<br>・同じ入力からは、いつも同じ配置になる | [SPEC-SCENE-007](traceability-matrix.ja.md#spec-scene-007)<br>[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)<br>[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)<br>[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010) | [layout.test.ts](../../src/core/layout.test.ts) |
@@ -54,6 +54,9 @@
 
 | ID | 確かめること | 検証する仕様 | テストコード |
 |---|---|---|---|
+| <a id="st-command-01"></a>ST-COMMAND-01 | コマンドで開き、保存するたびに、いまの場面のまま新しい内容に変わる | [SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010)<br>[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011)<br>[SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012) | [command.spec.ts](../../tests/command/command.spec.ts) |
+| <a id="st-command-02"></a>ST-COMMAND-02 | 合言葉のない URL・ほかの名前での接続・フォルダの外のファイルを断る | [SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012)<br>[SPEC-PLACE-013](traceability-matrix.ja.md#spec-place-013) | [command.spec.ts](../../tests/command/command.spec.ts) |
+| <a id="st-command-03"></a>ST-COMMAND-03 | 使い方と版を出し、開けないファイルのときは理由を出して終わる | [SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-content-01"></a>ST-CONTENT-01 | Mermaid の図を描き、描けない図は理由とコードを見せる | [SPEC-CONTENT-001](traceability-matrix.ja.md#spec-content-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-02"></a>ST-CONTENT-02 | フォルダを開くと、手元の画像を表示し、ない画像は知らせる | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-03"></a>ST-CONTENT-03 | Markdown の中のスクリプトは動かさない | [SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005) | [present.spec.ts](../../tests/e2e/present.spec.ts) |

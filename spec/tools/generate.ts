@@ -100,6 +100,7 @@ async function readTests(): Promise<TestCase[]> {
     vitestCases(),
     playwrightCases('playwright.config.ts'),
     playwrightCases('playwright.vscode.config.ts'),
+    playwrightCases('playwright.command.config.ts'),
   ]);
   return found
     .flat()

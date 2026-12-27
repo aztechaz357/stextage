@@ -24,15 +24,18 @@ export function playerScript(): Plugin {
 }
 
 // @trace SPEC-PRIVACY-001 SPEC-PRIVACY-002
-/** 作ったページから、外へ通信できないようにする（Web 上の画像を読むことだけは許す） */
-function contentSecurityPolicy(): Plugin {
+/**
+ * 作ったページから、外へ通信できないようにする（Web 上の画像を読むことだけは許す）。
+ * コマンドで開くページは、保存を知るために、開いたサーバーとだけ通信する
+ */
+export function contentSecurityPolicy(connect = "'none'"): Plugin {
   const policy = [
     "default-src 'none'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     'img-src data: https: http:',
     "font-src 'self' data:",
-    "connect-src 'none'",
+    `connect-src ${connect}`,
     "form-action 'none'",
     "base-uri 'none'",
   ].join('; ');

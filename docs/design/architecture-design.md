@@ -72,6 +72,7 @@ flowchart TD
 | `src/viewer` | Plays the presentation. Also goes into exported files | `core` |
 | `src/app` | The browser app. The extension also uses its conversion, export and controls | `core` and `viewer` |
 | `src/vscode` | The VS Code extension. `extension.ts` runs in VS Code and `view.ts` in the presentation view | `core`, `viewer` and `app` |
+| `src/command` | The `zoomd` command. Runs in Node. The browser side is `app` itself | `core`, `viewer` and `app` |
 
 `SA-LAYER` finds violations.
 
@@ -101,18 +102,23 @@ Each page remembers the line where it starts in the document. Moving between the
 
 The speaker notes are a second webview, which the extension moves to its own window. The two views cannot reach each other, so the extension passes the current scene to the notes, and keys and buttons back to the presentation. The notes are drawn by the same code as in the browser.
 
+### 4.7 Command
+
+`zoomd talk.md` runs a small server that only this computer can reach, and opens the app in the browser. When the file changes, the server sends the document with Server-Sent Events. The app prepares the new presentation, then swaps it in and keeps the current scene and the features in use. The server notices changes by checking the time of the file every 0.2 seconds, which also works with editors that write another file and then replace the original.
+
 ## 5. Safety
 
 | Risk | Protection |
 |---|---|
 | A script in the document runs | DOMPurify removes scripts and `javascript:` links |
 | The contents of the document leave the device | There is no code that sends them. The published page also blocks it with `connect-src 'none'` in its CSP |
+| Other people or other pages read from the command's server | It listens only on `127.0.0.1`, puts a key that changes every time in the address, and checks `Host`. It only gives out the document, its ink file and the images in the folder |
 | Text of the document becomes a script in the exported file | `<` is replaced with its JSON escape before embedding |
 
 Only images from the web written in the document are loaded from their sites. Those sites can tell that the image was loaded.
 
 ## 6. Current limits
 
-- A single long table or list is not split, so its text becomes small ([#6](https://github.com/aztechaz357/zoomd/issues/6))
 - Formulas and footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/zoomd/issues/8))
-- Changes to the chosen file are not noticed. Open it again after editing ([#7](https://github.com/aztechaz357/zoomd/issues/7))
+- The browser app does not notice changes to the chosen file. Open it again after editing, or use the command
+- The command cannot export to HTML by itself. Export from the browser it opens ([#7](https://github.com/aztechaz357/zoomd/issues/7))

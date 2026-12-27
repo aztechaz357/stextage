@@ -134,6 +134,10 @@
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
+| <a id="spec-place-010"></a>**[SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010)** | zoomd talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-place-011"></a>**[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011)** | ファイルを保存するたびに、新しい内容に変える。いま見ている場面と、使っている機能は変えない | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-012"></a>**[SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012)** | コマンドを動かしたフォルダ（文書がその外なら、文書のあるフォルダ）の中の画像を表示し、ほかのファイルはブラウザに渡さない。talk.ink.json に保存した書き込みも戻す | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-place-013"></a>**[SPEC-PLACE-013](traceability-matrix.ja.md#spec-place-013)** | 発表を開けるのは、このパソコンだけにする。ほかの Web ページからは読めない | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-001"></a>**[SPEC-PLACE-001](traceability-matrix.ja.md#spec-place-001)** | エディタの上のボタンかコマンドで、開いている Markdown を横に表示する | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-002"></a>**[SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002)** | 保存を待たずに、直した内容を反映する。いま見ている場面と、使っている機能は変えない | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-place-003"></a>**[SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003)** | ワークスペースのフォルダ（なければ文書のあるフォルダ）の中の画像を表示し、外のファイルは読まない | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |

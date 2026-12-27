@@ -11,6 +11,7 @@ import './app.css';
 import { askInclude } from './ask.ts';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
+import { fetchFile, followDocument, isLive } from './live.ts';
 import { messagesFor, pickLanguage, translatePage } from './messages.ts';
 import { type NotesWindow, openNotes } from './notes.ts';
 import { renderDeck } from './render.ts';
@@ -45,9 +46,12 @@ let player: Player | undefined;
 let position: Position | undefined;
 let notes: NotesWindow | undefined;
 let current: { deck: RenderedDeck; name: string } | undefined;
+/** コマンドで開いた文書を見るのをやめる */
+let unfollow: (() => void) | undefined;
 
 // @trace SPEC-OPEN-001 SPEC-OPEN-003 SPEC-OPEN-004
 function openFiles(files: FileSet): void {
+  unfollow?.();
   const paths = markdownPaths(files);
   choices.replaceChildren();
   message.textContent = '';
@@ -68,17 +72,23 @@ function openFiles(files: FileSet): void {
   }
 }
 
+interface Source {
+  path: string;
+  text: string;
+  /** 文書の隣に保存してあった、面の上に書いたもの */
+  ink: string | undefined;
+  /** 文書から参照しているファイルを読む */
+  readFile: (path: string) => Promise<Blob | undefined>;
+}
+
 // @trace SPEC-POINT-031
-/** 文書の隣に保存してあった、面の上に書いたもの */
-async function readInk(path: string, files: FileSet): Promise<string | undefined> {
-  const name = inkPath(path);
-  const text = await files.get(name)?.text();
-  if (text === undefined) return;
+function checkInk({ path, ink }: Source): string | undefined {
+  if (ink === undefined) return;
   try {
-    parseInk(text);
-    return text;
+    parseInk(ink);
+    return ink;
   } catch {
-    alert(messages.inkUnreadable(name));
+    alert(messages.inkUnreadable(inkPath(path)));
     return;
   }
 }
@@ -86,48 +96,69 @@ async function readInk(path: string, files: FileSet): Promise<string | undefined
 async function present(path: string, files: FileSet): Promise<void> {
   message.textContent = messages.preparing;
   try {
-    const deck = parseDeck((await files.get(path)?.text()) ?? '');
-    if (deck.scenes.length === 0) {
-      message.textContent = messages.empty;
-      return;
-    }
-    const rendered = await renderDeck(deck, {
-      path,
-      messages,
-      readFile: async (file) => files.get(file),
-    });
-    rendered.ink = await readInk(path, files);
+    const text = (await files.get(path)?.text()) ?? '';
+    const ink = await files.get(inkPath(path))?.text();
+    await show({ path, text, ink, readFile: async (file) => files.get(file) });
+  } catch (error) {
+    close();
+    showError(error);
+  }
+}
+
+function showError(error: unknown): void {
+  message.textContent = messages.openFailed(error instanceof Error ? error.message : String(error));
+}
+
+/** keep なら、いまの発表の場面と、使っている機能を引き継ぐ */
+async function show(source: Source, keep = false): Promise<void> {
+  const { path } = source;
+  const deck = parseDeck(source.text);
+  if (deck.scenes.length === 0) {
+    message.textContent = messages.empty;
+    return;
+  }
+  const rendered = await renderDeck(deck, { path, messages, readFile: source.readFile });
+  const old = keep ? player : undefined;
+  if (!old) {
     player?.destroy();
-    home.hidden = true;
-    stage.hidden = false;
+    rendered.ink = checkInk(source);
     // レーザーポインターとペンは、文書を開くたびに使わない状態から始まる
     setPressed('laser', false);
     setPressed('pen', false);
+  }
+  home.hidden = true;
+  stage.hidden = false;
+  // 用意ができてから入れ替え、直している間も画面が消えないようにする
+  const host = document.createElement('div');
+  stage.append(host);
+  try {
     player = await startPlayer(
-      stage,
+      host,
       rendered,
       (next) => {
         position = next;
         notes?.show(next);
       },
       setPressed,
-      undefined,
+      () => old?.place(),
       // ブラウザからは文書の隣に書けないので、ダウンロードで渡す
       async (marks) => {
         download(inkPath(path.replace(/^.*\//, '')), packInk(marks), 'application/json');
         return true;
       },
     );
-    current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
-    toolbar.hidden = false;
-    document.title = `${rendered.title} - zoomd`;
-    message.textContent = '';
-    wakeToolbar();
   } catch (error) {
-    close();
-    message.textContent = messages.openFailed(
-      error instanceof Error ? error.message : String(error),
-    );
+    host.remove();
+    throw error;
+  }
+  old?.destroy();
+  stage.replaceChildren(host);
+  current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
+  document.title = `${rendered.title} - zoomd`;
+  message.textContent = '';
+  if (toolbar.hidden) {
+    toolbar.hidden = false;
+    wakeToolbar();
   }
 }
 
@@ -214,3 +245,17 @@ addEventListener('drop', (event) => {
     message.textContent = messages.readFailed;
   });
 });
+
+// @trace SPEC-PLACE-011
+if (isLive()) {
+  // 閉じるのは、ブラウザのタブで行う
+  find('close').remove();
+  unfollow = followDocument(async ({ path, text, ink }) => {
+    try {
+      await show({ path, text, ink, readFile: fetchFile }, true);
+    } catch (error) {
+      // 直している途中かもしれないので、前の発表は残す
+      showError(error);
+    }
+  });
+}

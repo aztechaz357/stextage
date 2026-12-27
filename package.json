@@ -18,6 +18,8 @@
     "e2e": "playwright test",
     "vscode": "node scripts/vscode.ts",
     "e2e:vscode": "npm run vscode && playwright test -c playwright.vscode.config.ts",
+    "command": "node scripts/command.ts",
+    "e2e:command": "npm run command && playwright test -c playwright.command.config.ts",
     "demo": "vite build --outDir node_modules/.cache/demo && node scripts/demo.ts",
     "demo:vscode": "npm run vscode && node scripts/demo-vscode.ts",
     "logo": "node scripts/logo.ts",

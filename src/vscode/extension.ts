@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
 import { type Messages, messagesFor, pickLanguage } from '../app/messages.ts';
+import { imageIn, ROOT } from '../core/images.ts';
 import { inkPath } from '../core/paths.ts';
 import { parseInk } from '../core/saved.ts';
 import type { Position } from '../viewer/player.ts';
-import { imageIn, ROOT } from './images.ts';
 import type { FromNotes, FromView, ToNotes, ToView } from './protocol.ts';
 
 /** 入力が続く間は待ち、描き直しすぎないようにする（ミリ秒） */
