@@ -63,7 +63,8 @@ const notes = build({
 await Promise.all([extension, view, notes]);
 
 const files = ['package.json', 'package.nls.json', 'package.nls.ja.json'];
-for (const file of [...files, 'README.md', 'CHANGELOG.md'])
+const icons = ['open-light.svg', 'open-dark.svg'];
+for (const file of [...files, ...icons, 'README.md', 'CHANGELOG.md'])
   cpSync(join(source, file), join(out, file));
 cpSync(join(root, 'LICENSE'), join(out, 'LICENSE'));
 cpSync(join(root, 'public/icon.png'), join(out, 'icon.png'));

@@ -53,7 +53,10 @@
         "command": "zoomd.open",
         "title": "%open%",
         "category": "zoomd",
-        "icon": "$(preview)",
+        "icon": {
+          "light": "open-light.svg",
+          "dark": "open-dark.svg"
+        },
         "enablement": "editorLangId == markdown || resourceLangId == markdown"
       }
     ],
