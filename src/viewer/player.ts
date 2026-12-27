@@ -13,6 +13,7 @@ import { findPlace, findStop, type Place } from '../core/place.ts';
 import type { RenderedDeck, RenderedScene } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { createLaser } from './laser.ts';
+import { createPen, type PenState } from './pen.ts';
 
 /** 1 ページの高さの上限（player.css の .page の幅と合わせて、およそ 16:9） */
 const PAGE_HEIGHT = 540;
@@ -39,7 +40,7 @@ interface Detail {
 }
 
 /** 切り替えて使う機能。操作の欄に、使っているかどうかを出す */
-export type Mode = 'overview' | 'spotlight' | 'diagram-spotlight' | 'laser';
+export type Mode = 'overview' | 'spotlight' | 'diagram-spotlight' | 'laser' | 'pen';
 
 /** 強調の種類。文章の項目をたどるか、図のブロックをたどるか */
 export type Spotlight = 'text' | 'diagram';
@@ -50,6 +51,7 @@ export interface PlayerState extends Place {
   spotlight: Spotlight | undefined;
   step: number;
   laser: boolean;
+  pen: PenState;
   /** いまのページの、元の文書での最初の行 */
   line: number;
 }
@@ -61,6 +63,7 @@ export interface Player {
   advance(direction: 1 | -1): void;
   toggleOverview(): void;
   toggleLaser(): void;
+  togglePen(): void;
   toggleSpotlight(kind: Spotlight): void;
   destroy(): void;
 }
@@ -91,6 +94,20 @@ export async function startPlayer(
 
   const laser = createLaser(viewport, (on) => onMode?.('laser', on));
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
+  const pen = createPen(
+    viewport,
+    world,
+    layout.stops.map(({ id, page, rect }, stop) => ({
+      title: detailOf(stop)?.title ?? '',
+      rect,
+      scale: layout.pages.find((p) => p.id === id && p.page === page)?.scale ?? 1,
+    })),
+    (event) => {
+      const { k, x, y } = cameraTransform(view, size());
+      return { x: (event.clientX - x) / k, y: (event.clientY - y) / k, k };
+    },
+    (on) => onMode?.('pen', on),
+  );
   let index = 0;
   let overview = false;
   /** 使っている強調。使う間は、ページの中の項目 step を濃く見せる */
@@ -115,6 +132,7 @@ export async function startPlayer(
     spotlight = state.spotlight;
     step = Math.max(0, Math.min(state.step, itemsOf(index).length - 1));
     if (state.laser) laser.toggle();
+    pen.resume(state.pen);
   }
 
   function target(): Rect {
@@ -306,11 +324,34 @@ export async function startPlayer(
     moveCamera();
   }
 
+  // @trace SPEC-POINT-022
+  /** ペンとレーザーポインターは、同時には使わない */
+  function toggleLaser(): void {
+    if (pen.isOn()) pen.toggle();
+    laser.toggle();
+  }
+
+  function togglePen(): void {
+    if (laser.isOn()) laser.toggle();
+    pen.toggle();
+  }
+
   function backToOrder(): void {
     if (free) moveCamera();
   }
 
+  function onEscape(): void {
+    if (pen.isOn()) pen.toggle();
+    else if (free) moveCamera();
+    else toggleOverview();
+  }
+
   function onKey(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && pen.isOn()) {
+      event.preventDefault();
+      if (!event.shiftKey && !event.altKey) pen.undo();
+      return;
+    }
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     const onControl = (event.target as Element | null)?.closest?.('button, a, input, summary');
     if (onControl && (event.key === ' ' || event.key === 'Enter')) return;
@@ -326,7 +367,7 @@ export async function startPlayer(
       Home: () => go(0),
       End: () => go(layout.stops.length - 1),
       o: toggleOverview,
-      Escape: () => (free ? moveCamera() : toggleOverview()),
+      Escape: onEscape,
       '0': backToOrder,
       '+': () => zoom(KEY_ZOOM),
       '=': () => zoom(KEY_ZOOM),
@@ -334,8 +375,11 @@ export async function startPlayer(
       f: toggleFullscreen,
       s: () => toggleSpotlight('text'),
       d: () => toggleSpotlight('diagram'),
-      l: laser.toggle,
-      c: laser.nextColor,
+      l: toggleLaser,
+      w: togglePen,
+      c: () => (pen.isOn() ? pen.nextColor() : laser.nextColor()),
+      x: pen.toggleEraser,
+      z: pen.undo,
     };
     const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
     if (!action) return;
@@ -448,6 +492,7 @@ export async function startPlayer(
       spotlight,
       step,
       laser: laser.isOn(),
+      pen: pen.state(),
       line: detailOf(index)?.line ?? 0,
     }),
     goToLine: (line) =>
@@ -459,7 +504,8 @@ export async function startPlayer(
       ),
     advance,
     toggleOverview,
-    toggleLaser: laser.toggle,
+    toggleLaser,
+    togglePen,
     toggleSpotlight,
     destroy() {
       laser.destroy();

@@ -71,8 +71,32 @@ requirements:
     reason:
       en: "Some people explain by drawing with a pen tablet"
       ja: "ペンタブレットで描きながら説明する人もいるため"
-    status: planned
-    issue: 12
+    status: implemented
+    specs:
+      - id: SPEC-POINT-022
+        text:
+          en: "Turns the pen on and off with W. While it is on, dragging draws a line instead of moving the view, and clicks do not follow links or go to scenes. Keys and the wheel still move and zoom. The pen and the laser pointer are never on together"
+          ja: "W でペンを使う・やめる。使う間は、ドラッグで画面を動かす代わりに線を引き、クリックでリンクや場面へ移らない。キーでの移動とホイールのズームはできる。レーザーポインターとは同時に使わない"
+      - id: SPEC-POINT-023
+        text:
+          en: "On a pen tablet, the line gets thicker with pressure"
+          ja: "ペンタブレットでは、筆圧が強いほど線を太くする"
+      - id: SPEC-POINT-024
+        text:
+          en: "Has four colors (red, blue, green, yellow; C changes them) and three widths, and remembers the choice"
+          ja: "色を 4 つ（赤・青・緑・黄。C で変える）、太さを 3 つから選べ、次に開いたときも覚えている"
+      - id: SPEC-POINT-025
+        text:
+          en: "The eraser (X, or the eraser end of the pen) removes each line it touches. Z undoes drawing and erasing one step at a time. All lines can be removed at once"
+          ja: "消しゴム（X か、ペンの消しゴム側）で、触れた線を 1 本ずつ消す。Z で、書いたことと消したことを 1 つずつ元に戻す。全部を一度に消すこともできる"
+      - id: SPEC-POINT-026
+        text:
+          en: "Lines stay where they were drawn when the view moves or zooms, and stay with their scene when the document is edited"
+          ja: "線は、移動やズームをしても書いた所に残り、文書を直しても書いた場面に付いていく"
+      - id: SPEC-POINT-027
+        text:
+          en: "The pen also works in the exported file. Lines are not put in the exported file and disappear when the presentation is closed"
+          ja: "書き出したファイルでもペンを使える。書いた線は、書き出したファイルに入れず、発表を閉じると消える"
   - id: REQ-POINT-04
     text:
       en: "You can see speaker notes that listeners cannot"
@@ -143,3 +167,12 @@ requirements:
         text:
           en: "Highlighting a note in a state diagram also highlights the line that connects it to the state"
           ja: "状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる"
+  - id: REQ-POINT-06
+    text:
+      en: "You can write short texts on the canvas and keep what you wrote"
+      ja: "面の上に短い文字も書け、書いたものを残せること"
+    reason:
+      en: "Not everyone has a pen, and some notes are needed again at the next talk"
+      ja: "ペンを持たない人もいて、次の発表でまた使いたい書き込みもあるため"
+    status: planned
+    issue: 12

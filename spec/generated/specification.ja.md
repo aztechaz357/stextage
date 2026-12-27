@@ -73,7 +73,7 @@
 | <a id="spec-move-011"></a>**[SPEC-MOVE-011](traceability-matrix.ja.md#spec-move-011)** | Shift を押しながらドラッグすると、文字を選べる | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012)** | F で全画面にし、もう一度押すと戻す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013)** | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014)** | 使っている機能（全体・強調・図の強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014)** | 使っている機能（全体・強調・図の強調・レーザー・ペン・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 
@@ -87,6 +87,12 @@
 | <a id="spec-point-006"></a>**[SPEC-POINT-006](traceability-matrix.ja.md#spec-point-006)** | 使っている間は、段落と一覧の項目を順にたどり、最後まで進むと次の場面へ移る | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-007"></a>**[SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007)** | いまの項目と見出しのほかを薄くする | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-008"></a>**[SPEC-POINT-008](traceability-matrix.ja.md#spec-point-008)** | 全体の表示と、自由に動かしている間は、すべて濃く見せる | [REQ-POINT-02](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-022"></a>**[SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022)** | W でペンを使う・やめる。使う間は、ドラッグで画面を動かす代わりに線を引き、クリックでリンクや場面へ移らない。キーでの移動とホイールのズームはできる。レーザーポインターとは同時に使わない | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-point-023"></a>**[SPEC-POINT-023](traceability-matrix.ja.md#spec-point-023)** | ペンタブレットでは、筆圧が強いほど線を太くする | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-point-024"></a>**[SPEC-POINT-024](traceability-matrix.ja.md#spec-point-024)** | 色を 4 つ（赤・青・緑・黄。C で変える）、太さを 3 つから選べ、次に開いたときも覚えている | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-025"></a>**[SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025)** | 消しゴム（X か、ペンの消しゴム側）で、触れた線を 1 本ずつ消す。Z で、書いたことと消したことを 1 つずつ元に戻す。全部を一度に消すこともできる | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-point-026"></a>**[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026)** | 線は、移動やズームをしても書いた所に残り、文書を直しても書いた場面に付いていく | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-point-027"></a>**[SPEC-POINT-027](traceability-matrix.ja.md#spec-point-027)** | 書き出したファイルでもペンを使える。書いた線は、書き出したファイルに入れず、発表を閉じると消える | [REQ-POINT-03](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-009"></a>**[SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009)** | <!-- note: 話す内容 --> を、書いたページのノートにする。聞く人の画面には出さない。ほかのコメントは使わない | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-point-010"></a>**[SPEC-POINT-010](traceability-matrix.ja.md#spec-point-010)** | P で別の窓を開き、いまのノート・次の場面・何番目か・経過時間を出し、発表に合わせて変える | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-point-011"></a>**[SPEC-POINT-011](traceability-matrix.ja.md#spec-point-011)** | ノートの窓のキーとボタンでも、発表を動かせる | [REQ-POINT-04](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |

@@ -61,7 +61,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["app<br>choosing files, converting, exporting"] --> V["viewer<br>player, spotlight, laser"]
+    A["app<br>choosing files, converting, exporting"] --> V["viewer<br>player, spotlight, laser, pen"]
     A --> C["core<br>parsing, layout, camera calculations"]
     V --> C
 ```

@@ -20,6 +20,7 @@ The terms used in the documents of this repository. When you use a new term, add
 | Diagram spotlight | Showing only the current block of a diagram and the arrows into it normally |
 | Block | One element of a diagram, such as a box or a circle. In a sequence diagram, one message or note |
 | Laser pointer | A point of light at the mouse position. The trail is the line it leaves when moved |
+| Pen | Lines drawn on the canvas by dragging. Each line belongs to the scene where it was drawn |
 | Speaker notes | Reminders of what to say, shown in a separate window that only the presenter sees |
 | Export | Saving a presentation as one HTML file that opens on its own |
 | front matter | Settings written between `---` lines at the top of a document |
