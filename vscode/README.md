@@ -22,8 +22,8 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
 - **Shows your speaker notes.** Press P to open them in a separate window with the next scene and the elapsed time. Put it on your own screen while the audience sees the presentation.
-- **Lets you draw as you talk.** Press W and circle a word or sketch on the canvas with a mouse or a pen tablet, or press T and click to type a short text. What you add stays with its scene until you close the presentation, and your Markdown does not change.
-- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd. If the spotlight is on when you export, the file starts with it on.
+- **Lets you draw as you talk.** Press W and circle a word or sketch on the canvas with a mouse or a pen tablet, or press T and click to type a short text. What you add stays with its scene. Click **Save** to keep it in `talk.ink.json` next to `talk.md`, and it comes back the next time you open the presentation. Your Markdown does not change.
+- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd. If the spotlight is on when you export, the file starts with it on. If you wrote on the canvas, you choose whether to include it.
 
 ![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
 

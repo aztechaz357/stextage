@@ -32,6 +32,7 @@ const test = base.extend<Fixtures>({
   app: async ({ folder }, use) => {
     const settings = {
       'files.simpleDialog.enable': true,
+      'window.dialogStyle': 'custom',
       'files.autoSave': 'off',
       'workbench.startupEditor': 'none',
       'telemetry.telemetryLevel': 'off',
@@ -276,4 +277,44 @@ test('ST-VSCODE-07 ノートを別の窓に出し、そこからも発表を進�
     again.popup.waitForEvent('close'),
     window.getByRole('tab', { name: 'zoomd: talk.md' }).getByRole('button').click(),
   ]);
+});
+
+// @verifies SPEC-POINT-030 SPEC-POINT-031 SPEC-POINT-032
+test('ST-VSCODE-08 書いたものを文書の隣に保存し、次に開くと戻り、ほかで変わっていれば聞く', async ({
+  window,
+  folder,
+}) => {
+  const docs = join(folder, 'files/workspace/docs');
+  const file = join(docs, 'talk.ink.json');
+  const before = await readFile(join(docs, 'talk.md'), 'utf8');
+  const talk = await openTalk(window);
+  await window.keyboard.press('t');
+  await talk.locator('[data-current] h1').click();
+  await expect(talk.locator('.memo textarea')).toBeFocused();
+  await window.keyboard.type('keep');
+  await talk.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(talk.getByRole('button', { name: 'Saved', exact: true })).toBeDisabled();
+  expect(await readFile(file, 'utf8')).toContain('"keep"');
+  expect(await readFile(join(docs, 'talk.md'), 'utf8')).toBe(before);
+
+  // 閉じて、開き直す
+  const tab = window.getByRole('tab', { name: 'zoomd: talk.md' });
+  await tab.getByRole('button').click();
+  await expect(tab).toHaveCount(0);
+  const again = await openTalk(window);
+  await expect(again.locator('.memo')).toHaveText('keep');
+
+  // 開いている間に、ほかで変わった
+  await writeFile(file, 'changed elsewhere');
+  await window.keyboard.press('w');
+  await again.getByRole('button', { name: 'Clear all' }).click();
+  await again.getByRole('button', { name: 'Save', exact: true }).click();
+  const dialog = window.locator('.monaco-dialog-box');
+  await expect(dialog).toContainText('talk.ink.json');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  expect(await readFile(file, 'utf8')).toBe('changed elsewhere');
+  await again.getByRole('button', { name: 'Save', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Overwrite' }).click();
+  await expect(again.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
+  expect(await readFile(file, 'utf8')).toContain('"marks":[]');
 });

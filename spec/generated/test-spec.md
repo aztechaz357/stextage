@@ -12,8 +12,8 @@ Every test. Each name gives the condition and the expected result; the steps are
 
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
-| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 99 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 85 |
+| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 101 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 89 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -43,6 +43,7 @@ A test repeated with different values counts as one.
 | <a id="ut-path"></a>UT-PATH | **Places of local images**<br>• From …, … is …<br>• … is not a local file | [SPEC-CONTENT-002](traceability-matrix.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **Staying on the current scene after an edit**<br>• Chooses the scene with the same title when scenes before it are added or removed<br>• Chooses the nearest scene if several have the same title<br>• Chooses the scene at the same position when the title changes, without passing the end | [SPEC-PLACE-002](traceability-matrix.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-release"></a>UT-RELEASE | **Whether a version may be published**<br>• Returns the changes in English when the tag, the version and both changelogs agree<br>• Refuses a tag that does not match the version<br>• Refuses when either changelog lacks the version or has nothing under it | [SPEC-ARCH-007](traceability-matrix.md#spec-arch-007) | [release.test.ts](../../tests/trace/release.test.ts) |
+| <a id="ut-saved"></a>UT-SAVED | **Saving what was written**<br>• Lines and texts come back the same from the saved form<br>• Rejects data in another form (…) | [SPEC-POINT-030](traceability-matrix.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.md#spec-point-031) | [saved.test.ts](../../src/core/saved.test.ts) |
 | <a id="ut-stop"></a>UT-STOP | **Choosing the scene at the line of the cursor**<br>• Line … gives scene …<br>• Chooses the first scene for a line before it | [SPEC-PLACE-007](traceability-matrix.md#spec-place-007) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-testlink"></a>UT-TESTLINK | **Links of test numbers**<br>• The matrix links to the row in the test cases of the same language<br>• Tests that share a number have only one link target | [SPEC-ARCH-005](traceability-matrix.md#spec-arch-005) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-text"></a>UT-TEXT | **Texts of the page in English and Japanese**<br>• Every text in index.html has a Japanese version, and no Japanese text is unused | [SPEC-LANG-003](traceability-matrix.md#spec-lang-003) | [messages.test.ts](../../src/app/messages.test.ts) |
@@ -118,9 +119,12 @@ A test repeated with different values counts as one.
 | <a id="st-pen-05"></a>ST-PEN-05 | The color and the width can be changed and are remembered next time | [SPEC-POINT-024](traceability-matrix.md#spec-point-024) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-06"></a>ST-PEN-06 | The eraser removes lines it touches, and erasing can be undone | [SPEC-POINT-025](traceability-matrix.md#spec-point-025) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-07"></a>ST-PEN-07 | A button also turns it on, and it is never on together with the laser pointer | [SPEC-POINT-022](traceability-matrix.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
-| <a id="st-pen-08"></a>ST-PEN-08 | The exported HTML can be drawn on, but does not contain what was drawn in the presentation | [SPEC-POINT-027](traceability-matrix.md#spec-point-027) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-08"></a>ST-PEN-08 | You can also write in the exported HTML | [SPEC-POINT-027](traceability-matrix.md#spec-point-027) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-privacy-01"></a>ST-PRIVACY-01 | The start page says that files never leave the device | [SPEC-PRIVACY-003](traceability-matrix.md#spec-privacy-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-privacy-02"></a>ST-PRIVACY-02 | Opening and exporting a document sends nothing outside, and an attempt to send is blocked | [SPEC-PRIVACY-001](traceability-matrix.md#spec-privacy-001)<br>[SPEC-PRIVACY-002](traceability-matrix.md#spec-privacy-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-save-01"></a>ST-SAVE-01 | Lines and texts are saved, and come back on the same scenes when opened with the document | [SPEC-POINT-030](traceability-matrix.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
+| <a id="st-save-02"></a>ST-SAVE-02 | Says so when the file cannot be read, and opens without it | [SPEC-POINT-031](traceability-matrix.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
+| <a id="st-save-03"></a>ST-SAVE-03 | When something is written, you can choose whether to include it in the exported HTML | [SPEC-POINT-030](traceability-matrix.md#spec-point-030)<br>[SPEC-POINT-033](traceability-matrix.md#spec-point-033) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
 | <a id="st-spot-01"></a>ST-SPOT-01 | Moves scene by scene until S is pressed | [SPEC-POINT-005](traceability-matrix.md#spec-point-005) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-02"></a>ST-SPOT-02 | → highlights items in order and then moves to the next scene. ← goes back the same way | [SPEC-POINT-006](traceability-matrix.md#spec-point-006)<br>[SPEC-POINT-007](traceability-matrix.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-03"></a>ST-SPOT-03 | Faded parts really look faint | [SPEC-POINT-007](traceability-matrix.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
@@ -138,6 +142,7 @@ A test repeated with different values counts as one.
 | <a id="st-vscode-05"></a>ST-VSCODE-05 | Opens the scene at the cursor, and the button moves there even after opening | [SPEC-PLACE-007](traceability-matrix.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-06"></a>ST-VSCODE-06 | The E key and the button move to the line where the scene is written | [SPEC-PLACE-008](traceability-matrix.md#spec-place-008) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-07"></a>ST-VSCODE-07 | Shows the notes in a separate window, which also controls the presentation | [SPEC-PLACE-009](traceability-matrix.md#spec-place-009) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-08"></a>ST-VSCODE-08 | Saves what was written next to the document, brings it back at the next opening, and asks if the file was changed elsewhere | [SPEC-POINT-030](traceability-matrix.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.md#spec-point-031)<br>[SPEC-POINT-032](traceability-matrix.md#spec-point-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## Static checks (SA)
 

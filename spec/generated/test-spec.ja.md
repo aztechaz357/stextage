@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 99 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 85 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 101 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 89 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -43,6 +43,7 @@
 | <a id="ut-path"></a>UT-PATH | **手元の画像の場所**<br>・… から見た … は …<br>・… は手元のファイルではない | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **直した後も、いまの場面にとどまる**<br>・前に場面が増えても減っても、同じ題名の場面を選ぶ<br>・同じ題名がいくつもあれば、いちばん近い場面を選ぶ<br>・題名を直したときは、同じ順番の場面を選び、最後を越えない | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-release"></a>UT-RELEASE | **公開してよい版か**<br>・タグ・版の番号・英日の変更履歴がそろえば、英語の変更点を返す<br>・タグと版の番号が違えば断る<br>・片方の変更履歴にその版がないか、中身が空なら断る | [SPEC-ARCH-007](traceability-matrix.ja.md#spec-arch-007) | [release.test.ts](../../tests/trace/release.test.ts) |
+| <a id="ut-saved"></a>UT-SAVED | **書いたものの保存**<br>・保存した形から、同じ線と文字に戻る<br>・形の違うものは、受け取らない（…） | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [saved.test.ts](../../src/core/saved.test.ts) |
 | <a id="ut-stop"></a>UT-STOP | **カーソルのある行の場面を選ぶ**<br>・… 行目なら … 番目<br>・最初の場面より前の行なら、最初の場面を選ぶ | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-testlink"></a>UT-TESTLINK | **テストの番号のリンク**<br>・マトリクスから、同じ言語のテスト仕様書の行へ移れる<br>・1 つの番号を分け合うテストでは、移る先を 1 つだけにする | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-text"></a>UT-TEXT | **画面の文の英語と日本語**<br>・index.html の文は、すべて日本語があり、使っていない日本語もない | [SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003) | [messages.test.ts](../../src/app/messages.test.ts) |
@@ -118,9 +119,12 @@
 | <a id="st-pen-05"></a>ST-PEN-05 | 色と太さを変えられ、次に開いたときも覚えている | [SPEC-POINT-024](traceability-matrix.ja.md#spec-point-024) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-06"></a>ST-PEN-06 | 消しゴムで触れた線を消し、消したことも元に戻せる | [SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-07"></a>ST-PEN-07 | ボタンでも使え、レーザーとは同時に使わない | [SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
-| <a id="st-pen-08"></a>ST-PEN-08 | 書き出した HTML でも書けるが、発表で書いたものは入れない | [SPEC-POINT-027](traceability-matrix.ja.md#spec-point-027) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
+| <a id="st-pen-08"></a>ST-PEN-08 | 書き出した HTML でも書ける | [SPEC-POINT-027](traceability-matrix.ja.md#spec-point-027) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-privacy-01"></a>ST-PRIVACY-01 | 最初の画面に、ファイルを外へ送らないことを示す | [SPEC-PRIVACY-003](traceability-matrix.ja.md#spec-privacy-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-privacy-02"></a>ST-PRIVACY-02 | 文書を開いて書き出しても、外と通信せず、通信しようとしても止める | [SPEC-PRIVACY-001](traceability-matrix.ja.md#spec-privacy-001)<br>[SPEC-PRIVACY-002](traceability-matrix.ja.md#spec-privacy-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-save-01"></a>ST-SAVE-01 | 線と文字を保存し、文書と一緒に開くと同じ場面に戻る | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
+| <a id="st-save-02"></a>ST-SAVE-02 | 読めないファイルのときは知らせて、書いたものなしで開く | [SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
+| <a id="st-save-03"></a>ST-SAVE-03 | 書いたものがあるときだけ、書き出す HTML に含めるかを選べる | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-033](traceability-matrix.ja.md#spec-point-033) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
 | <a id="st-spot-01"></a>ST-SPOT-01 | S を押すまでは、これまでどおり場面ごとに進む | [SPEC-POINT-005](traceability-matrix.ja.md#spec-point-005) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-02"></a>ST-SPOT-02 | → で項目を順に強調し、終わると次の場面へ移る。← で逆にたどる | [SPEC-POINT-006](traceability-matrix.ja.md#spec-point-006)<br>[SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
 | <a id="st-spot-03"></a>ST-SPOT-03 | 薄くした所は、実際に薄く見える | [SPEC-POINT-007](traceability-matrix.ja.md#spec-point-007) | [spotlight.spec.ts](../../tests/e2e/spotlight.spec.ts) |
@@ -138,6 +142,7 @@
 | <a id="st-vscode-05"></a>ST-VSCODE-05 | カーソルのある所の場面を開き、開いた後もボタンでそこへ移る | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-06"></a>ST-VSCODE-06 | E キーとボタンで、場面を書いた行へ移る | [SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-07"></a>ST-VSCODE-07 | ノートを別の窓に出し、そこからも発表を進められる | [SPEC-PLACE-009](traceability-matrix.ja.md#spec-place-009) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-08"></a>ST-VSCODE-08 | 書いたものを文書の隣に保存し、次に開くと戻り、ほかで変わっていれば聞く | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031)<br>[SPEC-POINT-032](traceability-matrix.ja.md#spec-point-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 

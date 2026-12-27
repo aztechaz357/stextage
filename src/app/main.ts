@@ -1,11 +1,14 @@
 import japaneseDemo from '../../examples/demo.ja.md?raw';
 import englishDemo from '../../examples/demo.md?raw';
 import { parseDeck } from '../core/parse.ts';
+import { inkPath } from '../core/paths.ts';
+import { packInk, parseInk } from '../core/saved.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/player.css';
 import { type Player, type Position, startPlayer, toggleFullscreen } from '../viewer/player.ts';
 import { load, save } from '../viewer/storage.ts';
 import './app.css';
+import { askInclude } from './ask.ts';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
 import { messagesFor, pickLanguage, translatePage } from './messages.ts';
@@ -65,6 +68,21 @@ function openFiles(files: FileSet): void {
   }
 }
 
+// @trace SPEC-POINT-031
+/** 文書の隣に保存してあった、面の上に書いたもの */
+async function readInk(path: string, files: FileSet): Promise<string | undefined> {
+  const name = inkPath(path);
+  const text = await files.get(name)?.text();
+  if (text === undefined) return;
+  try {
+    parseInk(text);
+    return text;
+  } catch {
+    alert(messages.inkUnreadable(name));
+    return;
+  }
+}
+
 async function present(path: string, files: FileSet): Promise<void> {
   message.textContent = messages.preparing;
   try {
@@ -78,6 +96,7 @@ async function present(path: string, files: FileSet): Promise<void> {
       messages,
       readFile: async (file) => files.get(file),
     });
+    rendered.ink = await readInk(path, files);
     player?.destroy();
     home.hidden = true;
     stage.hidden = false;
@@ -92,6 +111,12 @@ async function present(path: string, files: FileSet): Promise<void> {
         notes?.show(next);
       },
       setPressed,
+      undefined,
+      // ブラウザからは文書の隣に書けないので、ダウンロードで渡す
+      async (marks) => {
+        download(inkPath(path.replace(/^.*\//, '')), packInk(marks), 'application/json');
+        return true;
+      },
     );
     current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
     toolbar.hidden = false;
@@ -154,9 +179,14 @@ onClick('laser', () => player?.toggleLaser());
 onClick('pen', () => player?.togglePen());
 onClick('notes', toggleNotes);
 onClick('fullscreen', toggleFullscreen);
-onClick('export', () => {
-  if (!current) return;
-  download(`${current.name}.html`, exportHtml(current.deck, player?.place().spotlight));
+onClick('export', async () => {
+  if (!current || !player) return;
+  const { deck, name } = current;
+  const { spotlight, pen } = player.place();
+  const include = pen.marks.length > 0 && (await askInclude(messages));
+  if (include === undefined) return;
+  const ink = include ? packInk(pen.marks) : undefined;
+  download(`${name}.html`, exportHtml(deck, { spotlight, ink }), 'text/html');
 });
 
 for (const input of [fileInput, folderInput]) {

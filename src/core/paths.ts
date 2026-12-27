@@ -20,3 +20,7 @@ function decode(text: string): string {
     return text;
   }
 }
+
+// @trace SPEC-POINT-030
+/** 文書の面の上に書いたものを、残すファイル。文書の隣に置く */
+export const inkPath = (path: string): string => `${path.replace(/\.\w+$/, '')}.ink.json`;

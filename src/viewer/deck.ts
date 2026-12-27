@@ -18,4 +18,6 @@ export interface RenderedDeck {
   scenes: RenderedScene[];
   /** 最初から使う強調。書き出すときに、使っていれば付ける */
   spotlight?: Spotlight | undefined;
+  /** 最初から出しておく、面の上に書いたもの（packInk の形） */
+  ink?: string | undefined;
 }
