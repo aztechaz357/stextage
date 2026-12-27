@@ -231,3 +231,96 @@ test('ST-DIAG-07 シーケンス図では、メッセージとメモを上から
   await page.keyboard.press('ArrowLeft');
   expect(await steps()).toEqual(['m:B>A']);
 });
+
+const nested = `# 状態
+
+${diagram(`stateDiagram-v2
+  [*] --> Idle
+  Idle --> Run: 始める
+  state Run {
+    P --> In
+    state In {
+      Q --> R: 深い
+    }
+  }
+  Run --> Idle: 戻る
+  note right of Idle: メモ`)}
+# 次
+
+ここは次
+`;
+const frames = (page: Page) => lit(page, '.clusters > *');
+
+// @verifies SPEC-POINT-019
+test('ST-DIAG-08 状態遷移図では、入れ子の枠も中の状態の前にたどり、中も一緒に強調する', async ({
+  page,
+}) => {
+  await open(page, nested);
+  await page.keyboard.press('d');
+  const seen: unknown[] = [];
+  for (let i = 0; i < 7; i++) {
+    seen.push([await blocks(page), await frames(page), (await arrows(page)).toSorted()]);
+    await page.keyboard.press('ArrowRight');
+  }
+  expect(seen).toEqual([
+    [['n:[*]start'], [], []],
+    [['n:Idle'], [], ['e:Run>Idle', 'e:[*]start>Idle']],
+    [
+      ['n:P', 'n:Q', 'n:R'],
+      ['s:Run', 's:In'],
+      ['e:Idle>Run', 'e:P>In', 'e:Q>R'],
+    ],
+    [['n:P'], ['s:Run'], []],
+    [
+      ['n:Q', 'n:R'],
+      ['s:Run', 's:In'],
+      ['e:P>In', 'e:Q>R'],
+    ],
+    [['n:Q'], ['s:Run', 's:In'], []],
+    [['n:R'], ['s:Run', 's:In'], ['e:Q>R']],
+  ]);
+  // 枠の空いた所をクリックしても選べる
+  const label = page.locator('[data-ast="s:Run"] text');
+  await label.click();
+  expect(await blocks(page)).toEqual(['n:P', 'n:Q', 'n:R']);
+});
+
+// @verifies SPEC-POINT-020
+test('ST-DIAG-09 矢印かその文字をクリックすると、両端と一緒に強調し、順番は変えない', async ({
+  page,
+}) => {
+  await open(page, nested);
+  await expect(viewport(page)).not.toHaveAttribute('data-moving');
+  await page.keyboard.press('d');
+  await page.locator('.edgeLabel', { hasText: '深い' }).click();
+  expect(await arrows(page)).toEqual(['e:Q>R']);
+  expect(await blocks(page)).toEqual(['n:Q', 'n:R']);
+  expect(await lit(page, '.edgeLabels > *')).toEqual(['深い']);
+  expect(await frames(page)).toEqual(['s:Run', 's:In']);
+  await page.keyboard.press('ArrowRight');
+  expect(await blocks(page)).toEqual(['n:Idle']);
+
+  // 線から少し外れていても、近くの矢印を選ぶ
+  const at = await page.locator('[data-ast="e:P>In"] > path:not(.marker)').evaluate((el) => {
+    const path = el as SVGPathElement;
+    const middle = path.getPointAtLength(path.getTotalLength() / 2);
+    const { x, y } = middle.matrixTransform(path.getScreenCTM() ?? undefined);
+    return { x, y };
+  });
+  await page.mouse.click(at.x + 6, at.y);
+  expect(await arrows(page)).toEqual(['e:P>In']);
+  expect(await blocks(page)).toEqual(['n:P']);
+  expect(await frames(page)).toEqual(['s:Run', 's:In']);
+});
+
+// @verifies SPEC-POINT-021
+test('ST-DIAG-10 状態遷移図のメモを強調すると、つなぐ線も濃くなる', async ({ page }) => {
+  await open(page, nested);
+  await expect(viewport(page)).not.toHaveAttribute('data-moving');
+  const line = page.locator('.note-edge');
+  await page.keyboard.press('d');
+  await expect(line).toHaveCSS('opacity', '0.2');
+  await page.locator('.statediagram-note').click();
+  expect(await blocks(page)).toEqual(['note:1']);
+  await expect(line).toHaveCSS('opacity', '1');
+});

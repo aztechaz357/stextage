@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 4 | 14 | Implemented |
-| [POINT Pointing and emphasis](#point) | 5 | 18 | Partly planned (requirements: 1) |
+| [POINT Pointing and emphasis](#point) | 5 | 21 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
 | [PLACE Other places to use it](#place) | 2 | 0 | Planned |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -247,6 +247,9 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-016](specification.md#spec-point-016) | Fades the parts of diagrams other than the current block, the arrows into it and the boxes around groups. Text outside diagrams is not faded |  |
 | Specification | [SPEC-POINT-017](specification.md#spec-point-017) | Clicking a block highlights it |  |
 | Specification | [SPEC-POINT-018](specification.md#spec-point-018) | In a sequence diagram, each message and note counts as a block, in order from top to bottom. Participants and the boxes around groups are not faded |  |
+| Specification | [SPEC-POINT-019](specification.md#spec-point-019) | In a state diagram, the frame of a nested state also counts as a block, placed before the states inside it. Highlighting it also highlights what is inside. Frames that do not contain the current block are faded |  |
+| Specification | [SPEC-POINT-020](specification.md#spec-point-020) | Clicking an arrow or its text highlights the arrow and the blocks at both ends. → and ← continue from the block before the click |  |
+| Specification | [SPEC-POINT-021](specification.md#spec-point-021) | Highlighting a note in a state diagram also highlights the line that connects it to the state |  |
 
 <a id="export"></a>
 
