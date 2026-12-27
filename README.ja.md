@@ -1,3 +1,5 @@
+<img src="src/app/icon.svg" alt="" width="96" height="96">
+
 # zoomd
 
 [English](README.md) | 日本語
@@ -65,6 +67,7 @@ npm run dev
 | `npm run e2e` | Chrome での操作のテスト |
 | `npm run build` | `dist/` に作る |
 | `npm run demo` | 先頭のデモを撮り直す（[ffmpeg](https://ffmpeg.org/) が要る） |
+| `npm run logo` | `src/app/icon.svg` から、PNG の画像を作り直す |
 | `npm run trace` | 要求仕様書・テスト仕様書などを、`spec/usdm/*.yaml` とコードの印から作り直す |
 | `npm run site` | アプリと文書を、公開するものと同じ形で `dist/` に作る |
 

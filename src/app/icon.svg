@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>zoomd</title>
+  <rect width="64" height="64" rx="14" fill="#12454a"/>
+  <path d="M11 50C12 22 24 11 42 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="11" cy="50" r="5" fill="#fff"/>
+  <rect x="26" y="24" width="30" height="24" rx="5" fill="#f0b84a"/>
+  <path d="M34 33h14M34 40h8" fill="none" stroke="#12454a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

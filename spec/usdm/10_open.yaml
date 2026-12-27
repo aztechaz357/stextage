@@ -44,3 +44,16 @@ requirements:
         text:
           en: "Opens a built-in demo with one button"
           ja: "ボタン 1 つで、用意した見本を開く"
+  - id: REQ-OPEN-03
+    text:
+      en: "You can tell zoomd apart among many tabs"
+      ja: "たくさんのタブの中から、zoomd を見分けられること"
+    reason:
+      en: "Presenters often have many pages open just before a talk"
+      ja: "発表の前は、多くのページを開いていることが多いため"
+    status: implemented
+    specs:
+      - id: SPEC-OPEN-006
+        text:
+          en: "Shows the zoomd logo in the tabs of the app, the documents and exported files, and on the start page"
+          ja: "アプリ・文書・書き出したファイルのタブと、最初の画面に、zoomd のロゴを出す"

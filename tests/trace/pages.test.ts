@@ -14,7 +14,7 @@ const pages = [
 ];
 const draw = async (source: string) => `<svg>${source.trim()}</svg>`;
 
-// @verifies SPEC-ARCH-003
+// @verifies SPEC-ARCH-003 SPEC-OPEN-006
 describe('UT-PAGE 文書をサイトのページにする', () => {
   it.each([
     ['ほかの文書', '../../GLOSSARY.md#x', 'glossary.html#x'],
@@ -32,6 +32,12 @@ describe('UT-PAGE 文書をサイトのページにする', () => {
     expect(html).toContain('<a class="depth2" href="#h1">節 &lt;1>');
     expect(html).toContain('a &lt; b');
     expect(html).toContain('<a href="a.html" aria-current="page">');
+  });
+
+  it('どのページにも、ロゴを出す', async () => {
+    const ja = await renderPage('# 題\n', designJa, pages, draw);
+    expect(ja).toContain('<link rel="icon" href="../icon.svg" />');
+    expect(ja).toContain('<img src="../icon.svg" alt="" width="24" height="24" />zoomd</a>');
   });
 
   it('どのページの上の並びからも、カバレッジを開ける', async () => {
@@ -59,7 +65,7 @@ describe('UT-OVERVIEW 文書の入口になる、概要のページ', () => {
 
   it('どの文書からも、左上の名前でアプリへ戻れる', async () => {
     const html = await renderPage('# 題\n', designJa, pages, draw);
-    expect(html).toContain('<a class="brand" href="../../index.html?lang=ja">zoomd</a>');
+    expect(html).toContain('<a class="brand" href="../../index.html?lang=ja"><img ');
   });
 });
 

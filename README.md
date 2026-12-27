@@ -1,3 +1,5 @@
+<img src="src/app/icon.svg" alt="" width="96" height="96">
+
 # zoomd
 
 English | [日本語](README.ja.md)
@@ -63,6 +65,7 @@ npm run dev
 | `npm run e2e` | Test the app in Chrome |
 | `npm run build` | Build into `dist/` |
 | `npm run demo` | Record the demo above again (needs [ffmpeg](https://ffmpeg.org/)) |
+| `npm run logo` | Make the PNG images again from `src/app/icon.svg` |
 | `npm run trace` | Regenerate the requirements, test cases and other documents from `spec/usdm/*.yaml` and the tags in the code |
 | `npm run site` | Build the app and the documents into `dist/`, as they are published |
 

@@ -1,8 +1,9 @@
 import playerScript from 'virtual:player';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import playerCss from '../viewer/player.css?inline';
+import icon from './icon.svg?raw';
 
-// @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-LANG-006
+// @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-LANG-006 SPEC-OPEN-006
 /** 発表を、ネットワークなしで開ける 1 つの HTML にする（Web 上の画像だけは、開くときに読む） */
 export function exportHtml(deck: RenderedDeck): string {
   // </script> で途切れないように、< を JSON の書き方で逃がす
@@ -14,6 +15,7 @@ export function exportHtml(deck: RenderedDeck): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(deck.title)}</title>
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <style>${playerCss}</style>
 </head>
 <body>
