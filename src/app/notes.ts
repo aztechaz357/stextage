@@ -1,5 +1,6 @@
 import type { Position } from '../viewer/player.ts';
 import { load, save } from '../viewer/storage.ts';
+import icon from './icon.svg?raw';
 import type { Messages } from './messages.ts';
 
 export interface NotesWindow {
@@ -27,7 +28,7 @@ const CSS = `
 const SIZES = [18, 22, 27, 33, 40, 48];
 const SIZE_KEY = 'notes-size';
 
-// @trace SPEC-POINT-010 SPEC-POINT-011
+// @trace SPEC-POINT-010 SPEC-POINT-011 SPEC-OPEN-006
 /** 話す人だけが見る窓を開く。ブラウザが開くのを止めたら undefined */
 export function openNotes(
   messages: Messages,
@@ -42,6 +43,11 @@ export function openNotes(
     press: (init) => dispatchEvent(new KeyboardEvent('keydown', { ...init, cancelable: true })),
     onClose,
   });
+  // 空のページ（about:blank）なので、ロゴは中身ごと入れる
+  const link = popup.document.createElement('link');
+  link.rel = 'icon';
+  link.href = `data:image/svg+xml,${encodeURIComponent(icon)}`;
+  popup.document.head.append(link);
   return { show, close: () => popup.close() };
 }
 
