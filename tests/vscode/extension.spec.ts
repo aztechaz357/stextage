@@ -203,8 +203,14 @@ test('ST-VSCODE-05 カーソルのある所の場面を開き、開いた後も�
   await editor.click();
   await window.keyboard.press('Control+Home');
   await window.keyboard.type('# New\n\n');
-  await window.keyboard.press('Control+Home');
-  await window.getByRole('button', { name: 'Open with zoomd' }).first().click();
+  // VS Code は、発表に移ったことを最大 250 ms 遅れて知る。その間にエディタをクリックすると、
+  // 発表を使っていると見なされて、ボタンが出ない。文書のタブをクリックすれば出る
+  await expect(async () => {
+    await window.getByRole('tab', { name: 'talk.md', exact: true }).click();
+    await window.keyboard.press('Control+Home');
+    const open = window.getByRole('button', { name: 'Open with zoomd' }).first();
+    await open.click({ timeout: 2000 });
+  }).toPass({ timeout: 20_000 });
   await expect(talk.locator('[data-current] h1')).toHaveText('New');
   await expect(talk.locator('.counter')).toHaveText('1 / 4');
 });
