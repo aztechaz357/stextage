@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 64 | 64 |
-| 実装済みの仕様 → 実装（制約を除く） | 63 | 63 |
-| テスト → 仕様 | 71 | 71 |
+| 実装済みの仕様 → テスト | 65 | 65 |
+| 実装済みの仕様 → 実装（制約を除く） | 64 | 64 |
+| テスト → 仕様 | 72 | 72 |
 | 計画中の要求 | 5 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -73,6 +73,7 @@
 | [REQ-MOVE-03](requirements-spec.ja.md#move) | <a id="spec-move-011"></a>**[SPEC-MOVE-011](specification.ja.md#spec-move-011)** Shift を押しながらドラッグすると、文字を選べる | [onPointerDown](../../src/viewer/player.ts)<br>[onMouseDown](../../src/viewer/player.ts) | [ST-FREE-06](test-spec.ja.md#st-free-06) | ✅ |
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.ja.md#spec-move-012)** F で全画面にし、もう一度押すと戻す | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.ja.md#st-move-07) | ✅ |
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.ja.md#spec-move-013)** マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [wakeToolbar](../../src/app/main.ts) | [ST-MOVE-08](test-spec.ja.md#st-move-08) | ✅ |
+| [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.ja.md#spec-move-014)** 使っている機能（全体・強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [setPressed](../../src/app/main.ts) | [ST-MOVE-09](test-spec.ja.md#st-move-09) | ✅ |
 
 ### POINT — 指す・強調する
 
@@ -194,6 +195,7 @@
 | [SPEC-MOVE-011](#spec-move-011) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-012](#spec-move-012) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-013](#spec-move-013) | ● |  |  |  | 1 |  |
+| [SPEC-MOVE-014](#spec-move-014) | ● |  |  |  | 1 |  |
 
 ### POINT — 指す・強調する
 
@@ -273,7 +275,7 @@
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-LANG-006](#spec-lang-006)、[SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-002](#spec-open-002)、[SPEC-OPEN-003](#spec-open-003) |
-| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-MOVE-013](#spec-move-013)、[SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-003](#spec-open-003)、[SPEC-OPEN-004](#spec-open-004)、[SPEC-OPEN-005](#spec-open-005) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-MOVE-013](#spec-move-013)、[SPEC-MOVE-014](#spec-move-014)、[SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-003](#spec-open-003)、[SPEC-OPEN-004](#spec-open-004)、[SPEC-OPEN-005](#spec-open-005) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001)、[SPEC-LANG-003](#spec-lang-003)、[SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-POINT-010](#spec-point-010)、[SPEC-POINT-011](#spec-point-011)、[SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001)、[SPEC-CONTENT-002](#spec-content-002)、[SPEC-CONTENT-003](#spec-content-003)、[SPEC-CONTENT-004](#spec-content-004)、[SPEC-CONTENT-005](#spec-content-005) |

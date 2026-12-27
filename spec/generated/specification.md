@@ -73,6 +73,7 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-move-011"></a>**[SPEC-MOVE-011](traceability-matrix.md#spec-move-011)** | Selects text when dragging with Shift | [REQ-MOVE-03](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.md#spec-move-012)** | Switches to full screen and back with F | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.md#spec-move-013)** | Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.md#spec-move-014)** | Fills the buttons of the features in use (overview, spotlight, laser pointer, notes, full screen), also when they are switched with keys | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 
 ## POINT — Pointing and emphasis
 

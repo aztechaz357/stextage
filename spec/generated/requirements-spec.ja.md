@@ -16,7 +16,7 @@
 | [OPEN 文書を開く](#open) | 3 | 6 | 実装済 |
 | [SCENE 見出しから場面を作る](#scene) | 3 | 10 | 一部は計画（1 件の要求） |
 | [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
-| [MOVE 発表中の移動](#move) | 4 | 13 | 実装済 |
+| [MOVE 発表中の移動](#move) | 4 | 14 | 実装済 |
 | [POINT 指す・強調する](#point) | 4 | 13 | 一部は計画（1 件の要求） |
 | [EXPORT 書き出し](#export) | 1 | 2 | 実装済 |
 | [PLACE ほかの使い方](#place) | 2 | 0 | 計画 |
@@ -183,6 +183,7 @@ Markdown のファイルを、発表できる状態にする。
 | 理由 |  | ボタンやブラウザの枠は、聞く人の気を散らすため |  |
 | 仕様 | [SPEC-MOVE-012](specification.ja.md#spec-move-012) | F で全画面にし、もう一度押すと戻す |  |
 | 仕様 | [SPEC-MOVE-013](specification.ja.md#spec-move-013) | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す |  |
+| 仕様 | [SPEC-MOVE-014](specification.ja.md#spec-move-014) | 使っている機能（全体・強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ |  |
 
 <a id="point"></a>
 

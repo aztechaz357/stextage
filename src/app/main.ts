@@ -3,7 +3,13 @@ import englishDemo from '../../examples/demo.md?raw';
 import { parseDeck } from '../core/parse.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/player.css';
-import { type Player, type Position, startPlayer, toggleFullscreen } from '../viewer/player.ts';
+import {
+  type Mode,
+  type Player,
+  type Position,
+  startPlayer,
+  toggleFullscreen,
+} from '../viewer/player.ts';
 import { load, save } from '../viewer/storage.ts';
 import './app.css';
 import { download, exportHtml } from './export.ts';
@@ -82,10 +88,17 @@ async function present(path: string, files: FileSet): Promise<void> {
     player?.destroy();
     home.hidden = true;
     stage.hidden = false;
-    player = await startPlayer(stage, rendered, (next) => {
-      position = next;
-      notes?.show(next);
-    });
+    // レーザーポインターは、文書を開くたびに消えた状態から始まる
+    setPressed('laser', false);
+    player = await startPlayer(
+      stage,
+      rendered,
+      (next) => {
+        position = next;
+        notes?.show(next);
+      },
+      setPressed,
+    );
     current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
     toolbar.hidden = false;
     document.title = `${rendered.title} - zoomd`;
@@ -111,6 +124,15 @@ function close(): void {
   document.title = 'zoomd';
 }
 
+// @trace SPEC-MOVE-014
+/** 使っている機能のボタンを、押し込んだ見た目にする */
+function setPressed(id: Mode | 'notes' | 'fullscreen', on: boolean): void {
+  find(id).ariaPressed = String(on);
+}
+addEventListener('fullscreenchange', () =>
+  setPressed('fullscreen', document.fullscreenElement !== null),
+);
+
 function toggleNotes(): void {
   if (!position) return;
   if (notes) {
@@ -120,7 +142,9 @@ function toggleNotes(): void {
   const move = (direction: 1 | -1) => player?.advance(direction);
   notes = openNotes(messages, language, move, () => {
     notes = undefined;
+    setPressed('notes', false);
   });
+  setPressed('notes', notes !== undefined);
   if (notes) notes.show(position);
   else alert(messages.notesBlocked);
 }

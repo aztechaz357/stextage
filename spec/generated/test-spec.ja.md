@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 81 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 49 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 50 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -81,6 +81,7 @@
 | <a id="st-move-06"></a>ST-MOVE-06 | 動きを減らす設定では、すぐに切り替える | [SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-move-07"></a>ST-MOVE-07 | F で全画面にし、もう一度押すと戻す | [SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-move-08"></a>ST-MOVE-08 | マウスが止まるとボタンを隠し、動かすとまた出す | [SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-move-09"></a>ST-MOVE-09 | 使っている機能のボタンだけを塗りつぶし、キーで切り替えても、開き直しても合わせる | [SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014) | [toolbar.spec.ts](../../tests/e2e/toolbar.spec.ts) |
 | <a id="st-note-01"></a>ST-NOTE-01 | P で別の窓に、いまのノートと次の場面を出し、発表に合わせて変える | [SPEC-POINT-010](traceability-matrix.ja.md#spec-point-010) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-02"></a>ST-NOTE-02 | ノートの窓のキーとボタンでも、発表を進められる | [SPEC-POINT-011](traceability-matrix.ja.md#spec-point-011) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-03"></a>ST-NOTE-03 | 聞く人の画面と、書き出した HTML には、ノートを入れない | [SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009)<br>[SPEC-POINT-012](traceability-matrix.ja.md#spec-point-012) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |

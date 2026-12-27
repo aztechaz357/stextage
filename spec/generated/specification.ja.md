@@ -73,6 +73,7 @@
 | <a id="spec-move-011"></a>**[SPEC-MOVE-011](traceability-matrix.ja.md#spec-move-011)** | Shift を押しながらドラッグすると、文字を選べる | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-012"></a>**[SPEC-MOVE-012](traceability-matrix.ja.md#spec-move-012)** | F で全画面にし、もう一度押すと戻す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-013"></a>**[SPEC-MOVE-013](traceability-matrix.ja.md#spec-move-013)** | マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014)** | 使っている機能（全体・強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 

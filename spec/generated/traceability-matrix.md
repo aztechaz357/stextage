@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 64 | 64 |
-| Implemented specifications → code (constraints excluded) | 63 | 63 |
-| Tests → specifications | 71 | 71 |
+| Implemented specifications → tests | 65 | 65 |
+| Implemented specifications → code (constraints excluded) | 64 | 64 |
+| Tests → specifications | 72 | 72 |
 | Planned requirements | 5 | — |
 
 ## 2. Requirement → specification → code → test
@@ -73,6 +73,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-MOVE-03](requirements-spec.md#move) | <a id="spec-move-011"></a>**[SPEC-MOVE-011](specification.md#spec-move-011)** Selects text when dragging with Shift | [onPointerDown](../../src/viewer/player.ts)<br>[onMouseDown](../../src/viewer/player.ts) | [ST-FREE-06](test-spec.md#st-free-06) | ✅ |
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-012"></a>**[SPEC-MOVE-012](specification.md#spec-move-012)** Switches to full screen and back with F | [toggleFullscreen](../../src/viewer/player.ts) | [ST-MOVE-07](test-spec.md#st-move-07) | ✅ |
 | [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.md#spec-move-013)** Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) | [wakeToolbar](../../src/app/main.ts) | [ST-MOVE-08](test-spec.md#st-move-08) | ✅ |
+| [REQ-MOVE-04](requirements-spec.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.md#spec-move-014)** Fills the buttons of the features in use (overview, spotlight, laser pointer, notes, full screen), also when they are switched with keys | [setPressed](../../src/app/main.ts) | [ST-MOVE-09](test-spec.md#st-move-09) | ✅ |
 
 ### POINT — Pointing and emphasis
 
@@ -194,6 +195,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-MOVE-011](#spec-move-011) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-012](#spec-move-012) |  |  | ● |  | 1 |  |
 | [SPEC-MOVE-013](#spec-move-013) | ● |  |  |  | 1 |  |
+| [SPEC-MOVE-014](#spec-move-014) | ● |  |  |  | 1 |  |
 
 ### POINT — Pointing and emphasis
 
@@ -273,7 +275,7 @@ Look up which specifications a file affects before changing it.
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |
-| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-MOVE-013](#spec-move-013), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-MOVE-013](#spec-move-013), [SPEC-MOVE-014](#spec-move-014), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005) |

@@ -38,6 +38,7 @@
 "全体を表示し、場面をクリックするとそこへ移る": "Shows the overview, and clicking a scene moves to it"
 "動きを減らす設定では、すぐに切り替える": "Switches at once when set to reduce motion"
 "F で全画面にし、もう一度押すと戻す": "F switches to full screen, and pressing it again switches back"
+"使っている機能のボタンだけを塗りつぶし、キーで切り替えても、開き直しても合わせる": "Fills only the buttons of the features in use, and keeps them right after using keys or reopening"
 "マウスが止まるとボタンを隠し、動かすとまた出す": "Hides the buttons when the mouse stops and shows them when it moves"
 "複数の Markdown があれば選べ、なければ知らせる": "Lets you choose if there are several Markdown files, and says so if there are none"
 "ファイルやフォルダをドロップすると開く": "Opens a dropped file or folder"

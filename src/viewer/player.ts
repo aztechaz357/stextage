@@ -29,6 +29,9 @@ export interface Position {
   next: string | undefined;
 }
 
+/** 切り替えて使う機能。操作の欄に、使っているかどうかを出す */
+export type Mode = 'overview' | 'spotlight' | 'laser';
+
 export interface Player {
   advance(direction: 1 | -1): void;
   toggleOverview(): void;
@@ -41,6 +44,7 @@ export async function startPlayer(
   host: HTMLElement,
   deck: RenderedDeck,
   onChange?: (position: Position) => void,
+  onMode?: (mode: Mode, on: boolean) => void,
 ): Promise<Player> {
   const viewport = element('div', 'viewport');
   if (deck.lang) viewport.lang = deck.lang;
@@ -58,7 +62,7 @@ export async function startPlayer(
   const layout = layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements);
 
-  const laser = createLaser(viewport);
+  const laser = createLaser(viewport, (on) => onMode?.('laser', on));
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
   let index = 0;
   let overview = false;
@@ -122,6 +126,8 @@ export async function startPlayer(
     viewport.dataset.stop = String(index);
     shade();
     notify();
+    onMode?.('overview', overview);
+    onMode?.('spotlight', spotlight);
     counter.textContent = `${index + 1} / ${layout.stops.length}`;
     const stop = layout.stops[index];
     for (const [id, pages] of pageElements)
