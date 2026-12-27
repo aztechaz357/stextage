@@ -45,3 +45,7 @@ npm run dev
 - `src/core`: Markdown の解析、面への配置、カメラの計算。画面に依存しません。
 - `src/viewer`: 発表の再生。アプリと、書き出した HTML の両方で使います。
 - `src/app`: ファイルを選ぶ画面、HTML への変換、書き出し。
+
+## ライセンス
+
+[MIT](LICENSE)

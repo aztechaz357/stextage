@@ -2,6 +2,7 @@
   "name": "zoomd",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Spatial, zooming presentations from Markdown.",
   "type": "module",
   "engines": {
