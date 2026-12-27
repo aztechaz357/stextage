@@ -1,0 +1,97 @@
+import DOMPurify from 'dompurify';
+import hljs from 'highlight.js/lib/common';
+import { parser, type Token } from 'marked';
+import type { Deck, Scene } from '../core/parse.ts';
+import { resolveLocalPath } from '../core/paths.ts';
+import type { RenderedDeck, RenderedScene } from '../viewer/deck.ts';
+import type { FileSet } from './files.ts';
+
+export function renderDeck(deck: Deck, path: string, files: FileSet): Promise<RenderedDeck> {
+  const renderScene = async (scene: Scene): Promise<RenderedScene> => ({
+    title: scene.title,
+    pages: await Promise.all(scene.pages.map((tokens) => renderPage(tokens, path, files))),
+    children: await Promise.all(scene.children.map(renderScene)),
+  });
+  return Promise.all(deck.scenes.map(renderScene)).then((scenes) => ({
+    title: deck.title || path.replace(/^.*\//, ''),
+    scenes,
+  }));
+}
+
+async function renderPage(tokens: Token[], path: string, files: FileSet): Promise<string> {
+  const html = DOMPurify.sanitize(parser(tokens), {
+    FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select'],
+    FORBID_ATTR: ['style', 'id', 'srcset'],
+  });
+  // 画面とは別の文書で組み立て、途中で画像を読みに行かせない
+  const { body } = new DOMParser().parseFromString(html, 'text/html');
+  wrapText(body);
+  for (const link of body.querySelectorAll('a')) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  }
+  for (const code of body.querySelectorAll('pre > code:not(.language-mermaid)')) highlight(code);
+  await Promise.all([
+    ...[...body.querySelectorAll('img')].map((img) => embedImage(img, path, files)),
+    ...[...body.querySelectorAll('code.language-mermaid')].map(drawDiagram),
+  ]);
+  return body.innerHTML;
+}
+
+/** ページを分けるときに失わないよう、裸の文字を段落に入れる */
+function wrapText(body: HTMLElement): void {
+  for (const node of [...body.childNodes]) {
+    if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+    const p = body.ownerDocument.createElement('p');
+    node.replaceWith(p);
+    p.append(node);
+  }
+}
+
+function highlight(code: Element): void {
+  const language = /language-(\S+)/.exec(code.className)?.[1];
+  if (language && hljs.getLanguage(language))
+    code.innerHTML = hljs.highlight(code.textContent ?? '', { language }).value;
+}
+
+async function embedImage(img: HTMLImageElement, path: string, files: FileSet): Promise<void> {
+  const src = img.getAttribute('src') ?? '';
+  const local = resolveLocalPath(path, src);
+  if (local === null) return;
+  const file = files.get(local);
+  if (file) img.src = await toDataUrl(file);
+  else img.replaceWith(notice(img.ownerDocument, `画像が見つかりません: ${src}`));
+}
+
+const toDataUrl = (file: File): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+let diagramCount = 0;
+
+async function drawDiagram(code: Element): Promise<void> {
+  const block = code.parentElement ?? code;
+  const { default: mermaid } = await import('mermaid');
+  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral' });
+  try {
+    const { svg } = await mermaid.render(`diagram-${diagramCount++}`, code.textContent ?? '');
+    const figure = code.ownerDocument.createElement('div');
+    figure.className = 'diagram';
+    figure.innerHTML = svg;
+    block.replaceWith(figure);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    block.before(notice(code.ownerDocument, `Mermaid の図を描けません: ${reason}`));
+  }
+}
+
+function notice(doc: Document, text: string): HTMLElement {
+  const span = doc.createElement('div');
+  span.className = 'notice';
+  span.textContent = text;
+  return span;
+}

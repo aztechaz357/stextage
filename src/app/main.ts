@@ -1,0 +1,129 @@
+import demo from '../../examples/demo.md?raw';
+import { parseDeck } from '../core/parse.ts';
+import type { RenderedDeck } from '../viewer/deck.ts';
+import '../viewer/player.css';
+import { type Player, startPlayer, toggleFullscreen } from '../viewer/player.ts';
+import './app.css';
+import { download, exportHtml } from './export.ts';
+import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
+import { renderDeck } from './render.ts';
+
+const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const home = find('home');
+const stage = find('stage');
+const toolbar = find('toolbar');
+const message = find('message');
+const choices = find('choices');
+const fileInput = find<HTMLInputElement>('file-input');
+const folderInput = find<HTMLInputElement>('folder-input');
+
+let player: Player | undefined;
+let current: { deck: RenderedDeck; name: string } | undefined;
+
+function openFiles(files: FileSet): void {
+  const paths = markdownPaths(files);
+  choices.replaceChildren();
+  message.textContent = '';
+  if (paths.length === 0) {
+    message.textContent = 'Markdown のファイル（.md）が見つかりません。';
+  } else if (paths.length === 1) {
+    void present(paths[0] as string, files);
+  } else {
+    message.textContent = '発表するファイルを選んでください。';
+    choices.append(
+      ...paths.map((path) => {
+        const button = document.createElement('button');
+        button.textContent = path;
+        button.onclick = () => void present(path, files);
+        return button;
+      }),
+    );
+  }
+}
+
+async function present(path: string, files: FileSet): Promise<void> {
+  message.textContent = '準備しています…';
+  try {
+    const deck = parseDeck((await files.get(path)?.text()) ?? '');
+    if (deck.scenes.length === 0) {
+      message.textContent = 'このファイルには、表示する内容がありません。';
+      return;
+    }
+    const rendered = await renderDeck(deck, path, files);
+    player?.destroy();
+    home.hidden = true;
+    stage.hidden = false;
+    player = await startPlayer(stage, rendered);
+    current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
+    toolbar.hidden = false;
+    document.title = `${rendered.title} - zoomd`;
+    message.textContent = '';
+    wakeToolbar();
+  } catch (error) {
+    close();
+    message.textContent = `開けませんでした: ${error instanceof Error ? error.message : error}`;
+  }
+}
+
+function close(): void {
+  player?.destroy();
+  player = undefined;
+  current = undefined;
+  stage.hidden = true;
+  toolbar.hidden = true;
+  home.hidden = false;
+  document.title = 'zoomd';
+}
+
+/** 発表の邪魔にならないよう、マウスが止まったら操作の欄を隠す */
+let idle: ReturnType<typeof setTimeout> | undefined;
+function wakeToolbar(): void {
+  document.body.classList.remove('idle');
+  clearTimeout(idle);
+  idle = setTimeout(() => document.body.classList.add('idle'), 2500);
+}
+addEventListener('mousemove', wakeToolbar);
+
+function onClick(id: string, action: () => void): void {
+  const button = find<HTMLButtonElement>(id);
+  button.onclick = () => {
+    // 続けてスペースキーを押したときに、次の場面へ進めるようにする
+    button.blur();
+    action();
+  };
+}
+onClick('open-file', () => fileInput.click());
+onClick('open-folder', () => folderInput.click());
+onClick('open-demo', () => openFiles(new Map([['demo.md', new File([demo], 'demo.md')]])));
+onClick('close', close);
+onClick('overview', () => player?.toggleOverview());
+onClick('fullscreen', toggleFullscreen);
+onClick('export', () => {
+  if (current) download(`${current.name}.html`, exportHtml(current.deck));
+});
+
+for (const input of [fileInput, folderInput]) {
+  input.onchange = () => {
+    const files = fromInput(input.files ?? []);
+    // 同じファイルを直して、もう一度選べるようにする
+    input.value = '';
+    openFiles(files);
+  };
+}
+
+addEventListener('dragover', (event) => {
+  event.preventDefault();
+  document.body.classList.add('dropping');
+});
+addEventListener('dragleave', (event) => {
+  if (!event.relatedTarget) document.body.classList.remove('dropping');
+});
+addEventListener('drop', (event) => {
+  event.preventDefault();
+  document.body.classList.remove('dropping');
+  if (!event.dataTransfer) return;
+  close();
+  fromDrop(event.dataTransfer).then(openFiles, () => {
+    message.textContent = 'ファイルを読めませんでした。';
+  });
+});

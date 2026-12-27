@@ -1,0 +1,35 @@
+{
+  "name": "zoomd",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Spatial, zooming presentations from Markdown.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "d3-interpolate": "3.0.2",
+    "dompurify": "3.5.2",
+    "highlight.js": "11.13.0",
+    "marked": "18.4.4",
+    "mermaid": "13.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@types/d3-interpolate": "3.0.4",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

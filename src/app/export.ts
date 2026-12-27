@@ -1,0 +1,37 @@
+import playerScript from 'virtual:player';
+import type { RenderedDeck } from '../viewer/deck.ts';
+import playerCss from '../viewer/player.css?inline';
+
+/** 発表を、ネットワークなしで開ける 1 つの HTML にする（Web 上の画像だけは、開くときに読む） */
+export function exportHtml(deck: RenderedDeck): string {
+  // </script> で途切れないように、< を JSON の書き方で逃がす
+  const data = JSON.stringify(deck).replaceAll('<', '\\u003c');
+  const script = playerScript.replaceAll('</script', '<\\/script');
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(deck.title)}</title>
+<style>${playerCss}</style>
+</head>
+<body>
+<script type="application/json" id="deck">${data}</script>
+<!-- zoomd. Includes d3-interpolate and d3-color (ISC License), Copyright 2010-2022 Mike Bostock -->
+<script>${script}</script>
+</body>
+</html>
+`;
+}
+
+const escapeHtml = (text: string) =>
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+export function download(name: string, html: string): void {
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
