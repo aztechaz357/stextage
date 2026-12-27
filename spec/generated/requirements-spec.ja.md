@@ -17,7 +17,7 @@
 | [SCENE 見出しから場面を作る](#scene) | 3 | 10 | 一部は計画（1 件の要求） |
 | [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
 | [MOVE 発表中の移動](#move) | 4 | 13 | 実装済 |
-| [POINT 指す・強調する](#point) | 4 | 8 | 一部は計画（2 件の要求） |
+| [POINT 指す・強調する](#point) | 4 | 13 | 一部は計画（1 件の要求） |
 | [EXPORT 書き出し](#export) | 1 | 2 | 実装済 |
 | [PLACE ほかの使い方](#place) | 2 | 0 | 計画 |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
@@ -227,8 +227,13 @@ Markdown のファイルを、発表できる状態にする。
 
 | 区分 | ID | 内容 | 状態 |
 |---|---|---|---|
-| **要求** | **REQ-POINT-04** | **聞く人に見えない発表者ノートを見られること** | 📝 計画 [#13](https://github.com/aztechaz357/zoomd/issues/13) |
+| **要求** | **REQ-POINT-04** | **聞く人に見えない発表者ノートを見られること** | ✅ 実装済 |
 | 理由 |  | 話す内容を、すべて覚えなくても済むようにするため |  |
+| 仕様 | [SPEC-POINT-009](specification.ja.md#spec-point-009) | <!-- note: 話す内容 --> を、書いたページのノートにする。聞く人の画面には出さない。ほかのコメントは使わない |  |
+| 仕様 | [SPEC-POINT-010](specification.ja.md#spec-point-010) | P で別の窓を開き、いまのノート・次の場面・何番目か・経過時間を出し、発表に合わせて変える |  |
+| 仕様 | [SPEC-POINT-011](specification.ja.md#spec-point-011) | ノートの窓のキーとボタンでも、発表を動かせる |  |
+| 仕様 | [SPEC-POINT-012](specification.ja.md#spec-point-012) | 書き出したファイルには、ノートを入れない |  |
+| 仕様 | [SPEC-POINT-013](specification.ja.md#spec-point-013) | ノートの文字の大きさを変えられ、次に開いたときも覚えている |  |
 
 <a id="export"></a>
 

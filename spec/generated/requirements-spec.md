@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 4 | 13 | Implemented |
-| [POINT Pointing and emphasis](#point) | 4 | 8 | Partly planned (requirements: 2) |
+| [POINT Pointing and emphasis](#point) | 4 | 13 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
 | [PLACE Other places to use it](#place) | 2 | 0 | Planned |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -227,8 +227,13 @@ Shows listeners where to look.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-POINT-04** | **You can see speaker notes that listeners cannot** | 📝 Planned [#13](https://github.com/aztechaz357/zoomd/issues/13) |
+| **Requirement** | **REQ-POINT-04** | **You can see speaker notes that listeners cannot** | ✅ Implemented |
 | Reason |  | So that the presenter does not have to memorize everything |  |
+| Specification | [SPEC-POINT-009](specification.md#spec-point-009) | Uses <!-- note: text --> as the note of the page where it is written. The audience screen never shows it. Other comments are ignored |  |
+| Specification | [SPEC-POINT-010](specification.md#spec-point-010) | Opens a separate window with P that shows the current note, the next scene, the position and the elapsed time, and follows the presentation |  |
+| Specification | [SPEC-POINT-011](specification.md#spec-point-011) | Keys and buttons in the notes window also control the presentation |  |
+| Specification | [SPEC-POINT-012](specification.md#spec-point-012) | Exported files do not contain the notes |  |
+| Specification | [SPEC-POINT-013](specification.md#spec-point-013) | The text size of the notes can be changed and is remembered |  |
 
 <a id="export"></a>
 

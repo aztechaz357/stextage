@@ -17,6 +17,7 @@ interface Context {
 export async function renderDeck(deck: Deck, context: Context): Promise<RenderedDeck> {
   const renderScene = async (scene: Scene): Promise<RenderedScene> => ({
     title: scene.title,
+    notes: scene.notes,
     pages: await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context))),
     children: await Promise.all(scene.children.map(renderScene)),
   });

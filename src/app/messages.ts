@@ -20,6 +20,15 @@ const english = {
   readFailed: 'Could not read the files.',
   imageMissing: (src: string) => `Image not found: ${src}`,
   diagramFailed: (reason: string) => `Could not draw the Mermaid diagram: ${reason}`,
+  notes: 'Speaker notes',
+  noNote: 'No notes for this scene.',
+  nextScene: 'Next: ',
+  lastScene: 'This is the last scene',
+  previous: 'Back',
+  next: 'Next',
+  smaller: 'Smaller text',
+  larger: 'Larger text',
+  notesBlocked: 'The browser blocked the notes window. Allow pop-ups for this page and try again.',
 };
 export type Messages = typeof english;
 
@@ -32,6 +41,16 @@ const japanese: Messages = {
   readFailed: 'ファイルを読めませんでした。',
   imageMissing: (src) => `画像が見つかりません: ${src}`,
   diagramFailed: (reason) => `Mermaid の図を描けません: ${reason}`,
+  notes: '発表者ノート',
+  noNote: 'この場面のノートはありません。',
+  nextScene: '次: ',
+  lastScene: '最後の場面です',
+  previous: '前へ',
+  next: '次へ',
+  smaller: '文字を小さく',
+  larger: '文字を大きく',
+  notesBlocked:
+    'ブラウザが、ノートの窓を開くのを止めました。このページのポップアップを許可して、もう一度開いてください。',
 };
 
 export const messagesFor = (language: Language): Messages =>
@@ -48,10 +67,11 @@ export const japanesePage: Record<string, string> = {
   privacyTitle: 'ファイルは、外へ送りません',
   privacy:
     '読み込みから書き出しまで、このブラウザの中だけで行います。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。',
-  keys: '→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　ドラッグ / ホイール / + −: 自由に見る　S: 話している所を強調　L: レーザーポインター（C: 色）　F: 全画面',
+  keys: '→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　ドラッグ / ホイール / + −: 自由に見る　S: 話している所を強調　L: レーザーポインター（C: 色）　P: 発表者ノート　F: 全画面',
   overview: '全体',
   spotlight: '強調',
   laser: 'レーザー',
+  notes: 'ノート',
   fullscreen: '全画面',
   export: 'HTML に書き出す',
   close: '閉じる',

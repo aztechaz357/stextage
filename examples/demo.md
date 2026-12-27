@@ -6,6 +6,9 @@ title: zoomd demo
 
 Turn Markdown into a journey across one big canvas.
 
+<!-- note: These are speaker notes. Your audience does not see them.
+Press → to move on, and the notes change with each scene. -->
+
 ## Every heading is a scene
 
 - `#` is the title in the center
@@ -41,6 +44,8 @@ flowchart LR
   B --> C[Lay out scenes]
   C --> D[Zoom through]
 ```
+
+<!-- note: Press L for the laser pointer and point from left to right while talking. -->
 
 ## Long content becomes pages
 
