@@ -22,6 +22,7 @@ const KEY_ZOOM = 1.4;
 export interface Player {
   toggleOverview(): void;
   toggleLaser(): void;
+  toggleSpotlight(): void;
   destroy(): void;
 }
 
@@ -44,6 +45,9 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
   let index = 0;
   let overview = false;
+  /** 話している所の強調を使っているか。使う間は、ページの中の項目 step を濃く見せる */
+  let spotlight = false;
+  let step = 0;
   /** 順番から外れて、自由に動かしているか */
   let free = false;
   let animation = 0;
@@ -61,10 +65,25 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     world.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
   }
 
+  /** ページの中の、強調する単位 */
+  function itemsOf(stop: number): HTMLElement[] {
+    const { id, page } = layout.stops[stop] ?? {};
+    const element = pageElements.get(id ?? '')?.[page ?? 0];
+    return element ? spotlightItems(element) : [];
+  }
+
+  function shade(): void {
+    for (const el of world.querySelectorAll('[data-shade]')) el.removeAttribute('data-shade');
+    if (!spotlight || overview || free) return;
+    for (const [i, item] of itemsOf(index).entries())
+      item.toggleAttribute('data-shade', i !== step);
+  }
+
   function updateState(): void {
     viewport.dataset.mode = overview ? 'overview' : 'scene';
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
+    shade();
     counter.textContent = `${index + 1} / ${layout.stops.length}`;
     const stop = layout.stops[index];
     for (const [id, pages] of pageElements)
@@ -143,12 +162,33 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     show(goal);
   }
 
-  function go(next: number): void {
+  function go(next: number, nextStep = 0): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
     if (clamped === index && !overview && !free) return;
+    if (clamped !== index) step = nextStep;
     index = clamped;
     overview = false;
     moveCamera();
+  }
+
+  /** 次か前へ 1 つ進む。強調を使っている間は、ページの中の項目を先にたどる */
+  function advance(direction: 1 | -1): void {
+    const next = step + direction;
+    if (spotlight && !overview && next >= 0 && next < itemsOf(index).length) {
+      step = next;
+      if (free) moveCamera();
+      else updateState();
+      return;
+    }
+    const target = index + direction;
+    // 前へ戻るときは、前のページの最後の項目から
+    go(target, spotlight && direction < 0 ? Math.max(0, itemsOf(target).length - 1) : 0);
+  }
+
+  function toggleSpotlight(): void {
+    spotlight = !spotlight;
+    step = 0;
+    updateState();
   }
 
   function toggleOverview(): void {
@@ -165,14 +205,14 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
     const onControl = (event.target as Element | null)?.closest?.('button, a, input, summary');
     if (onControl && (event.key === ' ' || event.key === 'Enter')) return;
     const actions: Record<string, () => void> = {
-      ArrowRight: () => go(index + 1),
-      ArrowDown: () => go(index + 1),
-      PageDown: () => go(index + 1),
-      Enter: () => go(index + 1),
-      ' ': () => go(index + (event.shiftKey ? -1 : 1)),
-      ArrowLeft: () => go(index - 1),
-      ArrowUp: () => go(index - 1),
-      PageUp: () => go(index - 1),
+      ArrowRight: () => advance(1),
+      ArrowDown: () => advance(1),
+      PageDown: () => advance(1),
+      Enter: () => advance(1),
+      ' ': () => advance(event.shiftKey ? -1 : 1),
+      ArrowLeft: () => advance(-1),
+      ArrowUp: () => advance(-1),
+      PageUp: () => advance(-1),
       Home: () => go(0),
       End: () => go(layout.stops.length - 1),
       o: toggleOverview,
@@ -182,6 +222,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
       '=': () => zoom(KEY_ZOOM),
       '-': () => zoom(1 / KEY_ZOOM),
       f: toggleFullscreen,
+      s: toggleSpotlight,
       l: laser.toggle,
       c: laser.nextColor,
     };
@@ -275,6 +316,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   return {
     toggleOverview,
     toggleLaser: laser.toggle,
+    toggleSpotlight,
     destroy() {
       laser.destroy();
       cancelAnimationFrame(animation);
@@ -283,6 +325,14 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
       viewport.remove();
     },
   };
+}
+
+/** 見出しは、いつも濃いままにする。一覧は、いちばん外側の項目ごとに分ける */
+function spotlightItems(page: HTMLElement): HTMLElement[] {
+  return [...page.children].flatMap((block) => {
+    if (block.matches('h1,h2,h3,h4,h5,h6')) return [];
+    return (block.matches('ul,ol') ? [...block.children] : [block]) as HTMLElement[];
+  });
 }
 
 export function toggleFullscreen(): void {

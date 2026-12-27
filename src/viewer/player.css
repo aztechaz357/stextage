@@ -99,6 +99,13 @@
 .page > * {
   margin: 0 0 20px;
 }
+.page > *,
+.page > :is(ul, ol) > li {
+  transition: opacity 0.3s;
+}
+.page [data-shade] {
+  opacity: 0.2;
+}
 .page > :last-child {
   margin-bottom: 0;
 }

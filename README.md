@@ -26,6 +26,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 | Wheel, + / − | Zoom in and out (the wheel zooms at the pointer) |
 | 0 / Esc after moving freely | Back to the current scene |
 | Shift + drag, double-click | Select text |
+| S | Spotlight on or off: → highlights one paragraph or list item at a time and fades the rest |
 | L | Turn the laser pointer on or off |
 | C (while the laser is on) | Change its color: red, green, blue, pink |
 | F | Full screen |
