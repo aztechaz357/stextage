@@ -14,8 +14,8 @@ export type ToView =
 /** 発表の画面から、VS Code へ */
 export type FromView =
   | { type: 'ready' }
-  /** 最初の場面が出た */
-  | { type: 'shown' }
+  /** 最初の場面が出た。focused は、キーが発表に届くか */
+  | { type: 'shown'; focused: boolean }
   /** その行を書いたエディタへ移る */
   | { type: 'edit'; line: number }
   /** ノートの画面を開く。開いていれば閉じる */

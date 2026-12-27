@@ -107,7 +107,7 @@ async function show({ path, text, language, line }: Source): Promise<void> {
     if (toolbar.hidden) {
       toolbar.hidden = false;
       wakeToolbar();
-      vscode.postMessage({ type: 'shown' });
+      vscode.postMessage({ type: 'shown', focused: document.hasFocus() });
     }
   } catch (error) {
     message.textContent = messages.openFailed(
