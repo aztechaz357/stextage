@@ -11,7 +11,14 @@ import './app.css';
 import { askInclude } from './ask.ts';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
-import { fetchFile, followDocument, isLive } from './live.ts';
+import {
+  type ExportResult,
+  fetchFile,
+  followDocument,
+  isLive,
+  type LiveDocument,
+  sendExport,
+} from './live.ts';
 import { messagesFor, pickLanguage, translatePage } from './messages.ts';
 import { type NotesWindow, openNotes } from './notes.ts';
 import { renderDeck } from './render.ts';
@@ -246,8 +253,40 @@ addEventListener('drop', (event) => {
   });
 });
 
+// @trace SPEC-PLACE-014 SPEC-PLACE-015 SPEC-PLACE-016
+/** コマンドでの書き出し。画面には出さない */
+async function exportLive(source: LiveDocument, withInk: boolean): Promise<ExportResult> {
+  const { path } = source;
+  const deck = parseDeck(source.text);
+  if (deck.scenes.length === 0) return { error: messages.empty };
+  const ink = withInk ? source.ink : undefined;
+  try {
+    if (ink !== undefined) parseInk(ink);
+  } catch {
+    return { error: messages.inkUnreadable(inkPath(path.replace(/^.*\//, ''))) };
+  }
+  const rendered = await renderDeck(deck, { path, messages, readFile: fetchFile });
+  return {
+    html: exportHtml(rendered, { spotlight: undefined, ink }),
+    warnings: noticesIn(rendered),
+  };
+}
+
+function noticesIn({ scenes }: Pick<RenderedDeck, 'scenes'>): string[] {
+  return scenes.flatMap(({ pages, children }) => [
+    ...pages.flatMap((page) => {
+      const { body } = new DOMParser().parseFromString(page, 'text/html');
+      return Array.from(body.querySelectorAll('.notice'), (notice) => notice.textContent ?? '');
+    }),
+    ...noticesIn({ scenes: children }),
+  ]);
+}
+
+const exporting = new URLSearchParams(location.search).get('export');
 // @trace SPEC-PLACE-011
-if (isLive()) {
+if (isLive() && exporting !== null) {
+  sendExport((source) => exportLive(source, exporting === 'ink'));
+} else if (isLive()) {
   // 閉じるのは、ブラウザのタブで行う
   find('close').remove();
   unfollow = followDocument(async ({ path, text, ink }) => {

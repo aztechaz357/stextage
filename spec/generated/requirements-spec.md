@@ -19,7 +19,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
 | [EXPORT Export](#export) | 1 | 4 | Implemented |
-| [PLACE Other places to use it](#place) | 4 | 13 | Partly planned (requirements: 1) |
+| [PLACE Other places to use it](#place) | 4 | 16 | Implemented |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
 | [ARCH Structure and development](#arch) | 2 | 7 | Implemented |
@@ -334,8 +334,12 @@ Ways to use it outside the browser page.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-PLACE-04** | **You can export to HTML from the command line** | 📝 Planned [#7](https://github.com/aztechaz357/zoomd/issues/7) |
+| **Requirement** | **REQ-PLACE-04** | **You can export to HTML from the command line** | ✅ Implemented |
 | Reason |  | To make the file again automatically each time the document changes |  |
+| Notes |  | Drawing diagrams needs a browser, so Chrome or Edge must be installed. |  |
+| Specification | [SPEC-PLACE-014](specification.md#spec-place-014) | zoomd talk.md --export talk.html writes the same HTML as the Export button, without showing a browser window. Only names ending in .html or .htm are accepted, so that a document is not overwritten by mistake |  |
+| Specification | [SPEC-PLACE-015](specification.md#spec-place-015) | What was saved in talk.ink.json is included only with --with-ink. Without it, the command says that it was left out |  |
+| Specification | [SPEC-PLACE-016](specification.md#spec-place-016) | Prints the images and diagrams that could not be shown. If the file cannot be made, it says why and ends with an error |  |
 
 ### REQ-PLACE-02 You can present from VS Code
 

@@ -4,7 +4,8 @@ import { readFile, realpath } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, isAbsolute, join, relative, sep } from 'node:path';
-import type { LiveDocument } from '../app/live.ts';
+import { text } from 'node:stream/consumers';
+import type { ExportResult, LiveDocument } from '../app/live.ts';
 import { imageIn, ROOT } from '../core/images.ts';
 import { inkPath } from '../core/paths.ts';
 
@@ -28,11 +29,19 @@ export interface Options {
   /** 作ったアプリのファイル。パスから中身を引く */
   app: Map<string, Uint8Array>;
   port: number;
+  /** ブラウザで作った HTML を受け取る。書き出すときだけ渡す */
+  onExport?: (result: ExportResult) => void;
+}
+
+export interface Server {
+  url: string;
+  close(): void;
 }
 
 // @trace SPEC-PLACE-011 SPEC-PLACE-013
 /** 発表を見せるサーバーを、このパソコンの中だけに向けて動かし、そのアドレスを返す */
-export async function serve({ file, folder, app, port }: Options): Promise<string> {
+export async function serve(options: Options): Promise<Server> {
+  const { file, folder, app, port, onExport } = options;
   // ほかの利用者やほかのページが、番号だけを当てて読めないようにする
   const base = `/${randomBytes(16).toString('hex')}/`;
   const viewers = new Set<ServerResponse>();
@@ -61,8 +70,13 @@ export async function serve({ file, folder, app, port }: Options): Promise<strin
     if (![`${HOST}:${port}`, `localhost:${port}`].includes(request.headers.host ?? ''))
       return end(response, 403);
     const [url = ''] = (request.url ?? '').split('?');
-    if (request.method !== 'GET' || !url.startsWith(base)) return end(response, 404);
+    if (!url.startsWith(base)) return end(response, 404);
     const name = url.slice(base.length) || 'index.html';
+    if (request.method === 'POST' && name === 'export' && onExport) {
+      onExport(JSON.parse(await text(request)));
+      return end(response, 204);
+    }
+    if (request.method !== 'GET') return end(response, 404);
     if (name === 'events') {
       response.writeHead(200, { ...HEADERS, 'Content-Type': 'text/event-stream' });
       viewers.add(response);
@@ -90,7 +104,13 @@ export async function serve({ file, folder, app, port }: Options): Promise<strin
   });
   watchFile(file, { interval: WATCH_INTERVAL }, (stats) => void onChange(stats));
   server.on('close', () => unwatchFile(file));
-  return `http://${HOST}:${(server.address() as AddressInfo).port}${base}`;
+  return {
+    url: `http://${HOST}:${(server.address() as AddressInfo).port}${base}`,
+    close() {
+      server.close();
+      server.closeAllConnections();
+    },
+  };
 }
 
 const HEADERS = {

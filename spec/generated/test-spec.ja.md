@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 102 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 97 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 99 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -57,6 +57,8 @@
 | <a id="st-command-01"></a>ST-COMMAND-01 | コマンドで開き、保存するたびに、いまの場面のまま新しい内容に変わる | [SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010)<br>[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011)<br>[SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-02"></a>ST-COMMAND-02 | 合言葉のない URL・ほかの名前での接続・フォルダの外のファイルを断る | [SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012)<br>[SPEC-PLACE-013](traceability-matrix.ja.md#spec-place-013) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-03"></a>ST-COMMAND-03 | 使い方と版を出し、開けないファイルのときは理由を出して終わる | [SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010) | [command.spec.ts](../../tests/command/command.spec.ts) |
+| <a id="st-command-04"></a>ST-COMMAND-04 | 窓を出さずに HTML に書き出し、書き込みは選んだときだけ含める | [SPEC-PLACE-014](traceability-matrix.ja.md#spec-place-014)<br>[SPEC-PLACE-015](traceability-matrix.ja.md#spec-place-015)<br>[SPEC-PLACE-016](traceability-matrix.ja.md#spec-place-016) | [command.spec.ts](../../tests/command/command.spec.ts) |
+| <a id="st-command-05"></a>ST-COMMAND-05 | 書き出せないときは、理由を出して失敗として終わり、文書を上書きしない | [SPEC-PLACE-014](traceability-matrix.ja.md#spec-place-014)<br>[SPEC-PLACE-016](traceability-matrix.ja.md#spec-place-016) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-content-01"></a>ST-CONTENT-01 | Mermaid の図を描き、描けない図は理由とコードを見せる | [SPEC-CONTENT-001](traceability-matrix.ja.md#spec-content-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-02"></a>ST-CONTENT-02 | フォルダを開くと、手元の画像を表示し、ない画像は知らせる | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-03"></a>ST-CONTENT-03 | Markdown の中のスクリプトは動かさない | [SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005) | [present.spec.ts](../../tests/e2e/present.spec.ts) |

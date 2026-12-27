@@ -13,10 +13,10 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 106 | 106 |
-| Implemented specifications → code (constraints excluded) | 105 | 105 |
-| Tests → specifications | 126 | 126 |
-| Planned requirements | 2 | — |
+| Implemented specifications → tests | 109 | 109 |
+| Implemented specifications → code (constraints excluded) | 108 | 108 |
+| Tests → specifications | 128 | 128 |
+| Planned requirements | 1 | — |
 
 ## 2. Requirement → specification → code → test
 
@@ -135,6 +135,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-PLACE-01](requirements-spec.md#place) | <a id="spec-place-011"></a>**[SPEC-PLACE-011](specification.md#spec-place-011)** Shows the new content each time the file is saved, and keeps the current scene and the features in use | [followDocument](../../src/app/live.ts)<br>[](../../src/app/main.ts)<br>[serve](../../src/command/server.ts) | [ST-COMMAND-01](test-spec.md#st-command-01) | ✅ |
 | [REQ-PLACE-01](requirements-spec.md#place) | <a id="spec-place-012"></a>**[SPEC-PLACE-012](specification.md#spec-place-012)** Shows images in the folder where the command was run (or in the folder of the document if it is elsewhere), and never gives the browser any other file. What was saved in talk.ink.json also comes back | [readImage](../../src/command/server.ts)<br>[imageIn](../../src/core/images.ts) | [ST-COMMAND-01](test-spec.md#st-command-01)<br>[ST-COMMAND-02](test-spec.md#st-command-02) | ✅ |
 | [REQ-PLACE-01](requirements-spec.md#place) | <a id="spec-place-013"></a>**[SPEC-PLACE-013](specification.md#spec-place-013)** Only this computer can open the presentation, and other web pages cannot read it | [serve](../../src/command/server.ts) | [ST-COMMAND-02](test-spec.md#st-command-02) | ✅ |
+| [REQ-PLACE-04](requirements-spec.md#place) | <a id="spec-place-014"></a>**[SPEC-PLACE-014](specification.md#spec-place-014)** zoomd talk.md --export talk.html writes the same HTML as the Export button, without showing a browser window. Only names ending in .html or .htm are accepted, so that a document is not overwritten by mistake | [sendExport](../../src/app/live.ts)<br>[exportLive](../../src/app/main.ts)<br>[openHidden](../../src/command/browser.ts)<br>[exportFile](../../src/command/export.ts)<br>[runExport](../../src/command/main.ts) | [ST-COMMAND-04](test-spec.md#st-command-04)<br>[ST-COMMAND-05](test-spec.md#st-command-05) | ✅ |
+| [REQ-PLACE-04](requirements-spec.md#place) | <a id="spec-place-015"></a>**[SPEC-PLACE-015](specification.md#spec-place-015)** What was saved in talk.ink.json is included only with --with-ink. Without it, the command says that it was left out | [exportLive](../../src/app/main.ts)<br>[runExport](../../src/command/main.ts) | [ST-COMMAND-04](test-spec.md#st-command-04) | ✅ |
+| [REQ-PLACE-04](requirements-spec.md#place) | <a id="spec-place-016"></a>**[SPEC-PLACE-016](specification.md#spec-place-016)** Prints the images and diagrams that could not be shown. If the file cannot be made, it says why and ends with an error | [exportLive](../../src/app/main.ts)<br>[exportFile](../../src/command/export.ts)<br>[runExport](../../src/command/main.ts) | [ST-COMMAND-04](test-spec.md#st-command-04)<br>[ST-COMMAND-05](test-spec.md#st-command-05) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-001"></a>**[SPEC-PLACE-001](specification.md#spec-place-001)** Shows the open Markdown beside the editor, from a button above the editor or a command | [activate](../../src/vscode/extension.ts) | [ST-VSCODE-01](test-spec.md#st-vscode-01) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-002"></a>**[SPEC-PLACE-002](specification.md#spec-place-002)** Follows edits without waiting for a save, and keeps the current scene and the features in use | [findPlace](../../src/core/place.ts)<br>[resume](../../src/viewer/player.ts)<br>[changes](../../src/vscode/extension.ts)<br>[show](../../src/vscode/view.ts) | [ST-VSCODE-02](test-spec.md#st-vscode-02)<br>[UT-PLACE](test-spec.md#ut-place) | ✅ |
 | [REQ-PLACE-02](requirements-spec.md#place) | <a id="spec-place-003"></a>**[SPEC-PLACE-003](specification.md#spec-place-003)** Shows images in the workspace folder (or in the folder of the document if there is none), and never reads files outside it | [imageIn](../../src/core/images.ts)<br>[readImage](../../src/vscode/extension.ts) | [ST-VSCODE-03](test-spec.md#st-vscode-03)<br>[UT-IMAGE](test-spec.md#ut-image) | ✅ |
@@ -303,21 +306,24 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [live.ts](../../src/app/live.ts) | [src/app/main.ts](../../src/app/main.ts) | [src/command/main.ts](../../src/command/main.ts) | [server.ts](../../src/command/server.ts) | [images.ts](../../src/core/images.ts) | [place.ts](../../src/core/place.ts) | [player.ts](../../src/viewer/player.ts) | [extension.ts](../../src/vscode/extension.ts) | [notes.ts](../../src/vscode/notes.ts) | [view.ts](../../src/vscode/view.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [SPEC-PLACE-010](#spec-place-010) |  |  | ● |  |  |  |  |  |  |  |  | 2 |  |
-| [SPEC-PLACE-011](#spec-place-011) | ● | ● |  | ● |  |  |  |  |  |  |  | 1 |  |
-| [SPEC-PLACE-012](#spec-place-012) |  |  |  | ● | ● |  |  |  |  |  |  | 2 |  |
-| [SPEC-PLACE-013](#spec-place-013) |  |  |  | ● |  |  |  |  |  |  |  | 1 |  |
-| [SPEC-PLACE-001](#spec-place-001) |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-002](#spec-place-002) |  |  |  |  |  | ● | ● | ● |  | ● | 1 | 1 |  |
-| [SPEC-PLACE-003](#spec-place-003) |  |  |  |  | ● |  |  | ● |  |  | 1 | 1 |  |
-| [SPEC-PLACE-004](#spec-place-004) |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-005](#spec-place-005) |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-006](#spec-place-006) |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
-| [SPEC-PLACE-009](#spec-place-009) |  |  |  |  |  |  |  | ● | ● | ● |  | 1 |  |
-| [SPEC-PLACE-007](#spec-place-007) |  |  |  |  |  | ● |  | ● |  |  | 2 | 1 |  |
-| [SPEC-PLACE-008](#spec-place-008) |  |  |  |  |  |  |  | ● |  | ● | 1 | 1 |  |
+| Specification | [live.ts](../../src/app/live.ts) | [src/app/main.ts](../../src/app/main.ts) | [browser.ts](../../src/command/browser.ts) | [export.ts](../../src/command/export.ts) | [src/command/main.ts](../../src/command/main.ts) | [server.ts](../../src/command/server.ts) | [images.ts](../../src/core/images.ts) | [place.ts](../../src/core/place.ts) | [player.ts](../../src/viewer/player.ts) | [extension.ts](../../src/vscode/extension.ts) | [notes.ts](../../src/vscode/notes.ts) | [view.ts](../../src/vscode/view.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-PLACE-010](#spec-place-010) |  |  |  |  | ● |  |  |  |  |  |  |  |  | 2 |  |
+| [SPEC-PLACE-011](#spec-place-011) | ● | ● |  |  |  | ● |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-PLACE-012](#spec-place-012) |  |  |  |  |  | ● | ● |  |  |  |  |  |  | 2 |  |
+| [SPEC-PLACE-013](#spec-place-013) |  |  |  |  |  | ● |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-PLACE-014](#spec-place-014) | ● | ● | ● | ● | ● |  |  |  |  |  |  |  |  | 2 |  |
+| [SPEC-PLACE-015](#spec-place-015) |  | ● |  |  | ● |  |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-PLACE-016](#spec-place-016) |  | ● |  | ● | ● |  |  |  |  |  |  |  |  | 2 |  |
+| [SPEC-PLACE-001](#spec-place-001) |  |  |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-002](#spec-place-002) |  |  |  |  |  |  |  | ● | ● | ● |  | ● | 1 | 1 |  |
+| [SPEC-PLACE-003](#spec-place-003) |  |  |  |  |  |  | ● |  |  | ● |  |  | 1 | 1 |  |
+| [SPEC-PLACE-004](#spec-place-004) |  |  |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-005](#spec-place-005) |  |  |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-006](#spec-place-006) |  |  |  |  |  |  |  |  |  | ● |  |  |  | 1 |  |
+| [SPEC-PLACE-009](#spec-place-009) |  |  |  |  |  |  |  |  |  | ● | ● | ● |  | 1 |  |
+| [SPEC-PLACE-007](#spec-place-007) |  |  |  |  |  |  |  | ● |  | ● |  |  | 2 | 1 |  |
+| [SPEC-PLACE-008](#spec-place-008) |  |  |  |  |  |  |  |  |  | ● |  | ● | 1 | 1 |  |
 
 ### PRIVACY — Privacy
 
@@ -371,13 +377,15 @@ Look up which specifications a file affects before changing it.
 | [src/app/ask.ts](../../src/app/ask.ts) | [SPEC-POINT-033](#spec-point-033) |
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-EXPORT-003](#spec-export-003), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |
-| [src/app/live.ts](../../src/app/live.ts) | [SPEC-PLACE-011](#spec-place-011) |
-| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-PLACE-011](#spec-place-011), [SPEC-POINT-031](#spec-point-031) |
+| [src/app/live.ts](../../src/app/live.ts) | [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016), [SPEC-POINT-031](#spec-point-031) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005) |
 | [src/app/toolbar.ts](../../src/app/toolbar.ts) | [SPEC-MOVE-013](#spec-move-013), [SPEC-MOVE-014](#spec-move-014) |
-| [src/command/main.ts](../../src/command/main.ts) | [SPEC-PLACE-010](#spec-place-010) |
+| [src/command/browser.ts](../../src/command/browser.ts) | [SPEC-PLACE-014](#spec-place-014) |
+| [src/command/export.ts](../../src/command/export.ts) | [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-016](#spec-place-016) |
+| [src/command/main.ts](../../src/command/main.ts) | [SPEC-PLACE-010](#spec-place-010), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016) |
 | [src/command/server.ts](../../src/command/server.ts) | [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-012](#spec-place-012), [SPEC-PLACE-013](#spec-place-013) |
 | [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-010](#spec-move-010) |
 | [src/core/images.ts](../../src/core/images.ts) | [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-012](#spec-place-012) |
