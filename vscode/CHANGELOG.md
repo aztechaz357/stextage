@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.6.0
+
+- Texts on the canvas: press T, click and type. Colors, sizes, the eraser and undo work as they do for the pen
+
 ## 0.5.0
 
 - The "Open with zoomd" button at the top right of the editor now has its own color icon

@@ -209,3 +209,7 @@
 "ボタンでも使え、レーザーとは同時に使わない": "A button also turns it on, and it is never on together with the laser pointer"
 "書き出した HTML でも書けるが、発表で書いたものは入れない": "The exported HTML can be drawn on, but does not contain what was drawn in the presentation"
 "中心が … だけ違うときも、止まらずに滑らかに移る": "Moves smoothly without stopping when the centers differ by only …"
+"T を押してクリックした所に文字を書き、打っている間はキーで発表を動かさない": "T and a click write a text there, and keys do not control the presentation while typing"
+"書いた文字をクリックして直し、空にすると消え、どちらも元に戻せる": "Clicking a text edits it, emptying it removes it, and both can be undone"
+"色と大きさを選べ、打っている途中でも変えられる": "The color and the size can be chosen, also while typing"
+"消しゴムと全部消すが文字にも効き、ズームしても書いた所に残る": "The eraser and clearing work on texts, and texts stay where they were written when zooming"

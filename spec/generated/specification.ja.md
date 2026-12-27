@@ -110,6 +110,8 @@
 | <a id="spec-point-019"></a>**[SPEC-POINT-019](traceability-matrix.ja.md#spec-point-019)** | 状態遷移図では、入れ子の状態の枠も 1 つのブロックとし、中の状態の前にたどる。枠を強調するときは、中も濃く見せる。いまのブロックを含まない枠は薄くする | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-020"></a>**[SPEC-POINT-020](traceability-matrix.ja.md#spec-point-020)** | 矢印かその文字をクリックすると、矢印と両端のブロックを強調する。→ と ← は、クリックする前のブロックから続ける | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-021"></a>**[SPEC-POINT-021](traceability-matrix.ja.md#spec-point-021)** | 状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる | [REQ-POINT-05](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-028"></a>**[SPEC-POINT-028](traceability-matrix.ja.md#spec-point-028)** | T（かボタン）を押して面をクリックすると、そこに文字を書ける。Enter で改行し、Esc かほかの所のクリックで終える。書いた文字をクリックすると直せ、空にすると消える。打っている間は、キーで発表を動かさない | [REQ-POINT-06](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-point-029"></a>**[SPEC-POINT-029](traceability-matrix.ja.md#spec-point-029)** | 文字は、選んだ色と、3 つの大きさで書く。線と同じように、消しゴム・元に戻す・全部消すが効き、書いた場面に付いていく | [REQ-POINT-06](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
 
 ## EXPORT — 書き出し
 

@@ -109,7 +109,7 @@ test('ST-VSCODE-01 エディタの上のボタンで横に開き、キーとボ�
   await expect(talk.getByRole('button', { name: 'Laser' })).toHaveAttribute('aria-pressed', 'true');
 });
 
-// @verifies SPEC-PLACE-002 SPEC-POINT-026
+// @verifies SPEC-PLACE-002 SPEC-POINT-026 SPEC-POINT-028 SPEC-POINT-029
 test('ST-VSCODE-02 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ', async ({
   window,
 }) => {
@@ -128,6 +128,16 @@ test('ST-VSCODE-02 保存しなくても直した内容に変わり、いまの�
     return (line?.x ?? Number.NaN) - (heading?.x ?? Number.NaN);
   };
   const before = await gap();
+  // 文字を打つ間は、P や E などのキーも、Ctrl のキーも、ほかの動きにならない
+  await window.keyboard.press('t');
+  await talk.locator('[data-current] p').click();
+  await expect(talk.locator('.memo textarea')).toBeFocused();
+  await window.keyboard.type('zzz');
+  await window.keyboard.press('Control+a');
+  await window.keyboard.type('pen e');
+  await window.keyboard.press('Escape');
+  await expect(talk.locator('.memo')).toHaveText('pen e');
+  await expect(talk.locator('#notes')).toHaveAttribute('aria-pressed', 'false');
 
   // 先頭に場面を足すと、順番は 1 つ後ろにずれる
   await window.locator('.monaco-editor .view-lines').first().click();
@@ -139,6 +149,7 @@ test('ST-VSCODE-02 保存しなくても直した内容に変わり、いまの�
   await expect(talk.locator('.viewport')).toHaveCount(1);
   await expect(talk.locator('.viewport')).toHaveAttribute('data-pen');
   await expect(talk.locator('.ink path')).toHaveCount(1);
+  await expect(talk.locator('.memo')).toHaveText('pen e');
   // 書いた場面が動いても、同じ所にある
   expect(Math.abs((await gap()) - before)).toBeLessThan(3);
 });

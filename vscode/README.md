@@ -22,7 +22,7 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
 - **Shows your speaker notes.** Press P to open them in a separate window with the next scene and the elapsed time. Put it on your own screen while the audience sees the presentation.
-- **Lets you draw as you talk.** Press W and circle a word or sketch on the canvas with a mouse or a pen tablet. What you draw stays with its scene until you close the presentation, and your Markdown does not change.
+- **Lets you draw as you talk.** Press W and circle a word or sketch on the canvas with a mouse or a pen tablet, or press T and click to type a short text. What you add stays with its scene until you close the presentation, and your Markdown does not change.
 - **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd. If the spotlight is on when you export, the file starts with it on.
 
 ![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
@@ -45,6 +45,7 @@ Click the presentation first if you were typing in the editor.
 | D | Spotlight one diagram block at a time |
 | L | Laser pointer |
 | W | Pen: drag to draw on the canvas |
+| T | Text: click the canvas and type. Esc finishes |
 | C | Change the color of the laser pointer or the pen |
 | X / Z | Eraser / undo, while the pen is on |
 
