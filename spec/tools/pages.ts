@@ -51,7 +51,7 @@ const contentsOf = (headings: readonly Heading[], title: string) =>
         )
         .join('')}</nav></details>`;
 
-// @trace SPEC-LANG-004
+// @trace SPEC-LANG-004 SPEC-OPEN-006
 export function layout(
   title: string,
   body: string,
@@ -76,13 +76,13 @@ export function layout(
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="${pathFrom(path, 'icon.svg')}" />
     <title>${escapeHtml(title)}</title>
     <link rel="stylesheet" href="${pathFrom(path, 'style.css')}" />
   </head>
   <body>
     <header>
-      <a class="brand" href="${app}">zoomd</a>
+      <a class="brand" href="${app}"><img src="${pathFrom(path, 'icon.svg')}" alt="" width="24" height="24" />zoomd</a>
       <nav aria-label="${ja ? '文書' : 'Documents'}">${links.join('\n')}</nav>
       <div class="language">${ja ? change + now : now + change}</div>
     </header>

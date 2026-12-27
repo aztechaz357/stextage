@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 
@@ -84,5 +85,24 @@ test('ST-DOCS-01 最初の画面から、同じ言語の文書へ進める', asy
   await expect(page.getByRole('link', { name: 'Documents' })).toHaveAttribute(
     'href',
     'docs/index.html',
+  );
+});
+
+// @verifies SPEC-OPEN-006
+test('ST-OPEN-03 タブと最初の画面にロゴを出し、書き出した HTML にも入れる', async ({ page }) => {
+  await page.goto('/');
+  const href = await page.locator('link[rel="icon"]').evaluate((el: HTMLLinkElement) => el.href);
+  expect((await page.request.get(href)).headers()['content-type']).toContain('image/svg+xml');
+  const logo = page.locator('#logo');
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await upload(page, '# A\n');
+  await expect(viewport(page)).toBeVisible();
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  expect(await readFile(await file.path(), 'utf8')).toMatch(
+    /<link rel="icon" href="data:image\/svg\+xml[^"]{100,}"/,
   );
 });

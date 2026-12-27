@@ -17,6 +17,7 @@
     "build": "vite build",
     "e2e": "playwright test",
     "demo": "vite build --outDir node_modules/.cache/demo && node scripts/demo.ts",
+    "logo": "node scripts/logo.ts",
     "trace": "node spec/tools/generate.ts",
     "coverage": "vitest run --coverage --reporter=default --reporter=json --outputFile.json=node_modules/.cache/vitest.json",
     "site": "npm run coverage && npm run build && node spec/tools/site.ts"

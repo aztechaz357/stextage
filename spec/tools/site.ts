@@ -109,6 +109,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'ja'), { recursive: true });
 cpSync(join(root, 'coverage'), join(out, 'coverage'), { recursive: true });
 cpSync(join(root, 'site/style.css'), join(out, 'style.css'));
+cpSync(join(root, 'src/app/icon.svg'), join(out, 'icon.svg'));
 
 const facts: Facts = {
   lines: new Map(readImplementations().map((c) => [`${c.file} ${c.symbol}`, c.line])),

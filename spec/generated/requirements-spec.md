@@ -13,7 +13,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 
 | Group | Requirements | Specifications | Status |
 |---|---|---|---|
-| [OPEN Opening a document](#open) | 2 | 5 | Implemented |
+| [OPEN Opening a document](#open) | 3 | 6 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 4 | 13 | Implemented |
@@ -48,6 +48,14 @@ How a Markdown file becomes ready to present.
 | **Requirement** | **REQ-OPEN-02** | **You can see what it does before preparing a file** | ✅ Implemented |
 | Reason |  | Zooming is hard to imagine from words alone |  |
 | Specification | [SPEC-OPEN-005](specification.md#spec-open-005) | Opens a built-in demo with one button |  |
+
+### REQ-OPEN-03 You can tell zoomd apart among many tabs
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-OPEN-03** | **You can tell zoomd apart among many tabs** | ✅ Implemented |
+| Reason |  | Presenters often have many pages open just before a talk |  |
+| Specification | [SPEC-OPEN-006](specification.md#spec-open-006) | Shows the zoomd logo in the tabs of the app, the documents and exported files, and on the start page |  |
 
 <a id="scene"></a>
 
