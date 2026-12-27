@@ -19,7 +19,7 @@
 | [MOVE 発表中の移動](#move) | 5 | 15 | 実装済 |
 | [POINT 指す・強調する](#point) | 7 | 33 | 実装済 |
 | [EXPORT 書き出し](#export) | 1 | 4 | 実装済 |
-| [PLACE ほかの使い方](#place) | 4 | 13 | 一部は計画（1 件の要求） |
+| [PLACE ほかの使い方](#place) | 4 | 16 | 実装済 |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
 | [LANG 表示する言語](#lang) | 2 | 6 | 実装済 |
 | [ARCH 構造と開発](#arch) | 2 | 7 | 実装済 |
@@ -334,8 +334,12 @@ Markdown のファイルを、発表できる状態にする。
 
 | 区分 | ID | 内容 | 状態 |
 |---|---|---|---|
-| **要求** | **REQ-PLACE-04** | **コマンドで、HTML に書き出せること** | 📝 計画 [#7](https://github.com/aztechaz357/zoomd/issues/7) |
+| **要求** | **REQ-PLACE-04** | **コマンドで、HTML に書き出せること** | ✅ 実装済 |
 | 理由 |  | 文書が変わるたびに、自動で作り直せるようにするため |  |
+| 説明 |  | 図を描くのにブラウザが要るので、Chrome か Edge が入っていることが必要。 |  |
+| 仕様 | [SPEC-PLACE-014](specification.ja.md#spec-place-014) | zoomd talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける |  |
+| 仕様 | [SPEC-PLACE-015](specification.ja.md#spec-place-015) | talk.ink.json に保存した書き込みは、--with-ink を付けたときだけ含める。付けていなければ、含めなかったことを知らせる |  |
+| 仕様 | [SPEC-PLACE-016](specification.ja.md#spec-place-016) | 表示できない画像や図があれば、知らせる。書き出せないときは、理由を出して、失敗として終わる |  |
 
 ### REQ-PLACE-02 VS Code の中で発表にできること
 

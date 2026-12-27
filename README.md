@@ -73,6 +73,14 @@ zoomd talk.md
 
 Images in the folder where you run the command are shown too. Only your computer can open the address it prints. Press Ctrl+C to stop. `zoomd --help` lists the options.
 
+To write the presentation to one HTML file without opening a window:
+
+```sh
+zoomd talk.md --export talk.html
+```
+
+This uses the Chrome or Edge on your computer. If `talk.html` already exists, it is replaced. Add `--with-ink` to include what you wrote on the canvas and saved in `talk.ink.json`.
+
 ## Writing Markdown
 
 - Each heading is one scene. The top heading sits large in the center, the next level is placed around it, and deeper levels sit small inside their parent.

@@ -1,8 +1,9 @@
 import { type ChildProcess, execFile, spawn } from 'node:child_process';
-import { cp, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { test as base, expect } from '@playwright/test';
 
@@ -123,18 +124,20 @@ test('ST-COMMAND-02 合言葉のない URL・ほかの名前での接続・フ�
     expect([path, await ask(url, path)]).toEqual([path, 404]);
 });
 
+/** 英語で動かし、終わるのを待つ */
+const runIn = (cwd: string, args: string[], more: NodeJS.ProcessEnv = {}) => {
+  const env = { ...process.env, LC_ALL: 'en_US.UTF-8', LANG: 'en_US.UTF-8', ...more };
+  return promisify(execFile)(process.execPath, [command, ...args], { cwd, env }).then(
+    ({ stdout, stderr }) => ({ code: 0, said: stdout + stderr }),
+    (error) => ({ code: error.code, said: error.stderr }),
+  );
+};
+
 // @verifies SPEC-PLACE-010
 test('ST-COMMAND-03 使い方と版を出し、開けないファイルのときは理由を出して終わる', async ({
   folder,
 }) => {
-  const run = async (...args: string[]) => {
-    const env = { ...process.env, LC_ALL: 'en_US.UTF-8', LANG: 'en_US.UTF-8' };
-    const options = { cwd: folder, env, timeout: 10_000 };
-    return promisify(execFile)(process.execPath, [command, ...args], options).then(
-      ({ stdout }) => ({ code: 0, said: stdout }),
-      (error) => ({ code: error.code, said: error.stderr }),
-    );
-  };
+  const run = (...args: string[]) => runIn(folder, args);
   const { version } = JSON.parse(await readFile(join(root, 'command/package.json'), 'utf8'));
   expect(await run('--version')).toEqual({ code: 0, said: `${version}\n` });
   expect(await run('--help')).toEqual({ code: 0, said: expect.stringContaining('--no-open') });
@@ -142,4 +145,70 @@ test('ST-COMMAND-03 使い方と版を出し、開けないファイルのとき
   expect(await run('none.md')).toEqual({ code: 1, said: expect.stringContaining('none.md') });
   expect(await run('workspace')).toEqual({ code: 1, said: expect.stringContaining('workspace') });
   expect(await run('--wrong')).toEqual({ code: 1, said: expect.stringContaining('--wrong') });
+});
+
+// @verifies SPEC-PLACE-014 SPEC-PLACE-015 SPEC-PLACE-016
+test('ST-COMMAND-04 窓を出さずに HTML に書き出し、書き込みは選んだときだけ含める', async ({
+  page,
+  folder,
+}) => {
+  const workspace = join(folder, 'workspace');
+  const memo = { index: 0, title: 'Talk', color: 'red', size: 28, text: 'kept', x: 10, y: 10 };
+  await writeFile(
+    join(workspace, 'docs/talk.ink.json'),
+    JSON.stringify({ version: 1, marks: [memo] }),
+  );
+
+  const plain = await runIn(workspace, ['docs/talk.md', '--export', 'out.html']);
+  expect(plain).toEqual({ code: 0, said: expect.stringContaining('out.html') });
+  // 出せない画像と、含めなかった書き込みを知らせる
+  expect(plain.said).toContain('outside.svg');
+  expect(plain.said).toContain('--with-ink');
+  const html = await readFile(join(workspace, 'out.html'), 'utf8');
+  expect(html).not.toContain('SECRET NOTE');
+  expect(html).not.toContain('kept');
+
+  await page.goto(pathToFileURL(join(workspace, 'out.html')).href);
+  await expect(page.locator('[data-current] h1')).toHaveText('Talk');
+  await expect(page.locator('img[alt="inside"]')).toHaveAttribute('src', /^data:image\/svg/);
+  await expect(page.locator('svg').filter({ hasText: 'Goal' }).first()).toBeAttached();
+  await expect(page.locator('.memo')).toHaveCount(0);
+
+  const args = ['docs/talk.md', '--export', 'out.html', '--with-ink'];
+  const inked = await runIn(workspace, args);
+  expect(inked.code).toBe(0);
+  expect(inked.said).not.toContain('--with-ink');
+  await page.reload();
+  await expect(page.locator('.memo')).toHaveText('kept');
+});
+
+// @verifies SPEC-PLACE-014 SPEC-PLACE-016
+test('ST-COMMAND-05 書き出せないときは、理由を出して失敗として終わり、文書を上書きしない', async ({
+  folder,
+}) => {
+  const workspace = join(folder, 'workspace');
+  const file = join(workspace, 'docs/talk.md');
+  const text = await readFile(file, 'utf8');
+  const fails = async (said: string, args: string[], env?: NodeJS.ProcessEnv) =>
+    expect(await runIn(workspace, args, env)).toEqual({
+      code: 1,
+      said: expect.stringContaining(said),
+    });
+  await writeFile(join(workspace, 'empty.md'), '');
+  await writeFile(join(workspace, 'broken.md'), '# Broken');
+  await writeFile(join(workspace, 'broken.ink.json'), '{');
+  await Promise.all([
+    fails('.html', ['docs/talk.md', '--export', 'docs/talk.md']),
+    fails('none', ['docs/talk.md', '--export', 'none/out.html']),
+    fails('no-browser', ['docs/talk.md', '--export', 'a.html'], { ZOOMD_BROWSER: 'no-browser' }),
+    // すぐに終わってしまうブラウザ
+    fails('ZOOMD_BROWSER', ['docs/talk.md', '--export', 'b.html'], {
+      ZOOMD_BROWSER: process.execPath,
+    }),
+    fails('--export', ['docs/talk.md', '--with-ink']),
+  ]);
+  await fails('empty.md', ['empty.md', '--export', 'c.html']);
+  await fails('broken.ink.json', ['broken.md', '--export', 'd.html', '--with-ink']);
+  expect(await readFile(file, 'utf8')).toBe(text);
+  expect((await readdir(workspace)).filter((name) => name.endsWith('.html'))).toEqual([]);
 });

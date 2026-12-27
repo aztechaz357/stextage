@@ -38,8 +38,23 @@ requirements:
     reason:
       en: "To make the file again automatically each time the document changes"
       ja: "文書が変わるたびに、自動で作り直せるようにするため"
-    status: planned
-    issue: 7
+    description:
+      en: "Drawing diagrams needs a browser, so Chrome or Edge must be installed."
+      ja: "図を描くのにブラウザが要るので、Chrome か Edge が入っていることが必要。"
+    status: implemented
+    specs:
+      - id: SPEC-PLACE-014
+        text:
+          en: "zoomd talk.md --export talk.html writes the same HTML as the Export button, without showing a browser window. Only names ending in .html or .htm are accepted, so that a document is not overwritten by mistake"
+          ja: "zoomd talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける"
+      - id: SPEC-PLACE-015
+        text:
+          en: "What was saved in talk.ink.json is included only with --with-ink. Without it, the command says that it was left out"
+          ja: "talk.ink.json に保存した書き込みは、--with-ink を付けたときだけ含める。付けていなければ、含めなかったことを知らせる"
+      - id: SPEC-PLACE-016
+        text:
+          en: "Prints the images and diagrams that could not be shown. If the file cannot be made, it says why and ends with an error"
+          ja: "表示できない画像や図があれば、知らせる。書き出せないときは、理由を出して、失敗として終わる"
   - id: REQ-PLACE-02
     text:
       en: "You can present from VS Code"

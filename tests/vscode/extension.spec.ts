@@ -267,7 +267,8 @@ test('ST-VSCODE-07 ノートを別の窓に出し、そこからも発表を進�
   expect(after).not.toBe(before);
 
   // ノートの窓の P で閉じ、ボタンで開き直せる。文字の大きさは覚えている
-  await Promise.all([popup.waitForEvent('close'), popup.keyboard.press('p')]);
+  // 押した時点で窓が閉じるので、離すキーは届かないことがある。閉じたことは、close で確かめる
+  await Promise.all([popup.waitForEvent('close'), popup.keyboard.press('p').catch(() => {})]);
   await expect(talk.locator('#notes')).toHaveAttribute('aria-pressed', 'false');
   const again = await openNotes(() => talk.getByRole('button', { name: 'Notes' }).click());
   expect(await size(again.notes)).toBe(after);

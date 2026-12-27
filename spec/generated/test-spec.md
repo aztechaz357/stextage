@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 102 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 97 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 99 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -57,6 +57,8 @@ A test repeated with different values counts as one.
 | <a id="st-command-01"></a>ST-COMMAND-01 | Opens from the command, and each save shows the new content on the same scene | [SPEC-PLACE-010](traceability-matrix.md#spec-place-010)<br>[SPEC-PLACE-011](traceability-matrix.md#spec-place-011)<br>[SPEC-PLACE-012](traceability-matrix.md#spec-place-012) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-02"></a>ST-COMMAND-02 | Refuses addresses without the key, connections under another name, and files outside the folder | [SPEC-PLACE-012](traceability-matrix.md#spec-place-012)<br>[SPEC-PLACE-013](traceability-matrix.md#spec-place-013) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-03"></a>ST-COMMAND-03 | Prints the usage and the version, and ends with the reason when a file cannot be opened | [SPEC-PLACE-010](traceability-matrix.md#spec-place-010) | [command.spec.ts](../../tests/command/command.spec.ts) |
+| <a id="st-command-04"></a>ST-COMMAND-04 | Exports to HTML without a window, and includes the ink only when asked | [SPEC-PLACE-014](traceability-matrix.md#spec-place-014)<br>[SPEC-PLACE-015](traceability-matrix.md#spec-place-015)<br>[SPEC-PLACE-016](traceability-matrix.md#spec-place-016) | [command.spec.ts](../../tests/command/command.spec.ts) |
+| <a id="st-command-05"></a>ST-COMMAND-05 | Ends with the reason and an error when it cannot export, and never overwrites a document | [SPEC-PLACE-014](traceability-matrix.md#spec-place-014)<br>[SPEC-PLACE-016](traceability-matrix.md#spec-place-016) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-content-01"></a>ST-CONTENT-01 | Draws Mermaid diagrams, and shows the reason and the code of a diagram that cannot be drawn | [SPEC-CONTENT-001](traceability-matrix.md#spec-content-001) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-02"></a>ST-CONTENT-02 | Opening a folder shows its images and tells you about missing ones | [SPEC-CONTENT-002](traceability-matrix.md#spec-content-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-content-03"></a>ST-CONTENT-03 | Does not run scripts in the Markdown | [SPEC-CONTENT-005](traceability-matrix.md#spec-content-005) | [present.spec.ts](../../tests/e2e/present.spec.ts) |

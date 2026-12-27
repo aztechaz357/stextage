@@ -106,6 +106,8 @@ The speaker notes are a second webview, which the extension moves to its own win
 
 `zoomd talk.md` runs a small server that only this computer can reach, and opens the app in the browser. When the file changes, the server sends the document with Server-Sent Events. The app prepares the new presentation, then swaps it in and keeps the current scene and the features in use. The server notices changes by checking the time of the file every 0.2 seconds, which also works with editors that write another file and then replace the original.
 
+With `--export`, the command opens the same app in Chrome or Edge without a window, and the app posts the HTML back to the server. Diagrams are drawn and sized by a browser, so this gives the same result as the Export button. The browser runs with a temporary profile, which is deleted at the end.
+
 ## 5. Safety
 
 | Risk | Protection |
@@ -121,4 +123,4 @@ Only images from the web written in the document are loaded from their sites. Th
 
 - Formulas and footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/zoomd/issues/8))
 - The browser app does not notice changes to the chosen file. Open it again after editing, or use the command
-- The command cannot export to HTML by itself. Export from the browser it opens ([#7](https://github.com/aztechaz357/zoomd/issues/7))
+- Exporting with the command needs Chrome or Edge
