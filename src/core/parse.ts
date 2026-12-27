@@ -97,7 +97,8 @@ const isComment = (token: Token) =>
 /** `<!-- note: 話す内容 -->` の中身。ほかのコメントは、作業のメモかもしれないので使わない */
 function noteOf(token: Token): string {
   const notes: string[] = [];
-  walkTokens([token], ({ type, raw }) => {
+  // 渡す処理は同期なので、戻り値を待つ必要はない
+  void walkTokens([token], ({ type, raw }) => {
     if (type !== 'html') return;
     for (const [, text] of raw.matchAll(/<!--\s*note:([\s\S]*?)-->/gi))
       notes.push(text?.trim() ?? '');
