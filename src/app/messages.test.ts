@@ -10,8 +10,21 @@ describe('pickLanguage', () => {
     ['fr-FR', 'en'],
     ['', 'en'],
   ])('ブラウザの表示言語が %j なら %s で出す', (language, expected) => {
-    expect(pickLanguage(language)).toBe(expected);
+    expect(pickLanguage(null, null, language)).toBe(expected);
   });
+
+  it.each([
+    ['en', 'ja', 'ja-JP', 'en'],
+    [null, 'en', 'ja-JP', 'en'],
+    ['ja', null, 'en-US', 'ja'],
+    ['xx', null, 'ja-JP', 'ja'],
+    [null, 'xx', 'en-US', 'en'],
+  ])(
+    'URL の指定 %j、前に選んだ言語 %j、ブラウザ %j の順に見て %s',
+    (url, saved, browser, expected) => {
+      expect(pickLanguage(url, saved, browser)).toBe(expected);
+    },
+  );
 });
 
 it('index.html の文は、すべて日本語があり、使っていない日本語もない', () => {

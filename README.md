@@ -6,7 +6,7 @@ English | [日本語](README.ja.md)
 
 zoomd turns the Markdown you already have into a presentation that zooms and pans across one big canvas. No coordinates to write: scenes are laid out from your headings.
 
-**Try it: https://aztechaz357.github.io/zoomd/**
+**Try it: https://aztechaz357.github.io/zoomd/?lang=en**
 
 ## Your files never leave your device
 
@@ -32,7 +32,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 
 "Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web.
 
-The interface is in Japanese when your browser is set to Japanese, and in English otherwise.
+The interface follows your browser's language: Japanese or English. You can switch at the top right of the start page, or open a link with `?lang=en` or `?lang=ja`.
 
 ## Writing Markdown
 
