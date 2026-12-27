@@ -2,6 +2,22 @@
 
 **English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.7.0
+
+- Save what you wrote on the canvas: **Save** in the pen toolbar keeps lines and texts in `talk.ink.json` next to `talk.md`, and they come back the next time you open the presentation
+- When you export as HTML, you can choose whether to include what you wrote
+
+## 0.6.0
+
+- Texts on the canvas: press T, click and type. Colors, sizes, the eraser and undo work as they do for the pen
+
+## 0.5.0
+
+- The "Open with zoomd" button at the top right of the editor now has its own color icon
+- If you export while highlighting is on, the exported HTML also starts with highlighting on
+- The exported HTML shows a guide to the main controls for 8 seconds after it opens
+- On a touch screen, swipe left in the exported HTML for the next scene and right for the previous one
+
 ## 0.4.0
 
 - Pen: press W in the presentation and drag to draw on the canvas, with a mouse or a pen tablet. Four colors, three widths, an eraser and undo

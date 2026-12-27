@@ -32,6 +32,7 @@ const test = base.extend<Fixtures>({
   app: async ({ folder }, use) => {
     const settings = {
       'files.simpleDialog.enable': true,
+      'window.dialogStyle': 'custom',
       'files.autoSave': 'off',
       'workbench.startupEditor': 'none',
       'telemetry.telemetryLevel': 'off',
@@ -109,7 +110,7 @@ test('ST-VSCODE-01 エディタの上のボタンで横に開き、キーとボ�
   await expect(talk.getByRole('button', { name: 'Laser' })).toHaveAttribute('aria-pressed', 'true');
 });
 
-// @verifies SPEC-PLACE-002 SPEC-POINT-026
+// @verifies SPEC-PLACE-002 SPEC-POINT-026 SPEC-POINT-028 SPEC-POINT-029
 test('ST-VSCODE-02 保存しなくても直した内容に変わり、いまの場面と使っている機能を保つ', async ({
   window,
 }) => {
@@ -128,6 +129,16 @@ test('ST-VSCODE-02 保存しなくても直した内容に変わり、いまの�
     return (line?.x ?? Number.NaN) - (heading?.x ?? Number.NaN);
   };
   const before = await gap();
+  // 文字を打つ間は、P や E などのキーも、Ctrl のキーも、ほかの動きにならない
+  await window.keyboard.press('t');
+  await talk.locator('[data-current] p').click();
+  await expect(talk.locator('.memo textarea')).toBeFocused();
+  await window.keyboard.type('zzz');
+  await window.keyboard.press('Control+a');
+  await window.keyboard.type('pen e');
+  await window.keyboard.press('Escape');
+  await expect(talk.locator('.memo')).toHaveText('pen e');
+  await expect(talk.locator('#notes')).toHaveAttribute('aria-pressed', 'false');
 
   // 先頭に場面を足すと、順番は 1 つ後ろにずれる
   await window.locator('.monaco-editor .view-lines').first().click();
@@ -139,6 +150,7 @@ test('ST-VSCODE-02 保存しなくても直した内容に変わり、いまの�
   await expect(talk.locator('.viewport')).toHaveCount(1);
   await expect(talk.locator('.viewport')).toHaveAttribute('data-pen');
   await expect(talk.locator('.ink path')).toHaveCount(1);
+  await expect(talk.locator('.memo')).toHaveText('pen e');
   // 書いた場面が動いても、同じ所にある
   expect(Math.abs((await gap()) - before)).toBeLessThan(3);
 });
@@ -192,8 +204,14 @@ test('ST-VSCODE-05 カーソルのある所の場面を開き、開いた後も�
   await editor.click();
   await window.keyboard.press('Control+Home');
   await window.keyboard.type('# New\n\n');
-  await window.keyboard.press('Control+Home');
-  await window.getByRole('button', { name: 'Open with zoomd' }).first().click();
+  // VS Code は、発表に移ったことを最大 250 ms 遅れて知る。その間にエディタをクリックすると、
+  // 発表を使っていると見なされて、ボタンが出ない。文書のタブをクリックすれば出る
+  await expect(async () => {
+    await window.getByRole('tab', { name: 'talk.md', exact: true }).click();
+    await window.keyboard.press('Control+Home');
+    const open = window.getByRole('button', { name: 'Open with zoomd' }).first();
+    await open.click({ timeout: 2000 });
+  }).toPass({ timeout: 20_000 });
   await expect(talk.locator('[data-current] h1')).toHaveText('New');
   await expect(talk.locator('.counter')).toHaveText('1 / 4');
 });
@@ -259,4 +277,44 @@ test('ST-VSCODE-07 ノートを別の窓に出し、そこからも発表を進�
     again.popup.waitForEvent('close'),
     window.getByRole('tab', { name: 'zoomd: talk.md' }).getByRole('button').click(),
   ]);
+});
+
+// @verifies SPEC-POINT-030 SPEC-POINT-031 SPEC-POINT-032
+test('ST-VSCODE-08 書いたものを文書の隣に保存し、次に開くと戻り、ほかで変わっていれば聞く', async ({
+  window,
+  folder,
+}) => {
+  const docs = join(folder, 'files/workspace/docs');
+  const file = join(docs, 'talk.ink.json');
+  const before = await readFile(join(docs, 'talk.md'), 'utf8');
+  const talk = await openTalk(window);
+  await window.keyboard.press('t');
+  await talk.locator('[data-current] h1').click();
+  await expect(talk.locator('.memo textarea')).toBeFocused();
+  await window.keyboard.type('keep');
+  await talk.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(talk.getByRole('button', { name: 'Saved', exact: true })).toBeDisabled();
+  expect(await readFile(file, 'utf8')).toContain('"keep"');
+  expect(await readFile(join(docs, 'talk.md'), 'utf8')).toBe(before);
+
+  // 閉じて、開き直す
+  const tab = window.getByRole('tab', { name: 'zoomd: talk.md' });
+  await tab.getByRole('button').click();
+  await expect(tab).toHaveCount(0);
+  const again = await openTalk(window);
+  await expect(again.locator('.memo')).toHaveText('keep');
+
+  // 開いている間に、ほかで変わった
+  await writeFile(file, 'changed elsewhere');
+  await window.keyboard.press('w');
+  await again.getByRole('button', { name: 'Clear all' }).click();
+  await again.getByRole('button', { name: 'Save', exact: true }).click();
+  const dialog = window.locator('.monaco-dialog-box');
+  await expect(dialog).toContainText('talk.ink.json');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  expect(await readFile(file, 'utf8')).toBe('changed elsewhere');
+  await again.getByRole('button', { name: 'Save', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Overwrite' }).click();
+  await expect(again.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
+  expect(await readFile(file, 'utf8')).toContain('"marks":[]');
 });

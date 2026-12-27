@@ -7,9 +7,11 @@ import {
   type View,
   zoomAt,
 } from '../core/camera.ts';
+import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { paginate } from '../core/paginate.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
+import { parseInk } from '../core/saved.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { createLaser } from './laser.ts';
@@ -75,6 +77,8 @@ export async function startPlayer(
   onMode?: (mode: Mode, on: boolean) => void,
   /** 前の発表から引き継ぐもの。用意している間も動かせるので、できてから聞く */
   previous?: () => PlayerState | undefined,
+  /** 面の上に書いたものを保存する */
+  onSave?: (marks: Mark[]) => Promise<boolean>,
 ): Promise<Player> {
   const viewport = element('div', 'viewport');
   if (deck.lang) viewport.lang = deck.lang;
@@ -107,6 +111,7 @@ export async function startPlayer(
       return { x: (event.clientX - x) / k, y: (event.clientY - y) / k, k };
     },
     (on) => onMode?.('pen', on),
+    onSave,
   );
   let index = 0;
   let overview = false;
@@ -125,7 +130,10 @@ export async function startPlayer(
 
   // @trace SPEC-PLACE-002
   function resume(state: PlayerState | undefined): void {
-    if (!state) return;
+    if (!state) {
+      if (deck.ink) pen.open(parseInk(deck.ink));
+      return;
+    }
     const titles = layout.stops.map((_, stop) => detailOf(stop)?.title ?? '');
     index = findPlace(titles, state);
     overview = state.overview;
@@ -351,6 +359,12 @@ export async function startPlayer(
     pen.toggle();
   }
 
+  // @trace SPEC-POINT-028
+  function toggleText(): void {
+    if (!pen.isOn()) togglePen();
+    pen.toggleText();
+  }
+
   function backToOrder(): void {
     if (free) moveCamera();
   }
@@ -393,6 +407,7 @@ export async function startPlayer(
       l: toggleLaser,
       w: togglePen,
       c: () => (pen.isOn() ? pen.nextColor() : laser.nextColor()),
+      t: toggleText,
       x: pen.toggleEraser,
       z: pen.undo,
     };

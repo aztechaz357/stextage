@@ -36,11 +36,14 @@ Open the link above and drop a Markdown file. If your document uses local images
 | L | Turn the laser pointer on or off |
 | C (while the laser is on) | Change its color: red, green, blue, pink |
 | W | Turn the pen on or off. While it is on, drag to draw on the canvas. A pen tablet changes the thickness with pressure |
+| T | Write a text: click the canvas and type. Enter starts a new line, Esc finishes. Click a text to edit it |
 | C / X / Z (while the pen is on) | Change the color / use the eraser / undo |
 | P | Open or close the speaker notes window |
 | F | Full screen |
 
-"Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web. If you export while the spotlight or the diagram spotlight is on, the file starts with it on. The keys above also work in the file, except P. A short guide to the main controls appears when the file is opened.
+"Save" in the pen toolbar keeps your lines and texts in a separate file, `talk.ink.json` for `talk.md`. In the browser it is downloaded: put it next to the Markdown file and open the folder, or select both files, and they come back on the same scenes. The VS Code extension saves and reads it next to the document. Your Markdown never changes, and what you do not save is gone when you close the presentation.
+
+"Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web. If you export while the spotlight or the diagram spotlight is on, the file starts with it on. If you wrote on the canvas, you choose whether to include it. The keys above also work in the file, except P. A short guide to the main controls appears when the file is opened.
 
 The interface follows your browser's language: Japanese or English. You can switch at the top right of the start page, or open a link with `?lang=en` or `?lang=ja`.
 

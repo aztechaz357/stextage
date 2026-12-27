@@ -14,10 +14,21 @@ export interface Stroke extends Place {
   points: InkPoint[];
 }
 
+/** 面の上に書いた文字。位置はページの左上から */
+export interface Memo extends Place {
+  color: string;
+  size: number;
+  text: string;
+  x: number;
+  y: number;
+}
+
+export type Mark = Stroke | Memo;
+
 export interface Ink {
-  strokes: Stroke[];
+  marks: Mark[];
   /** 元に戻すための、前の状態 */
-  past: Stroke[][];
+  past: Mark[][];
 }
 
 /** 筆圧が 0.5 のときに、選んだ太さになる */
@@ -69,14 +80,14 @@ export function hits(
 
 // @trace SPEC-POINT-026
 /** 文書を直した後の、同じ場面に付け直す。titles は、ページごとの題名を順に並べたもの */
-export function moveInk({ strokes, past }: Ink, titles: string[]): Ink {
-  // 元に戻すための状態にも同じ線があるので、1 本につき 1 回だけ作る
-  const moved = new Map<Stroke, Stroke>();
-  const move = (stroke: Stroke): Stroke => {
-    const index = findPlace(titles, stroke);
-    const next = moved.get(stroke) ?? { ...stroke, index, title: titles[index] ?? '' };
-    moved.set(stroke, next);
+export function moveInk({ marks, past }: Ink, titles: string[]): Ink {
+  // 元に戻すための状態にも同じものがあるので、1 つにつき 1 回だけ作る
+  const moved = new Map<Mark, Mark>();
+  const move = (mark: Mark): Mark => {
+    const index = findPlace(titles, mark);
+    const next = moved.get(mark) ?? { ...mark, index, title: titles[index] ?? '' };
+    moved.set(mark, next);
     return next;
   };
-  return { strokes: strokes.map(move), past: past.map((state) => state.map(move)) };
+  return { marks: marks.map(move), past: past.map((state) => state.map(move)) };
 }

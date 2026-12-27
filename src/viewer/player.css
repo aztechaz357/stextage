@@ -50,6 +50,70 @@
   cursor: crosshair !important;
   user-select: none;
 }
+/* 面の上の文字。どの色の場面でも読めるように、選んだ色の札に載せる */
+.world > .memo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  min-width: 1.6em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.3em;
+  background: #e5342b;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: pre;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.memo[data-color="blue"] {
+  background: #1e6fe0;
+}
+.memo[data-color="green"] {
+  background: #157f3d;
+}
+.memo[data-color="yellow"] {
+  background: #ffc400;
+  color: #17262b;
+}
+.memo textarea {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  /* 打った字で横にずれないよう、右に余裕を持たせる */
+  width: calc(100% + 1em);
+  height: 100%;
+  margin: 0;
+  padding: inherit;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+  resize: none;
+}
+.memo:has(textarea) {
+  box-shadow:
+    0 0 0 0.12em #fff,
+    0 0 0 0.2em #12454a;
+}
+.memo:has(textarea) span {
+  visibility: hidden;
+}
+.viewport[data-pen="text"] .memo {
+  pointer-events: auto;
+}
+.viewport[data-pen="text"],
+.viewport[data-pen="text"] :is(.world, .world *) {
+  cursor: text !important;
+}
+.viewport[data-pen] .memo textarea {
+  user-select: text;
+}
 .pen-tools {
   position: absolute;
   bottom: 12px;

@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [POINT Pointing and emphasis](#point) | 6 | 27 | Partly planned (requirements: 1) |
+| [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
 | [EXPORT Export](#export) | 1 | 4 | Implemented |
 | [PLACE Other places to use it](#place) | 3 | 9 | Partly planned (requirements: 1) |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -238,7 +238,7 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-024](specification.md#spec-point-024) | Has four colors (red, blue, green, yellow; C changes them) and three widths, and remembers the choice |  |
 | Specification | [SPEC-POINT-025](specification.md#spec-point-025) | The eraser (X, or the eraser end of the pen) removes each line it touches. Z undoes drawing and erasing one step at a time. All lines can be removed at once |  |
 | Specification | [SPEC-POINT-026](specification.md#spec-point-026) | Lines stay where they were drawn when the view moves or zooms, and stay with their scene when the document is edited |  |
-| Specification | [SPEC-POINT-027](specification.md#spec-point-027) | The pen also works in the exported file. Lines are not put in the exported file and disappear when the presentation is closed |  |
+| Specification | [SPEC-POINT-027](specification.md#spec-point-027) | The pen also works in the exported file. Lines disappear when the presentation is closed, unless they are saved |  |
 
 ### REQ-POINT-04 You can see speaker notes that listeners cannot
 
@@ -267,12 +267,25 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-020](specification.md#spec-point-020) | Clicking an arrow or its text highlights the arrow and the blocks at both ends. → and ← continue from the block before the click |  |
 | Specification | [SPEC-POINT-021](specification.md#spec-point-021) | Highlighting a note in a state diagram also highlights the line that connects it to the state |  |
 
-### REQ-POINT-06 You can write short texts on the canvas and keep what you wrote
+### REQ-POINT-06 You can write short texts on the canvas
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-POINT-06** | **You can write short texts on the canvas and keep what you wrote** | 📝 Planned [#12](https://github.com/aztechaz357/zoomd/issues/12) |
-| Reason |  | Not everyone has a pen, and some notes are needed again at the next talk |  |
+| **Requirement** | **REQ-POINT-06** | **You can write short texts on the canvas** | ✅ Implemented |
+| Reason |  | Not everyone has a pen, and handwriting with a mouse is hard to read |  |
+| Specification | [SPEC-POINT-028](specification.md#spec-point-028) | Pressing T (or the button) and clicking the canvas writes a text there. Enter starts a new line, and Esc or a click elsewhere finishes. Clicking a text edits it, and emptying it removes it. Keys do not control the presentation while typing |  |
+| Specification | [SPEC-POINT-029](specification.md#spec-point-029) | Texts use the chosen color and one of three sizes. The eraser, undo and clearing work on them, and they stay with their scene, as lines do |  |
+
+### REQ-POINT-07 You can keep what you wrote on the canvas
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-POINT-07** | **You can keep what you wrote on the canvas** | ✅ Implemented |
+| Reason |  | Some notes are needed again at the next talk |  |
+| Specification | [SPEC-POINT-030](specification.md#spec-point-030) | The Save button keeps lines and texts in a separate file (talk.ink.json for talk.md): next to the document in VS Code, or as a download in the browser. The Markdown is not changed. There is no Save button in the exported file |  |
+| Specification | [SPEC-POINT-031](specification.md#spec-point-031) | Opening the document together with that file brings back what was written, on the same scenes. If the file cannot be read, the presentation opens without it and says so |  |
+| Specification | [SPEC-POINT-032](specification.md#spec-point-032) | In VS Code, asks before overwriting a file that it could not read or that something else has changed |  |
+| Specification | [SPEC-POINT-033](specification.md#spec-point-033) | When something is written on the canvas, exporting asks whether to include it |  |
 
 <a id="export"></a>
 

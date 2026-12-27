@@ -1,13 +1,17 @@
 import playerScript from 'virtual:player';
-import type { RenderedDeck, Spotlight } from '../viewer/deck.ts';
+import type { RenderedDeck } from '../viewer/deck.ts';
 import playerCss from '../viewer/player.css?inline';
 import icon from './icon.svg?raw';
 
 // @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-EXPORT-003 SPEC-LANG-006 SPEC-OPEN-006
 /** 発表を、ネットワークなしで開ける 1 つの HTML にする（Web 上の画像だけは、開くときに読む） */
-export function exportHtml(deck: RenderedDeck, spotlight: Spotlight | undefined): string {
+export function exportHtml(
+  deck: RenderedDeck,
+  /** ink は、含めると選んだときだけ渡す。deck にあっても使わない */
+  { spotlight, ink }: Pick<RenderedDeck, 'spotlight' | 'ink'>,
+): string {
   // </script> で途切れないように、< を JSON の書き方で逃がす
-  const data = JSON.stringify({ ...deck, spotlight }, withoutNotes).replaceAll('<', '\\u003c');
+  const data = JSON.stringify({ ...deck, spotlight, ink }, withoutNotes).replaceAll('<', '\\u003c');
   const script = playerScript.replaceAll('</script', '<\\/script');
   return `<!doctype html>
 <html${deck.lang ? ` lang="${escapeHtml(deck.lang)}"` : ''}>
@@ -35,8 +39,8 @@ const withoutNotes = (key: string, value: unknown) =>
 const escapeHtml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-export function download(name: string, html: string): void {
-  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+export function download(name: string, text: string, type: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement('a');
   link.href = url;
   link.download = name;

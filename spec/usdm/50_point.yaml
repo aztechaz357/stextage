@@ -95,8 +95,8 @@ requirements:
           ja: "線は、移動やズームをしても書いた所に残り、文書を直しても書いた場面に付いていく"
       - id: SPEC-POINT-027
         text:
-          en: "The pen also works in the exported file. Lines are not put in the exported file and disappear when the presentation is closed"
-          ja: "書き出したファイルでもペンを使える。書いた線は、書き出したファイルに入れず、発表を閉じると消える"
+          en: "The pen also works in the exported file. Lines disappear when the presentation is closed, unless they are saved"
+          ja: "書き出したファイルでもペンを使える。書いた線は、保存しなければ、発表を閉じると消える"
   - id: REQ-POINT-04
     text:
       en: "You can see speaker notes that listeners cannot"
@@ -169,10 +169,43 @@ requirements:
           ja: "状態遷移図のメモを強調するときは、状態とつなぐ線も濃く見せる"
   - id: REQ-POINT-06
     text:
-      en: "You can write short texts on the canvas and keep what you wrote"
-      ja: "面の上に短い文字も書け、書いたものを残せること"
+      en: "You can write short texts on the canvas"
+      ja: "面の上に、短い文字を書けること"
     reason:
-      en: "Not everyone has a pen, and some notes are needed again at the next talk"
-      ja: "ペンを持たない人もいて、次の発表でまた使いたい書き込みもあるため"
-    status: planned
-    issue: 12
+      en: "Not everyone has a pen, and handwriting with a mouse is hard to read"
+      ja: "ペンを持たない人もいて、マウスで書いた文字は読みにくいため"
+    status: implemented
+    specs:
+      - id: SPEC-POINT-028
+        text:
+          en: "Pressing T (or the button) and clicking the canvas writes a text there. Enter starts a new line, and Esc or a click elsewhere finishes. Clicking a text edits it, and emptying it removes it. Keys do not control the presentation while typing"
+          ja: "T（かボタン）を押して面をクリックすると、そこに文字を書ける。Enter で改行し、Esc かほかの所のクリックで終える。書いた文字をクリックすると直せ、空にすると消える。打っている間は、キーで発表を動かさない"
+      - id: SPEC-POINT-029
+        text:
+          en: "Texts use the chosen color and one of three sizes. The eraser, undo and clearing work on them, and they stay with their scene, as lines do"
+          ja: "文字は、選んだ色と、3 つの大きさで書く。線と同じように、消しゴム・元に戻す・全部消すが効き、書いた場面に付いていく"
+  - id: REQ-POINT-07
+    text:
+      en: "You can keep what you wrote on the canvas"
+      ja: "面の上に書いたものを、残せること"
+    reason:
+      en: "Some notes are needed again at the next talk"
+      ja: "次の発表でまた使いたい書き込みもあるため"
+    status: implemented
+    specs:
+      - id: SPEC-POINT-030
+        text:
+          en: "The Save button keeps lines and texts in a separate file (talk.ink.json for talk.md): next to the document in VS Code, or as a download in the browser. The Markdown is not changed. There is no Save button in the exported file"
+          ja: "「保存」ボタンで、線と文字を別のファイル（talk.md なら talk.ink.json）に残す。VS Code では文書の隣に書き、ブラウザ版ではダウンロードする。Markdown は変えない。書き出したファイルには、保存ボタンを出さない"
+      - id: SPEC-POINT-031
+        text:
+          en: "Opening the document together with that file brings back what was written, on the same scenes. If the file cannot be read, the presentation opens without it and says so"
+          ja: "そのファイルを文書と一緒に開くと、書いたものが同じ場面に戻る。読めないファイルのときは、そのことを知らせ、書いたものなしで開く"
+      - id: SPEC-POINT-032
+        text:
+          en: "In VS Code, asks before overwriting a file that it could not read or that something else has changed"
+          ja: "VS Code では、読めなかったファイルや、ほかで変わったファイルは、上書きする前に聞く"
+      - id: SPEC-POINT-033
+        text:
+          en: "When something is written on the canvas, exporting asks whether to include it"
+          ja: "面の上に何か書いてあるときに書き出すと、それを含めるかを聞く"
