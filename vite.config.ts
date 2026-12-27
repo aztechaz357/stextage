@@ -23,9 +23,34 @@ function playerScript(): Plugin {
   };
 }
 
+/** 作ったページから、外へ通信できないようにする（Web 上の画像を読むことだけは許す） */
+function contentSecurityPolicy(): Plugin {
+  const policy = [
+    "default-src 'none'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    'img-src data: https: http:',
+    "font-src 'self' data:",
+    "connect-src 'none'",
+    "form-action 'none'",
+    "base-uri 'none'",
+  ].join('; ');
+  return {
+    name: 'content-security-policy',
+    apply: 'build',
+    transformIndexHtml: () => [
+      {
+        tag: 'meta',
+        attrs: { 'http-equiv': 'Content-Security-Policy', content: policy },
+        injectTo: 'head-prepend',
+      },
+    ],
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [playerScript()],
+  plugins: [playerScript(), contentSecurityPolicy()],
   build: { license: { fileName: 'licenses.md' }, chunkSizeWarningLimit: 3000 },
   test: { include: ['src/**/*.test.ts'] },
 });

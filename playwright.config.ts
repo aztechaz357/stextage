@@ -7,6 +7,7 @@ export default defineConfig({
   timeout: 15_000,
   testDir: 'tests/e2e',
   fullyParallel: true,
+  workers: 4,
   forbidOnly: Boolean(process.env.CI),
   reporter: 'list',
   use: {
@@ -22,5 +23,7 @@ export default defineConfig({
     command: `npx vite build --outDir ${outDir} && npx vite preview --outDir ${outDir} --port ${port} --strictPort`,
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
+    // パソコンが混み合うと、ビルドに時間がかかる
+    timeout: 120_000,
   },
 });
