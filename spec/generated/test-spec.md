@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 81 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 49 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 50 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -81,6 +81,7 @@ A test repeated with different values counts as one.
 | <a id="st-move-06"></a>ST-MOVE-06 | Switches at once when set to reduce motion | [SPEC-MOVE-005](traceability-matrix.md#spec-move-005) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-move-07"></a>ST-MOVE-07 | F switches to full screen, and pressing it again switches back | [SPEC-MOVE-012](traceability-matrix.md#spec-move-012) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-move-08"></a>ST-MOVE-08 | Hides the buttons when the mouse stops and shows them when it moves | [SPEC-MOVE-013](traceability-matrix.md#spec-move-013) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-move-09"></a>ST-MOVE-09 | Fills only the buttons of the features in use, and keeps them right after using keys or reopening | [SPEC-MOVE-014](traceability-matrix.md#spec-move-014) | [toolbar.spec.ts](../../tests/e2e/toolbar.spec.ts) |
 | <a id="st-note-01"></a>ST-NOTE-01 | P shows the current note and the next scene in a separate window that follows the presentation | [SPEC-POINT-010](traceability-matrix.md#spec-point-010) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-02"></a>ST-NOTE-02 | Keys and buttons in the notes window also move the presentation | [SPEC-POINT-011](traceability-matrix.md#spec-point-011) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |
 | <a id="st-note-03"></a>ST-NOTE-03 | Keeps the notes out of the audience screen and the exported HTML | [SPEC-POINT-009](traceability-matrix.md#spec-point-009)<br>[SPEC-POINT-012](traceability-matrix.md#spec-point-012) | [notes.spec.ts](../../tests/e2e/notes.spec.ts) |

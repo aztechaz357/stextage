@@ -115,3 +115,7 @@ requirements:
           en: "Hides the buttons when the mouse has not moved for hideAfter"
           ja: "マウスが hideAfter 止まったら、ボタンを隠す"
         params: [hideAfter]
+      - id: SPEC-MOVE-014
+        text:
+          en: "Fills the buttons of the features in use (overview, spotlight, laser pointer, notes, full screen), also when they are switched with keys"
+          ja: "使っている機能（全体・強調・レーザー・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ"

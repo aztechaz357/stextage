@@ -126,6 +126,15 @@ body.dropping::after {
   padding: 6px 12px;
   font-size: 14px;
 }
+#toolbar button[aria-pressed="true"] {
+  background: #12454a;
+  color: #fff;
+  /* 濃い色の場面に重なっても、形が分かるようにする */
+  box-shadow: 0 0 0 2px #fff;
+}
+#toolbar button[aria-pressed="true"]:hover {
+  background: #1d5d63;
+}
 body.idle #toolbar:not(:hover, :focus-within) {
   opacity: 0;
 }

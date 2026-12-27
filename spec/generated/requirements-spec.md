@@ -16,7 +16,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [OPEN Opening a document](#open) | 3 | 6 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 10 | Partly planned (requirements: 1) |
 | [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
-| [MOVE Moving around](#move) | 4 | 13 | Implemented |
+| [MOVE Moving around](#move) | 4 | 14 | Implemented |
 | [POINT Pointing and emphasis](#point) | 4 | 13 | Partly planned (requirements: 1) |
 | [EXPORT Export](#export) | 1 | 2 | Implemented |
 | [PLACE Other places to use it](#place) | 2 | 0 | Planned |
@@ -183,6 +183,7 @@ Moves a camera across the canvas.
 | Reason |  | Buttons and browser frames distract listeners |  |
 | Specification | [SPEC-MOVE-012](specification.md#spec-move-012) | Switches to full screen and back with F |  |
 | Specification | [SPEC-MOVE-013](specification.md#spec-move-013) | Hides the buttons when the mouse has not moved for `hideAfter` (2500 ms) |  |
+| Specification | [SPEC-MOVE-014](specification.md#spec-move-014) | Fills the buttons of the features in use (overview, spotlight, laser pointer, notes, full screen), also when they are switched with keys |  |
 
 <a id="point"></a>
 

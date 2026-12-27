@@ -22,7 +22,7 @@ export interface Laser {
 
 // @trace SPEC-POINT-001 SPEC-POINT-004
 /** マウスの位置に光の点を出す。発表の操作を邪魔しないよう、上に重ねた面に描くだけにする */
-export function createLaser(viewport: HTMLElement): Laser {
+export function createLaser(viewport: HTMLElement, onToggle: (on: boolean) => void): Laser {
   const canvas = document.createElement('canvas');
   canvas.className = 'laser';
   viewport.append(canvas);
@@ -117,6 +117,7 @@ export function createLaser(viewport: HTMLElement): Laser {
       on = !on;
       trail = [];
       update();
+      onToggle(on);
     },
     nextColor() {
       if (!on) return;
