@@ -14,7 +14,7 @@ const IMAGES = [
     file: 'social.png',
     width: 1200,
     height: 630,
-    html: `${icon}<div><h1>zoomd</h1><p>Zooming presentations<br>from Markdown</p></div>`,
+    html: `${icon}<div><h1>Stextage</h1><p>Zooming presentations<br>from Markdown</p></div>`,
     css: `body { display: flex; gap: 64px; align-items: center; justify-content: center; height: 100vh;
         background: #dfe5e3; color: #12454a; font-family: 'Segoe UI', sans-serif }
       svg { width: 300px; filter: drop-shadow(0 12px 28px rgb(18 69 74 / 25%)) }

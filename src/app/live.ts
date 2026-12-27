@@ -10,7 +10,7 @@ export interface LiveDocument {
 export type ExportResult = { html: string; warnings: string[] } | { error: string };
 
 /** コマンドで開いたページかどうか。コマンド用に作るときだけ、この印を付ける */
-export const isLive = (): boolean => document.querySelector('meta[name="zoomd-live"]') !== null;
+export const isLive = (): boolean => document.querySelector('meta[name="stextage-live"]') !== null;
 
 // @trace SPEC-PLACE-011
 /** 保存されるたびに show を呼ぶ。用意の途中に届いたものは、いちばん新しいものだけを次に見せる */

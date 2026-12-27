@@ -1,8 +1,8 @@
 ---
-title: zoomd の見本
+title: Stextage の見本
 ---
 
-# zoomd
+# Stextage
 
 Markdown を、広い 1 枚の面でたどる発表にします。
 

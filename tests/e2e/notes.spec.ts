@@ -39,7 +39,7 @@ test('ST-NOTE-01 P で別の窓に、いまのノートと次の場面を出し�
   page,
 }) => {
   const notes = await openNotes(page);
-  await expect(notes).toHaveTitle('発表者ノート - zoomd');
+  await expect(notes).toHaveTitle('発表者ノート - Stextage');
   await expect(notes.locator('#note')).toHaveText('あいさつをする\n二行目');
   await expect(notes.locator('#now')).toHaveText('題名');
   await expect(notes.locator('#next-title')).toHaveText('次の話');
@@ -91,7 +91,7 @@ test('ST-NOTE-04 発表を閉じるとノートの窓も閉じ、ボタンで開
     page.waitForEvent('popup'),
     page.getByRole('button', { name: 'ノート' }).click(),
   ]);
-  await expect(second.locator('#now')).toHaveText('zoomd');
+  await expect(second.locator('#now')).toHaveText('Stextage');
   await expect(second.locator('#note')).not.toHaveText('この場面のノートはありません。');
 });
 

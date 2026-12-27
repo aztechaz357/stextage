@@ -14,7 +14,7 @@ export function playerScript(): Plugin {
       const result = await build({
         configFile: false,
         logLevel: 'warn',
-        build: { write: false, lib: { entry, formats: ['iife'], name: 'zoomd' } },
+        build: { write: false, lib: { entry, formats: ['iife'], name: 'stextage' } },
       });
       const [bundle] = Array.isArray(result) ? result : [result];
       if (!bundle || !('output' in bundle)) throw new Error('再生のプログラムを作れない');

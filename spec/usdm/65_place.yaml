@@ -17,8 +17,8 @@ requirements:
     specs:
       - id: SPEC-PLACE-010
         text:
-          en: "zoomd talk.md opens the presentation in the browser and prints its address. If the file cannot be opened, it says why and ends"
-          ja: "zoomd talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる"
+          en: "stextage talk.md opens the presentation in the browser and prints its address. If the file cannot be opened, it says why and ends"
+          ja: "stextage talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる"
       - id: SPEC-PLACE-011
         text:
           en: "Shows the new content each time the file is saved, and keeps the current scene and the features in use"
@@ -45,8 +45,8 @@ requirements:
     specs:
       - id: SPEC-PLACE-014
         text:
-          en: "zoomd talk.md --export talk.html writes the same HTML as the Export button, without showing a browser window. Only names ending in .html or .htm are accepted, so that a document is not overwritten by mistake"
-          ja: "zoomd talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける"
+          en: "stextage talk.md --export talk.html writes the same HTML as the Export button, without showing a browser window. Only names ending in .html or .htm are accepted, so that a document is not overwritten by mistake"
+          ja: "stextage talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける"
       - id: SPEC-PLACE-015
         text:
           en: "What was saved in talk.ink.json is included only with --with-ink. Without it, the command says that it was left out"

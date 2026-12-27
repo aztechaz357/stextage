@@ -18,7 +18,7 @@ const draw = async (source: string) => `<svg>${source.trim()}</svg>`;
 describe('UT-PAGE 文書をサイトのページにする', () => {
   it.each([
     ['ほかの文書', '../../GLOSSARY.md#x', 'glossary.html#x'],
-    ['コード', '../../src/a.ts', 'https://github.com/aztechaz357/zoomd/blob/main/src/a.ts'],
+    ['コード', '../../src/a.ts', 'https://github.com/aztechaz357/stextage/blob/main/src/a.ts'],
     ['同じページ', '#x', '#x'],
     ['外のサイト', 'https://example.com/a.md', 'https://example.com/a.md'],
   ])('%sへのリンクを、サイトで開ける先にする', (_name, href, expected) => {
@@ -37,7 +37,7 @@ describe('UT-PAGE 文書をサイトのページにする', () => {
   it('どのページにも、ロゴを出す', async () => {
     const ja = await renderPage('# 題\n', designJa, pages, draw);
     expect(ja).toContain('<link rel="icon" href="../icon.svg" />');
-    expect(ja).toContain('<img src="../icon.svg" alt="" width="24" height="24" />zoomd</a>');
+    expect(ja).toContain('<img src="../icon.svg" alt="" width="24" height="24" />Stextage</a>');
   });
 
   it('どのページの上の並びからも、カバレッジを開ける', async () => {

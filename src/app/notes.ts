@@ -36,7 +36,7 @@ export function openNotes(
   move: (direction: 1 | -1) => void,
   onClose: () => void,
 ): NotesWindow | undefined {
-  const popup = window.open('', 'zoomd-notes', 'popup,width=900,height=600');
+  const popup = window.open('', 'stextage-notes', 'popup,width=900,height=600');
   if (!popup) return;
   const show = drawNotes(popup, messages, lang, Date.now(), {
     move,
@@ -92,7 +92,7 @@ export function drawNotes(
 
   doc.documentElement.lang = lang;
   doc.head.replaceChildren();
-  doc.title = `${messages.notes} - zoomd`;
+  doc.title = `${messages.notes} - Stextage`;
   doc.body.replaceChildren();
   add(doc.head, 'style', '', CSS);
   const header = add(doc.body, 'header');

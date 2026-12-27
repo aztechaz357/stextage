@@ -9,7 +9,7 @@ import { exportFile } from './export.ts';
 import { isInside, type Options, serve } from './server.ts';
 
 const english = {
-  usage: `Usage: zoomd <file.md> [options]
+  usage: `Usage: stextage <file.md> [options]
 
 Opens a Markdown file as a presentation in your browser, and shows the changes each time you save.
 
@@ -24,7 +24,7 @@ Options:
   -v, --version    Show the version
 
 Environment:
-  ZOOMD_BROWSER    Path of the browser to use with --export
+  STEXTAGE_BROWSER    Path of the browser to use with --export
 `,
   opened: (file: string, url: string) => `${file}: ${url}\nPress Ctrl+C to stop.`,
   notFile: (file: string) => `${file} is not a file that can be opened.`,
@@ -37,14 +37,14 @@ Environment:
   noFolder: (folder: string) => `There is no folder ${folder}`,
   noBrowser: (path: string | undefined) =>
     path
-      ? `ZOOMD_BROWSER does not exist: ${path}`
-      : 'Chrome or Edge is needed to export. If it is installed elsewhere, set its path in ZOOMD_BROWSER.',
+      ? `STEXTAGE_BROWSER does not exist: ${path}`
+      : 'Chrome or Edge is needed to export. If it is installed elsewhere, set its path in STEXTAGE_BROWSER.',
   browserEnded: (reason: string) =>
-    `${reason} (if the browser does not work, set another one in ZOOMD_BROWSER)`,
+    `${reason} (if the browser does not work, set another one in STEXTAGE_BROWSER)`,
   inkLeftOut: (ink: string) => `${ink} was left out. Add --with-ink to include it.`,
 };
 const japanese: typeof english = {
-  usage: `使い方: zoomd <ファイル.md> [オプション]
+  usage: `使い方: stextage <ファイル.md> [オプション]
 
 Markdown のファイルを発表としてブラウザで開き、保存するたびに変化を見せます。
 
@@ -59,7 +59,7 @@ Markdown のファイルを発表としてブラウザで開き、保存する�
   -v, --version    版を出す
 
 環境変数:
-  ZOOMD_BROWSER    --export で使うブラウザのパス
+  STEXTAGE_BROWSER    --export で使うブラウザのパス
 `,
   opened: (file, url) => `${file}: ${url}\nCtrl+C で終わります。`,
   notFile: (file) => `${file} は、開けるファイルではありません。`,
@@ -72,10 +72,10 @@ Markdown のファイルを発表としてブラウザで開き、保存する�
   noFolder: (folder) => `フォルダ ${folder} がありません`,
   noBrowser: (path) =>
     path
-      ? `ZOOMD_BROWSER のファイルがありません: ${path}`
-      : '書き出しには、Chrome か Edge が要ります。別の場所に入っているときは、ZOOMD_BROWSER にパスを入れてください。',
+      ? `STEXTAGE_BROWSER のファイルがありません: ${path}`
+      : '書き出しには、Chrome か Edge が要ります。別の場所に入っているときは、STEXTAGE_BROWSER にパスを入れてください。',
   browserEnded: (reason) =>
-    `${reason}（ブラウザが動かないときは、ZOOMD_BROWSER で別のものを選べます）`,
+    `${reason}（ブラウザが動かないときは、STEXTAGE_BROWSER で別のものを選べます）`,
   inkLeftOut: (ink) => `${ink} は含めていません。含めるときは --with-ink を付けます。`,
 };
 
@@ -151,7 +151,7 @@ async function runExport(
   if (!existsSync(parent)) return fail(messages.exportFailed(name, messages.noFolder(parent)));
   const browser = findBrowser();
   if (!browser)
-    return fail(messages.exportFailed(name, messages.noBrowser(process.env.ZOOMD_BROWSER)));
+    return fail(messages.exportFailed(name, messages.noBrowser(process.env.STEXTAGE_BROWSER)));
   try {
     const warnings = await exportFile({ ...source, browser, output, withInk, language });
     for (const warning of warnings) console.error(warning);

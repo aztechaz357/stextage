@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { test as base, expect } from '@playwright/test';
 
 const root = resolve(import.meta.dirname, '../..');
-const command = join(root, 'command/dist/zoomd.js');
+const command = join(root, 'command/dist/stextage.js');
 
 interface Fixtures {
   folder: string;
@@ -19,7 +19,7 @@ interface Fixtures {
 const test = base.extend<Fixtures>({
   // biome-ignore lint/correctness/noEmptyPattern: Playwright は、最初の引数に分割代入を求める
   folder: async ({}, use) => {
-    const dir = await mkdtemp(join(tmpdir(), 'zoomd-command-'));
+    const dir = await mkdtemp(join(tmpdir(), 'stextage-command-'));
     await cp(join(root, 'tests/vscode/fixtures'), dir, { recursive: true });
     await use(dir);
     await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
@@ -119,7 +119,7 @@ test('ST-COMMAND-02 合言葉のない URL・ほかの名前での接続・フ�
     `${files}/..%5coutside.svg`,
     `${files}/%`,
     `${pathname}../package.json`,
-    `${pathname}%2e%2e/zoomd.js`,
+    `${pathname}%2e%2e/stextage.js`,
   ])
     expect([path, await ask(url, path)]).toEqual([path, 404]);
 });
@@ -141,7 +141,7 @@ test('ST-COMMAND-03 使い方と版を出し、開けないファイルのとき
   const { version } = JSON.parse(await readFile(join(root, 'command/package.json'), 'utf8'));
   expect(await run('--version')).toEqual({ code: 0, said: `${version}\n` });
   expect(await run('--help')).toEqual({ code: 0, said: expect.stringContaining('--no-open') });
-  expect(await run()).toEqual({ code: 1, said: expect.stringContaining('zoomd') });
+  expect(await run()).toEqual({ code: 1, said: expect.stringContaining('stextage') });
   expect(await run('none.md')).toEqual({ code: 1, said: expect.stringContaining('none.md') });
   expect(await run('workspace')).toEqual({ code: 1, said: expect.stringContaining('workspace') });
   expect(await run('--wrong')).toEqual({ code: 1, said: expect.stringContaining('--wrong') });
@@ -200,10 +200,10 @@ test('ST-COMMAND-05 書き出せないときは、理由を出して失敗とし
   await Promise.all([
     fails('.html', ['docs/talk.md', '--export', 'docs/talk.md']),
     fails('none', ['docs/talk.md', '--export', 'none/out.html']),
-    fails('no-browser', ['docs/talk.md', '--export', 'a.html'], { ZOOMD_BROWSER: 'no-browser' }),
+    fails('no-browser', ['docs/talk.md', '--export', 'a.html'], { STEXTAGE_BROWSER: 'no-browser' }),
     // すぐに終わってしまうブラウザ
-    fails('ZOOMD_BROWSER', ['docs/talk.md', '--export', 'b.html'], {
-      ZOOMD_BROWSER: process.execPath,
+    fails('STEXTAGE_BROWSER', ['docs/talk.md', '--export', 'b.html'], {
+      STEXTAGE_BROWSER: process.execPath,
     }),
     fails('--export', ['docs/talk.md', '--with-ink']),
   ]);

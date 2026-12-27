@@ -6,7 +6,7 @@ The rules that protect `main`, where keys are kept, and how to recover. Only the
 
 ## What is protected
 
-The [ruleset](https://github.com/aztechaz357/zoomd/rules/30601994) for `main` on GitHub protects it. The owner is not an exception.
+The [ruleset](https://github.com/aztechaz357/stextage/rules/30601994) for `main` on GitHub protects it. The owner is not an exception.
 
 | Rule | Meaning |
 |---|---|
@@ -26,19 +26,19 @@ Do this only when a PR cannot fix the problem, and turn it back on right after t
 To turn it off with a command:
 
 ```powershell
-gh api -X PUT repos/aztechaz357/zoomd/rulesets/30601994 -f enforcement=disabled
+gh api -X PUT repos/aztechaz357/stextage/rulesets/30601994 -f enforcement=disabled
 ```
 
 To turn it back on:
 
 ```powershell
-gh api -X PUT repos/aztechaz357/zoomd/rulesets/30601994 -f enforcement=active
+gh api -X PUT repos/aztechaz357/stextage/rulesets/30601994 -f enforcement=active
 ```
 
 To check the active rules (there should be four):
 
 ```powershell
-gh api repos/aztechaz357/zoomd/rules/branches/main --jq '.[].type'
+gh api repos/aztechaz357/stextage/rules/branches/main --jq '.[].type'
 ```
 
 ## Managing keys

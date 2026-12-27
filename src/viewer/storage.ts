@@ -2,7 +2,7 @@
 
 export function load(key: string): string | null {
   try {
-    return localStorage.getItem(`zoomd.${key}`);
+    return localStorage.getItem(`stextage.${key}`);
   } catch {
     return null;
   }
@@ -10,6 +10,6 @@ export function load(key: string): string | null {
 
 export function save(key: string, value: string): void {
   try {
-    localStorage.setItem(`zoomd.${key}`, value);
+    localStorage.setItem(`stextage.${key}`, value);
   } catch {}
 }

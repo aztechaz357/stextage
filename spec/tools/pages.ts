@@ -12,7 +12,7 @@ export type Page = {
   readonly summary: string;
 };
 
-export const REPOSITORY = 'https://github.com/aztechaz357/zoomd';
+export const REPOSITORY = 'https://github.com/aztechaz357/stextage';
 const BLOB = `${REPOSITORY}/blob/main`;
 
 const JA = 'ja/';
@@ -82,7 +82,7 @@ export function layout(
   </head>
   <body>
     <header>
-      <a class="brand" href="${app}"><img src="${pathFrom(path, 'icon.svg')}" alt="" width="24" height="24" />zoomd</a>
+      <a class="brand" href="${app}"><img src="${pathFrom(path, 'icon.svg')}" alt="" width="24" height="24" />Stextage</a>
       <nav aria-label="${ja ? '文書' : 'Documents'}">${links.join('\n')}</nav>
       <div class="language">${ja ? change + now : now + change}</div>
     </header>
@@ -191,5 +191,5 @@ export async function renderPage(
       '<div class="table matrix">',
     );
   const body = withResults(html, results, isJapanese(page.path) ? 'ja' : 'en');
-  return layout(`${page.title} — zoomd`, body, pages, page.path, headings);
+  return layout(`${page.title} — Stextage`, body, pages, page.path, headings);
 }

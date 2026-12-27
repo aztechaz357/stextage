@@ -1,18 +1,18 @@
-# zoomd for VS Code
+# Stextage for VS Code
 
-**English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/README.ja.md)
+**English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/README.ja.md)
 
-Turn the Markdown you are editing into a presentation that zooms across one big canvas. No slides to design: write headings, and zoomd places them, connects them and moves between them.
+Turn the Markdown you are editing into a presentation that zooms across one big canvas. No slides to design: write headings, and Stextage places them, connects them and moves between them.
 
-![In VS Code, a Markdown file opens as a presentation beside the editor. The view zooms into a scene, a line added in the editor appears in it at once, and the view moves on to a diagram and back out.](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/vscode.gif)
+![In VS Code, a Markdown file opens as a presentation beside the editor. The view zooms into a scene, a line added in the editor appears in it at once, and the view moves on to a diagram and back out.](https://raw.githubusercontent.com/aztechaz357/stextage/main/docs/images/vscode.gif)
 
 ## Get started
 
 1. Open a Markdown file.
-2. Click **Open with zoomd** at the top right of the editor. You can also run it from the Command Palette, or right-click a file in the Explorer.
+2. Click **Open with Stextage** at the top right of the editor. You can also run it from the Command Palette, or right-click a file in the Explorer.
 3. Press → to move to the next scene, and O to see everything at once.
 
-The presentation opens beside the editor. Keep writing: it follows your edits without saving and stays on the scene you are looking at. To see the scene at your cursor, click **Open with zoomd** again. To fix the scene on screen, press E.
+The presentation opens beside the editor. Keep writing: it follows your edits without saving and stays on the scene you are looking at. To see the scene at your cursor, click **Open with Stextage** again. To fix the scene on screen, press E.
 
 ## What it does
 
@@ -23,9 +23,9 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
 - **Shows your speaker notes.** Press P to open them in a separate window with the next scene and the elapsed time. Put it on your own screen while the audience sees the presentation.
 - **Lets you draw as you talk.** Press W and circle a word or sketch on the canvas with a mouse or a pen tablet, or press T and click to type a short text. What you add stays with its scene. Click **Save** to keep it in `talk.ink.json` next to `talk.md`, and it comes back the next time you open the presentation. Your Markdown does not change.
-- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd. If the spotlight is on when you export, the file starts with it on. If you wrote on the canvas, you choose whether to include it.
+- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or Stextage. If the spotlight is on when you export, the file starts with it on. If you wrote on the canvas, you choose whether to include it.
 
-![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
+![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/stextage/main/docs/images/demo.gif)
 
 ## Keys
 
@@ -82,11 +82,11 @@ Your files never leave your computer. The extension reads only images inside you
 
 ## Not available yet
 
-- A full screen button in the presentation. Use the [browser version](https://aztechaz357.github.io/zoomd/) for it.
+- A full screen button in the presentation. Use the [browser version](https://aztechaz357.github.io/stextage/) for it.
 
 ## More
 
 - Requires VS Code 1.100 or later. The interface is in English or Japanese, following the display language of VS Code.
-- [Try it in the browser](https://aztechaz357.github.io/zoomd/)
-- [Source code](https://github.com/aztechaz357/zoomd)
-- [Report a problem or suggest an idea](https://github.com/aztechaz357/zoomd/issues)
+- [Try it in the browser](https://aztechaz357.github.io/stextage/)
+- [Source code](https://github.com/aztechaz357/stextage)
+- [Report a problem or suggest an idea](https://github.com/aztechaz357/stextage/issues)

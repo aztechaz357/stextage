@@ -16,17 +16,17 @@ flowchart LR
 
 | Place | Content |
 |---|---|
-| <https://aztechaz357.github.io/zoomd/> | The app |
-| <https://aztechaz357.github.io/zoomd/docs/ja/> | Documents (Japanese) |
-| <https://aztechaz357.github.io/zoomd/docs/> | Documents (English) |
-| <https://aztechaz357.github.io/zoomd/docs/coverage/> | Coverage |
+| <https://aztechaz357.github.io/stextage/> | The app |
+| <https://aztechaz357.github.io/stextage/docs/ja/> | Documents (Japanese) |
+| <https://aztechaz357.github.io/stextage/docs/> | Documents (English) |
+| <https://aztechaz357.github.io/stextage/docs/coverage/> | Coverage |
 
 ## How to release a change
 
 1. Create an issue and make the change on a branch whose name starts with `feature/`.
 2. If a requirement or specification changes, edit `spec/usdm/*.yaml` and run `npm run trace` to regenerate the documents.
 3. Create a PR and squash-merge it when the tests have passed.
-4. When `deploy` in [GitHub Actions](https://github.com/aztechaz357/zoomd/actions) has finished, open the published page and check it.
+4. When `deploy` in [GitHub Actions](https://github.com/aztechaz357/stextage/actions) has finished, open the published page and check it.
 
 ## VS Code extension
 
@@ -38,16 +38,16 @@ On the [Marketplace management page](https://marketplace.visualstudio.com/manage
 
 | Field | Value |
 |---|---|
-| Policy name | `zoomd` |
+| Policy name | `stextage` |
 | Repository owner | `aztechaz357` |
-| Repository | `zoomd` |
+| Repository | `stextage` |
 | Workflow | `release.yml` |
 | Environment | Leave it empty |
 
 ### For each release
 
 1. Raise the version in `vscode/package.json`, write the changes in `vscode/CHANGELOG.md` and `CHANGELOG.ja.md`, and merge the PR.
-2. Build it with `npm run vscode`, install it with `code --install-extension vscode/zoomd.vsix` and try it.
+2. Build it with `npm run vscode`, install it with `code --install-extension vscode/stextage.vsix` and try it.
 3. Tag the commit on `main` with `v` and the version, and push the tag. **This publishes it.**
 
 ```powershell
@@ -58,7 +58,7 @@ git tag v0.2.1 origin/main
 git push origin v0.2.1
 ```
 
-4. [Release in GitHub Actions](https://github.com/aztechaz357/zoomd/actions/workflows/release.yml) runs the tests, publishes the extension on the Marketplace and adds it to GitHub Releases.
+4. [Release in GitHub Actions](https://github.com/aztechaz357/stextage/actions/workflows/release.yml) runs the tests, publishes the extension on the Marketplace and adds it to GitHub Releases.
 5. After the Marketplace finishes checking it, install it from VS Code and make sure it works.
 
 ## See the same thing on your computer
@@ -79,4 +79,4 @@ The document pages are not available with `npm run dev`.
 - If the published version has a mistake, create a PR that undoes it with **Revert** on the GitHub page of the PR, and merge it.
 - If only the publishing step fails, run the failed job again in GitHub Actions. For the extension, check the Trusted Publishing policy first. A version already published is skipped.
 - If the tag, the version and the changelogs do not agree, or the commit is not on `main`, the extension is not published. Fix it in a PR and tag the new commit.
-- To publish the extension without GitHub Actions, upload `vscode/zoomd.vsix` with **New extension** on the management page.
+- To publish the extension without GitHub Actions, upload `vscode/stextage.vsix` with **New extension** on the management page.

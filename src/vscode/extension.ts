@@ -21,7 +21,7 @@ const views = new Map<string, (line: number | undefined) => void>();
 // @trace SPEC-PLACE-001
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
-    vscode.commands.registerCommand('zoomd.open', async (target?: vscode.Uri) => {
+    vscode.commands.registerCommand('stextage.open', async (target?: vscode.Uri) => {
       const uri = target ?? vscode.window.activeTextEditor?.document.uri;
       if (!uri) {
         void vscode.window.showInformationMessage(messages.noMarkdown);
@@ -50,8 +50,8 @@ function open(
 ): void {
   const { uri } = document;
   const panel = vscode.window.createWebviewPanel(
-    'zoomd',
-    `zoomd: ${nameOf(uri)}`,
+    'stextage',
+    `Stextage: ${nameOf(uri)}`,
     vscode.ViewColumn.Beside,
     { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [extension] },
   );
@@ -135,7 +135,7 @@ function notesFor(uri: vscode.Uri, extension: vscode.Uri, post: (message: ToView
 
   function open(): void {
     const opened = vscode.window.createWebviewPanel(
-      'zoomd.notes',
+      'stextage.notes',
       `${messages.notes}: ${nameOf(uri)}`,
       // 別の窓に移すまでの間、発表を隠さない
       columnOf(uri) ?? vscode.ViewColumn.Beside,

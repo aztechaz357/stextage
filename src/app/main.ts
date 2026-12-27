@@ -161,7 +161,7 @@ async function show(source: Source, keep = false): Promise<void> {
   old?.destroy();
   stage.replaceChildren(host);
   current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
-  document.title = `${rendered.title} - zoomd`;
+  document.title = `${rendered.title} - Stextage`;
   message.textContent = '';
   if (toolbar.hidden) {
     toolbar.hidden = false;
@@ -178,7 +178,7 @@ function close(): void {
   stage.hidden = true;
   toolbar.hidden = true;
   home.hidden = false;
-  document.title = 'zoomd';
+  document.title = 'Stextage';
 }
 
 function toggleNotes(): void {

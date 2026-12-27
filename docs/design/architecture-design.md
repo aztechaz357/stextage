@@ -1,4 +1,4 @@
-# Architecture — zoomd
+# Architecture — Stextage
 
 **English** | [日本語](architecture-design.ja.md)
 
@@ -72,7 +72,7 @@ flowchart TD
 | `src/viewer` | Plays the presentation. Also goes into exported files | `core` |
 | `src/app` | The browser app. The extension also uses its conversion, export and controls | `core` and `viewer` |
 | `src/vscode` | The VS Code extension. `extension.ts` runs in VS Code and `view.ts` in the presentation view | `core`, `viewer` and `app` |
-| `src/command` | The `zoomd` command. Runs in Node. The browser side is `app` itself | `core`, `viewer` and `app` |
+| `src/command` | The `stextage` command. Runs in Node. The browser side is `app` itself | `core`, `viewer` and `app` |
 
 `SA-LAYER` finds violations.
 
@@ -104,7 +104,7 @@ The speaker notes are a second webview, which the extension moves to its own win
 
 ### 4.7 Command
 
-`zoomd talk.md` runs a small server that only this computer can reach, and opens the app in the browser. When the file changes, the server sends the document with Server-Sent Events. The app prepares the new presentation, then swaps it in and keeps the current scene and the features in use. The server notices changes by checking the time of the file every 0.2 seconds, which also works with editors that write another file and then replace the original.
+`stextage talk.md` runs a small server that only this computer can reach, and opens the app in the browser. When the file changes, the server sends the document with Server-Sent Events. The app prepares the new presentation, then swaps it in and keeps the current scene and the features in use. The server notices changes by checking the time of the file every 0.2 seconds, which also works with editors that write another file and then replace the original.
 
 With `--export`, the command opens the same app in Chrome or Edge without a window, and the app posts the HTML back to the server. Diagrams are drawn and sized by a browser, so this gives the same result as the Export button. The browser runs with a temporary profile, which is deleted at the end.
 
@@ -121,6 +121,6 @@ Only images from the web written in the document are loaded from their sites. Th
 
 ## 6. Current limits
 
-- Formulas and footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/zoomd/issues/8))
+- Formulas and footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/stextage/issues/8))
 - The browser app does not notice changes to the chosen file. Open it again after editing, or use the command
 - Exporting with the command needs Chrome or Edge
