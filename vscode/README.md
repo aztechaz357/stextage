@@ -1,16 +1,85 @@
 # zoomd for VS Code
 
-Turn the Markdown you are editing into a presentation that zooms across one big canvas.
+**English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/README.ja.md)
+
+Turn the Markdown you are editing into a presentation that zooms across one big canvas. No slides to design: write headings, and zoomd places them, connects them and moves between them.
+
+![VS Code with a Markdown file on the left and its presentation on the right](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/vscode.png)
+
+## Get started
 
 1. Open a Markdown file.
-2. Click **Open with zoomd** above the editor, or run it from the Command Palette.
-3. Move with → and ←. Press O to see everything.
+2. Click **Open with zoomd** at the top right of the editor. You can also run it from the Command Palette, or right-click a file in the Explorer.
+3. Press → to move to the next scene, and O to see everything at once.
 
-- The presentation follows your edits and stays on the same scene.
-- Each heading becomes a scene. Mermaid diagrams and images in your workspace are shown.
-- S spotlights one item at a time, D one diagram block at a time, and L turns on the laser pointer.
-- **Export as HTML** makes one file that opens in any browser.
+The presentation opens beside the editor. Keep writing: it follows your edits without saving and stays on the scene you are looking at.
 
-Your files never leave your computer. Only images on the web are loaded from their sites.
+## What it does
 
-Speaker notes are not shown in VS Code yet. Use the [browser version](https://aztechaz357.github.io/zoomd/) to present with notes.
+- **Zooms instead of flipping slides.** Each heading becomes a scene, and deeper headings sit inside their parent. Your audience always sees where they are.
+- **Draws Mermaid diagrams.** Walk through a flowchart, a state diagram or a sequence diagram one block at a time.
+- **Shows your images.** Images in your workspace appear as they are.
+- **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
+- **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or zoomd.
+
+![A view zooms into a scene, highlights list items one by one, jumps to a diagram, and zooms back out](https://raw.githubusercontent.com/aztechaz357/zoomd/main/docs/images/demo.gif)
+
+## Keys
+
+Click the presentation first if you were typing in the editor.
+
+| Key | Action |
+| --- | --- |
+| → / Space | Next scene |
+| ← / Shift + Space | Previous scene |
+| Home / End | First / last scene |
+| O / Esc | See everything, or go back to the scene |
+| Drag, wheel, + / − | Look around freely |
+| 0 | Return to the scene after looking around |
+| S | Spotlight one paragraph or list item at a time |
+| D | Spotlight one diagram block at a time |
+| L | Laser pointer |
+| C | Change the color of the laser pointer |
+
+## Writing Markdown
+
+Ordinary Markdown works as it is.
+
+````markdown
+# Title in the center
+
+## A scene around it
+
+- One point
+- Another point
+
+---
+
+A second page of the same scene
+
+### A smaller scene inside
+
+```mermaid
+flowchart LR
+  A[Write] --> B[Zoom]
+```
+````
+
+- `---` starts a new page in the same scene. Long content is also split into pages.
+- `<!-- note: what to say -->` is a speaker note. It is never shown to your audience or put in exported files.
+
+## Privacy
+
+Your files never leave your computer. The extension reads only images inside your workspace folder, and the presentation cannot send anything out. Only when your document uses images from the web are those images loaded from their sites.
+
+## Not available yet
+
+- Showing speaker notes and full screen in VS Code. Use the [browser version](https://aztechaz357.github.io/zoomd/) for these.
+- Jumping between a heading in the editor and its scene.
+
+## More
+
+- Requires VS Code 1.100 or later. The interface is in English or Japanese, following the display language of VS Code.
+- [Try it in the browser](https://aztechaz357.github.io/zoomd/)
+- [Source code](https://github.com/aztechaz357/zoomd)
+- [Report a problem or suggest an idea](https://github.com/aztechaz357/zoomd/issues)

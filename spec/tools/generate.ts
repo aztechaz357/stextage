@@ -124,6 +124,7 @@ for (const name of [
   'docs/release',
   'docs/branch-protection',
   'GLOSSARY',
+  'vscode/README',
 ]) {
   const [en, ja] = [read(`${name}.md`), read(`${name}.ja.md`)];
   const line = findShapeDifference(en, ja);

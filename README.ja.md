@@ -58,7 +58,7 @@ npm run vscode
 code --install-extension vscode/zoomd.vsix
 ```
 
-Markdown を開き、エディタの上の「zoomd で開く」を押します。発表者ノートは、VS Code ではまだ使えません。
+Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。発表者ノートは、VS Code ではまだ使えません。
 
 ## Markdown の書き方
 
