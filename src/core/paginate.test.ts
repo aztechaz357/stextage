@@ -27,6 +27,14 @@ describe('UT-PAGINATE 高さでのページ分け', () => {
   it('先頭の見出しだけをページに残さない', () => {
     expect(paginate(stack(80, 500, 100), 540, 1)).toEqual([[0, 1], [2]]);
   });
+  it('続きのページで繰り返すもの（見出しの行）の高さも数える', () => {
+    const rows = stack(300, 200, 200, 200).map((row) => ({ ...row, lead: 100 }));
+    expect(paginate(rows, 540)).toEqual([
+      [0, 1],
+      [2, 3],
+    ]);
+    expect(paginate(rows, 490)).toEqual([[0], [1], [2], [3]]);
+  });
   it('ブロックがなければ、空の 1 ページにする', () => {
     expect(paginate([], 540)).toEqual([[]]);
   });

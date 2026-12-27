@@ -48,6 +48,10 @@
 | <a id="spec-scene-008"></a>**[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)** | さらに下の見出しは、親の場面の枠の中に、`childScale`（0.32 倍）倍に縮めて置く | [REQ-SCENE-02](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
 | <a id="spec-scene-009"></a>**[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)** | 文書に書いた順に、場面とページをたどる | [REQ-SCENE-02](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
 | <a id="spec-scene-010"></a>**[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010)** | 同じ文書からは、いつも同じ配置になる | [REQ-SCENE-02](requirements-spec.ja.md#scene) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-scene-011"></a>**[SPEC-SCENE-011](traceability-matrix.ja.md#spec-scene-011)** | 高さが `pageHeight`（540 px）を超える表・一覧・コードは、行や項目の間で分ける。超えないものと、1 つの行や項目の中では分けない | [REQ-SCENE-03](requirements-spec.ja.md#scene) | 機能 | ST 4 | ✅ 実装済 |
+| <a id="spec-scene-012"></a>**[SPEC-SCENE-012](traceability-matrix.ja.md#spec-scene-012)** | 表の見出しの行を、続きのページにも出し、列の幅をそろえる。つながったセルのある表は分けない | [REQ-SCENE-03](requirements-spec.ja.md#scene) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-scene-013"></a>**[SPEC-SCENE-013](traceability-matrix.ja.md#spec-scene-013)** | 一覧の番号を、続きのページでも続ける | [REQ-SCENE-03](requirements-spec.ja.md#scene) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-scene-014"></a>**[SPEC-SCENE-014](traceability-matrix.ja.md#spec-scene-014)** | コードの色付けを、続きのページでも保つ | [REQ-SCENE-03](requirements-spec.ja.md#scene) | 機能 | ST 1 | ✅ 実装済 |
 
 ## CONTENT — 場面の中身
 

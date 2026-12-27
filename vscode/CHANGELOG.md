@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.8.0
+
+- Long tables, lists and code are split into pages instead of shrinking to fit one screen. The header row, the numbers and the colors continue on the next page
+
 ## 0.7.0
 
 - Save what you wrote on the canvas: **Save** in the pen toolbar keeps lines and texts in `talk.ink.json` next to `talk.md`, and they come back the next time you open the presentation

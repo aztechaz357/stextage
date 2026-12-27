@@ -73,7 +73,7 @@ flowchart LR
 ```
 ````
 
-- `---` starts a new page in the same scene. Long content is also split into pages.
+- `---` starts a new page in the same scene. Long content is also split into pages, including long tables, lists and code.
 - `<!-- note: what to say -->` is a speaker note. It is never shown in the presentation or put in exported files.
 
 ## Privacy

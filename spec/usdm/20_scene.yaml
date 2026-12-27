@@ -86,7 +86,24 @@ requirements:
       en: "Long tables and lists stay readable"
       ja: "長い表や一覧も、読める大きさで見せられること"
     reason:
-      en: "A single tall block is not split today, so its text becomes small"
-      ja: "いまは 1 つの長いブロックを分けないので、文字が小さくなるため"
-    status: planned
-    issue: 6
+      en: "Fitting a tall table or list on one screen would make its text small"
+      ja: "長い表や一覧を 1 画面に収めると、文字が小さくなるため"
+    status: implemented
+    specs:
+      - id: SPEC-SCENE-011
+        text:
+          en: "Splits a table, a list or a code block taller than pageHeight between its rows, items or lines. Shorter ones are not split, and neither are single rows and items"
+          ja: "高さが pageHeight を超える表・一覧・コードは、行や項目の間で分ける。超えないものと、1 つの行や項目の中では分けない"
+        params: [pageHeight]
+      - id: SPEC-SCENE-012
+        text:
+          en: "Repeats the header row of a table on each page and keeps the column widths the same. A table with merged cells is not split"
+          ja: "表の見出しの行を、続きのページにも出し、列の幅をそろえる。つながったセルのある表は分けない"
+      - id: SPEC-SCENE-013
+        text:
+          en: "Continues the numbers of a list on the next page"
+          ja: "一覧の番号を、続きのページでも続ける"
+      - id: SPEC-SCENE-014
+        text:
+          en: "Keeps the syntax colors of code on every page"
+          ja: "コードの色付けを、続きのページでも保つ"

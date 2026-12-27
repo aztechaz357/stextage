@@ -13,10 +13,10 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 98 | 98 |
-| 実装済みの仕様 → 実装（制約を除く） | 97 | 97 |
-| テスト → 仕様 | 119 | 119 |
-| 計画中の要求 | 3 | — |
+| 実装済みの仕様 → テスト | 102 | 102 |
+| 実装済みの仕様 → 実装（制約を除く） | 101 | 101 |
+| テスト → 仕様 | 123 | 123 |
+| 計画中の要求 | 2 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
 
@@ -38,13 +38,17 @@
 | [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-001"></a>**[SPEC-SCENE-001](specification.ja.md#spec-scene-001)** 見出し 1 つを 1 場面にし、見出しの段に合わせて入れ子にする。コードの中の # は見出しとして扱わない | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
 | [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-002"></a>**[SPEC-SCENE-002](specification.ja.md#spec-scene-002)** 最初の見出しより前の内容と、見出しのない文書も、場面として残す | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
 | [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-003"></a>**[SPEC-SCENE-003](specification.ja.md#spec-scene-003)** 区切り線（---）で、場面の中のページを分ける。空のページは作らない | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
-| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-004"></a>**[SPEC-SCENE-004](specification.ja.md#spec-scene-004)** 高さが `pageHeight`（540 px）を超える内容は、ブロックの切れ目で次のページへ送る。見出しだけをページに残さない | [paginate](../../src/core/paginate.ts)<br>[splitPage](../../src/viewer/player.ts) | [UT-PAGINATE](test-spec.ja.md#ut-paginate) | ✅ |
+| [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-004"></a>**[SPEC-SCENE-004](specification.ja.md#spec-scene-004)** 高さが `pageHeight`（540 px）を超える内容は、ブロックの切れ目で次のページへ送る。見出しだけをページに残さない | [paginate](../../src/core/paginate.ts)<br>[splitBlocks](../../src/viewer/split.ts) | [UT-PAGINATE](test-spec.ja.md#ut-paginate) | ✅ |
 | [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-005"></a>**[SPEC-SCENE-005](specification.ja.md#spec-scene-005)** 先頭の front matter は表示しない。title を文書の題名に使い、なければ最初の見出しを使う | [splitFrontMatter](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
 | [REQ-SCENE-01](requirements-spec.ja.md#scene) | <a id="spec-scene-006"></a>**[SPEC-SCENE-006](specification.ja.md#spec-scene-006)** 改行が CRLF でも、BOM が付いていても読める | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.ja.md#ut-parse) | ✅ |
 | [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-007"></a>**[SPEC-SCENE-007](specification.ja.md#spec-scene-007)** # の題名を中央に大きく置き、## を周りに重ならないように並べる | [layoutDeck](../../src/core/layout.ts)<br>[ring](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
 | [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-008"></a>**[SPEC-SCENE-008](specification.ja.md#spec-scene-008)** さらに下の見出しは、親の場面の枠の中に、`childScale`（0.32 倍）倍に縮めて置く | [nest](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
 | [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-009"></a>**[SPEC-SCENE-009](specification.ja.md#spec-scene-009)** 文書に書いた順に、場面とページをたどる | [stopsOf](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
 | [REQ-SCENE-02](requirements-spec.ja.md#scene) | <a id="spec-scene-010"></a>**[SPEC-SCENE-010](specification.ja.md#spec-scene-010)** 同じ文書からは、いつも同じ配置になる | [layoutDeck](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.ja.md#ut-layout) | ✅ |
+| [REQ-SCENE-03](requirements-spec.ja.md#scene) | <a id="spec-scene-011"></a>**[SPEC-SCENE-011](specification.ja.md#spec-scene-011)** 高さが `pageHeight`（540 px）を超える表・一覧・コードは、行や項目の間で分ける。超えないものと、1 つの行や項目の中では分けない | [splitBlocks](../../src/viewer/split.ts) | [ST-SPLIT-01](test-spec.ja.md#st-split-01)<br>[ST-SPLIT-02](test-spec.ja.md#st-split-02)<br>[ST-SPLIT-03](test-spec.ja.md#st-split-03)<br>[ST-SPLIT-04](test-spec.ja.md#st-split-04) | ✅ |
+| [REQ-SCENE-03](requirements-spec.ja.md#scene) | <a id="spec-scene-012"></a>**[SPEC-SCENE-012](specification.ja.md#spec-scene-012)** 表の見出しの行を、続きのページにも出し、列の幅をそろえる。つながったセルのある表は分けない | [tableParts](../../src/viewer/split.ts) | [ST-SPLIT-01](test-spec.ja.md#st-split-01) | ✅ |
+| [REQ-SCENE-03](requirements-spec.ja.md#scene) | <a id="spec-scene-013"></a>**[SPEC-SCENE-013](specification.ja.md#spec-scene-013)** 一覧の番号を、続きのページでも続ける | [listParts](../../src/viewer/split.ts) | [ST-SPLIT-02](test-spec.ja.md#st-split-02) | ✅ |
+| [REQ-SCENE-03](requirements-spec.ja.md#scene) | <a id="spec-scene-014"></a>**[SPEC-SCENE-014](specification.ja.md#spec-scene-014)** コードの色付けを、続きのページでも保つ | [codeParts](../../src/viewer/split.ts) | [ST-SPLIT-03](test-spec.ja.md#st-split-03) | ✅ |
 
 ### CONTENT — 場面の中身
 
@@ -189,7 +193,7 @@
 
 <!-- matrix -->
 
-| 仕様 | [layout.ts](../../src/core/layout.ts) | [paginate.ts](../../src/core/paginate.ts) | [parse.ts](../../src/core/parse.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+| 仕様 | [layout.ts](../../src/core/layout.ts) | [paginate.ts](../../src/core/paginate.ts) | [parse.ts](../../src/core/parse.ts) | [split.ts](../../src/viewer/split.ts) | UT | ST | SA |
 |---|---|---|---|---|---|---|---|
 | [SPEC-SCENE-001](#spec-scene-001) |  |  | ● |  | 1 |  |  |
 | [SPEC-SCENE-002](#spec-scene-002) |  |  | ● |  | 1 |  |  |
@@ -201,6 +205,10 @@
 | [SPEC-SCENE-008](#spec-scene-008) | ● |  |  |  | 1 |  |  |
 | [SPEC-SCENE-009](#spec-scene-009) | ● |  |  |  | 1 |  |  |
 | [SPEC-SCENE-010](#spec-scene-010) | ● |  |  |  | 1 |  |  |
+| [SPEC-SCENE-011](#spec-scene-011) |  |  |  | ● |  | 4 |  |
+| [SPEC-SCENE-012](#spec-scene-012) |  |  |  | ● |  | 1 |  |
+| [SPEC-SCENE-013](#spec-scene-013) |  |  |  | ● |  | 1 |  |
+| [SPEC-SCENE-014](#spec-scene-014) |  |  |  | ● |  | 1 |  |
 
 ### CONTENT — 場面の中身
 
@@ -373,7 +381,8 @@
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-029](#spec-point-029) |
 | [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-024](#spec-point-024)、[SPEC-POINT-025](#spec-point-025)、[SPEC-POINT-026](#spec-point-026)、[SPEC-POINT-027](#spec-point-027)、[SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-029](#spec-point-029)、[SPEC-POINT-030](#spec-point-030) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-MOVE-015](#spec-move-015)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-028](#spec-point-028)、[SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-MOVE-015](#spec-move-015)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-028](#spec-point-028) |
+| [src/viewer/split.ts](../../src/viewer/split.ts) | [SPEC-SCENE-004](#spec-scene-004)、[SPEC-SCENE-011](#spec-scene-011)、[SPEC-SCENE-012](#spec-scene-012)、[SPEC-SCENE-013](#spec-scene-013)、[SPEC-SCENE-014](#spec-scene-014) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-004](#spec-place-004)、[SPEC-PLACE-005](#spec-place-005)、[SPEC-PLACE-006](#spec-place-006)、[SPEC-PLACE-007](#spec-place-007)、[SPEC-PLACE-008](#spec-place-008)、[SPEC-PLACE-009](#spec-place-009)、[SPEC-POINT-030](#spec-point-030)、[SPEC-POINT-031](#spec-point-031)、[SPEC-POINT-032](#spec-point-032) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
 | [src/vscode/notes.ts](../../src/vscode/notes.ts) | [SPEC-PLACE-009](#spec-place-009) |

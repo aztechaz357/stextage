@@ -48,6 +48,10 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-scene-008"></a>**[SPEC-SCENE-008](traceability-matrix.md#spec-scene-008)** | Puts deeper headings inside the frame of their parent scene at `childScale` (0.32 times) times the size | [REQ-SCENE-02](requirements-spec.md#scene) | Functional | UT 1 | ✅ Implemented |
 | <a id="spec-scene-009"></a>**[SPEC-SCENE-009](traceability-matrix.md#spec-scene-009)** | Visits scenes and their pages in the order they are written | [REQ-SCENE-02](requirements-spec.md#scene) | Functional | UT 1 | ✅ Implemented |
 | <a id="spec-scene-010"></a>**[SPEC-SCENE-010](traceability-matrix.md#spec-scene-010)** | Always gives the same arrangement for the same document | [REQ-SCENE-02](requirements-spec.md#scene) | Functional | UT 1 | ✅ Implemented |
+| <a id="spec-scene-011"></a>**[SPEC-SCENE-011](traceability-matrix.md#spec-scene-011)** | Splits a table, a list or a code block taller than `pageHeight` (540 px) between its rows, items or lines. Shorter ones are not split, and neither are single rows and items | [REQ-SCENE-03](requirements-spec.md#scene) | Functional | ST 4 | ✅ Implemented |
+| <a id="spec-scene-012"></a>**[SPEC-SCENE-012](traceability-matrix.md#spec-scene-012)** | Repeats the header row of a table on each page and keeps the column widths the same. A table with merged cells is not split | [REQ-SCENE-03](requirements-spec.md#scene) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-scene-013"></a>**[SPEC-SCENE-013](traceability-matrix.md#spec-scene-013)** | Continues the numbers of a list on the next page | [REQ-SCENE-03](requirements-spec.md#scene) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-scene-014"></a>**[SPEC-SCENE-014](traceability-matrix.md#spec-scene-014)** | Keeps the syntax colors of code on every page | [REQ-SCENE-03](requirements-spec.md#scene) | Functional | ST 1 | ✅ Implemented |
 
 ## CONTENT — Content of a scene
 

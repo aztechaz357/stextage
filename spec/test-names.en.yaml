@@ -221,3 +221,8 @@
 "読めないファイルのときは知らせて、書いたものなしで開く": "Says so when the file cannot be read, and opens without it"
 "書いたものがあるときだけ、書き出す HTML に含めるかを選べる": "When something is written, you can choose whether to include it in the exported HTML"
 "書いたものを文書の隣に保存し、次に開くと戻り、ほかで変わっていれば聞く": "Saves what was written next to the document, brings it back at the next opening, and asks if the file was changed elsewhere"
+"続きのページで繰り返すもの（見出しの行）の高さも数える": "Counts the height of what is repeated on the next page (the header row)"
+"長い表を行の間で分け、見出しの行と列の幅をそろえる": "A long table is split between rows, with the same header row and column widths"
+"長い一覧を項目の間で分け、番号を続ける": "A long list is split between items, and the numbers continue"
+"長いコードを行の間で分け、色付けを保つ": "Long code is split between lines and keeps its colors"
+"収まる表と一覧は分けず、分けた一覧も順に強調できる": "Tables and lists that fit are not split, and the spotlight goes through a split list in order"

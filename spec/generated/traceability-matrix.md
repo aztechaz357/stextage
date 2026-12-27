@@ -13,10 +13,10 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 98 | 98 |
-| Implemented specifications → code (constraints excluded) | 97 | 97 |
-| Tests → specifications | 119 | 119 |
-| Planned requirements | 3 | — |
+| Implemented specifications → tests | 102 | 102 |
+| Implemented specifications → code (constraints excluded) | 101 | 101 |
+| Tests → specifications | 123 | 123 |
+| Planned requirements | 2 | — |
 
 ## 2. Requirement → specification → code → test
 
@@ -38,13 +38,17 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-SCENE-01](requirements-spec.md#scene) | <a id="spec-scene-001"></a>**[SPEC-SCENE-001](specification.md#spec-scene-001)** Makes one scene per heading and nests scenes by heading level. A # inside code is not a heading | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.md#ut-parse) | ✅ |
 | [REQ-SCENE-01](requirements-spec.md#scene) | <a id="spec-scene-002"></a>**[SPEC-SCENE-002](specification.md#spec-scene-002)** Keeps content that comes before the first heading, and documents without headings, as scenes | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.md#ut-parse) | ✅ |
 | [REQ-SCENE-01](requirements-spec.md#scene) | <a id="spec-scene-003"></a>**[SPEC-SCENE-003](specification.md#spec-scene-003)** Splits a scene into pages at a horizontal rule (---) without making empty pages | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.md#ut-parse) | ✅ |
-| [REQ-SCENE-01](requirements-spec.md#scene) | <a id="spec-scene-004"></a>**[SPEC-SCENE-004](specification.md#spec-scene-004)** Moves content taller than `pageHeight` (540 px) to the next page at a block boundary, and never leaves a heading alone on a page | [paginate](../../src/core/paginate.ts)<br>[splitPage](../../src/viewer/player.ts) | [UT-PAGINATE](test-spec.md#ut-paginate) | ✅ |
+| [REQ-SCENE-01](requirements-spec.md#scene) | <a id="spec-scene-004"></a>**[SPEC-SCENE-004](specification.md#spec-scene-004)** Moves content taller than `pageHeight` (540 px) to the next page at a block boundary, and never leaves a heading alone on a page | [paginate](../../src/core/paginate.ts)<br>[splitBlocks](../../src/viewer/split.ts) | [UT-PAGINATE](test-spec.md#ut-paginate) | ✅ |
 | [REQ-SCENE-01](requirements-spec.md#scene) | <a id="spec-scene-005"></a>**[SPEC-SCENE-005](specification.md#spec-scene-005)** Does not show the front matter. Uses its title as the document title, or the first heading if there is none | [splitFrontMatter](../../src/core/parse.ts) | [UT-PARSE](test-spec.md#ut-parse) | ✅ |
 | [REQ-SCENE-01](requirements-spec.md#scene) | <a id="spec-scene-006"></a>**[SPEC-SCENE-006](specification.md#spec-scene-006)** Reads files with CRLF line endings or a BOM | [parseDeck](../../src/core/parse.ts) | [UT-PARSE](test-spec.md#ut-parse) | ✅ |
 | [REQ-SCENE-02](requirements-spec.md#scene) | <a id="spec-scene-007"></a>**[SPEC-SCENE-007](specification.md#spec-scene-007)** Puts a # title large in the center and the ## scenes around it without overlap | [layoutDeck](../../src/core/layout.ts)<br>[ring](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.md#ut-layout) | ✅ |
 | [REQ-SCENE-02](requirements-spec.md#scene) | <a id="spec-scene-008"></a>**[SPEC-SCENE-008](specification.md#spec-scene-008)** Puts deeper headings inside the frame of their parent scene at `childScale` (0.32 times) times the size | [nest](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.md#ut-layout) | ✅ |
 | [REQ-SCENE-02](requirements-spec.md#scene) | <a id="spec-scene-009"></a>**[SPEC-SCENE-009](specification.md#spec-scene-009)** Visits scenes and their pages in the order they are written | [stopsOf](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.md#ut-layout) | ✅ |
 | [REQ-SCENE-02](requirements-spec.md#scene) | <a id="spec-scene-010"></a>**[SPEC-SCENE-010](specification.md#spec-scene-010)** Always gives the same arrangement for the same document | [layoutDeck](../../src/core/layout.ts) | [UT-LAYOUT](test-spec.md#ut-layout) | ✅ |
+| [REQ-SCENE-03](requirements-spec.md#scene) | <a id="spec-scene-011"></a>**[SPEC-SCENE-011](specification.md#spec-scene-011)** Splits a table, a list or a code block taller than `pageHeight` (540 px) between its rows, items or lines. Shorter ones are not split, and neither are single rows and items | [splitBlocks](../../src/viewer/split.ts) | [ST-SPLIT-01](test-spec.md#st-split-01)<br>[ST-SPLIT-02](test-spec.md#st-split-02)<br>[ST-SPLIT-03](test-spec.md#st-split-03)<br>[ST-SPLIT-04](test-spec.md#st-split-04) | ✅ |
+| [REQ-SCENE-03](requirements-spec.md#scene) | <a id="spec-scene-012"></a>**[SPEC-SCENE-012](specification.md#spec-scene-012)** Repeats the header row of a table on each page and keeps the column widths the same. A table with merged cells is not split | [tableParts](../../src/viewer/split.ts) | [ST-SPLIT-01](test-spec.md#st-split-01) | ✅ |
+| [REQ-SCENE-03](requirements-spec.md#scene) | <a id="spec-scene-013"></a>**[SPEC-SCENE-013](specification.md#spec-scene-013)** Continues the numbers of a list on the next page | [listParts](../../src/viewer/split.ts) | [ST-SPLIT-02](test-spec.md#st-split-02) | ✅ |
+| [REQ-SCENE-03](requirements-spec.md#scene) | <a id="spec-scene-014"></a>**[SPEC-SCENE-014](specification.md#spec-scene-014)** Keeps the syntax colors of code on every page | [codeParts](../../src/viewer/split.ts) | [ST-SPLIT-03](test-spec.md#st-split-03) | ✅ |
 
 ### CONTENT — Content of a scene
 
@@ -189,7 +193,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [layout.ts](../../src/core/layout.ts) | [paginate.ts](../../src/core/paginate.ts) | [parse.ts](../../src/core/parse.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+| Specification | [layout.ts](../../src/core/layout.ts) | [paginate.ts](../../src/core/paginate.ts) | [parse.ts](../../src/core/parse.ts) | [split.ts](../../src/viewer/split.ts) | UT | ST | SA |
 |---|---|---|---|---|---|---|---|
 | [SPEC-SCENE-001](#spec-scene-001) |  |  | ● |  | 1 |  |  |
 | [SPEC-SCENE-002](#spec-scene-002) |  |  | ● |  | 1 |  |  |
@@ -201,6 +205,10 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-SCENE-008](#spec-scene-008) | ● |  |  |  | 1 |  |  |
 | [SPEC-SCENE-009](#spec-scene-009) | ● |  |  |  | 1 |  |  |
 | [SPEC-SCENE-010](#spec-scene-010) | ● |  |  |  | 1 |  |  |
+| [SPEC-SCENE-011](#spec-scene-011) |  |  |  | ● |  | 4 |  |
+| [SPEC-SCENE-012](#spec-scene-012) |  |  |  | ● |  | 1 |  |
+| [SPEC-SCENE-013](#spec-scene-013) |  |  |  | ● |  | 1 |  |
+| [SPEC-SCENE-014](#spec-scene-014) |  |  |  | ● |  | 1 |  |
 
 ### CONTENT — Content of a scene
 
@@ -373,7 +381,8 @@ Look up which specifications a file affects before changing it.
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029) |
 | [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-024](#spec-point-024), [SPEC-POINT-025](#spec-point-025), [SPEC-POINT-026](#spec-point-026), [SPEC-POINT-027](#spec-point-027), [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029), [SPEC-POINT-030](#spec-point-030) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028), [SPEC-SCENE-004](#spec-scene-004) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028) |
+| [src/viewer/split.ts](../../src/viewer/split.ts) | [SPEC-SCENE-004](#spec-scene-004), [SPEC-SCENE-011](#spec-scene-011), [SPEC-SCENE-012](#spec-scene-012), [SPEC-SCENE-013](#spec-scene-013), [SPEC-SCENE-014](#spec-scene-014) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008), [SPEC-PLACE-009](#spec-place-009), [SPEC-POINT-030](#spec-point-030), [SPEC-POINT-031](#spec-point-031), [SPEC-POINT-032](#spec-point-032) |
 | [src/vscode/images.ts](../../src/vscode/images.ts) | [SPEC-PLACE-003](#spec-place-003) |
 | [src/vscode/notes.ts](../../src/vscode/notes.ts) | [SPEC-PLACE-009](#spec-place-009) |
