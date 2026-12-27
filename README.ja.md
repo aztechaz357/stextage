@@ -50,13 +50,9 @@ npm run dev
 
 ## VS Code の拡張機能
 
-編集中の Markdown を、エディタの横に発表として出し、直した内容をすぐに反映します。Marketplace にはまだ出していないので、手元で作って入れます。
+編集中の Markdown を、エディタの横に発表として出し、直した内容をすぐに反映します。
 
-```sh
-npm install
-npm run vscode
-code --install-extension vscode/zoomd.vsix
-```
+[Marketplace の zoomd](https://marketplace.visualstudio.com/items?itemName=aztechaz357.zoomd) から入れるか、VS Code の拡張機能の画面で「zoomd」を検索して入れます。
 
 Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。発表者ノートは、VS Code ではまだ使えません。
 
