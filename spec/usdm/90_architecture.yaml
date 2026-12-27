@@ -51,5 +51,5 @@ requirements:
           ja: "サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める"
       - id: SPEC-ARCH-007
         text:
-          en: "An extension is published only when its tag, its version and both changelogs agree"
-          ja: "拡張機能は、タグ・版の番号・英日の変更履歴がそろったときだけ公開する"
+          en: "The extension (tag v0.1.0) and the command (tag npm-v0.1.0) are published only when the tag, the version and both changelogs agree"
+          ja: "拡張機能（タグは v0.1.0 の形）とコマンド（タグは npm-v0.1.0 の形）は、タグ・版の番号・英日の変更履歴がそろったときだけ公開する"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { releaseNotes } from '../../spec/tools/release.ts';
+import { releaseNotes, targetOf } from '../../spec/tools/release.ts';
 
 const en = '# Changelog\n\n## 0.2.0\n\n- New\n\n## 0.1.0\n\n- First\n';
 const ja = '# 変更履歴\n\n## 0.2.0\n\n- 新しい\n';
@@ -12,6 +12,14 @@ describe('UT-RELEASE 公開してよい版か', () => {
 
   it('タグと版の番号が違えば断る', () => {
     expect(() => releaseNotes('v0.3.0', '0.2.0', { en, ja })).toThrow('v0.2.0');
+  });
+
+  it('タグの形から、拡張機能かコマンドかを決め、ほかの形は断る', () => {
+    expect(targetOf('v0.2.0')).toEqual({ folder: 'vscode', prefix: 'v' });
+    expect(targetOf('npm-v0.2.0')).toEqual({ folder: 'command', prefix: 'npm-v' });
+    expect(releaseNotes('npm-v0.2.0', '0.2.0', { en, ja }, 'npm-v')).toBe('- New\n');
+    expect(() => releaseNotes('v0.2.0', '0.2.0', { en, ja }, 'npm-v')).toThrow('npm-v0.2.0');
+    expect(() => targetOf('0.2.0')).toThrow('0.2.0');
   });
 
   it('片方の変更履歴にその版がないか、中身が空なら断る', () => {

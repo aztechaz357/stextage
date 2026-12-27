@@ -433,4 +433,4 @@ Constraints that keep the code easy to change.
 | Specification | [SPEC-ARCH-004](specification.md#spec-arch-004) | The matrix also shows which files implement each specification |  |
 | Specification | [SPEC-ARCH-005](specification.md#spec-arch-005) | Links lead to the line of the code and to the row of the test, and show the test result |  |
 | Specification | [SPEC-ARCH-006](specification.md#spec-arch-006) | The site opens the app first. The overview of the documents links to every document and back to the app |  |
-| Specification | [SPEC-ARCH-007](specification.md#spec-arch-007) | An extension is published only when its tag, its version and both changelogs agree |  |
+| Specification | [SPEC-ARCH-007](specification.md#spec-arch-007) | The extension (tag v0.1.0) and the command (tag npm-v0.1.0) are published only when the tag, the version and both changelogs agree |  |

@@ -1,4 +1,7 @@
-/** 使い方: `node spec/tools/release.ts v0.2.0`。公開してよい版かを確かめ、変更点を標準出力に出す。 */
+/**
+ * 使い方: `node spec/tools/release.ts v0.2.0`（VS Code の拡張機能）か `npm-v0.2.0`（コマンド）。
+ * 公開してよい版かを確かめ、変更点を標準出力に出す。
+ */
 import { readFileSync } from 'node:fs';
 
 /** `## 版` の見出しの下から、次の版の見出しの前まで */
@@ -20,9 +23,10 @@ export function releaseNotes(
   tag: string,
   version: string,
   changelogs: Readonly<Record<string, string>>,
+  prefix = 'v',
 ): string {
-  if (tag !== `v${version}`)
-    throw new Error(`タグ ${tag} が、拡張機能の版と違う。正しいタグは v${version}`);
+  if (tag !== `${prefix}${version}`)
+    throw new Error(`タグ ${tag} が、公開する版と違う。正しいタグは ${prefix}${version}`);
   const sections = Object.entries(changelogs).map(([file, changelog]) => {
     const section = sectionOf(changelog, version);
     if (!section) throw new Error(`${file} に、${version} の変更点がない`);
@@ -31,10 +35,26 @@ export function releaseNotes(
   return `${sections[0]}\n`;
 }
 
+/** 公開するものごとの、置き場所とタグの先頭 */
+const TARGETS = [
+  { folder: 'vscode', prefix: 'v' },
+  { folder: 'command', prefix: 'npm-v' },
+];
+
+export function targetOf(tag: string): { folder: string; prefix: string } {
+  const target = TARGETS.find(
+    ({ prefix }) => tag.startsWith(prefix) && /^\d/.test(tag.slice(prefix.length)),
+  );
+  if (!target) throw new Error(`タグ ${tag} は、v0.1.0 か npm-v0.1.0 の形ではない`);
+  return target;
+}
+
 if (import.meta.main) {
-  const read = (file: string) => readFileSync(`vscode/${file}`, 'utf8');
+  const tag = process.argv[2] ?? '';
+  const { folder, prefix } = targetOf(tag);
+  const read = (file: string) => readFileSync(`${folder}/${file}`, 'utf8');
   const { version } = JSON.parse(read('package.json'));
   const files = ['CHANGELOG.md', 'CHANGELOG.ja.md'];
   const changelogs = Object.fromEntries(files.map((file) => [file, read(file)]));
-  process.stdout.write(releaseNotes(process.argv[2] ?? `v${version}`, version, changelogs));
+  process.stdout.write(releaseNotes(tag, version, changelogs, prefix));
 }

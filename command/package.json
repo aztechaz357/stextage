@@ -2,6 +2,15 @@
   "name": "zoomd",
   "version": "0.1.0",
   "description": "Open a Markdown file as a zooming presentation, and see it change each time you save.",
+  "keywords": [
+    "markdown",
+    "presentation",
+    "slides",
+    "slideshow",
+    "mermaid",
+    "zoom",
+    "cli"
+  ],
   "license": "MIT",
   "type": "module",
   "repository": {

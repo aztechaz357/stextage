@@ -231,3 +231,4 @@
 "使い方と版を出し、開けないファイルのときは理由を出して終わる": "Prints the usage and the version, and ends with the reason when a file cannot be opened"
 "窓を出さずに HTML に書き出し、書き込みは選んだときだけ含める": "Exports to HTML without a window, and includes the ink only when asked"
 "書き出せないときは、理由を出して失敗として終わり、文書を上書きしない": "Ends with the reason and an error when it cannot export, and never overwrites a document"
+"タグの形から、拡張機能かコマンドかを決め、ほかの形は断る": "Decides between the extension and the command from the form of the tag, and refuses other forms"

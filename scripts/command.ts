@@ -46,7 +46,8 @@ const main = build({
 });
 await Promise.all([app, main]);
 
-cpSync(join(source, 'package.json'), join(out, 'package.json'));
+for (const file of ['package.json', 'README.md', 'CHANGELOG.md'])
+  cpSync(join(source, file), join(out, file));
 cpSync(join(root, 'LICENSE'), join(out, 'LICENSE'));
 const { version } = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
 execFileSync('npm', ['pack', '--silent'], { cwd: out, shell: process.platform === 'win32' });

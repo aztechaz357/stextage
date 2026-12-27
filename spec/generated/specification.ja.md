@@ -180,4 +180,4 @@
 | <a id="spec-arch-004"></a>**[SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004)** | マトリクスで、仕様ごとに実装しているファイルも分かる | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 2 | ✅ 実装済 |
 | <a id="spec-arch-005"></a>**[SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005)** | リンクから、コードの行とテストの行へ移れ、テストの結果も分かる | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 2 | ✅ 実装済 |
 | <a id="spec-arch-006"></a>**[SPEC-ARCH-006](traceability-matrix.ja.md#spec-arch-006)** | サイトを開くと、アプリが最初に出る。文書の概要からは、すべての文書とアプリへ進める | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 1、ST 1 | ✅ 実装済 |
-| <a id="spec-arch-007"></a>**[SPEC-ARCH-007](traceability-matrix.ja.md#spec-arch-007)** | 拡張機能は、タグ・版の番号・英日の変更履歴がそろったときだけ公開する | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 1 | ✅ 実装済 |
+| <a id="spec-arch-007"></a>**[SPEC-ARCH-007](traceability-matrix.ja.md#spec-arch-007)** | 拡張機能（タグは v0.1.0 の形）とコマンド（タグは npm-v0.1.0 の形）は、タグ・版の番号・英日の変更履歴がそろったときだけ公開する | [REQ-ARCH-02](requirements-spec.ja.md#arch) | 機能 | UT 1 | ✅ 実装済 |

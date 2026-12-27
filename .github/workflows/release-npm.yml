@@ -1,0 +1,63 @@
+# npm-v1.2.3 の形のタグを push すると、検査したコマンドを npm に送る
+# 送っただけでは公開されない。npm の画面で、本人が 2 段階認証をして承認すると公開される
+# 手順と、はじめに 1 度だけ行う設定は docs/release.md
+name: Release npm
+
+on:
+  push:
+    tags: ["npm-v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-npm
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: main にあるコミットかを確かめる
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: タグ・版の番号・変更履歴がそろっているかを確かめる
+        run: node spec/tools/release.ts "$GITHUB_REF_NAME"
+      - run: npm run check
+      - run: npm run typecheck
+      - run: npm run trace -- --check
+      - run: npm test
+      - run: npm run e2e
+      # 公開するファイルも、ここで作る
+      - run: npm run e2e:command
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm
+          path: command/zoomd.tgz
+          if-no-files-found: error
+
+  # npm に送れる権限（id-token）は、この処理だけに渡す
+  stage:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm
+      # 承認を待つ所に送る機能は、npm 11.15 から
+      - run: npx --yes npm@11.21.3 stage publish ./zoomd.tgz --access public

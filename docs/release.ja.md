@@ -2,7 +2,7 @@
 
 [English](release.md) | **日本語**
 
-アプリと文書は、`main` にマージすると自動で公開される。VS Code の拡張機能は、タグを付けて公開する。
+アプリと文書は、`main` にマージすると自動で公開される。VS Code の拡張機能とコマンドは、タグを付けて公開する。
 
 ```mermaid
 flowchart LR
@@ -61,6 +61,63 @@ git push origin v0.2.1
 4. [GitHub Actions の Release](https://github.com/aztechaz357/zoomd/actions/workflows/release.yml) が、テストを通してから Marketplace に公開し、GitHub Releases にも残す。
 5. Marketplace の確認が終わったら、VS Code から入れて動くことを確かめる。
 
+## コマンド（npm）
+
+版の番号は、その版を消しても二度と使えない。小さな直しでも、版の番号を上げる。番号は、拡張機能とは別に数える。
+
+### 1 度だけ: はじめての公開
+
+npm が GitHub からの公開を受け付けるのは、もうあるパッケージだけなので、最初の 1 回は手で公開する。
+
+1. [npm](https://www.npmjs.com/signup) でアカウントを作り、2 段階認証を付ける。**アカウントのメールアドレスは**、パッケージの管理者として**誰にでも見える**。
+2. `main` で、公開するものを作って試す。
+
+```powershell
+npm run e2e:command
+```
+
+3. ログインしてから、公開する。**2 つ目のコマンドで公開される。** どちらも、ブラウザで確認を求められる。
+
+```powershell
+npm login
+```
+
+```powershell
+npm publish ./command/zoomd.tgz --access public
+```
+
+4. 別のフォルダで `npx zoomd talk.md` を動かし、使えることを確かめる。
+5. npm のパッケージの設定の **Publishing access** で、**Require two-factor authentication and disallow tokens** を選ぶ。
+
+### 1 度だけ: 2 回目の公開の直前
+
+npm のパッケージの設定の **Trusted Publisher** で、**GitHub Actions** を下の値で登録する。GitHub Actions が、鍵を保存せずに送れるようになる。**2 日以内に使わないと無効になる**ので、タグを push する直前に登録する。
+
+| 欄 | 値 |
+|---|---|
+| Organization or user | `aztechaz357` |
+| Repository | `zoomd` |
+| Workflow filename | `release-npm.yml` |
+| Environment name | 空のまま |
+| Allowed actions | `npm stage publish` だけ。`npm publish` は許さない |
+
+### 2 回目から、公開するたびに
+
+1. `command/package.json` の版の番号を上げ、`command/CHANGELOG.md` と `CHANGELOG.ja.md` に変更点を書いて、PR をマージする。
+2. `main` のコミットに、`npm-v` と版の番号を付けたタグを付けて push する。
+
+```powershell
+git tag npm-v0.2.0 origin/main
+```
+
+```powershell
+git push origin npm-v0.2.0
+```
+
+3. [GitHub Actions の Release npm](https://github.com/aztechaz357/zoomd/actions/workflows/release-npm.yml) が、テストを通してから npm に送る。まだ公開はされない。
+4. npm の **Staged Packages** を開き、版を確かめて **Approve** を押す。**これで公開される。**
+5. `npx zoomd@latest talk.md` を動かし、使えることを確かめる。
+
 ## 手元で、公開と同じものを見る
 
 ```powershell
@@ -78,5 +135,6 @@ npx vite preview
 - テストが失敗したときは公開されず、前の版が残る。直す PR を作る。
 - 公開したものに誤りがあったときは、GitHub の PR の画面の **Revert** で取り消しの PR を作り、マージする。
 - 公開の処理だけが失敗したときは、GitHub Actions で失敗した処理をやり直す。拡張機能なら、先に Trusted Publishing の登録を確かめる。公開済みの版は飛ばす。
-- タグ・版の番号・変更履歴がそろっていないか、`main` にないコミットなら、拡張機能は公開されない。PR で直し、新しいコミットにタグを付ける。
+- タグ・版の番号・変更履歴がそろっていないか、`main` にないコミットなら、拡張機能もコマンドも公開されない。PR で直し、新しいコミットにタグを付ける。
 - GitHub Actions を使わずに拡張機能を公開するときは、管理画面の **New extension** から `vscode/zoomd.vsix` を上げる。
+- 公開したコマンドの版に誤りがあったときは、直した版を公開し、古い版に `npm deprecate` で印を付ける。版を消せるのは 72 時間以内で、その後はダウンロードが少ないなどの条件が付く。
