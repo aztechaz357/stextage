@@ -189,3 +189,4 @@
 "タグ・版の番号・英日の変更履歴がそろえば、英語の変更点を返す": "Returns the changes in English when the tag, the version and both changelogs agree"
 "タグと版の番号が違えば断る": "Refuses a tag that does not match the version"
 "片方の変更履歴にその版がないか、中身が空なら断る": "Refuses when either changelog lacks the version or has nothing under it"
+"ノートを別の窓に出し、そこからも発表を進められる": "Shows the notes in a separate window, which also controls the presentation"

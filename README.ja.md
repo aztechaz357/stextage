@@ -54,7 +54,7 @@ npm run dev
 
 [Marketplace の zoomd](https://marketplace.visualstudio.com/items?itemName=aztechaz357.zoomd) から入れるか、VS Code の拡張機能の画面で「zoomd」を検索して入れます。
 
-Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。発表者ノートは、VS Code ではまだ使えません。
+Markdown を開き、エディタの上の「zoomd で開く」を押します。くわしくは、[拡張機能の説明](vscode/README.ja.md)にあります。
 
 ## Markdown の書き方
 

@@ -27,7 +27,7 @@ const CSS = `
 const SIZES = [18, 22, 27, 33, 40, 48];
 const SIZE_KEY = 'notes-size';
 
-// @trace SPEC-POINT-010 SPEC-POINT-011 SPEC-POINT-013
+// @trace SPEC-POINT-010 SPEC-POINT-011
 /** 話す人だけが見る窓を開く。ブラウザが開くのを止めたら undefined */
 export function openNotes(
   messages: Messages,
@@ -37,7 +37,31 @@ export function openNotes(
 ): NotesWindow | undefined {
   const popup = window.open('', 'zoomd-notes', 'popup,width=900,height=600');
   if (!popup) return;
-  const doc = popup.document;
+  const show = drawNotes(popup, messages, lang, Date.now(), {
+    move,
+    press: (init) => dispatchEvent(new KeyboardEvent('keydown', { ...init, cancelable: true })),
+    onClose,
+  });
+  return { show, close: () => popup.close() };
+}
+
+export interface NotesActions {
+  move(direction: 1 | -1): void;
+  /** この窓で押したキーを、発表の画面で押したことにする。標準の動きを止めるなら false を返す */
+  press(init: KeyboardEventInit): boolean;
+  onClose(): void;
+}
+
+// @trace SPEC-POINT-010 SPEC-POINT-011 SPEC-POINT-013
+/** ノートの画面を作り、いまの場面を出す処理を返す。start は、話し始めた時刻 */
+export function drawNotes(
+  target: Window,
+  messages: Messages,
+  lang: string,
+  start: number,
+  { move, press, onClose }: NotesActions,
+): (position: Position) => void {
+  const doc = target.document;
   const add = <K extends keyof HTMLElementTagNameMap>(
     parent: Element,
     tag: K,
@@ -86,33 +110,27 @@ export function openNotes(
   button(footer, '←', messages.previous, () => move(-1));
   button(footer, '→', messages.next, () => move(1));
 
-  const start = Date.now();
   const timer = setInterval(() => {
     const seconds = Math.floor((Date.now() - start) / 1000);
     elapsed.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
   }, 250);
 
-  // この窓で押したキーを、発表の画面で押したことにする
-  popup.onkeydown = ({ key, shiftKey, ctrlKey, metaKey, altKey, repeat, target }) => {
-    const onButton = (target as Element | null)?.closest?.('button');
+  target.onkeydown = ({ key, shiftKey, ctrlKey, metaKey, altKey, repeat, target: pressed }) => {
+    const onButton = (pressed as Element | null)?.closest?.('button');
     if (onButton && (key === ' ' || key === 'Enter')) return;
-    const init = { key, shiftKey, ctrlKey, metaKey, altKey, repeat, cancelable: true };
-    return dispatchEvent(new KeyboardEvent('keydown', init));
+    return press({ key, shiftKey, ctrlKey, metaKey, altKey, repeat });
   };
-  popup.onpagehide = () => {
+  target.onpagehide = () => {
     clearInterval(timer);
     onClose();
   };
 
-  return {
-    show({ index, total, title, note: text, next: upcoming }) {
-      now.textContent = title;
-      count.textContent = `${index + 1} / ${total}`;
-      note.textContent = text || messages.noNote;
-      note.className = text ? '' : 'none';
-      note.scrollTop = 0;
-      nextTitle.textContent = upcoming ?? messages.lastScene;
-    },
-    close: () => popup.close(),
+  return ({ index, total, title, note: text, next: upcoming }) => {
+    now.textContent = title;
+    count.textContent = `${index + 1} / ${total}`;
+    note.textContent = text || messages.noNote;
+    note.className = text ? '' : 'none';
+    note.scrollTop = 0;
+    nextTitle.textContent = upcoming ?? messages.lastScene;
   };
 }

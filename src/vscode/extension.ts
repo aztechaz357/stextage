@@ -1,7 +1,8 @@
 import * as vscode from 'vscode';
 import { type Messages, messagesFor, pickLanguage } from '../app/messages.ts';
+import type { Position } from '../viewer/player.ts';
 import { imageIn, ROOT } from './images.ts';
-import type { FromView, ToView } from './protocol.ts';
+import type { FromNotes, FromView, ToNotes, ToView } from './protocol.ts';
 
 /** 入力が続く間は待ち、描き直しすぎないようにする（ミリ秒） */
 const UPDATE_DELAY = 300;
@@ -46,7 +47,7 @@ function open(
   const { uri } = document;
   const panel = vscode.window.createWebviewPanel(
     'zoomd',
-    `zoomd: ${uri.path.replace(/^.*\//, '')}`,
+    `zoomd: ${nameOf(uri)}`,
     vscode.ViewColumn.Beside,
     { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [extension] },
   );
@@ -74,7 +75,9 @@ function open(
     clearTimeout(timer);
     timer = setTimeout(() => update(), UPDATE_DELAY);
   });
+  const notes = notesFor(uri, extension, post);
   panel.onDidDispose(() => {
+    notes.close();
     clearTimeout(timer);
     changes.dispose();
     views.delete(uri.toString());
@@ -83,6 +86,8 @@ function open(
   panel.webview.onDidReceiveMessage(async (message: FromView) => {
     if (message.type === 'ready') update(start);
     else if (message.type === 'edit') await editAt(uri, message.line);
+    else if (message.type === 'notes') notes.toggle();
+    else if (message.type === 'position') notes.show(message.position);
     else if (message.type === 'shown') {
       // 開いたときのフォーカスは、届かないことがある。ほかへ移っていたら奪わない
       if (panel.active) {
@@ -95,20 +100,81 @@ function open(
       post({ type: 'image', id: message.id, ...(image && { image }) });
     }
   });
-  panel.webview.html = pageHtml(panel.webview, extension);
+  panel.webview.html = pageHtml(panel.webview, extension, 'view');
 }
 
-// @trace SPEC-PLACE-008
-/** 文書を開いている列があれば、新しく作らずにそこを使う */
-async function editAt(uri: vscode.Uri, line: number): Promise<void> {
+// @trace SPEC-PLACE-009
+/** 1 つの発表の、ノートの画面。操作は post で発表に伝える */
+function notesFor(uri: vscode.Uri, extension: vscode.Uri, post: (message: ToView) => void) {
+  let panel: vscode.WebviewPanel | undefined;
+  let position: Position | undefined;
+  let start = 0;
+  const send = (message: ToNotes) => void panel?.webview.postMessage(message);
+  const update = () => {
+    if (position) send({ type: 'position', position, start, language });
+  };
+
+  function open(): void {
+    const opened = vscode.window.createWebviewPanel(
+      'zoomd.notes',
+      `${messages.notes}: ${nameOf(uri)}`,
+      // 別の窓に移すまでの間、発表を隠さない
+      columnOf(uri) ?? vscode.ViewColumn.Beside,
+      { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [extension] },
+    );
+    panel = opened;
+    start = Date.now();
+    let moved = false;
+    opened.iconPath = vscode.Uri.joinPath(extension, 'icon.png');
+    opened.onDidDispose(() => {
+      panel = undefined;
+      post({ type: 'notes', open: false });
+    });
+    opened.webview.onDidReceiveMessage(async (message: FromNotes) => {
+      if (message.type !== 'ready') {
+        post(message);
+        return;
+      }
+      // 別の窓に移すと画面は読み込み直され、もう一度 ready が届く
+      if (!moved && opened.active) {
+        moved = true;
+        await vscode.commands.executeCommand('workbench.action.moveEditorToNewWindow');
+      }
+      update();
+      if (opened.active) send({ type: 'focus' });
+    });
+    opened.webview.html = pageHtml(opened.webview, extension, 'notes');
+    post({ type: 'notes', open: true });
+  }
+
+  return {
+    toggle: () => (panel ? panel.dispose() : open()),
+    show(next: Position) {
+      position = next;
+      update();
+    },
+    close: () => panel?.dispose(),
+  };
+}
+
+const nameOf = (uri: vscode.Uri) => uri.path.replace(/^.*\//, '');
+
+/** 文書を開いている列 */
+function columnOf(uri: vscode.Uri): vscode.ViewColumn | undefined {
   const group = vscode.window.tabGroups.all.find(({ tabs }) =>
     tabs.some(
       ({ input }) =>
         input instanceof vscode.TabInputText && input.uri.toString() === uri.toString(),
     ),
   );
+  return editorOf(uri)?.viewColumn ?? group?.viewColumn;
+}
+
+// @trace SPEC-PLACE-008
+/** 文書を開いている列があれば、新しく作らずにそこを使う */
+async function editAt(uri: vscode.Uri, line: number): Promise<void> {
   const editor = await vscode.window.showTextDocument(uri, {
-    viewColumn: editorOf(uri)?.viewColumn ?? group?.viewColumn ?? vscode.ViewColumn.One,
+    viewColumn: columnOf(uri) ?? vscode.ViewColumn.One,
     selection: new vscode.Range(line, 0, line, 0),
   });
   editor.revealRange(editor.selection, vscode.TextEditorRevealType.InCenterIfOutsideViewport);
@@ -145,8 +211,9 @@ async function saveHtml(source: vscode.Uri, html: string): Promise<void> {
 }
 
 // @trace SPEC-PLACE-006
-function pageHtml(webview: vscode.Webview, extension: vscode.Uri): string {
-  const file = (name: string) => webview.asWebviewUri(vscode.Uri.joinPath(extension, name));
+function pageHtml(webview: vscode.Webview, extension: vscode.Uri, name: 'view' | 'notes'): string {
+  const file = (type: string) =>
+    webview.asWebviewUri(vscode.Uri.joinPath(extension, `${name}.${type}`));
   const nonce = crypto.randomUUID();
   const policy = [
     "default-src 'none'",
@@ -161,11 +228,11 @@ function pageHtml(webview: vscode.Webview, extension: vscode.Uri): string {
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${policy}">
-<link rel="stylesheet" href="${file('view.css')}">
+${name === 'view' ? `<link rel="stylesheet" href="${file('css')}">` : ''}
 </head>
 <body>
 <p id="message" role="status"></p>
-<script nonce="${nonce}" src="${file('view.js')}"></script>
+<script nonce="${nonce}" src="${file('js')}"></script>
 </body>
 </html>`;
 }
