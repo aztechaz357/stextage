@@ -47,6 +47,8 @@ button.primary {
   max-width: 34em;
   margin: 0;
   line-height: 1.7;
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 .actions,
 #choices {

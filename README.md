@@ -26,6 +26,8 @@ Open the link above and drop a Markdown file. If your document uses local images
 | Wheel, + / − | Zoom in and out (the wheel zooms at the pointer) |
 | 0 / Esc after moving freely | Back to the current scene |
 | Shift + drag, double-click | Select text |
+| L | Turn the laser pointer on or off |
+| C (while the laser is on) | Change its color: red, green, blue, pink |
 | F | Full screen |
 
 "Export as HTML" saves the presentation as a single HTML file. It opens without a network connection, except for images from the web.

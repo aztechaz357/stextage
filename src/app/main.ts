@@ -96,7 +96,12 @@ function wakeToolbar(): void {
   clearTimeout(idle);
   idle = setTimeout(() => document.body.classList.add('idle'), 2500);
 }
-addEventListener('mousemove', wakeToolbar);
+addEventListener('mousemove', (event) => {
+  // レーザーポインターで指している間は、上の端へ行ったときだけ出す
+  const pointing = stage.querySelector('[data-laser]') && event.clientY > 80;
+  if (pointing) document.body.classList.add('idle');
+  else wakeToolbar();
+});
 
 function onClick(id: string, action: () => void): void {
   const button = find<HTMLButtonElement>(id);
@@ -114,6 +119,7 @@ onClick('open-demo', () => {
 });
 onClick('close', close);
 onClick('overview', () => player?.toggleOverview());
+onClick('laser', () => player?.toggleLaser());
 onClick('fullscreen', toggleFullscreen);
 onClick('export', () => {
   if (current) download(`${current.name}.html`, exportHtml(current.deck));

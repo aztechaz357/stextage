@@ -10,6 +10,7 @@ import {
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { paginate } from '../core/paginate.ts';
 import type { RenderedDeck, RenderedScene } from './deck.ts';
+import { createLaser } from './laser.ts';
 
 /** 1 ページの高さの上限（player.css の .page の幅と合わせて、およそ 16:9） */
 const PAGE_HEIGHT = 540;
@@ -20,6 +21,7 @@ const KEY_ZOOM = 1.4;
 
 export interface Player {
   toggleOverview(): void;
+  toggleLaser(): void;
   destroy(): void;
 }
 
@@ -38,6 +40,7 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
   const layout = layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements);
 
+  const laser = createLaser(viewport);
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
   let index = 0;
   let overview = false;
@@ -179,6 +182,8 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
       '=': () => zoom(KEY_ZOOM),
       '-': () => zoom(1 / KEY_ZOOM),
       f: toggleFullscreen,
+      l: laser.toggle,
+      c: laser.nextColor,
     };
     const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
     if (!action) return;
@@ -269,7 +274,9 @@ export async function startPlayer(host: HTMLElement, deck: RenderedDeck): Promis
 
   return {
     toggleOverview,
+    toggleLaser: laser.toggle,
     destroy() {
+      laser.destroy();
       cancelAnimationFrame(animation);
       resize.disconnect();
       removeEventListener('keydown', onKey);
