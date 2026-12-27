@@ -2,18 +2,27 @@
   "name": "zoomd",
   "displayName": "zoomd",
   "description": "%description%",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "aztechaz357",
   "license": "MIT",
-  "private": true,
+  "preview": true,
+  "pricing": "Free",
   "repository": {
     "type": "git",
     "url": "https://github.com/aztechaz357/zoomd.git"
   },
   "homepage": "https://aztechaz357.github.io/zoomd/",
+  "bugs": {
+    "url": "https://github.com/aztechaz357/zoomd/issues"
+  },
   "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#12454a",
+    "theme": "dark"
+  },
   "categories": [
     "Visualization",
+    "Education",
     "Other"
   ],
   "keywords": [
@@ -21,7 +30,11 @@
     "presentation",
     "slides",
     "mermaid",
-    "zoom"
+    "zoom",
+    "slideshow",
+    "talk",
+    "diagram",
+    "preview"
   ],
   "engines": {
     "vscode": "^1.100.0"

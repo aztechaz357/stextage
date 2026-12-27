@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 81 | 81 |
-| Implemented specifications → code (constraints excluded) | 80 | 80 |
-| Tests → specifications | 92 | 92 |
+| Implemented specifications → tests | 82 | 82 |
+| Implemented specifications → code (constraints excluded) | 81 | 81 |
+| Tests → specifications | 93 | 93 |
 | Planned requirements | 4 | — |
 
 ## 2. Requirement → specification → code → test
@@ -150,6 +150,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-ARCH-02](requirements-spec.md#arch) | <a id="spec-arch-004"></a>**[SPEC-ARCH-004](specification.md#spec-arch-004)** The matrix also shows which files implement each specification | [filesTable](../../spec/tools/documents.ts) | [UT-MATRIX](test-spec.md#ut-matrix)<br>[UT-MATRIXPAGE](test-spec.md#ut-matrixpage) | ✅ |
 | [REQ-ARCH-02](requirements-spec.md#arch) | <a id="spec-arch-005"></a>**[SPEC-ARCH-005](specification.md#spec-arch-005)** Links lead to the line of the code and to the row of the test, and show the test result | [renderPage](../../spec/tools/pages.ts) | [UT-FACTS](test-spec.md#ut-facts)<br>[UT-TESTLINK](test-spec.md#ut-testlink) | ✅ |
 | [REQ-ARCH-02](requirements-spec.md#arch) | <a id="spec-arch-006"></a>**[SPEC-ARCH-006](specification.md#spec-arch-006)** The site opens the app first. The overview of the documents links to every document and back to the app | [overview](../../spec/tools/overview.ts) | [ST-DOCS-01](test-spec.md#st-docs-01)<br>[UT-OVERVIEW](test-spec.md#ut-overview) | ✅ |
+| [REQ-ARCH-02](requirements-spec.md#arch) | <a id="spec-arch-007"></a>**[SPEC-ARCH-007](specification.md#spec-arch-007)** An extension is published only when its tag, its version and both changelogs agree | [releaseNotes](../../spec/tools/release.ts) | [UT-RELEASE](test-spec.md#ut-release) | ✅ |
 
 ## 3. Specifications × files (XDDP style)
 
@@ -297,14 +298,15 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [documents.ts](../../spec/tools/documents.ts) | [overview.ts](../../spec/tools/overview.ts) | [pages.ts](../../spec/tools/pages.ts) | [trace.ts](../../spec/tools/trace.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|
-| [SPEC-ARCH-001](#spec-arch-001) |  |  |  |  |  |  | 1 |
-| [SPEC-ARCH-002](#spec-arch-002) |  |  |  | ● | 2 |  | 1 |
-| [SPEC-ARCH-003](#spec-arch-003) |  |  | ● |  | 1 |  |  |
-| [SPEC-ARCH-004](#spec-arch-004) | ● |  |  |  | 2 |  |  |
-| [SPEC-ARCH-005](#spec-arch-005) |  |  | ● |  | 2 |  |  |
-| [SPEC-ARCH-006](#spec-arch-006) |  | ● |  |  | 1 | 1 |  |
+| Specification | [documents.ts](../../spec/tools/documents.ts) | [overview.ts](../../spec/tools/overview.ts) | [pages.ts](../../spec/tools/pages.ts) | [release.ts](../../spec/tools/release.ts) | [trace.ts](../../spec/tools/trace.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|
+| [SPEC-ARCH-001](#spec-arch-001) |  |  |  |  |  |  |  | 1 |
+| [SPEC-ARCH-002](#spec-arch-002) |  |  |  |  | ● | 2 |  | 1 |
+| [SPEC-ARCH-003](#spec-arch-003) |  |  | ● |  |  | 1 |  |  |
+| [SPEC-ARCH-004](#spec-arch-004) | ● |  |  |  |  | 2 |  |  |
+| [SPEC-ARCH-005](#spec-arch-005) |  |  | ● |  |  | 2 |  |  |
+| [SPEC-ARCH-006](#spec-arch-006) |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-ARCH-007](#spec-arch-007) |  |  |  | ● |  | 1 |  |  |
 
 ## 4. Code → specification
 
@@ -316,6 +318,7 @@ Look up which specifications a file affects before changing it.
 | [spec/tools/languages.ts](../../spec/tools/languages.ts) | [SPEC-LANG-005](#spec-lang-005) |
 | [spec/tools/overview.ts](../../spec/tools/overview.ts) | [SPEC-ARCH-006](#spec-arch-006) |
 | [spec/tools/pages.ts](../../spec/tools/pages.ts) | [SPEC-ARCH-003](#spec-arch-003), [SPEC-ARCH-005](#spec-arch-005), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-006](#spec-open-006) |
+| [spec/tools/release.ts](../../spec/tools/release.ts) | [SPEC-ARCH-007](#spec-arch-007) |
 | [spec/tools/trace.ts](../../spec/tools/trace.ts) | [SPEC-ARCH-002](#spec-arch-002) |
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |

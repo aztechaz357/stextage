@@ -1,0 +1,13 @@
+# Changelog
+
+**English** | [日本語](https://github.com/aztechaz357/zoomd/blob/main/vscode/CHANGELOG.ja.md)
+
+## 0.2.1
+
+First release on the Marketplace.
+
+- Shows the Markdown you are editing as a zooming presentation beside the editor, and follows your edits without saving
+- Opens the scene at your cursor. Press E in the presentation to go to the line where the scene is written
+- Draws Mermaid diagrams and the images in your workspace
+- Highlights one paragraph, list item or diagram block at a time, and has a laser pointer
+- Exports the presentation as one HTML file

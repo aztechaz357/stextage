@@ -185,3 +185,7 @@
 "最初の場面より前の行なら、最初の場面を選ぶ": "Chooses the first scene for a line before it"
 "カーソルのある所の場面を開き、開いた後もボタンでそこへ移る": "Opens the scene at the cursor, and the button moves there even after opening"
 "E キーとボタンで、場面を書いた行へ移る": "The E key and the button move to the line where the scene is written"
+"公開してよい版か": "Whether a version may be published"
+"タグ・版の番号・英日の変更履歴がそろえば、英語の変更点を返す": "Returns the changes in English when the tag, the version and both changelogs agree"
+"タグと版の番号が違えば断る": "Refuses a tag that does not match the version"
+"片方の変更履歴にその版がないか、中身が空なら断る": "Refuses when either changelog lacks the version or has nothing under it"
