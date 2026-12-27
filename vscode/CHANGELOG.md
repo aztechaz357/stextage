@@ -5,6 +5,7 @@
 ## 0.4.0
 
 - Pen: press W in the presentation and drag to draw on the canvas, with a mouse or a pen tablet. Four colors, three widths, an eraser and undo
+- Fixed: the speaker notes sometimes stayed in the editor instead of opening in a separate window
 
 ## 0.3.0
 
