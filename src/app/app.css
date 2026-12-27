@@ -58,6 +58,19 @@ button.primary {
 #choices {
   flex-direction: column;
 }
+#privacy {
+  max-width: 34em;
+  padding: 16px 24px;
+  border-left: 6px solid #d9a441;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+}
+#privacy h2 {
+  margin: 0 0 4px;
+  color: #12454a;
+  font-size: 18px;
+}
 .keys {
   color: #3c5057;
   font-size: 14px;

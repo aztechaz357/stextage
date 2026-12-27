@@ -10,7 +10,7 @@
     <main id="home">
       <h1>zoomd</h1>
       <p>
-        Markdown を、1 枚の広い面を移動しながら見せる発表にします。ファイルかフォルダを、ここにドロップしてください。ファイルは外へ送られません。
+        Markdown を、1 枚の広い面を移動しながら見せる発表にします。ファイルかフォルダを、ここにドロップしてください。
       </p>
       <div class="actions">
         <button id="open-file" class="primary" type="button">ファイルを開く</button>
@@ -19,6 +19,12 @@
       </div>
       <p id="message" role="status"></p>
       <div id="choices"></div>
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">ファイルは、外へ送りません</h2>
+        <p>
+          読み込みから書き出しまで、このブラウザの中だけで行います。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。
+        </p>
+      </section>
       <p class="keys">→ / スペース: 次へ　← : 前へ　O / Esc: 全体を表示　F: 全画面</p>
       <input id="file-input" type="file" accept=".md,.markdown" hidden />
       <input id="folder-input" type="file" webkitdirectory hidden />

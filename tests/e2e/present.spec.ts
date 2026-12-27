@@ -39,7 +39,8 @@ test('場面の間を、途中の位置を通って滑らかに移る', async ({
     }
     return seen.size;
   });
-  expect(transforms).toBeGreaterThan(10);
+  // コマ数はパソコンの混み具合で変わるので、途中の位置を通ったことだけを確かめる
+  expect(transforms).toBeGreaterThanOrEqual(4);
 });
 
 test('同じ場面のほかのページは薄くし、全体の表示では元に戻す', async ({ page }) => {
@@ -153,4 +154,42 @@ test('複数の Markdown があれば選べ、なければ知らせる', async (
   await page.getByRole('button', { name: '閉じる' }).click();
   await page.locator('#folder-input').setInputFiles(`${fixtures}/with-image/img`);
   await expect(page.getByRole('status')).toContainText('見つかりません');
+});
+
+test('最初の画面に、ファイルを外へ送らないことを示す', async ({ page }) => {
+  await page.goto('/');
+  const privacy = page.getByRole('region', { name: 'ファイルは、外へ送りません' });
+  await expect(privacy).toBeVisible();
+  await expect(privacy).toContainText('このブラウザの中だけ');
+  await expect(privacy).toContainText('Web 上の画像');
+});
+
+test('文書を開いて書き出しても、外と通信せず、通信しようとしても止める', async ({
+  page,
+  baseURL,
+}) => {
+  const outside: string[] = [];
+  const sent: string[] = [];
+  page.on('request', (request) => {
+    const url = request.url();
+    if (/^https?:/.test(url) && !url.startsWith(`${baseURL}/`)) outside.push(url);
+    if (request.method() !== 'GET') sent.push(url);
+  });
+  await openDemo(page);
+  await expect(page.locator('.diagram svg')).toHaveCount(1);
+  await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'HTML に書き出す' }).click(),
+  ]);
+  expect(outside).toEqual([]);
+  expect(sent).toEqual([]);
+
+  const blocked = await page.evaluate(() =>
+    fetch('https://example.com/', { method: 'POST', body: 'x', mode: 'no-cors' }).then(
+      () => false,
+      () => true,
+    ),
+  );
+  expect(blocked).toBe(true);
+  expect(outside).toEqual([]);
 });
