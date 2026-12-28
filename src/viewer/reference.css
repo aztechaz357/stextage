@@ -1,0 +1,96 @@
+.page .reference,
+.reference-card .reference {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0b6f78;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+/* 小さな番号も押しやすいように、周りまで受け付ける */
+.page .reference::after {
+  position: absolute;
+  inset: -0.4em -0.3em;
+  content: "";
+}
+.page sup:has(> .reference) {
+  padding: 0 0.15em;
+  font-size: 0.7em;
+  line-height: 0;
+}
+/* 押せる高さを保ちながら、行の間は広げない */
+.page sup > .reference {
+  margin: -0.5em 0;
+  line-height: 1;
+}
+.page.on-hub .reference {
+  color: #fff;
+}
+.viewport[data-mode="overview"] .reference {
+  pointer-events: none;
+}
+.page .reference[aria-expanded] {
+  border-radius: 0.2em;
+  background: #ffe7a8;
+  color: #17262b;
+}
+.reference-card {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(40em, calc(100% - 24px));
+  max-height: min(60%, calc(100% - 24px));
+  padding: 14px 20px;
+  overflow: auto;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px #d9a441,
+    0 8px 30px rgb(23 38 43 / 30%);
+  color: #17262b;
+  font-size: clamp(16px, 1.7vw, 28px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.reference-card[hidden] {
+  display: none;
+}
+.reference-card > div {
+  display: flex;
+  gap: 0.6em;
+}
+.reference-card > div + div {
+  margin-top: 0.6em;
+}
+.reference-card > div > b {
+  flex: none;
+  color: #12454a;
+}
+.reference-card > div > div {
+  min-width: 0;
+}
+.reference-card > div > div > * {
+  margin: 0 0 0.5em;
+}
+.reference-card > div > div > :last-child {
+  margin-bottom: 0;
+}
+.reference-card a {
+  color: #0b6f78;
+}
+.reference-card img,
+.reference-card svg {
+  max-width: 100%;
+}
+.reference-card pre {
+  white-space: pre-wrap;
+}

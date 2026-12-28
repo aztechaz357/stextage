@@ -15,6 +15,7 @@ import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { createLaser } from './laser.ts';
 import { createPen, type PenState } from './pen.ts';
+import { createReferenceCard } from './reference.ts';
 import { splitBlocks } from './split.ts';
 
 /** 1 ページの高さの上限（player.css の .page の幅と合わせて、およそ 16:9） */
@@ -96,6 +97,7 @@ export async function startPlayer(
   const layout = layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements);
 
+  const card = createReferenceCard(viewport, deck.references);
   const laser = createLaser(viewport, (on) => onMode?.('laser', on));
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
   const pen = createPen(
@@ -148,6 +150,7 @@ export async function startPlayer(
   }
 
   function show(next: View): void {
+    card.close();
     view = next;
     const { k, x, y } = cameraTransform(view, size());
     world.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
@@ -192,6 +195,7 @@ export async function startPlayer(
 
   // @trace SPEC-MOVE-004
   function updateState(): void {
+    card.close();
     viewport.dataset.mode = overview ? 'overview' : 'scene';
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
@@ -370,7 +374,8 @@ export async function startPlayer(
   }
 
   function onEscape(): void {
-    if (pen.isOn()) pen.toggle();
+    if (card.isOpen()) card.close();
+    else if (pen.isOn()) pen.toggle();
     else if (free) moveCamera();
     else toggleOverview();
   }
@@ -508,6 +513,12 @@ export async function startPlayer(
     if (endOfDrag) return;
     const clicked = event.target as Element;
     if (!overview) {
+      const reference = clicked.closest<HTMLElement>('button.reference');
+      if (reference) {
+        if (!pen.isOn()) card.toggle(reference);
+        return;
+      }
+      card.close();
       const page = pageOf(index);
       if (spotlight !== 'diagram' || !page) return;
       const part = partAt(page, clicked, event.clientX, event.clientY);

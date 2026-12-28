@@ -4,6 +4,7 @@ import mathLicense from '../../node_modules/temml/LICENSE?raw';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import mathCss from '../viewer/math.css?inline';
 import playerCss from '../viewer/player.css?inline';
+import referenceCss from '../viewer/reference.css?inline';
 import icon from './icon.svg?raw';
 
 // @trace SPEC-EXPORT-001 SPEC-EXPORT-002 SPEC-EXPORT-003 SPEC-EXPORT-005 SPEC-LANG-006 SPEC-OPEN-006
@@ -25,7 +26,7 @@ export function exportHtml(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(deck.title)}</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
-<style>${math ? mathCss : ''}${playerCss}</style>
+<style>${math ? mathCss : ''}${playerCss}${referenceCss}</style>
 </head>
 <body>
 <script type="application/json" id="deck">${data}</script>

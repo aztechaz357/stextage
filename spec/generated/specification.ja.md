@@ -66,6 +66,10 @@
 | <a id="spec-content-007"></a>**[SPEC-CONTENT-007](traceability-matrix.ja.md#spec-content-007)** | $5 と $10 のような金額・\$・コードの中の $ は、数式として扱わない | [REQ-CONTENT-04](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-content-008"></a>**[SPEC-CONTENT-008](traceability-matrix.ja.md#spec-content-008)** | 読み取れない数式は、理由と TeX の元の文字を見せる | [REQ-CONTENT-04](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-content-009"></a>**[SPEC-CONTENT-009](traceability-matrix.ja.md#spec-content-009)** | 独立した行の数式がページの幅より広ければ、収まるまで縮める | [REQ-CONTENT-04](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-content-010"></a>**[SPEC-CONTENT-010](traceability-matrix.ja.md#spec-content-010)** | [^名前] を、出てくる順に数えた脚注の番号にする。[^名前]: で書いた中身は、面の上には置かない | [REQ-CONTENT-05](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-content-011"></a>**[SPEC-CONTENT-011](traceability-matrix.ja.md#spec-content-011)** | 本文の [1]・[1, 3]・[2-4] を、「参考文献」などの見出しの下にある、番号の付いた文献と結び付ける | [REQ-CONTENT-05](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-content-012"></a>**[SPEC-CONTENT-012](traceability-matrix.ja.md#spec-content-012)** | 番号をクリックすると、脚注か文献をその場に出す。書き出したファイルでも使える。Esc・ほかの所のクリック・移動で閉じる | [REQ-CONTENT-05](requirements-spec.ja.md#content) | 機能 | ST 4 | ✅ 実装済 |
+| <a id="spec-content-013"></a>**[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013)** | 対応する脚注や文献のない番号は、書いた文字のまま残す | [REQ-CONTENT-05](requirements-spec.ja.md#content) | 機能 | UT 2 | ✅ 実装済 |
 
 ## MOVE — 発表中の移動
 
@@ -76,7 +80,7 @@
 | <a id="spec-move-003"></a>**[SPEC-MOVE-003](traceability-matrix.ja.md#spec-move-003)** | 最後の場面の次は全体を表示し、そこから前へ戻ると最後の場面へ移る。最初の場面より前と、全体の表示より先へは動かない | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-004"></a>**[SPEC-MOVE-004](traceability-matrix.ja.md#spec-move-004)** | 同じ場面のほかのページは薄くする | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-005"></a>**[SPEC-MOVE-005](traceability-matrix.ja.md#spec-move-005)** | 動きを減らす設定のパソコンでは、動かさずに切り替える | [REQ-MOVE-01](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-move-006"></a>**[SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)** | キーで全体を表示し、クリックした場面へ移る | [REQ-MOVE-02](requirements-spec.ja.md#move) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-move-006"></a>**[SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006)** | キーで全体を表示し、クリックした場面へ移る | [REQ-MOVE-02](requirements-spec.ja.md#move) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-move-007"></a>**[SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)** | ドラッグした分だけ面が動く。リンクの上から始めても、リンクは開かない | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1、ST 4 | ✅ 実装済 |
 | <a id="spec-move-008"></a>**[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)** | ホイールではマウスの位置を、+ と - では画面の中央を中心にズームする | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | UT 1、ST 3 | ✅ 実装済 |
 | <a id="spec-move-009"></a>**[SPEC-MOVE-009](traceability-matrix.ja.md#spec-move-009)** | 0 か Esc でいまの場面に戻り、矢印キーで順番の続きに戻る | [REQ-MOVE-03](requirements-spec.ja.md#move) | 機能 | ST 3 | ✅ 実装済 |
@@ -129,7 +133,7 @@
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
-| <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図・数式・手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図・数式・手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](traceability-matrix.ja.md#spec-export-003)** | 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004)** | 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |

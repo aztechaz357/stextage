@@ -10,6 +10,7 @@ import { packInk } from '../core/saved.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
 import '../viewer/math.css';
 import '../viewer/player.css';
+import '../viewer/reference.css';
 import { type Player, startPlayer, toggleFullscreen } from '../viewer/player.ts';
 import type { FromView, ToView } from './protocol.ts';
 import './view.css';

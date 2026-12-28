@@ -23,6 +23,7 @@ The terms used in the documents of this repository. When you use a new term, add
 | Pen | Lines drawn on the canvas by dragging. Each line belongs to the scene where it was drawn |
 | Memo | A short text written on the canvas. The code calls lines and memos together marks |
 | Ink file | The file that keeps the marks of a document (`talk.ink.json` for `talk.md`) |
+| Card | The small panel that appears beside the number of a footnote or a reference when you click it |
 | Speaker notes | Reminders of what to say, shown in a separate window that only the presenter sees |
 | Export | Saving a presentation as one HTML file that opens on its own |
 | front matter | Settings written between `---` lines at the top of a document |

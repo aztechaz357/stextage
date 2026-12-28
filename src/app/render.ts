@@ -27,6 +27,14 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
     title: deck.title || context.path.replace(/^.*\//, ''),
     ...(deck.lang && { lang: deck.lang }),
     scenes: await Promise.all(deck.scenes.map(renderScene)),
+    references: Object.fromEntries(
+      await Promise.all(
+        deck.references.map(async ({ id, label, tokens }) => [
+          id,
+          { label, html: await renderPage(tokens, context) },
+        ]),
+      ),
+    ),
   };
 }
 
@@ -42,6 +50,14 @@ async function renderPage(tokens: Token[], context: Context): Promise<string> {
   for (const link of body.querySelectorAll('a')) {
     link.target = '_blank';
     link.rel = 'noopener';
+  }
+  for (const mark of body.querySelectorAll<HTMLElement>('span.reference')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'reference';
+    button.dataset.reference = mark.dataset.reference;
+    button.append(...mark.childNodes);
+    mark.replaceWith(button);
   }
   for (const code of body.querySelectorAll('pre > code:not(.language-mermaid)')) highlight(code);
   await Promise.all([

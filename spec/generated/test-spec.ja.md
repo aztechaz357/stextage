@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 107 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 103 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 118 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 107 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -23,9 +23,11 @@
 | ID | 確かめること | 検証する仕様 | テストコード |
 |---|---|---|---|
 | <a id="ut-camera"></a>UT-CAMERA | **場面を映すカメラ**<br>・… の画面で、場面が中央に、はみ出さずに入る<br>・移動の始まりと終わりは、指定した位置に一致する<br>・遠くへ移るときは、いったん引いてから寄る<br>・中心が … だけ違うときも、止まらずに滑らかに移る<br>・時間は、長すぎも短すぎもしない | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
+| <a id="ut-citation"></a>UT-CITATION | **文献を結び付ける**<br>・1 つ・並べた番号・範囲を結び付ける<br>・文献の書き方: …<br>・文献の見出し: …<br>・ない番号・リンク・コード・一覧の中の番号は、結び付けない<br>・文献の見出しがなければ、番号は文字のまま残す | [SPEC-CONTENT-011](traceability-matrix.ja.md#spec-content-011)<br>[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-doc"></a>UT-DOC | **仕様書とマトリクスの中身**<br>・仕様ごとに、上位の要求・定数・種別・検証の方法をまとめる<br>・仕様の番号から、仕様書とマトリクスの同じ仕様へ移れる<br>・一覧に、グループごとの進み具合を書く<br>・英語でも、同じ中身を書く | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-facts"></a>UT-FACTS | **サイトにだけ出すもの**<br>・実装のリンクを、宣言の行へ向ける<br>・テストの番号の横に、ページの言語で結果を出す。結果のないものには何も付けない<br>・同じ番号のテストが 1 つでも失敗か未実行なら、合格にしない | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-files"></a>UT-FILES | **選んだフォルダの中のファイル**<br>・.md と .markdown だけを、名前の順に候補にする<br>・node_modules と .git の中は見ない | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003) | [files.test.ts](../../src/app/files.test.ts) |
+| <a id="ut-footnote"></a>UT-FOOTNOTE | **脚注を結び付ける**<br>・出てくる順に数え、中身は面の上に置かない<br>・何行も続く中身と、1 語だけの中身を読む<br>・すぐ下の区切り線・見出し・一覧は、中身に含めない<br>・脚注の中の脚注も、続けて数える<br>・中身のない脚注とコードの中は、書いた文字のまま残す<br>・見出しの脚注は、題名に入れない | [SPEC-CONTENT-010](traceability-matrix.ja.md#spec-content-010)<br>[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-free"></a>UT-FREE | **自由な移動とズーム**<br>・… 倍にしても、マウスの下の場所は動かない<br>・引ける限界でも全体が見え、寄れる限界でも、いちばん小さな場面より近くまで寄れる<br>・ドラッグした分だけ、中身がマウスに付いて動く<br>・どれだけ動かしても、内容を見失わない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-image"></a>UT-IMAGE | **拡張機能が読んでよい画像を決める**<br>・フォルダの中の画像を、フォルダからのパスと種類にする<br>・フォルダの外は読まない: …<br>・画像でないものは読まない: … | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003) | [images.test.ts](../../src/core/images.test.ts) |
 | <a id="ut-ink"></a>UT-INK | **ペンの線**<br>・筆圧が強いほど太くし、マウスでは選んだ太さにする<br>・消しゴムは、点の間の線に触れても当たる<br>・場面が増えても、題名が変わっても、書いた場面に付いていく | [SPEC-POINT-023](traceability-matrix.ja.md#spec-point-023)<br>[SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [ink.test.ts](../../src/core/ink.test.ts) |
@@ -133,6 +135,10 @@
 | <a id="st-pen-08"></a>ST-PEN-08 | 書き出した HTML でも書ける | [SPEC-POINT-027](traceability-matrix.ja.md#spec-point-027) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-privacy-01"></a>ST-PRIVACY-01 | 最初の画面に、ファイルを外へ送らないことを示す | [SPEC-PRIVACY-003](traceability-matrix.ja.md#spec-privacy-003) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-privacy-02"></a>ST-PRIVACY-02 | 文書を開いて書き出しても、外と通信せず、通信しようとしても止める | [SPEC-PRIVACY-001](traceability-matrix.ja.md#spec-privacy-001)<br>[SPEC-PRIVACY-002](traceability-matrix.ja.md#spec-privacy-002) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
+| <a id="st-ref-01"></a>ST-REF-01 | 番号をクリックすると、脚注と文献を場面を変えずに見せる | [SPEC-CONTENT-010](traceability-matrix.ja.md#spec-content-010)<br>[SPEC-CONTENT-011](traceability-matrix.ja.md#spec-content-011)<br>[SPEC-CONTENT-012](traceability-matrix.ja.md#spec-content-012) | [references.spec.ts](../../tests/e2e/references.spec.ts) |
+| <a id="st-ref-02"></a>ST-REF-02 | Esc・ほかの所のクリック・移動で閉じ、札の上では発表を動かさない | [SPEC-CONTENT-012](traceability-matrix.ja.md#spec-content-012) | [references.spec.ts](../../tests/e2e/references.spec.ts) |
+| <a id="st-ref-03"></a>ST-REF-03 | 全体の表示では、番号の上のクリックでも、その場面へ移る | [SPEC-CONTENT-012](traceability-matrix.ja.md#spec-content-012)<br>[SPEC-MOVE-006](traceability-matrix.ja.md#spec-move-006) | [references.spec.ts](../../tests/e2e/references.spec.ts) |
+| <a id="st-ref-04"></a>ST-REF-04 | 書き出した HTML でも、番号で中身を見られる | [SPEC-CONTENT-012](traceability-matrix.ja.md#spec-content-012)<br>[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001) | [references.spec.ts](../../tests/e2e/references.spec.ts) |
 | <a id="st-save-01"></a>ST-SAVE-01 | 線と文字を保存し、文書と一緒に開くと同じ場面に戻る | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
 | <a id="st-save-02"></a>ST-SAVE-02 | 読めないファイルのときは知らせて、書いたものなしで開く | [SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [save.spec.ts](../../tests/e2e/save.spec.ts) |
 | <a id="st-save-03"></a>ST-SAVE-03 | 書いたものがあるときだけ、書き出す HTML に含めるかを選べる | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-033](traceability-matrix.ja.md#spec-point-033) | [save.spec.ts](../../tests/e2e/save.spec.ts) |

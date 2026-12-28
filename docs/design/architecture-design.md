@@ -123,6 +123,6 @@ Only images from the web written in the document are loaded from their sites. Th
 ## 6. Current limits
 
 - Formulas look different depending on the math font of the device. Without one, some symbols may have the wrong size
-- Footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/stextage/issues/8))
+- References are linked by number. `[@key]` and (author, year) are not supported
 - The browser app does not notice changes to the chosen file. Open it again after editing, or use the command
 - Exporting with the command needs Chrome or Edge

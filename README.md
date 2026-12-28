@@ -89,6 +89,7 @@ This uses the Chrome or Edge on your computer. If `talk.html` already exists, it
 - `<!-- note: what to say -->` becomes the speaker note of that scene. It appears only in the separate window opened with P, never on the audience screen or in exported HTML.
 - ` ```mermaid ` code blocks are drawn as diagrams. D highlights one block at a time in flowcharts, state, class and ER diagrams, and one message or note at a time in sequence diagrams. Click an arrow to highlight it.
 - `$x^2$` is a formula within the line and `$$...$$` a formula on its own line, written in TeX. Wide formulas shrink to the width of the page. If a `$` such as in an amount is taken as a formula, write `\$`.
+- `[^1]` becomes a footnote number, with its text written as `[^1]: text`. With a numbered list under a heading such as "References", `[1]`, `[1, 3]` and `[2-4]` in the text are linked to its entries. Click a number to read the entry on the spot.
 
 Example: [examples/demo.md](examples/demo.md)
 
