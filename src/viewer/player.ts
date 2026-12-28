@@ -12,6 +12,7 @@ import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
 import { parseInk } from '../core/saved.ts';
+import { BOX, createBox } from './box.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { figureAt, figureRect, viewOfFigure } from './figure.ts';
@@ -102,6 +103,7 @@ export async function startPlayer(
   const layout = layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements);
 
+  const box = createBox(world);
   const card = createReferenceCard(viewport, deck.references);
   const laser = createLaser(viewport, (on) => onMode?.('laser', on));
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
@@ -122,7 +124,10 @@ export async function startPlayer(
   );
   let index = 0;
   let overview = false;
-  /** 使っている強調。使う間は、ページの中の項目 step を濃く見せる */
+  /**
+   * 使っている強調。使う間は、ページの中の項目 step を濃く見せる。
+   * 使わない間の step は、いくつ目の囲みを出しているか。0 なら、まだ出していない
+   */
   let spotlight = deck.spotlight;
   let step = 0;
   /** クリックで選んだ矢印。順番には入れず、次に進むと外れる */
@@ -149,7 +154,7 @@ export async function startPlayer(
     index = findPlace(titles, state);
     overview = state.overview;
     spotlight = state.spotlight;
-    step = Math.max(0, Math.min(state.step, itemsOf(index).length - 1));
+    step = Math.max(0, Math.min(state.step, stepsOf(index) - 1));
     if (state.laser) laser.toggle();
     pen.resume(state.pen);
   }
@@ -187,11 +192,11 @@ export async function startPlayer(
   }
 
   // @trace SPEC-PLACE-017 SPEC-PLACE-018
-  /** 寄っている図表か、強調している項目の行。どちらもなければ、いまのページの行 */
+  /** 寄っている図表か、強調している項目か、囲んでいる所の行。どちらもなければ、いまのページの行 */
   function linesNow(): Lines | undefined {
     const page = pageOf(index);
     if (overview || !page) return;
-    const item = free ? undefined : (arrow ?? itemsOf(index)[step]);
+    const item = free ? undefined : (arrow ?? itemsOf(index)[step] ?? boxNow());
     return linesOf(figure ?? item ?? page) ?? linesOf(page);
   }
 
@@ -200,6 +205,25 @@ export async function startPlayer(
     const element = pageOf(stop);
     if (!element || !spotlight) return [];
     return spotlight === 'text' ? textItems(element) : diagramItems(element);
+  }
+
+  function boxesOf(stop: number): Element[] {
+    return [...(pageOf(stop)?.querySelectorAll(`:scope > [${BOX}]`) ?? [])];
+  }
+
+  // @trace SPEC-POINT-035 SPEC-POINT-037
+  /** ページの中で進める数。強調する項目がなければ、何も囲まない所から、囲みを順にたどる */
+  function stepsOf(stop: number): number {
+    return itemsOf(stop).length || boxesOf(stop).length + 1;
+  }
+
+  // @trace SPEC-POINT-035 SPEC-POINT-037 SPEC-POINT-038
+  /** いま囲む所。強調を使っていれば、いまの項目に印があるときだけ囲む */
+  function boxNow(): Element | undefined {
+    if (overview || free) return;
+    const items = itemsOf(index);
+    if (items.length > 0) return items[step]?.closest(`[${BOX}]`) ?? undefined;
+    return boxesOf(index)[step - 1];
   }
 
   // @trace SPEC-POINT-007 SPEC-POINT-008
@@ -220,6 +244,7 @@ export async function startPlayer(
     viewport.dataset.stop = String(index);
     viewport.dataset.spotlight = spotlight ?? '';
     shade();
+    box.show(boxNow());
     notify();
     onMode?.('overview', overview);
     onMode?.('spotlight', spotlight === 'text');
@@ -372,14 +397,14 @@ export async function startPlayer(
     else updateState();
   }
 
-  // @trace SPEC-MOVE-003 SPEC-POINT-006 SPEC-POINT-015
+  // @trace SPEC-MOVE-003 SPEC-POINT-006 SPEC-POINT-015 SPEC-POINT-035
   /**
-   * 次か前へ 1 つ進む。強調を使っている間は、ページの中の項目を先にたどる。
+   * 次か前へ 1 つ進む。強調する項目か囲みがあれば、ページの中を先にたどる。
    * 最後の場面の次は全体の表示で、そこから前へ戻ると最後の場面になる
    */
   function advance(direction: 1 | -1): void {
     const next = step + direction;
-    if (!overview && next >= 0 && next < itemsOf(index).length) {
+    if (!overview && next >= 0 && next < stepsOf(index)) {
       goToItem(next);
       return;
     }
@@ -396,8 +421,8 @@ export async function startPlayer(
       }
     }
     const target = index + direction;
-    // 前へ戻るときは、前のページの最後の項目から
-    go(target, direction < 0 ? Math.max(0, itemsOf(target).length - 1) : 0);
+    // 前へ戻るときは、前のページの最後の項目か囲みから
+    go(target, direction < 0 ? stepsOf(target) - 1 : 0);
   }
 
   // @trace SPEC-POINT-005 SPEC-POINT-014
@@ -626,6 +651,8 @@ export async function startPlayer(
   viewport.addEventListener('dragstart', (event) => event.preventDefault());
   resize.observe(viewport);
   updateState();
+  // 文書を直すたびに、同じ囲みを描き直して見せない
+  box.finish();
   show(view);
   viewport.style.visibility = '';
 

@@ -22,6 +22,8 @@ export interface Deck {
   references: Reference[];
   /** ブロックごとの、元の文書での最初の行（0 から） */
   lines: ReadonlyMap<Token, number>;
+  /** 囲む印を付けたブロック */
+  boxes: ReadonlySet<Token>;
 }
 
 // @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006
@@ -38,6 +40,9 @@ export function parseDeck(source: string): Deck {
   let next = countLines(text) - countLines(body);
 
   const lines = new Map<Token, number>();
+  const boxes = new Set<Token>();
+  /** 印を読んで、囲むブロックを待っているか */
+  let boxNext = false;
   const tokens = markdown.lexer(body);
   for (const token of tokens) {
     const line = next;
@@ -46,7 +51,10 @@ export function parseDeck(source: string): Deck {
     const note = noteOf(token);
     if (note && current) current.notes.push(joinNotes(current.notes.pop(), note));
     else early = joinNotes(early, note);
+    if (hasBoxMark(token)) boxNext = true;
     if (['space', 'def', 'footnoteText'].includes(token.type) || isComment(token)) continue;
+    const boxed = boxNext;
+    boxNext = false;
     if (token.type === 'heading') {
       const heading = token as Tokens.Heading;
       while ((path.at(-1)?.level ?? 0) >= heading.depth) path.pop();
@@ -73,6 +81,7 @@ export function parseDeck(source: string): Deck {
       const page = current.pages.at(-1) ?? [];
       if (page.length === 0) current.lines[current.lines.length - 1] = line;
       page.push(token);
+      if (boxed) boxes.add(token);
     }
   }
   dropEmptyPages(scenes);
@@ -84,6 +93,7 @@ export function parseDeck(source: string): Deck {
     scenes,
     references,
     lines,
+    boxes,
   };
 }
 
@@ -117,6 +127,12 @@ function splitFrontMatter(text: string): FrontMatter {
 
 const isComment = (token: Token) =>
   token.type === 'html' && token.raw.replace(/<!--[\s\S]*?-->/g, '').trim() === '';
+
+// @trace SPEC-POINT-034
+/** `<!-- box -->` で始まるか。前にほかのコメントがあってもよい */
+const hasBoxMark = (token: Token) =>
+  token.type === 'html' &&
+  /^(?:\s*<!--(?:(?!-->)[\s\S])*-->)*?\s*<!--\s*box\s*-->/i.test(token.raw);
 
 // @trace SPEC-POINT-009
 /** `<!-- note: 話す内容 -->` の中身。ほかのコメントは、作業のメモかもしれないので使わない */

@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.14.0
+
+- Write `<!-- box -->` before a paragraph, a formula, an image or another block, and → draws a box around it. With several, they are boxed one at a time in order. Also works in exported HTML files
+
 ## 0.13.0
 
 - Sync with the editor: press H in the presentation to highlight the lines you are presenting. It follows the current scene, the item in the spotlight, and the selected block or arrow of a Mermaid diagram

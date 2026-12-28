@@ -97,6 +97,34 @@ const ask = (url: string, path?: string, host?: string) =>
     }).on('error', fail);
   });
 
+// @verifies SPEC-POINT-035 SPEC-PLACE-011
+test('ST-BOX-05 囲んでいる間に保存しても、同じ所を囲んだまま新しい内容に変わる', async ({
+  page,
+  folder,
+  url,
+}) => {
+  const file = join(folder, 'workspace/docs/talk.md');
+  await writeFile(file, '# Talk\n\n<!-- box -->\nOne\n\n<!-- box -->\nTwo\n');
+  await page.goto(url);
+  await expect(page.locator('[data-current] p').last()).toHaveText('Two');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  const box = page.locator('.box rect');
+  await expect(box).toHaveCount(1);
+  await writeFile(file, '# Talk\n\n<!-- box -->\nOne\n\n<!-- box -->\nChanged and longer\n');
+  const text = page.locator('[data-current] p').last();
+  await expect(text).toHaveText('Changed and longer');
+  await expect(page.locator('.viewport')).toHaveCount(1);
+  await expect(box).toHaveCount(1);
+  const [line, inner] = [await box.boundingBox(), await text.boundingBox()];
+  expect(line?.y).toBeLessThan(inner?.y ?? 0);
+  expect((line?.y ?? 0) + (line?.height ?? 0)).toBeGreaterThan(inner?.y ?? 0);
+  // 印が減ったら、残った最後の囲みにする
+  await writeFile(file, '# Talk\n\n<!-- box -->\nOne\n\nPlain\n');
+  await expect(text).toHaveText('Plain');
+  await expect(box).toHaveCount(1);
+});
+
 // @verifies SPEC-PLACE-012 SPEC-PLACE-013
 test('ST-COMMAND-02 合言葉のない URL・ほかの名前での接続・フォルダの外のファイルを断る', async ({
   url,

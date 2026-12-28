@@ -81,6 +81,7 @@ P キーで開く別の窓にだけ出ます。
 
 TeX で書いた $e^{i\pi} + 1 = 0$ のような式も、そのまま見せられます。
 
+<!-- box -->
 $$
 f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
 $$

@@ -80,6 +80,7 @@ Notes can have as many lines as you like:
 
 Formulas written in TeX, such as $e^{i\pi} + 1 = 0$, appear as they should.
 
+<!-- box -->
 $$
 f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
 $$

@@ -209,3 +209,32 @@ requirements:
         text:
           en: "When something is written on the canvas, exporting asks whether to include it"
           ja: "面の上に何か書いてあるときに書き出すと、それを含めるかを聞く"
+  - id: REQ-POINT-08
+    text:
+      en: "You can draw a box around what you are talking about"
+      ja: "話している所を、囲んで見せられること"
+    reason:
+      en: "Drawing around it with the pen each time is rough and has to be repeated at every talk"
+      ja: "ペンで囲むと線が乱れ、発表のたびに描くことになるため"
+    status: implemented
+    specs:
+      - id: SPEC-POINT-034
+        text:
+          en: "<!-- box --> marks the block right after it on the same page, such as a paragraph, a formula or an image, to be boxed. The mark itself is not shown"
+          ja: "<!-- box --> を書くと、同じページのすぐ後のブロック（段落・数式・画像など）を囲む対象にする。印そのものは表示しない"
+      - id: SPEC-POINT-035
+        text:
+          en: "No box is shown when a page opens. Each step forward draws a box around the next marked block, one at a time in the order they are written, and removes the one before. After the last one it moves to the next scene. Stepping back goes in reverse"
+          ja: "ページを開いたときは、まだ囲まない。次へ進むたびに、書いた順に 1 つずつ線を引くように囲み、前の囲みは消す。最後まで進むと次の場面へ移る。前へ戻ると、逆にたどる"
+      - id: SPEC-POINT-036
+        text:
+          en: "The box fits the content, and does not change where the text is or how pages are split. When the system asks for less motion, it appears at once"
+          ja: "囲みは中身の大きさに合わせ、文章の位置とページの分け方を変えない。動きを減らす設定では、すぐに出す"
+      - id: SPEC-POINT-037
+        text:
+          en: "While a spotlight has items to go through on the page, its order is used, and the box is shown when the current item is marked"
+          ja: "強調か図の強調でたどる項目がページにあれば、その順番で進み、いまの項目に印があるときに囲む"
+      - id: SPEC-POINT-038
+        text:
+          en: "Shows no box in the overview and while moving freely"
+          ja: "全体の表示と、自由に動かしている間は、囲まない"
