@@ -15,6 +15,7 @@
 |---|---|---|---|---|
 | `pageHeight` | 540 | px | 1 ページの高さの上限（拡大・縮小する前） | SCENE |
 | `childScale` | 0.32 | 倍 | 親の場面の中に置く場面の大きさ | SCENE |
+| `figureZoom` | 4 | times | クリックした図表を拡大する上限 | CONTENT |
 | `minTime` | 500 | ms | 場面を移る時間の下限 | MOVE |
 | `maxTime` | 1800 | ms | 場面を移る時間の上限 | MOVE |
 | `hideAfter` | 2500 | ms | ボタンを隠すまでの時間 | MOVE |
@@ -70,6 +71,8 @@
 | <a id="spec-content-011"></a>**[SPEC-CONTENT-011](traceability-matrix.ja.md#spec-content-011)** | 本文の [1]・[1, 3]・[2-4] を、「参考文献」などの見出しの下にある、番号の付いた文献と結び付ける | [REQ-CONTENT-05](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-content-012"></a>**[SPEC-CONTENT-012](traceability-matrix.ja.md#spec-content-012)** | 番号をクリックすると、脚注か文献をその場に出す。書き出したファイルでも使える。Esc・ほかの所のクリック・移動で閉じる | [REQ-CONTENT-05](requirements-spec.ja.md#content) | 機能 | ST 4 | ✅ 実装済 |
 | <a id="spec-content-013"></a>**[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013)** | 対応する脚注や文献のない番号は、書いた文字のまま残す | [REQ-CONTENT-05](requirements-spec.ja.md#content) | 機能 | UT 2 | ✅ 実装済 |
+| <a id="spec-content-014"></a>**[SPEC-CONTENT-014](traceability-matrix.ja.md#spec-content-014)** | 画像・図・表をクリックすると、場面の `figureZoom`（4 times）倍までの大きさで、そこにズームする。もう一度のクリックか、Esc・0 で場面に戻る。書き出したファイルでも使える | [REQ-CONTENT-03](requirements-spec.ja.md#content) | 機能 | UT 1、ST 4 | ✅ 実装済 |
+| <a id="spec-content-015"></a>**[SPEC-CONTENT-015](traceability-matrix.ja.md#spec-content-015)** | リンクのクリック・図の強調を使っている間の図のクリック・ペンを使っている間のクリックでは、ズームしない | [REQ-CONTENT-03](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
 
 ## MOVE — 発表中の移動
 

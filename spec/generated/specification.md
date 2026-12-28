@@ -15,6 +15,7 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 |---|---|---|---|---|
 | `pageHeight` | 540 | px | Maximum height of one page before scaling | SCENE |
 | `childScale` | 0.32 | times | Scale of a scene placed inside its parent | SCENE |
+| `figureZoom` | 4 | times | How far a clicked figure is enlarged at most | CONTENT |
 | `minTime` | 500 | ms | Shortest time to move between scenes | MOVE |
 | `maxTime` | 1800 | ms | Longest time to move between scenes | MOVE |
 | `hideAfter` | 2500 | ms | Time until the buttons are hidden | MOVE |
@@ -70,6 +71,8 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-content-011"></a>**[SPEC-CONTENT-011](traceability-matrix.md#spec-content-011)** | Links [1], [1, 3] and [2-4] in the text to the numbered entries under a heading such as References | [REQ-CONTENT-05](requirements-spec.md#content) | Functional | UT 1, ST 1 | ✅ Implemented |
 | <a id="spec-content-012"></a>**[SPEC-CONTENT-012](traceability-matrix.md#spec-content-012)** | Clicking a number shows the footnote or the reference beside it, also in the exported file. Esc, a click elsewhere, or moving closes it | [REQ-CONTENT-05](requirements-spec.md#content) | Functional | ST 4 | ✅ Implemented |
 | <a id="spec-content-013"></a>**[SPEC-CONTENT-013](traceability-matrix.md#spec-content-013)** | Leaves a number without a matching footnote or reference as the text that was written | [REQ-CONTENT-05](requirements-spec.md#content) | Functional | UT 2 | ✅ Implemented |
+| <a id="spec-content-014"></a>**[SPEC-CONTENT-014](traceability-matrix.md#spec-content-014)** | Clicking an image, a diagram or a table zooms in on it, up to `figureZoom` (4 times) times the scene. Clicking it again, Esc or 0 returns to the scene, also in the exported file | [REQ-CONTENT-03](requirements-spec.md#content) | Functional | UT 1, ST 4 | ✅ Implemented |
+| <a id="spec-content-015"></a>**[SPEC-CONTENT-015](traceability-matrix.md#spec-content-015)** | Clicks on links, clicks on diagrams while the diagram spotlight is on, and clicks while the pen is on do not zoom | [REQ-CONTENT-03](requirements-spec.md#content) | Functional | ST 1 | ✅ Implemented |
 
 ## MOVE — Moving around
 

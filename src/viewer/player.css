@@ -205,6 +205,16 @@
 .viewport[data-mode="overview"] :is(.frame, .page) {
   cursor: pointer;
 }
+.viewport[data-mode="scene"] .page[data-current] :is(img, table),
+.viewport[data-mode="scene"]:not([data-spotlight="diagram"]) .page[data-current] .diagram {
+  cursor: zoom-in;
+}
+.viewport[data-mode="scene"] .page[data-current] [data-zoomed] {
+  cursor: zoom-out;
+}
+.viewport .page[data-current] a :is(img, table) {
+  cursor: pointer;
+}
 .viewport[data-mode="scene"][data-spotlight="diagram"]
   .page[data-current]
   :is(.nodes > .node, .edgeLabels > .edgeLabel, .mermaid-sequence > :is(.messages, .notes) > *) {

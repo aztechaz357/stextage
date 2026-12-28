@@ -31,6 +31,7 @@ Open the link above and drop a Markdown file. If your document uses local images
 | Wheel, + / − | Zoom in and out (the wheel zooms at the pointer) |
 | 0 / Esc after moving freely | Back to the current scene |
 | Shift + drag, double-click | Select text |
+| Click an image, a diagram or a table | Zoom in on it. Click again or press Esc to return (while the diagram spotlight is on, a click on a diagram selects a block) |
 | S | Spotlight on or off: → highlights one paragraph or list item at a time and fades the rest |
 | D | Diagram spotlight on or off: → or clicking a block highlights that block of a Mermaid diagram and the arrows into it, and fades the rest of the diagram |
 | L | Turn the laser pointer on or off |

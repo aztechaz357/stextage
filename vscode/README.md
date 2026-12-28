@@ -40,6 +40,7 @@ Click the presentation first if you were typing in the editor.
 | O / Esc | See everything, or go back to the scene |
 | Drag, wheel, + / − | Look around freely |
 | 0 | Return to the scene after looking around |
+| Click an image, a diagram or a table | Zoom in on it. Click again or press Esc to return (while the diagram spotlight is on, a click on a diagram selects a block) |
 | P | Open or close the speaker notes |
 | E | Edit this scene: move to its line in the editor |
 | S | Spotlight one paragraph or list item at a time |

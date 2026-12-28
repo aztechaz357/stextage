@@ -15,7 +15,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 |---|---|---|---|
 | [OPEN Opening a document](#open) | 3 | 6 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
-| [CONTENT Content of a scene](#content) | 5 | 13 | Partly planned (requirements: 1) |
+| [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
@@ -109,6 +109,10 @@ Splits a document into scenes and arranges them on one big canvas.
 
 How diagrams, images, code, links, formulas, footnotes and references are shown.
 
+| Constant | Value | Meaning |
+|---|---|---|
+| `figureZoom` | 4 times | How far a clicked figure is enlarged at most |
+
 ### REQ-CONTENT-01 Diagrams, images and code can be presented as they are
 
 | Type | ID | Content | Status |
@@ -155,8 +159,10 @@ How diagrams, images, code, links, formulas, footnotes and references are shown.
 
 | Type | ID | Content | Status |
 |---|---|---|---|
-| **Requirement** | **REQ-CONTENT-03** | **Papers can be read comfortably** | 📝 Planned [#8](https://github.com/aztechaz357/stextage/issues/8) |
+| **Requirement** | **REQ-CONTENT-03** | **Papers can be read comfortably** | ✅ Implemented |
 | Reason |  | Papers have detailed figures and tables that need a closer look |  |
+| Specification | [SPEC-CONTENT-014](specification.md#spec-content-014) | Clicking an image, a diagram or a table zooms in on it, up to `figureZoom` (4 times) times the scene. Clicking it again, Esc or 0 returns to the scene, also in the exported file |  |
+| Specification | [SPEC-CONTENT-015](specification.md#spec-content-015) | Clicks on links, clicks on diagrams while the diagram spotlight is on, and clicks while the pen is on do not zoom |  |
 
 <a id="move"></a>
 

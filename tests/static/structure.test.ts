@@ -38,6 +38,7 @@ const CONSTANTS: Record<string, [file: string, code: (value: number) => string]>
   hideAfter: ['src/app/toolbar.ts', (v) => `classList.add('idle'), ${v})`],
   swipeTime: ['src/viewer/player.ts', (v) => `SWIPE_TIME = ${v};`],
   swipeDistance: ['src/viewer/player.ts', (v) => `SWIPE_DISTANCE = ${v};`],
+  figureZoom: ['src/viewer/figure.ts', (v) => `FIGURE_ZOOM = ${v};`],
   guideTime: ['src/viewer/exported.ts', (v) => `GUIDE_MS = ${v};`],
   trail: ['src/viewer/laser.ts', (v) => `TRAIL_MS = ${v};`],
 };

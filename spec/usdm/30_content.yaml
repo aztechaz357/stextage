@@ -5,6 +5,13 @@ title:
 summary:
   en: "How diagrams, images, code, links, formulas, footnotes and references are shown."
   ja: "図・画像・コード・リンク・数式・脚注・参考文献の見せ方。"
+parameters:
+  - name: figureZoom
+    value: 4
+    unit: times
+    text:
+      en: "How far a clicked figure is enlarged at most"
+      ja: "クリックした図表を拡大する上限"
 requirements:
   - id: REQ-CONTENT-01
     text:
@@ -104,5 +111,14 @@ requirements:
     reason:
       en: "Papers have detailed figures and tables that need a closer look"
       ja: "論文には、近づいて見たい細かい図や表があるため"
-    status: planned
-    issue: 8
+    status: implemented
+    specs:
+      - id: SPEC-CONTENT-014
+        text:
+          en: "Clicking an image, a diagram or a table zooms in on it, up to figureZoom times the scene. Clicking it again, Esc or 0 returns to the scene, also in the exported file"
+          ja: "画像・図・表をクリックすると、場面の figureZoom 倍までの大きさで、そこにズームする。もう一度のクリックか、Esc・0 で場面に戻る。書き出したファイルでも使える"
+        params: [figureZoom]
+      - id: SPEC-CONTENT-015
+        text:
+          en: "Clicks on links, clicks on diagrams while the diagram spotlight is on, and clicks while the pen is on do not zoom"
+          ja: "リンクのクリック・図の強調を使っている間の図のクリック・ペンを使っている間のクリックでは、ズームしない"

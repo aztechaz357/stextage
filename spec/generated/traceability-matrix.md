@@ -13,10 +13,10 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 118 | 118 |
-| Implemented specifications → code (constraints excluded) | 117 | 117 |
-| Tests → specifications | 139 | 139 |
-| Planned requirements | 1 | — |
+| Implemented specifications → tests | 120 | 120 |
+| Implemented specifications → code (constraints excluded) | 119 | 119 |
+| Tests → specifications | 144 | 144 |
+| Planned requirements | 0 | — |
 
 ## 2. Requirement → specification → code → test
 
@@ -67,6 +67,8 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-CONTENT-05](requirements-spec.md#content) | <a id="spec-content-011"></a>**[SPEC-CONTENT-011](specification.md#spec-content-011)** Links [1], [1, 3] and [2-4] in the text to the numbered entries under a heading such as References | [markdown](../../src/core/markdown.ts)<br>[linkReferences](../../src/core/references.ts) | [ST-REF-01](test-spec.md#st-ref-01)<br>[UT-CITATION](test-spec.md#ut-citation) | ✅ |
 | [REQ-CONTENT-05](requirements-spec.md#content) | <a id="spec-content-012"></a>**[SPEC-CONTENT-012](specification.md#spec-content-012)** Clicking a number shows the footnote or the reference beside it, also in the exported file. Esc, a click elsewhere, or moving closes it | [createReferenceCard](../../src/viewer/reference.ts) | [ST-REF-01](test-spec.md#st-ref-01)<br>[ST-REF-02](test-spec.md#st-ref-02)<br>[ST-REF-03](test-spec.md#st-ref-03)<br>[ST-REF-04](test-spec.md#st-ref-04) | ✅ |
 | [REQ-CONTENT-05](requirements-spec.md#content) | <a id="spec-content-013"></a>**[SPEC-CONTENT-013](specification.md#spec-content-013)** Leaves a number without a matching footnote or reference as the text that was written | [markdown](../../src/core/markdown.ts)<br>[linkReferences](../../src/core/references.ts) | [UT-CITATION](test-spec.md#ut-citation)<br>[UT-FOOTNOTE](test-spec.md#ut-footnote) | ✅ |
+| [REQ-CONTENT-03](requirements-spec.md#content) | <a id="spec-content-014"></a>**[SPEC-CONTENT-014](specification.md#spec-content-014)** Clicking an image, a diagram or a table zooms in on it, up to `figureZoom` (4 times) times the scene. Clicking it again, Esc or 0 returns to the scene, also in the exported file | [viewOfFigure](../../src/viewer/figure.ts)<br>[toggleFigure](../../src/viewer/player.ts) | [ST-FIGURE-01](test-spec.md#st-figure-01)<br>[ST-FIGURE-02](test-spec.md#st-figure-02)<br>[ST-FIGURE-03](test-spec.md#st-figure-03)<br>[ST-FIGURE-04](test-spec.md#st-figure-04)<br>[UT-FIGURE](test-spec.md#ut-figure) | ✅ |
+| [REQ-CONTENT-03](requirements-spec.md#content) | <a id="spec-content-015"></a>**[SPEC-CONTENT-015](specification.md#spec-content-015)** Clicks on links, clicks on diagrams while the diagram spotlight is on, and clicks while the pen is on do not zoom | [toggleFigure](../../src/viewer/player.ts) | [ST-FIGURE-03](test-spec.md#st-figure-03) | ✅ |
 
 ### MOVE — Moving around
 
@@ -230,21 +232,23 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [render.ts](../../src/app/render.ts) | [markdown.ts](../../src/core/markdown.ts) | [paths.ts](../../src/core/paths.ts) | [references.ts](../../src/core/references.ts) | [player.ts](../../src/viewer/player.ts) | [reference.ts](../../src/viewer/reference.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|---|---|
-| [SPEC-CONTENT-001](#spec-content-001) | ● |  |  |  |  |  |  | 1 |  |
-| [SPEC-CONTENT-002](#spec-content-002) | ● |  | ● |  |  |  | 1 | 1 |  |
-| [SPEC-CONTENT-003](#spec-content-003) | ● |  |  |  |  |  |  | 1 |  |
-| [SPEC-CONTENT-004](#spec-content-004) | ● |  |  |  |  |  |  | 1 |  |
-| [SPEC-CONTENT-005](#spec-content-005) | ● |  |  |  |  |  |  | 2 |  |
-| [SPEC-CONTENT-006](#spec-content-006) | ● | ● |  |  |  |  | 1 | 1 |  |
-| [SPEC-CONTENT-007](#spec-content-007) |  | ● |  |  |  |  | 1 | 1 |  |
-| [SPEC-CONTENT-008](#spec-content-008) | ● |  |  |  |  |  |  | 1 |  |
-| [SPEC-CONTENT-009](#spec-content-009) |  |  |  |  | ● |  |  | 1 |  |
-| [SPEC-CONTENT-010](#spec-content-010) |  | ● |  | ● |  |  | 1 | 1 |  |
-| [SPEC-CONTENT-011](#spec-content-011) |  | ● |  | ● |  |  | 1 | 1 |  |
-| [SPEC-CONTENT-012](#spec-content-012) |  |  |  |  |  | ● |  | 4 |  |
-| [SPEC-CONTENT-013](#spec-content-013) |  | ● |  | ● |  |  | 2 |  |  |
+| Specification | [render.ts](../../src/app/render.ts) | [markdown.ts](../../src/core/markdown.ts) | [paths.ts](../../src/core/paths.ts) | [references.ts](../../src/core/references.ts) | [figure.ts](../../src/viewer/figure.ts) | [player.ts](../../src/viewer/player.ts) | [reference.ts](../../src/viewer/reference.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-CONTENT-001](#spec-content-001) | ● |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-002](#spec-content-002) | ● |  | ● |  |  |  |  | 1 | 1 |  |
+| [SPEC-CONTENT-003](#spec-content-003) | ● |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-004](#spec-content-004) | ● |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-005](#spec-content-005) | ● |  |  |  |  |  |  |  | 2 |  |
+| [SPEC-CONTENT-006](#spec-content-006) | ● | ● |  |  |  |  |  | 1 | 1 |  |
+| [SPEC-CONTENT-007](#spec-content-007) |  | ● |  |  |  |  |  | 1 | 1 |  |
+| [SPEC-CONTENT-008](#spec-content-008) | ● |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-009](#spec-content-009) |  |  |  |  |  | ● |  |  | 1 |  |
+| [SPEC-CONTENT-010](#spec-content-010) |  | ● |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-CONTENT-011](#spec-content-011) |  | ● |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-CONTENT-012](#spec-content-012) |  |  |  |  |  |  | ● |  | 4 |  |
+| [SPEC-CONTENT-013](#spec-content-013) |  | ● |  | ● |  |  |  | 2 |  |  |
+| [SPEC-CONTENT-014](#spec-content-014) |  |  |  |  | ● | ● |  | 1 | 4 |  |
+| [SPEC-CONTENT-015](#spec-content-015) |  |  |  |  |  | ● |  |  | 1 |  |
 
 ### MOVE — Moving around
 
@@ -418,10 +422,11 @@ Look up which specifications a file affects before changing it.
 | [src/core/saved.ts](../../src/core/saved.ts) | [SPEC-POINT-030](#spec-point-030), [SPEC-POINT-031](#spec-point-031) |
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-016](#spec-point-016), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-018](#spec-point-018), [SPEC-POINT-019](#spec-point-019), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/exported.ts](../../src/viewer/exported.ts) | [SPEC-EXPORT-004](#spec-export-004) |
+| [src/viewer/figure.ts](../../src/viewer/figure.ts) | [SPEC-CONTENT-014](#spec-content-014) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029) |
 | [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-024](#spec-point-024), [SPEC-POINT-025](#spec-point-025), [SPEC-POINT-026](#spec-point-026), [SPEC-POINT-027](#spec-point-027), [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029), [SPEC-POINT-030](#spec-point-030) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-CONTENT-009](#spec-content-009), [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-CONTENT-009](#spec-content-009), [SPEC-CONTENT-014](#spec-content-014), [SPEC-CONTENT-015](#spec-content-015), [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028) |
 | [src/viewer/reference.ts](../../src/viewer/reference.ts) | [SPEC-CONTENT-012](#spec-content-012) |
 | [src/viewer/split.ts](../../src/viewer/split.ts) | [SPEC-SCENE-004](#spec-scene-004), [SPEC-SCENE-011](#spec-scene-011), [SPEC-SCENE-012](#spec-scene-012), [SPEC-SCENE-013](#spec-scene-013), [SPEC-SCENE-014](#spec-scene-014) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008), [SPEC-PLACE-009](#spec-place-009), [SPEC-POINT-030](#spec-point-030), [SPEC-POINT-031](#spec-point-031), [SPEC-POINT-032](#spec-point-032) |
