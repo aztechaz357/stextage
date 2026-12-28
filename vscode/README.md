@@ -76,6 +76,7 @@ flowchart LR
 
 - `---` starts a new page in the same scene. Long content is also split into pages, including long tables, lists and code.
 - `$x^2$` is a formula within the line and `$$...$$` a formula on its own line, written in TeX. If an ordinary `$` is taken as a formula, write `\$`.
+- `[^1]` becomes a footnote number, with its text written as `[^1]: text`. With a numbered list under a heading such as "References", `[1]`, `[1, 3]` and `[2-4]` in the text are linked to its entries. Click a number to read the entry on the spot.
 - `<!-- note: what to say -->` is a speaker note. It is never shown in the presentation or put in exported files.
 
 ## Privacy

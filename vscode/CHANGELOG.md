@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.11.0
+
+- Click a footnote (`[^1]`) or the number of a reference (`[1]`, `[1, 3]`, `[2-4]`) to read it on the spot, also in exported HTML files
+
 ## 0.10.0
 
 - Formulas written in TeX: `$...$` within a line and `$$...$$` on its own line. They also work in exported HTML files without a network

@@ -1,5 +1,6 @@
 import type { Token, Tokens } from 'marked';
 import { markdown } from './markdown.ts';
+import { linkReferences, type Reference } from './references.ts';
 
 export interface Scene {
   title: string;
@@ -17,6 +18,8 @@ export interface Deck {
   /** 文書の言語（ja など）。分からなければ undefined */
   lang: string | undefined;
   scenes: Scene[];
+  /** 番号を押すと出す、脚注と文献 */
+  references: Reference[];
 }
 
 // @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006
@@ -32,13 +35,14 @@ export function parseDeck(source: string): Deck {
   /** 次に読むものの行 */
   let next = countLines(text) - countLines(body);
 
-  for (const token of markdown.lexer(body)) {
+  const tokens = markdown.lexer(body);
+  for (const token of tokens) {
     const line = next;
     next += countLines(token.raw);
     const note = noteOf(token);
     if (note && current) current.notes.push(joinNotes(current.notes.pop(), note));
     else early = joinNotes(early, note);
-    if (token.type === 'space' || token.type === 'def' || isComment(token)) continue;
+    if (['space', 'def', 'footnoteText'].includes(token.type) || isComment(token)) continue;
     if (token.type === 'heading') {
       const heading = token as Tokens.Heading;
       while ((path.at(-1)?.level ?? 0) >= heading.depth) path.pop();
@@ -68,11 +72,13 @@ export function parseDeck(source: string): Deck {
     }
   }
   dropEmptyPages(scenes);
+  const references = linkReferences(tokens, scenes);
   return {
     title: title ?? firstTitle(scenes),
     // かながあれば日本語とみなす
     lang: lang ?? (/[\u3041-\u30ff]/.test(body) ? 'ja' : undefined),
     scenes,
+    references,
   };
 }
 
@@ -127,6 +133,7 @@ function plainText(tokens: Token[]): string {
     .map((token) => {
       if (token.type === 'html') return '';
       if (token.type === 'math') return String(token.text);
+      if (token.type === 'citation') return token.raw;
       if ('tokens' in token && token.tokens) return plainText(token.tokens);
       return 'text' in token ? decodeEntities(String(token.text)) : '';
     })

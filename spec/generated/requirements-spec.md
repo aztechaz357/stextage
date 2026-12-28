@@ -15,7 +15,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 |---|---|---|---|
 | [OPEN Opening a document](#open) | 3 | 6 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
-| [CONTENT Content of a scene](#content) | 4 | 9 | Partly planned (requirements: 1) |
+| [CONTENT Content of a scene](#content) | 5 | 13 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
@@ -107,7 +107,7 @@ Splits a document into scenes and arranges them on one big canvas.
 
 ## CONTENT — Content of a scene
 
-How diagrams, images, code, links and formulas are shown.
+How diagrams, images, code, links, formulas, footnotes and references are shown.
 
 ### REQ-CONTENT-01 Diagrams, images and code can be presented as they are
 
@@ -140,12 +140,23 @@ How diagrams, images, code, links and formulas are shown.
 | Specification | [SPEC-CONTENT-008](specification.md#spec-content-008) | If a formula cannot be read, shows the reason and the TeX source |  |
 | Specification | [SPEC-CONTENT-009](specification.md#spec-content-009) | Shrinks a formula on its own line to fit if it is wider than the page |  |
 
+### REQ-CONTENT-05 Footnotes and references can be read without leaving the scene
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-CONTENT-05** | **Footnotes and references can be read without leaving the scene** | ✅ Implemented |
+| Reason |  | Going to the end of the document and back loses the thread |  |
+| Specification | [SPEC-CONTENT-010](specification.md#spec-content-010) | Shows [^name] as a footnote number, counted in the order of appearance. The text written as [^name]: is not placed on the canvas |  |
+| Specification | [SPEC-CONTENT-011](specification.md#spec-content-011) | Links [1], [1, 3] and [2-4] in the text to the numbered entries under a heading such as References |  |
+| Specification | [SPEC-CONTENT-012](specification.md#spec-content-012) | Clicking a number shows the footnote or the reference beside it, also in the exported file. Esc, a click elsewhere, or moving closes it |  |
+| Specification | [SPEC-CONTENT-013](specification.md#spec-content-013) | Leaves a number without a matching footnote or reference as the text that was written |  |
+
 ### REQ-CONTENT-03 Papers can be read comfortably
 
 | Type | ID | Content | Status |
 |---|---|---|---|
 | **Requirement** | **REQ-CONTENT-03** | **Papers can be read comfortably** | 📝 Planned [#8](https://github.com/aztechaz357/stextage/issues/8) |
-| Reason |  | Papers use footnotes, references and figures that need a closer look |  |
+| Reason |  | Papers have detailed figures and tables that need a closer look |  |
 
 <a id="move"></a>
 

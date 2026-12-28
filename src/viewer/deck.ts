@@ -16,6 +16,8 @@ export interface RenderedDeck {
   /** 文書の言語。分からなければ付けない */
   lang?: string;
   scenes: RenderedScene[];
+  /** 番号を押すと出す、脚注と文献。ボタンの data-reference で選ぶ */
+  references?: Record<string, { label: string; html: string }>;
   /** 最初から使う強調。書き出すときに、使っていれば付ける */
   spotlight?: Spotlight | undefined;
   /** 最初から出しておく、面の上に書いたもの（packInk の形） */
