@@ -20,27 +20,70 @@ Everything, from opening to exporting, happens inside your browser. On the publi
 
 Open the link above and drop a Markdown file. If your document uses local images, drop the whole folder.
 
-| Key | Action |
+## What you can do
+
+Look up what you want to do to find how. The main features also have buttons at the top, which appear when you move the mouse during a presentation.
+
+### Open, preview and share
+
+| To do this | Do this |
 | --- | --- |
-| → ↓ / Space / Enter / PageDown | Next scene (after the last scene, the overview) |
-| ← ↑ / Shift + Space / PageUp | Previous scene |
-| Home / End | First / last scene |
-| O / Esc | Switch between the overview and the current scene (in the overview, click a scene to go there) |
-| Drag | Move around freely |
-| Swipe left / right (touch screen) | Next / previous scene (swipe quickly; a slow drag moves around) |
-| Wheel, + / − | Zoom in and out (the wheel zooms at the pointer) |
-| 0 / Esc after moving freely | Back to the current scene |
-| Shift + drag, double-click | Select text |
-| Click an image, a diagram or a table | Zoom in on it. Click again or press Esc to return (while the diagram spotlight is on, a click on a diagram selects a block) |
-| S | Spotlight on or off: → highlights one paragraph or list item at a time and fades the rest |
-| D | Diagram spotlight on or off: → or clicking a block highlights that block of a Mermaid diagram and the arrows into it, and fades the rest of the diagram |
-| L | Turn the laser pointer on or off |
-| C (while the laser is on) | Change its color: red, green, blue, pink |
-| W | Turn the pen on or off. While it is on, drag to draw on the canvas. A pen tablet changes the thickness with pressure |
-| T | Write a text: click the canvas and type. Enter starts a new line, Esc finishes. Click a text to edit it |
-| C / X / Z (while the pen is on) | Change the color / use the eraser / undo |
-| P | Open or close the speaker notes window |
-| F | Full screen |
+| Turn Markdown into a presentation | Drop the file, or choose it with "Open a file" |
+| Show local images too | Drop the whole folder, or choose it with "Open a folder" |
+| Just try it | Click "See a demo" |
+| See how it looks while you write | Use the [VS Code extension](#vs-code-extension) or the [command](#command) |
+| Share the presentation as one file | Click "Export as HTML", or add `--export` to the command |
+| Change the language of the interface | Choose it at the top right of the start page |
+
+To add formulas, diagrams, footnotes, speaker notes and more, see [Writing Markdown](#writing-markdown).
+
+### Move through the presentation
+
+| To do this | Do this |
+| --- | --- |
+| Go to the next scene (after the last scene, the overview) | → / ↓ / Space / Enter / PageDown. On a touch screen, swipe left quickly |
+| Go back to the previous scene | ← / ↑ / Shift + Space / PageUp. On a touch screen, swipe right quickly |
+| Go to the first / last scene | Home / End |
+| Show the overview | O or Esc. Press again to return to the current scene |
+| Jump to any scene | Press O for the overview, then click the scene |
+| Fill the screen | F. Press again to leave |
+| See the notes, the next scene and the elapsed time on your side only | P opens a separate window. Press again to close it |
+
+### Zoom in and look around
+
+| To do this | Do this |
+| --- | --- |
+| Show an image, a diagram or a table large | Click it. Click again or press Esc to return (while the diagram spotlight is on, a click on a diagram selects a block) |
+| Move around | Drag (on a touch screen, drag slowly) |
+| Zoom in and out | Wheel (zooms at the pointer), or + / − |
+| Return to the current scene after moving freely | 0 or Esc |
+| Read a footnote or a reference on the spot | Click its number |
+| Select text | Shift + drag, or double-click |
+
+### Show what you are talking about
+
+| To do this | Do this |
+| --- | --- |
+| Highlight one paragraph or list item at a time | Press S, then → to move on. The rest fades. Press S again to stop |
+| Highlight one block of a Mermaid diagram at a time | Press D, then → to move on, or click a block or an arrow. The arrows into the block are highlighted too, and the rest of the diagram fades. Press D again to stop |
+| Point with a laser | L. Press again to turn it off |
+| Change the color of the laser | C while the laser is on (red, green, blue, pink) |
+
+### Write on the canvas
+
+| To do this | Do this |
+| --- | --- |
+| Draw lines | Press W, then drag. A pen tablet changes the thickness with pressure. Press W again or Esc to stop |
+| Write a text | Press T, then click the canvas and type. Enter starts a new line, Esc finishes |
+| Edit a text you wrote | Click it while the text tool (T) is on |
+| Change the color | C while the pen is on, or click a color in the pen toolbar |
+| Change the line thickness or the text size | Click one of the black dots of different sizes in the pen toolbar |
+| Erase a part | Press X while the pen is on, then drag over it |
+| Undo | Z or Ctrl + Z while the pen is on |
+| Erase everything | Click "Clear all" in the pen toolbar |
+| Keep it for the next time | Click "Save" in the pen toolbar |
+
+### About saving and exporting
 
 "Save" in the pen toolbar keeps your lines and texts in a separate file, `talk.ink.json` for `talk.md`. In the browser it is downloaded: put it next to the Markdown file and open the folder, or select both files, and they come back on the same scenes. The VS Code extension saves and reads it next to the document. Your Markdown never changes, and what you do not save is gone when you close the presentation.
 
