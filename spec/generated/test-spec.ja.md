@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 122 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 111 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 127 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 113 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -24,6 +24,7 @@
 |---|---|---|---|
 | <a id="ut-camera"></a>UT-CAMERA | **場面を映すカメラ**<br>・… の画面で、場面が中央に、はみ出さずに入る<br>・移動の始まりと終わりは、指定した位置に一致する<br>・遠くへ移るときは、いったん引いてから寄る<br>・中心が … だけ違うときも、止まらずに滑らかに移る<br>・時間は、長すぎも短すぎもしない | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-citation"></a>UT-CITATION | **文献を結び付ける**<br>・1 つ・並べた番号・範囲を結び付ける<br>・文献の書き方: …<br>・文献の見出し: …<br>・ない番号・リンク・コード・一覧の中の番号は、結び付けない<br>・文献の見出しがなければ、番号は文字のまま残す | [SPEC-CONTENT-011](traceability-matrix.ja.md#spec-content-011)<br>[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
+| <a id="ut-diagline"></a>UT-DIAGLINE | **図の部品を書いた行**<br>・フローチャートでは、形を書いた行を選び、文字の中の名前や見た目の行は選ばない<br>・クラス図と ER 図では、中身の終わりまでを選ぶ<br>・状態遷移図では、入れ子の枠・始まりと終わり・何行ものメモを選ぶ<br>・シーケンス図では、同じ相手への何本目かを数える<br>・見分けられない部品は、推測しない | [SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018) | [diagram-lines.test.ts](../../src/core/diagram-lines.test.ts) |
 | <a id="ut-doc"></a>UT-DOC | **仕様書とマトリクスの中身**<br>・仕様ごとに、上位の要求・定数・種別・検証の方法をまとめる<br>・仕様の番号から、仕様書とマトリクスの同じ仕様へ移れる<br>・一覧に、グループごとの進み具合を書く<br>・英語でも、同じ中身を書く | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-facts"></a>UT-FACTS | **サイトにだけ出すもの**<br>・実装のリンクを、宣言の行へ向ける<br>・テストの番号の横に、ページの言語で結果を出す。結果のないものには何も付けない<br>・同じ番号のテストが 1 つでも失敗か未実行なら、合格にしない | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-figure"></a>UT-FIGURE | **図表に寄る範囲**<br>・図表の中心を、画面いっぱいに映す<br>・縦に長い図表は、高さに合わせる<br>・小さな画像には、上限までしか寄らない<br>・もう十分に大きければ、寄らない | [SPEC-CONTENT-014](traceability-matrix.ja.md#spec-content-014) | [figure.test.ts](../../src/viewer/figure.test.ts) |
@@ -169,6 +170,8 @@
 | <a id="st-vscode-06"></a>ST-VSCODE-06 | E キーとボタンで、場面を書いた行へ移る | [SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-07"></a>ST-VSCODE-07 | ノートを別の窓に出し、そこからも発表を進められる | [SPEC-PLACE-009](traceability-matrix.ja.md#spec-place-009) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-08"></a>ST-VSCODE-08 | 書いたものを文書の隣に保存し、次に開くと戻り、ほかで変わっていれば聞く | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031)<br>[SPEC-POINT-032](traceability-matrix.ja.md#spec-point-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-09"></a>ST-VSCODE-09 | 原稿と同期すると、場面・項目・図のブロックを書いた行をエディタで目立たせる | [SPEC-PLACE-017](traceability-matrix.ja.md#spec-place-017)<br>[SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-10"></a>ST-VSCODE-10 | 書いている間はエディタを動かさず、隠れた文書は発表を隠さずに出す | [SPEC-PLACE-019](traceability-matrix.ja.md#spec-place-019) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 

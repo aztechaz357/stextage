@@ -7,6 +7,7 @@ import {
   type View,
   zoomAt,
 } from '../core/camera.ts';
+import type { Lines } from '../core/diagram-lines.ts';
 import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
@@ -15,6 +16,7 @@ import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { figureAt, figureRect, viewOfFigure } from './figure.ts';
 import { createLaser } from './laser.ts';
+import { linesOf } from './lines.ts';
 import { createPen, type PenState } from './pen.ts';
 import { createReferenceCard } from './reference.ts';
 import { splitBlocks } from './split.ts';
@@ -37,6 +39,8 @@ export interface Position {
   note: string;
   /** 次に映すものの題名。最後なら undefined */
   next: string | undefined;
+  /** いま話している所の、元の文書での行。全体の表示では undefined */
+  lines: Lines | undefined;
 }
 
 /** ページの要素とは別に持つもの */
@@ -178,7 +182,17 @@ export async function startPlayer(
       title: detailOf(index)?.title ?? '',
       note: detailOf(index)?.note ?? '',
       next: detailOf(index + 1)?.title,
+      lines: linesNow(),
     });
+  }
+
+  // @trace SPEC-PLACE-017 SPEC-PLACE-018
+  /** 寄っている図表か、強調している項目の行。どちらもなければ、いまのページの行 */
+  function linesNow(): Lines | undefined {
+    const page = pageOf(index);
+    if (overview || !page) return;
+    const item = free ? undefined : (arrow ?? itemsOf(index)[step]);
+    return linesOf(figure ?? item ?? page) ?? linesOf(page);
   }
 
   /** ページの中の、強調する単位 */

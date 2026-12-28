@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.13.0
+
+- Sync with the editor: press H in the presentation to highlight the lines you are presenting. It follows the current scene, the item in the spotlight, and the selected block or arrow of a Mermaid diagram
+
 ## 0.12.0
 
 - Click an image, a diagram or a table to zoom in on it, and click again to return to the scene, also in exported HTML files

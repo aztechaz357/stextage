@@ -1,10 +1,12 @@
 import DOMPurify from 'dompurify';
 import hljs from 'highlight.js/lib/common';
-import type { Token } from 'marked';
+import type { Token, Tokens } from 'marked';
+import { findInDiagram } from '../core/diagram-lines.ts';
 import { markdown } from '../core/markdown.ts';
-import type { Deck, Scene } from '../core/parse.ts';
+import { countLines, type Deck, type Scene } from '../core/parse.ts';
 import { resolveLocalPath } from '../core/paths.ts';
 import type { RenderedDeck, RenderedScene } from '../viewer/deck.ts';
+import { LINES, readLines, writeLines } from '../viewer/lines.ts';
 import type { Messages } from './messages.ts';
 
 /** 1 つの文書を HTML にする間、共通で使うもの */
@@ -13,6 +15,8 @@ interface Context {
   /** 文書から参照しているファイルを読む。なければ undefined */
   readFile: (path: string) => Promise<Blob | undefined>;
   messages: Messages;
+  /** 元の文書での行を、要素に付けるか */
+  markLines?: boolean;
 }
 
 export async function renderDeck(deck: Deck, context: Context): Promise<RenderedDeck> {
@@ -20,7 +24,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
     title: scene.title,
     notes: scene.notes,
     lines: scene.lines,
-    pages: await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context))),
+    pages: await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context, deck.lines))),
     children: await Promise.all(scene.children.map(renderScene)),
   });
   return {
@@ -39,14 +43,23 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
 }
 
 // @trace SPEC-CONTENT-004 SPEC-CONTENT-005
-async function renderPage(tokens: Token[], context: Context): Promise<string> {
-  const html = DOMPurify.sanitize(markdown.parser(tokens), {
+async function renderPage(
+  tokens: Token[],
+  context: Context,
+  lines?: Deck['lines'],
+): Promise<string> {
+  const source =
+    context.markLines && lines
+      ? tokens.map((token) => lineMark(token, lines.get(token)) + markdown.parser([token])).join('')
+      : markdown.parser(tokens);
+  const html = DOMPurify.sanitize(source, {
     FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select'],
     FORBID_ATTR: ['style', 'id', 'srcset'],
   });
   // 画面とは別の文書で組み立て、途中で画像を読みに行かせない
   const { body } = new DOMParser().parseFromString(html, 'text/html');
   wrapText(body);
+  attachLines(body);
   for (const link of body.querySelectorAll('a')) {
     link.target = '_blank';
     link.rel = 'noopener';
@@ -68,6 +81,61 @@ async function renderPage(tokens: Token[], context: Context): Promise<string> {
     ...[...body.querySelectorAll('code.math')].map((code) => drawFormula(code, context)),
   ]);
   return body.innerHTML;
+}
+
+// @trace SPEC-PLACE-017
+/**
+ * ブロックの直前に置く、行の印。一覧では、項目ごとの行を続ける。
+ * label なら、HTML で書いた SVG の途中に入っても、SVG を終わらせない
+ */
+function lineMark(token: Token, start: number | undefined): string {
+  if (start === undefined) return '';
+  const linesFrom = (first: number, { raw }: { raw: string }) =>
+    writeLines({ first, last: first + countLines(raw.trimEnd()) });
+  const marks = [linesFrom(start, token)];
+  let next = start;
+  for (const item of token.type === 'list' ? (token as Tokens.List).items : []) {
+    marks.push(linesFrom(next, item));
+    next += countLines(item.raw);
+  }
+  return `<label ${LINES}="${marks.join(' ')}"></label>`;
+}
+
+/** 行の印を外し、次の要素に行を付ける。一覧なら、項目に付ける */
+function attachLines(body: HTMLElement): void {
+  for (const mark of body.querySelectorAll(`label[${LINES}]`)) {
+    const [whole = '', ...items] = (mark.getAttribute(LINES) ?? '').split(' ');
+    const block = mark.nextElementSibling;
+    mark.remove();
+    if (!block) continue;
+    if (block.matches('ul, ol') && block.children.length === items.length)
+      for (const [i, item] of [...block.children].entries())
+        item.setAttribute(LINES, items[i] ?? whole);
+    else block.setAttribute(LINES, whole);
+  }
+}
+
+/** 描いたものに置き換えるとき、行を引き継ぐ */
+function keepLines(from: Element, to: Element): void {
+  const lines = from.getAttribute(LINES);
+  if (lines) to.setAttribute(LINES, lines);
+}
+
+// @trace SPEC-PLACE-018
+/** 図の部品にも、それを書いた行を付ける */
+function markParts(figure: Element, code: string): void {
+  const block = readLines(figure.getAttribute(LINES));
+  if (!block) return;
+  // コードは、``` の次の行から始まる
+  const start = block.first + 1;
+  for (const part of figure.querySelectorAll('[data-ast]')) {
+    const found = findInDiagram(code, part.getAttribute('data-ast') ?? '');
+    if (found)
+      part.setAttribute(
+        LINES,
+        writeLines({ first: start + found.first, last: start + found.last }),
+      );
+  }
 }
 
 /** ページを分けるときに失わないよう、裸の文字を段落に入れる */
@@ -120,6 +188,8 @@ async function drawDiagram(code: Element, { messages }: Context): Promise<void> 
     const figure = code.ownerDocument.createElement('div');
     figure.className = 'diagram';
     figure.innerHTML = svg;
+    keepLines(block, figure);
+    markParts(figure, code.textContent ?? '');
     block.replaceWith(figure);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
@@ -142,6 +212,7 @@ async function drawFormula(code: Element, { messages }: Context): Promise<void> 
       wrap: 'tex',
     });
     formula.className = displayMode ? 'formula display' : 'formula';
+    keepLines(code, formula);
     code.replaceWith(formula);
   } catch (error) {
     formula.className = 'notice';

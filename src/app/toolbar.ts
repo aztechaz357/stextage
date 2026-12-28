@@ -13,7 +13,7 @@ export function onClick(id: string, action: () => void): void {
 
 // @trace SPEC-MOVE-014
 /** 使っている機能のボタンを、押し込んだ見た目にする */
-export function setPressed(id: Mode | 'notes' | 'fullscreen', on: boolean): void {
+export function setPressed(id: Mode | 'notes' | 'sync' | 'fullscreen', on: boolean): void {
   find(id).ariaPressed = String(on);
 }
 addEventListener('fullscreenchange', () =>

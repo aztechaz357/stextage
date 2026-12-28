@@ -18,6 +18,8 @@ export type ToView =
   | { type: 'focus' }
   /** ノートの画面を開いた、閉じた */
   | { type: 'notes'; open: boolean }
+  /** エディタとの同期を始めた、やめた */
+  | { type: 'sync'; on: boolean }
   | Control
   | { type: 'image'; id: number; image?: { data: Uint8Array<ArrayBuffer>; type: string } };
 
@@ -30,7 +32,9 @@ export type FromView =
   | { type: 'edit'; line: number }
   /** ノートの画面を開く。開いていれば閉じる */
   | { type: 'notes' }
-  /** 場面が変わった */
+  /** エディタとの同期を始める。使っていればやめる */
+  | { type: 'sync' }
+  /** 場面か、強調している項目が変わった */
   | { type: 'position'; position: Position }
   | { type: 'read'; id: number; path: string }
   /** 面の上に書いたものを保存する */

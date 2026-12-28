@@ -19,7 +19,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
-| [PLACE Other places to use it](#place) | 4 | 16 | Implemented |
+| [PLACE Other places to use it](#place) | 5 | 19 | Implemented |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
 | [ARCH Structure and development](#arch) | 2 | 7 | Implemented |
@@ -393,6 +393,16 @@ Ways to use it outside the browser page.
 | Reason |  | Finding the place to edit in a long document takes time |  |
 | Specification | [SPEC-PLACE-007](specification.md#spec-place-007) | Opens the scene at the cursor in the editor. If the presentation is already open, the same button or command moves it there |  |
 | Specification | [SPEC-PLACE-008](specification.md#spec-place-008) | Moves to the line where the current scene is written, with E or a button in the presentation |  |
+
+### REQ-PLACE-05 You can see in the editor which text you are presenting
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-PLACE-05** | **You can see in the editor which text you are presenting** | ✅ Implemented |
+| Reason |  | While presenting or checking a document, you want to compare what is on screen with its source |  |
+| Specification | [SPEC-PLACE-017](specification.md#spec-place-017) | While syncing is on (H or a button), highlights the lines of the current page in the editor and scrolls to them. With the spotlight on, highlights only the current paragraph or list item. In the overview, highlights nothing |  |
+| Specification | [SPEC-PLACE-018](specification.md#spec-place-018) | With the diagram spotlight on, highlights the lines where the current block or arrow is written. If they cannot be found, highlights the whole diagram |  |
+| Specification | [SPEC-PLACE-019](specification.md#spec-place-019) | Does not scroll the editor while you are writing in it. If the document is not visible, shows it without hiding the presentation |  |
 
 <a id="privacy"></a>
 
