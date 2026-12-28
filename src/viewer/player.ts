@@ -13,6 +13,7 @@ import { findPlace, findStop, type Place } from '../core/place.ts';
 import { parseInk } from '../core/saved.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
+import { figureAt, figureRect, viewOfFigure } from './figure.ts';
 import { createLaser } from './laser.ts';
 import { createPen, type PenState } from './pen.ts';
 import { createReferenceCard } from './reference.ts';
@@ -124,6 +125,10 @@ export async function startPlayer(
   let arrow: Element | undefined;
   /** 順番から外れて、自由に動かしているか */
   let free = false;
+  /** クリックして寄っている図表 */
+  let figure: Element | undefined;
+  /** 図表に寄ったときに映す範囲。画面の大きさで変わる */
+  let figureView = (): View | undefined => undefined;
   resume(previous?.());
   let animation = 0;
   let view = fitRect(target(), size());
@@ -244,10 +249,55 @@ export async function startPlayer(
   /** いまの場面（か全体）へ移る */
   function moveCamera(): void {
     free = false;
+    leaveFigure();
     updateState();
     const to = fitRect(target(), size());
     const { duration, at } = flight(view, to);
-    animate(to, duration, (t) => at(t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
+    animate(to, duration, (t) => at(ease(t)));
+  }
+
+  function leaveFigure(): void {
+    figure?.removeAttribute('data-zoomed');
+    figure = undefined;
+  }
+
+  // @trace SPEC-CONTENT-014 SPEC-CONTENT-015
+  /** 図表に寄る。寄っている図表なら、場面に戻る */
+  function toggleFigure(next: Element): void {
+    if (next === figure) {
+      moveCamera();
+      return;
+    }
+    // 自由に動かしている間は、ほかの場面の図表にも寄れる
+    const { scene, page = '0' } = next.closest<HTMLElement>('.page')?.dataset ?? {};
+    const stop = layout.stops.findIndex((s) => s.id === scene && s.page === Number(page));
+    const rect = layout.stops[stop]?.rect;
+    if (!rect || (stop !== index && !free)) return;
+    const { k, x, y } = cameraTransform(view, size());
+    const screen = viewport.getBoundingClientRect();
+    const at = figureRect(next);
+    const area = {
+      x: (at.x - screen.x - x) / k,
+      y: (at.y - screen.y - y) / k,
+      w: at.w / k,
+      h: at.h / k,
+    };
+    const fit = () => viewOfFigure(area, rect, size());
+    const to = fit();
+    if (!to) return;
+    if (stop !== index) {
+      index = stop;
+      step = 0;
+      arrow = undefined;
+    }
+    leaveFigure();
+    figure = next;
+    figureView = fit;
+    figure.setAttribute('data-zoomed', '');
+    free = true;
+    updateState();
+    const { duration, at: viewAt } = flight(view, to);
+    animate(to, duration, (t) => viewAt(ease(t)));
   }
 
   function leaveOrder(): void {
@@ -518,9 +568,18 @@ export async function startPlayer(
         if (!pen.isOn()) card.toggle(reference);
         return;
       }
-      card.close();
+      if (card.isOpen()) {
+        card.close();
+        return;
+      }
+      if (pen.isOn()) return;
       const page = pageOf(index);
-      if (spotlight !== 'diagram' || !page) return;
+      const shape = figureAt(clicked);
+      if (spotlight !== 'diagram' || !page || (shape && !shape.matches('.diagram'))) {
+        // Shift を押している間は、文字を選ぶ操作に使う
+        if (shape && !event.shiftKey) toggleFigure(shape);
+        return;
+      }
       const part = partAt(page, clicked, event.clientX, event.clientY);
       if (!part) return;
       const item = itemsOf(index).indexOf(part);
@@ -536,7 +595,8 @@ export async function startPlayer(
 
   const resize = new ResizeObserver(() => {
     stopMoving();
-    goal = free ? goal : fitRect(target(), size());
+    if (figure) goal = figureView() ?? goal;
+    else if (!free) goal = fitRect(target(), size());
     show(goal);
   });
   addEventListener('keydown', onKey);
@@ -587,6 +647,9 @@ export async function startPlayer(
     },
   };
 }
+
+/** ゆっくり動き始めて、ゆっくり止まる */
+const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
 // @trace SPEC-POINT-006 SPEC-POINT-007
 /** 見出しは、いつも濃いままにする。一覧は、いちばん外側の項目ごとに分ける */

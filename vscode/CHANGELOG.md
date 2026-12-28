@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.12.0
+
+- Click an image, a diagram or a table to zoom in on it, and click again to return to the scene, also in exported HTML files
+
 ## 0.11.0
 
 - Click a footnote (`[^1]`) or the number of a reference (`[1]`, `[1, 3]`, `[2-4]`) to read it on the spot, also in exported HTML files
