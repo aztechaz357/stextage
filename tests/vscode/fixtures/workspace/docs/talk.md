@@ -18,3 +18,5 @@ One
 flowchart LR
   A[Start] --> B[Goal]
 ```
+
+$f'(x)$

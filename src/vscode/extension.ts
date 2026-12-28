@@ -312,6 +312,7 @@ function pageHtml(webview: vscode.Webview, extension: vscode.Uri, name: 'view' |
     `script-src 'nonce-${nonce}'`,
     `style-src ${webview.cspSource} 'unsafe-inline'`,
     'img-src data: https: http:',
+    'font-src data:',
     "form-action 'none'",
     "base-uri 'none'",
   ].join('; ');

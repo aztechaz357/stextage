@@ -27,8 +27,8 @@ requirements:
     specs:
       - id: SPEC-EXPORT-001
         text:
-          en: "Saves one HTML file that contains the diagrams and the local images and works without a network"
-          ja: "図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる"
+          en: "Saves one HTML file that contains the diagrams, the formulas and the local images and works without a network"
+          ja: "図・数式・手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる"
       - id: SPEC-EXPORT-002
         text:
           en: "The laser pointer and the spotlight also work in the exported file"

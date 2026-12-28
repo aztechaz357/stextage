@@ -15,7 +15,7 @@
 |---|---|---|---|
 | [OPEN 文書を開く](#open) | 3 | 6 | 実装済 |
 | [SCENE 見出しから場面を作る](#scene) | 3 | 14 | 実装済 |
-| [CONTENT 場面の中身](#content) | 3 | 5 | 一部は計画（1 件の要求） |
+| [CONTENT 場面の中身](#content) | 4 | 9 | 一部は計画（1 件の要求） |
 | [MOVE 発表中の移動](#move) | 5 | 15 | 実装済 |
 | [POINT 指す・強調する](#point) | 7 | 33 | 実装済 |
 | [EXPORT 書き出し](#export) | 1 | 5 | 実装済 |
@@ -107,7 +107,7 @@ Markdown のファイルを、発表できる状態にする。
 
 ## CONTENT — 場面の中身
 
-図・画像・コード・リンクの見せ方。
+図・画像・コード・リンク・数式の見せ方。
 
 ### REQ-CONTENT-01 図・画像・コードも、そのまま見せられること
 
@@ -128,12 +128,24 @@ Markdown のファイルを、発表できる状態にする。
 | 理由 |  | Markdown には HTML を書けるので、スクリプトも入れられるため |  |
 | 仕様 | [SPEC-CONTENT-005](specification.ja.md#spec-content-005) | 文書の中のスクリプトは動かさない |  |
 
+### REQ-CONTENT-04 TeX で書いた数式を、数式の形で見せられること
+
+| 区分 | ID | 内容 | 状態 |
+|---|---|---|---|
+| **要求** | **REQ-CONTENT-04** | **TeX で書いた数式を、数式の形で見せられること** | ✅ 実装済 |
+| 理由 |  | 論文や技術の文書は数式で説明し、TeX のままでは読みにくいため |  |
+| 説明 |  | 数式は MathML にし、ブラウザが、パソコンにある数式用のフォントで描く。 |  |
+| 仕様 | [SPEC-CONTENT-006](specification.ja.md#spec-content-006) | $...$ を行の中の数式、$$...$$ を独立した行の数式として表示する |  |
+| 仕様 | [SPEC-CONTENT-007](specification.ja.md#spec-content-007) | $5 と $10 のような金額・\$・コードの中の $ は、数式として扱わない |  |
+| 仕様 | [SPEC-CONTENT-008](specification.ja.md#spec-content-008) | 読み取れない数式は、理由と TeX の元の文字を見せる |  |
+| 仕様 | [SPEC-CONTENT-009](specification.ja.md#spec-content-009) | 独立した行の数式がページの幅より広ければ、収まるまで縮める |  |
+
 ### REQ-CONTENT-03 論文も読みやすく見せられること
 
 | 区分 | ID | 内容 | 状態 |
 |---|---|---|---|
 | **要求** | **REQ-CONTENT-03** | **論文も読みやすく見せられること** | 📝 計画 [#8](https://github.com/aztechaz357/stextage/issues/8) |
-| 理由 |  | 論文では、数式・脚注・図の番号を使うため |  |
+| 理由 |  | 論文では、脚注・参考文献や、近づいて見たい図を使うため |  |
 
 <a id="move"></a>
 
@@ -308,7 +320,7 @@ Markdown のファイルを、発表できる状態にする。
 | **要求** | **REQ-EXPORT-01** | **発表を、1 つのファイルで人に渡せること** | ✅ 実装済 |
 | 理由 |  | 何も入れなくても、ネットワークのない会場でも開けるようにするため |  |
 | 説明 |  | Web 上の画像は埋め込まない。開くときに読み込む。 |  |
-| 仕様 | [SPEC-EXPORT-001](specification.ja.md#spec-export-001) | 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる |  |
+| 仕様 | [SPEC-EXPORT-001](specification.ja.md#spec-export-001) | 図・数式・手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる |  |
 | 仕様 | [SPEC-EXPORT-002](specification.ja.md#spec-export-002) | 書き出したファイルでも、レーザーポインターと強調を使える |  |
 | 仕様 | [SPEC-EXPORT-003](specification.ja.md#spec-export-003) | 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える |  |
 | 仕様 | [SPEC-EXPORT-004](specification.ja.md#spec-export-004) | 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする |  |

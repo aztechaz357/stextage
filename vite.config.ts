@@ -23,6 +23,9 @@ export function playerScript(): Plugin {
   };
 }
 
+/** フォントは、書き出す HTML にも入れられるよう、CSS の中に埋め込む */
+export const inlineFonts = (file: string) => (file.endsWith('.woff2') ? true : undefined);
+
 // @trace SPEC-PRIVACY-001 SPEC-PRIVACY-002
 /**
  * 作ったページから、外へ通信できないようにする（Web 上の画像を読むことだけは許す）。
@@ -55,7 +58,11 @@ export function contentSecurityPolicy(connect = "'none'"): Plugin {
 export default defineConfig({
   base: './',
   plugins: [playerScript(), contentSecurityPolicy()],
-  build: { license: { fileName: 'licenses.md' }, chunkSizeWarningLimit: 3000 },
+  build: {
+    license: { fileName: 'licenses.md' },
+    chunkSizeWarningLimit: 3000,
+    assetsInlineLimit: inlineFonts,
+  },
   test: {
     include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
     coverage: {

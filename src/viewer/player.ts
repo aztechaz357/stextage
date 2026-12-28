@@ -616,9 +616,13 @@ async function buildPages(
   };
   const sized = scenes.map(visit);
 
+  // 並べて初めて、数式のフォントを読み始める
+  world.getBoundingClientRect();
   await document.fonts.ready;
   // 読めない画像があっても、残りは表示する
   await Promise.all([...world.querySelectorAll('img')].map((img) => img.decode().catch(() => {})));
+
+  fitFormulas(world);
 
   for (const { id, scene, sections } of drafts) {
     // 高さで分けたページには、元のページのノートを付ける
@@ -645,6 +649,20 @@ async function buildPages(
   };
   sized.forEach(fill);
   return sized;
+}
+
+// @trace SPEC-CONTENT-009
+/** ページの幅より広い数式を、文字を小さくして収める */
+function fitFormulas(world: HTMLElement): void {
+  for (const formula of world.querySelectorAll<HTMLElement>('.formula.display')) {
+    // 番号の付いた式は、収まっていても、ページの幅いっぱいの表になっている
+    const widths = [...(formula.querySelector('math')?.children ?? [])].map(
+      (part) => part.getBoundingClientRect().width,
+    );
+    const ratio = formula.clientWidth / Math.max(1, ...widths);
+    // 端数で収まらないことがないよう、少し余裕を持たせる
+    if (ratio < 0.999) formula.style.fontSize = `${ratio * 99}%`;
+  }
 }
 
 function splitPage(section: HTMLElement): HTMLElement[] {

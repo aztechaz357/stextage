@@ -27,6 +27,8 @@ The terms used in the documents of this repository. When you use a new term, add
 | Export | Saving a presentation as one HTML file that opens on its own |
 | front matter | Settings written between `---` lines at the top of a document |
 | Mermaid | A tool that draws diagrams from definitions written as text |
+| TeX | A way to write formulas as text, such as `\frac{a}{b}` |
+| MathML | HTML elements for formulas, which browsers draw directly |
 
 ## Design and development
 

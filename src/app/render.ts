@@ -1,6 +1,7 @@
 import DOMPurify from 'dompurify';
 import hljs from 'highlight.js/lib/common';
-import { parser, type Token } from 'marked';
+import type { Token } from 'marked';
+import { markdown } from '../core/markdown.ts';
 import type { Deck, Scene } from '../core/parse.ts';
 import { resolveLocalPath } from '../core/paths.ts';
 import type { RenderedDeck, RenderedScene } from '../viewer/deck.ts';
@@ -31,7 +32,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
 
 // @trace SPEC-CONTENT-004 SPEC-CONTENT-005
 async function renderPage(tokens: Token[], context: Context): Promise<string> {
-  const html = DOMPurify.sanitize(parser(tokens), {
+  const html = DOMPurify.sanitize(markdown.parser(tokens), {
     FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select'],
     FORBID_ATTR: ['style', 'id', 'srcset'],
   });
@@ -48,6 +49,7 @@ async function renderPage(tokens: Token[], context: Context): Promise<string> {
     ...[...body.querySelectorAll('code.language-mermaid')].map((code) =>
       drawDiagram(code, context),
     ),
+    ...[...body.querySelectorAll('code.math')].map((code) => drawFormula(code, context)),
   ]);
   return body.innerHTML;
 }
@@ -106,6 +108,31 @@ async function drawDiagram(code: Element, { messages }: Context): Promise<void> 
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     block.before(notice(code.ownerDocument, messages.diagramFailed(reason)));
+  }
+}
+
+// @trace SPEC-CONTENT-006 SPEC-CONTENT-008
+async function drawFormula(code: Element, { messages }: Context): Promise<void> {
+  const { default: temml } = await import('temml');
+  const doc = code.ownerDocument;
+  const displayMode = code.classList.contains('display');
+  // 段落の中にも置くので、段落を途中で終わらせる div は使わない
+  const formula = doc.createElement('span');
+  try {
+    formula.innerHTML = temml.renderToString(code.textContent ?? '', {
+      displayMode,
+      throwOnError: true,
+      // 長い式は、行の終わりで折り返せるようにする
+      wrap: 'tex',
+    });
+    formula.className = displayMode ? 'formula display' : 'formula';
+    code.replaceWith(formula);
+  } catch (error) {
+    formula.className = 'notice';
+    formula.textContent = messages.formulaFailed(
+      error instanceof Error ? error.message : String(error),
+    );
+    code.before(formula);
   }
 }
 

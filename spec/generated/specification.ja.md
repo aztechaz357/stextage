@@ -61,7 +61,11 @@
 | <a id="spec-content-002"></a>**[SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002)** | 開いたフォルダの中の画像を表示する。なければ、その場所を知らせる | [REQ-CONTENT-01](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-content-003"></a>**[SPEC-CONTENT-003](traceability-matrix.ja.md#spec-content-003)** | コードに、言語に合わせた色を付ける | [REQ-CONTENT-01](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-content-004"></a>**[SPEC-CONTENT-004](traceability-matrix.ja.md#spec-content-004)** | リンクは新しいタブで開き、発表を残す | [REQ-CONTENT-01](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-content-005"></a>**[SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005)** | 文書の中のスクリプトは動かさない | [REQ-CONTENT-02](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-content-005"></a>**[SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005)** | 文書の中のスクリプトは動かさない | [REQ-CONTENT-02](requirements-spec.ja.md#content) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-content-006"></a>**[SPEC-CONTENT-006](traceability-matrix.ja.md#spec-content-006)** | $...$ を行の中の数式、$$...$$ を独立した行の数式として表示する | [REQ-CONTENT-04](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-content-007"></a>**[SPEC-CONTENT-007](traceability-matrix.ja.md#spec-content-007)** | $5 と $10 のような金額・\$・コードの中の $ は、数式として扱わない | [REQ-CONTENT-04](requirements-spec.ja.md#content) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-content-008"></a>**[SPEC-CONTENT-008](traceability-matrix.ja.md#spec-content-008)** | 読み取れない数式は、理由と TeX の元の文字を見せる | [REQ-CONTENT-04](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-content-009"></a>**[SPEC-CONTENT-009](traceability-matrix.ja.md#spec-content-009)** | 独立した行の数式がページの幅より広ければ、収まるまで縮める | [REQ-CONTENT-04](requirements-spec.ja.md#content) | 機能 | ST 1 | ✅ 実装済 |
 
 ## MOVE — 発表中の移動
 
@@ -125,11 +129,11 @@
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
-| <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図と手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図・数式・手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](traceability-matrix.ja.md#spec-export-003)** | 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004)** | 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-export-005"></a>**[SPEC-EXPORT-005](traceability-matrix.ja.md#spec-export-005)** | 書き出したファイルに、中で使っている部品のライセンスの全文を入れる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-export-005"></a>**[SPEC-EXPORT-005](traceability-matrix.ja.md#spec-export-005)** | 書き出したファイルに、中で使っている部品のライセンスの全文を入れる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
 
 ## PLACE — ほかの使い方
 

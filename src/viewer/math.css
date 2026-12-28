@@ -1,0 +1,18 @@
+@import "temml/dist/Temml-Local.css";
+
+/* 用意している間は 2 つの発表が同時にあるので、式の番号は発表ごとに数える */
+.viewport {
+  counter-reset: tmlEqnNo;
+}
+.page .formula.display {
+  display: block;
+}
+/* 式の番号を、ページの右端にそろえる */
+.formula mtd:has(> mtext > .tml-eqn, > .tml-tag) {
+  text-align: right;
+}
+@supports (text-align: -webkit-right) {
+  .formula mtd:has(> mtext > .tml-eqn, > .tml-tag) {
+    text-align: -webkit-right;
+  }
+}

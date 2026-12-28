@@ -3,8 +3,8 @@ title:
   en: "Content of a scene"
   ja: "場面の中身"
 summary:
-  en: "How diagrams, images, code and links are shown."
-  ja: "図・画像・コード・リンクの見せ方。"
+  en: "How diagrams, images, code, links and formulas are shown."
+  ja: "図・画像・コード・リンク・数式の見せ方。"
 requirements:
   - id: REQ-CONTENT-01
     text:
@@ -44,12 +44,40 @@ requirements:
         text:
           en: "Never runs scripts written in the document"
           ja: "文書の中のスクリプトは動かさない"
+  - id: REQ-CONTENT-04
+    text:
+      en: "Formulas written in TeX can be presented as formulas"
+      ja: "TeX で書いた数式を、数式の形で見せられること"
+    reason:
+      en: "Papers and technical documents explain with formulas, and they are hard to read as TeX source"
+      ja: "論文や技術の文書は数式で説明し、TeX のままでは読みにくいため"
+    description:
+      en: "Formulas become MathML, which the browser draws with the math font of the device."
+      ja: "数式は MathML にし、ブラウザが、パソコンにある数式用のフォントで描く。"
+    status: implemented
+    specs:
+      - id: SPEC-CONTENT-006
+        text:
+          en: "Shows $...$ as a formula within the line and $$...$$ as a formula on its own line"
+          ja: "$...$ を行の中の数式、$$...$$ を独立した行の数式として表示する"
+      - id: SPEC-CONTENT-007
+        text:
+          en: "Does not treat amounts such as $5 and $10, \\$, or a $ in code as formulas"
+          ja: "$5 と $10 のような金額・\\$・コードの中の $ は、数式として扱わない"
+      - id: SPEC-CONTENT-008
+        text:
+          en: "If a formula cannot be read, shows the reason and the TeX source"
+          ja: "読み取れない数式は、理由と TeX の元の文字を見せる"
+      - id: SPEC-CONTENT-009
+        text:
+          en: "Shrinks a formula on its own line to fit if it is wider than the page"
+          ja: "独立した行の数式がページの幅より広ければ、収まるまで縮める"
   - id: REQ-CONTENT-03
     text:
       en: "Papers can be read comfortably"
       ja: "論文も読みやすく見せられること"
     reason:
-      en: "Papers use formulas, footnotes and figure numbers"
-      ja: "論文では、数式・脚注・図の番号を使うため"
+      en: "Papers use footnotes, references and figures that need a closer look"
+      ja: "論文では、脚注・参考文献や、近づいて見たい図を使うため"
     status: planned
     issue: 8

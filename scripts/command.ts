@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { build } from 'vite';
-import { contentSecurityPolicy, playerScript } from '../vite.config.ts';
+import { contentSecurityPolicy, inlineFonts, playerScript } from '../vite.config.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const source = join(root, 'command');
@@ -28,6 +28,7 @@ const app = build({
     outDir: join(out, 'app'),
     chunkSizeWarningLimit: 3000,
     license: { fileName: 'licenses.md' },
+    assetsInlineLimit: inlineFonts,
   },
 });
 /** ターミナルで動く部分 */

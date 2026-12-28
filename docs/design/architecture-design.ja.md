@@ -33,6 +33,7 @@ Markdown のファイルを、広い 1 枚の面をズームと移動でたど�
 | Markdown の解析 | marked | ブロックごとのデータを得られ、場面に分けやすい |
 | HTML の無害化 | DOMPurify | 人からもらった文書のスクリプトを取り除く |
 | 図 | Mermaid 13 | 文書で広く使われている。図があるときだけ読み込む |
+| 数式 | Temml | TeX を MathML に変える。ブラウザが描くので、書き出したファイルに大きなフォントを入れなくてよい。数式があるときだけ読み込む |
 | コードの色 | highlight.js | 必要な言語がそろっていて、軽い |
 | カメラの移動 | d3-interpolate の `interpolateZoom` | 遠くへ移るときに、引いてから寄る動きを計算できる |
 | 検査・整形 | Biome 2 | 1 つで済み、速い |
@@ -47,7 +48,7 @@ Markdown のファイルを、広い 1 枚の面をズームと移動でたど�
 ```mermaid
 flowchart TD
     M["Markdown"] -->|"parseDeck"| D["場面の木"]
-    D -->|"renderDeck<br>図・画像・無害化"| R["RenderedDeck<br>（安全な HTML）"]
+    D -->|"renderDeck<br>図・数式・画像・無害化"| R["RenderedDeck<br>（安全な HTML）"]
     R -->|"startPlayer"| P["大きさを測り、<br>ページに分ける"]
     P -->|"layoutDeck"| L["面の上の配置と、<br>たどる順"]
     L --> C["カメラで映す"]
@@ -121,6 +122,7 @@ flowchart TD
 
 ## 6. 今の限界
 
-- 数式と脚注は、論文のようには表示しない（[#8](https://github.com/aztechaz357/stextage/issues/8)）
+- 数式の見た目は、パソコンにある数式用のフォントで変わる。フォントのない環境では、記号の大きさが合わないことがある
+- 脚注は、論文のようには表示しない（[#8](https://github.com/aztechaz357/stextage/issues/8)）
 - ブラウザのアプリは、選んだファイルの変更には気づかない。直したら開き直すか、コマンドを使う
 - コマンドでの書き出しには、Chrome か Edge が要る

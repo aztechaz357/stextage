@@ -18,6 +18,7 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 
 - **Zooms instead of flipping slides.** Each heading becomes a scene, and deeper headings sit inside their parent. Your audience always sees where they are.
 - **Draws Mermaid diagrams.** Walk through a flowchart, a state diagram or a sequence diagram one block at a time.
+- **Shows formulas.** `$...$` and `$$...$$` written in TeX appear as formulas.
 - **Shows your images.** Images in your workspace appear as they are.
 - **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
@@ -74,6 +75,7 @@ flowchart LR
 ````
 
 - `---` starts a new page in the same scene. Long content is also split into pages, including long tables, lists and code.
+- `$x^2$` is a formula within the line and `$$...$$` a formula on its own line, written in TeX. If an ordinary `$` is taken as a formula, write `\$`.
 - `<!-- note: what to say -->` is a speaker note. It is never shown in the presentation or put in exported files.
 
 ## Privacy
