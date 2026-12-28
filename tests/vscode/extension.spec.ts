@@ -108,6 +108,7 @@ test('ST-VSCODE-01 エディタの上のボタンで横に開き、キーとボ�
   await expect(talk.locator('[data-current] h2')).toHaveText('Second');
   await window.keyboard.press('ArrowRight');
   await expect(talk.locator('[data-current] .diagram svg')).toBeVisible();
+  await expect(talk.locator('[data-current] math')).toBeVisible();
   await talk.getByRole('button', { name: 'Laser' }).click();
   await expect(talk.locator('.viewport')).toHaveAttribute('data-laser');
   await expect(talk.getByRole('button', { name: 'Laser' })).toHaveAttribute('aria-pressed', 'true');

@@ -1,4 +1,5 @@
-import { lexer, type Token, type Tokens, walkTokens } from 'marked';
+import type { Token, Tokens } from 'marked';
+import { markdown } from './markdown.ts';
 
 export interface Scene {
   title: string;
@@ -31,7 +32,7 @@ export function parseDeck(source: string): Deck {
   /** 次に読むものの行 */
   let next = countLines(text) - countLines(body);
 
-  for (const token of lexer(body)) {
+  for (const token of markdown.lexer(body)) {
     const line = next;
     next += countLines(token.raw);
     const note = noteOf(token);
@@ -111,7 +112,7 @@ const isComment = (token: Token) =>
 function noteOf(token: Token): string {
   const notes: string[] = [];
   // 渡す処理は同期なので、戻り値を待つ必要はない
-  void walkTokens([token], ({ type, raw }) => {
+  void markdown.walkTokens([token], ({ type, raw }) => {
     if (type !== 'html') return;
     for (const [, text] of raw.matchAll(/<!--\s*note:([\s\S]*?)-->/gi))
       notes.push(text?.trim() ?? '');
@@ -125,6 +126,7 @@ function plainText(tokens: Token[]): string {
   return tokens
     .map((token) => {
       if (token.type === 'html') return '';
+      if (token.type === 'math') return String(token.text);
       if ('tokens' in token && token.tokens) return plainText(token.tokens);
       return 'text' in token ? decodeEntities(String(token.text)) : '';
     })

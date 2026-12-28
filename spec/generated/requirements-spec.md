@@ -15,7 +15,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 |---|---|---|---|
 | [OPEN Opening a document](#open) | 3 | 6 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
-| [CONTENT Content of a scene](#content) | 3 | 5 | Partly planned (requirements: 1) |
+| [CONTENT Content of a scene](#content) | 4 | 9 | Partly planned (requirements: 1) |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
 | [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
@@ -107,7 +107,7 @@ Splits a document into scenes and arranges them on one big canvas.
 
 ## CONTENT — Content of a scene
 
-How diagrams, images, code and links are shown.
+How diagrams, images, code, links and formulas are shown.
 
 ### REQ-CONTENT-01 Diagrams, images and code can be presented as they are
 
@@ -128,12 +128,24 @@ How diagrams, images, code and links are shown.
 | Reason |  | Markdown can contain HTML, so it could contain a script |  |
 | Specification | [SPEC-CONTENT-005](specification.md#spec-content-005) | Never runs scripts written in the document |  |
 
+### REQ-CONTENT-04 Formulas written in TeX can be presented as formulas
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-CONTENT-04** | **Formulas written in TeX can be presented as formulas** | ✅ Implemented |
+| Reason |  | Papers and technical documents explain with formulas, and they are hard to read as TeX source |  |
+| Notes |  | Formulas become MathML, which the browser draws with the math font of the device. |  |
+| Specification | [SPEC-CONTENT-006](specification.md#spec-content-006) | Shows $...$ as a formula within the line and $$...$$ as a formula on its own line |  |
+| Specification | [SPEC-CONTENT-007](specification.md#spec-content-007) | Does not treat amounts such as $5 and $10, \$, or a $ in code as formulas |  |
+| Specification | [SPEC-CONTENT-008](specification.md#spec-content-008) | If a formula cannot be read, shows the reason and the TeX source |  |
+| Specification | [SPEC-CONTENT-009](specification.md#spec-content-009) | Shrinks a formula on its own line to fit if it is wider than the page |  |
+
 ### REQ-CONTENT-03 Papers can be read comfortably
 
 | Type | ID | Content | Status |
 |---|---|---|---|
 | **Requirement** | **REQ-CONTENT-03** | **Papers can be read comfortably** | 📝 Planned [#8](https://github.com/aztechaz357/stextage/issues/8) |
-| Reason |  | Papers use formulas, footnotes and figure numbers |  |
+| Reason |  | Papers use footnotes, references and figures that need a closer look |  |
 
 <a id="move"></a>
 
@@ -308,7 +320,7 @@ Saves a presentation as a file you can hand to others.
 | **Requirement** | **REQ-EXPORT-01** | **You can hand over a presentation as one file** | ✅ Implemented |
 | Reason |  | So that it opens without installing anything, even where there is no network |  |
 | Notes |  | Images from the web are not embedded. They are loaded when the file is opened. |  |
-| Specification | [SPEC-EXPORT-001](specification.md#spec-export-001) | Saves one HTML file that contains the diagrams and the local images and works without a network |  |
+| Specification | [SPEC-EXPORT-001](specification.md#spec-export-001) | Saves one HTML file that contains the diagrams, the formulas and the local images and works without a network |  |
 | Specification | [SPEC-EXPORT-002](specification.md#spec-export-002) | The laser pointer and the spotlight also work in the exported file |  |
 | Specification | [SPEC-EXPORT-003](specification.md#spec-export-003) | The exported file starts with the spotlight that was in use when it was exported, so it also works on a phone, which has no keys |  |
 | Specification | [SPEC-EXPORT-004](specification.md#spec-export-004) | Shows a guide to the main keys for `guideTime` (8000 ms) when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English |  |

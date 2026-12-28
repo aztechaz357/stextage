@@ -4,6 +4,7 @@ import { parseDeck } from '../core/parse.ts';
 import { inkPath } from '../core/paths.ts';
 import { packInk, parseInk } from '../core/saved.ts';
 import type { RenderedDeck } from '../viewer/deck.ts';
+import '../viewer/math.css';
 import '../viewer/player.css';
 import { type Player, type Position, startPlayer, toggleFullscreen } from '../viewer/player.ts';
 import { load, save } from '../viewer/storage.ts';

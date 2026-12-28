@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 110 | 110 |
-| Implemented specifications → code (constraints excluded) | 109 | 109 |
-| Tests → specifications | 128 | 128 |
+| Implemented specifications → tests | 114 | 114 |
+| Implemented specifications → code (constraints excluded) | 113 | 113 |
+| Tests → specifications | 133 | 133 |
 | Planned requirements | 1 | — |
 
 ## 2. Requirement → specification → code → test
@@ -58,7 +58,11 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-CONTENT-01](requirements-spec.md#content) | <a id="spec-content-002"></a>**[SPEC-CONTENT-002](specification.md#spec-content-002)** Shows images inside the opened folder. If an image is missing, shows its path | [embedImage](../../src/app/render.ts)<br>[resolveLocalPath](../../src/core/paths.ts) | [ST-CONTENT-02](test-spec.md#st-content-02)<br>[UT-PATH](test-spec.md#ut-path) | ✅ |
 | [REQ-CONTENT-01](requirements-spec.md#content) | <a id="spec-content-003"></a>**[SPEC-CONTENT-003](specification.md#spec-content-003)** Colors code according to its language | [highlight](../../src/app/render.ts) | [ST-CONTENT-04](test-spec.md#st-content-04) | ✅ |
 | [REQ-CONTENT-01](requirements-spec.md#content) | <a id="spec-content-004"></a>**[SPEC-CONTENT-004](specification.md#spec-content-004)** Opens links in a new tab so that the presentation stays open | [renderPage](../../src/app/render.ts) | [ST-CONTENT-04](test-spec.md#st-content-04) | ✅ |
-| [REQ-CONTENT-02](requirements-spec.md#content) | <a id="spec-content-005"></a>**[SPEC-CONTENT-005](specification.md#spec-content-005)** Never runs scripts written in the document | [renderPage](../../src/app/render.ts) | [ST-CONTENT-03](test-spec.md#st-content-03) | ✅ |
+| [REQ-CONTENT-02](requirements-spec.md#content) | <a id="spec-content-005"></a>**[SPEC-CONTENT-005](specification.md#spec-content-005)** Never runs scripts written in the document | [renderPage](../../src/app/render.ts) | [ST-CONTENT-03](test-spec.md#st-content-03)<br>[ST-MATH-02](test-spec.md#st-math-02) | ✅ |
+| [REQ-CONTENT-04](requirements-spec.md#content) | <a id="spec-content-006"></a>**[SPEC-CONTENT-006](specification.md#spec-content-006)** Shows $...$ as a formula within the line and $$...$$ as a formula on its own line | [drawFormula](../../src/app/render.ts)<br>[markdown](../../src/core/markdown.ts) | [ST-MATH-01](test-spec.md#st-math-01)<br>[UT-MATH](test-spec.md#ut-math) | ✅ |
+| [REQ-CONTENT-04](requirements-spec.md#content) | <a id="spec-content-007"></a>**[SPEC-CONTENT-007](specification.md#spec-content-007)** Does not treat amounts such as $5 and $10, \$, or a $ in code as formulas | [markdown](../../src/core/markdown.ts) | [ST-MATH-01](test-spec.md#st-math-01)<br>[UT-MATH](test-spec.md#ut-math) | ✅ |
+| [REQ-CONTENT-04](requirements-spec.md#content) | <a id="spec-content-008"></a>**[SPEC-CONTENT-008](specification.md#spec-content-008)** If a formula cannot be read, shows the reason and the TeX source | [drawFormula](../../src/app/render.ts) | [ST-MATH-02](test-spec.md#st-math-02) | ✅ |
+| [REQ-CONTENT-04](requirements-spec.md#content) | <a id="spec-content-009"></a>**[SPEC-CONTENT-009](specification.md#spec-content-009)** Shrinks a formula on its own line to fit if it is wider than the page | [fitFormulas](../../src/viewer/player.ts) | [ST-MATH-03](test-spec.md#st-math-03) | ✅ |
 
 ### MOVE — Moving around
 
@@ -122,11 +126,11 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Requirement | Specification | Code | Tests | Status |
 |---|---|---|---|---|
-| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.md#spec-export-001)** Saves one HTML file that contains the diagrams and the local images and works without a network | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.md#st-export-01) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](specification.md#spec-export-001)** Saves one HTML file that contains the diagrams, the formulas and the local images and works without a network | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.md#st-export-01)<br>[ST-MATH-04](test-spec.md#st-math-04) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](specification.md#spec-export-002)** The laser pointer and the spotlight also work in the exported file | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.md#st-diag-06)<br>[ST-LASER-06](test-spec.md#st-laser-06)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](specification.md#spec-export-003)** The exported file starts with the spotlight that was in use when it was exported, so it also works on a phone, which has no keys | [exportHtml](../../src/app/export.ts) | [ST-DIAG-06](test-spec.md#st-diag-06)<br>[ST-SPOT-05](test-spec.md#st-spot-05) | ✅ |
 | [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](specification.md#spec-export-004)** Shows a guide to the main keys for `guideTime` (8000 ms) when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English | [showGuide](../../src/viewer/exported.ts) | [ST-GUIDE-01](test-spec.md#st-guide-01) | ✅ |
-| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-005"></a>**[SPEC-EXPORT-005](specification.md#spec-export-005)** The exported file contains the license text of the libraries inside it | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.md#st-export-01) | ✅ |
+| [REQ-EXPORT-01](requirements-spec.md#export) | <a id="spec-export-005"></a>**[SPEC-EXPORT-005](specification.md#spec-export-005)** The exported file contains the license text of the libraries inside it | [exportHtml](../../src/app/export.ts) | [ST-EXPORT-01](test-spec.md#st-export-01)<br>[ST-MATH-04](test-spec.md#st-math-04) | ✅ |
 
 ### PLACE — Other places to use it
 
@@ -222,13 +226,17 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [render.ts](../../src/app/render.ts) | [paths.ts](../../src/core/paths.ts) | UT | ST | SA |
-|---|---|---|---|---|---|
-| [SPEC-CONTENT-001](#spec-content-001) | ● |  |  | 1 |  |
-| [SPEC-CONTENT-002](#spec-content-002) | ● | ● | 1 | 1 |  |
-| [SPEC-CONTENT-003](#spec-content-003) | ● |  |  | 1 |  |
-| [SPEC-CONTENT-004](#spec-content-004) | ● |  |  | 1 |  |
-| [SPEC-CONTENT-005](#spec-content-005) | ● |  |  | 1 |  |
+| Specification | [render.ts](../../src/app/render.ts) | [markdown.ts](../../src/core/markdown.ts) | [paths.ts](../../src/core/paths.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|
+| [SPEC-CONTENT-001](#spec-content-001) | ● |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-002](#spec-content-002) | ● |  | ● |  | 1 | 1 |  |
+| [SPEC-CONTENT-003](#spec-content-003) | ● |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-004](#spec-content-004) | ● |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-005](#spec-content-005) | ● |  |  |  |  | 2 |  |
+| [SPEC-CONTENT-006](#spec-content-006) | ● | ● |  |  | 1 | 1 |  |
+| [SPEC-CONTENT-007](#spec-content-007) |  | ● |  |  | 1 | 1 |  |
+| [SPEC-CONTENT-008](#spec-content-008) | ● |  |  |  |  | 1 |  |
+| [SPEC-CONTENT-009](#spec-content-009) |  |  |  | ● |  | 1 |  |
 
 ### MOVE — Moving around
 
@@ -298,11 +306,11 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Specification | [export.ts](../../src/app/export.ts) | [exported.ts](../../src/viewer/exported.ts) | UT | ST | SA |
 |---|---|---|---|---|---|
-| [SPEC-EXPORT-001](#spec-export-001) | ● |  |  | 1 |  |
+| [SPEC-EXPORT-001](#spec-export-001) | ● |  |  | 2 |  |
 | [SPEC-EXPORT-002](#spec-export-002) | ● |  |  | 3 |  |
 | [SPEC-EXPORT-003](#spec-export-003) | ● |  |  | 2 |  |
 | [SPEC-EXPORT-004](#spec-export-004) |  | ● |  | 1 |  |
-| [SPEC-EXPORT-005](#spec-export-005) | ● |  |  | 1 |  |
+| [SPEC-EXPORT-005](#spec-export-005) | ● |  |  | 2 |  |
 
 ### PLACE — Other places to use it
 
@@ -383,7 +391,7 @@ Look up which specifications a file affects before changing it.
 | [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016), [SPEC-POINT-031](#spec-point-031) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
-| [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005) |
+| [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005), [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-008](#spec-content-008) |
 | [src/app/toolbar.ts](../../src/app/toolbar.ts) | [SPEC-MOVE-013](#spec-move-013), [SPEC-MOVE-014](#spec-move-014) |
 | [src/command/browser.ts](../../src/command/browser.ts) | [SPEC-PLACE-014](#spec-place-014) |
 | [src/command/export.ts](../../src/command/export.ts) | [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-016](#spec-place-016) |
@@ -393,6 +401,7 @@ Look up which specifications a file affects before changing it.
 | [src/core/images.ts](../../src/core/images.ts) | [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-012](#spec-place-012) |
 | [src/core/ink.ts](../../src/core/ink.ts) | [SPEC-POINT-023](#spec-point-023), [SPEC-POINT-025](#spec-point-025), [SPEC-POINT-026](#spec-point-026) |
 | [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007), [SPEC-SCENE-008](#spec-scene-008), [SPEC-SCENE-009](#spec-scene-009), [SPEC-SCENE-010](#spec-scene-010) |
+| [src/core/markdown.ts](../../src/core/markdown.ts) | [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-007](#spec-content-007) |
 | [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
 | [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002), [SPEC-POINT-030](#spec-point-030) |
@@ -403,7 +412,7 @@ Look up which specifications a file affects before changing it.
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029) |
 | [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-024](#spec-point-024), [SPEC-POINT-025](#spec-point-025), [SPEC-POINT-026](#spec-point-026), [SPEC-POINT-027](#spec-point-027), [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029), [SPEC-POINT-030](#spec-point-030) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-CONTENT-009](#spec-content-009), [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028) |
 | [src/viewer/split.ts](../../src/viewer/split.ts) | [SPEC-SCENE-004](#spec-scene-004), [SPEC-SCENE-011](#spec-scene-011), [SPEC-SCENE-012](#spec-scene-012), [SPEC-SCENE-013](#spec-scene-013), [SPEC-SCENE-014](#spec-scene-014) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008), [SPEC-PLACE-009](#spec-place-009), [SPEC-POINT-030](#spec-point-030), [SPEC-POINT-031](#spec-point-031), [SPEC-POINT-032](#spec-point-032) |
 | [src/vscode/notes.ts](../../src/vscode/notes.ts) | [SPEC-PLACE-009](#spec-place-009) |

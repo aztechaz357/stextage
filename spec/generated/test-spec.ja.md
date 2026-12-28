@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 102 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 99 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 107 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 103 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -32,6 +32,7 @@
 | <a id="ut-lang"></a>UT-LANG | **言語を決める**<br>・ブラウザの表示言語が … なら … で出す<br>・URL の指定 …、前に選んだ言語 …、ブラウザ … の順に見て … | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001) | [messages.test.ts](../../src/app/messages.test.ts) |
 | <a id="ut-layout"></a>UT-LAYOUT | **場面の配置**<br>・# の周りに置いた … 個の ## は、重ならない<br>・# の題名は、周りの ## より大きく見せる<br>・### は ## の枠の中に、小さく、本文と重ならずに置く<br>・文書に書いた順に、ページごとに止まる<br>・1 ページの場面は子を含む枠全体を、複数ページの場面は 1 ページずつ映す<br>・複数の # も重ならず、全体の範囲に収まる<br>・横に空きがあれば、子は縦に積まずに横へ並べる<br>・同じ入力からは、いつも同じ配置になる | [SPEC-SCENE-007](traceability-matrix.ja.md#spec-scene-007)<br>[SPEC-SCENE-008](traceability-matrix.ja.md#spec-scene-008)<br>[SPEC-SCENE-009](traceability-matrix.ja.md#spec-scene-009)<br>[SPEC-SCENE-010](traceability-matrix.ja.md#spec-scene-010) | [layout.test.ts](../../src/core/layout.test.ts) |
 | <a id="ut-line"></a>UT-LINE | **場面を書いた行を覚える**<br>・見出しの行と、区切り線で分けたページの最初の行を、0 から数える<br>・front matter・改行の種類・コードの中の見出しがあっても、ずれない<br>・見出しの前の文と、空のページを消した後も、合っている | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007)<br>[SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008) | [parse.test.ts](../../src/core/parse.test.ts) |
+| <a id="ut-math"></a>UT-MATH | **数式を見分ける**<br>・数式にする: …<br>・数式にしない: …<br>・見出しの数式は、題名に TeX で残す<br>・数式の後の場面も、書いた行がずれない<br>・数式の中の記号を、HTML として出さない | [SPEC-CONTENT-006](traceability-matrix.ja.md#spec-content-006)<br>[SPEC-CONTENT-007](traceability-matrix.ja.md#spec-content-007) | [markdown.test.ts](../../src/core/markdown.test.ts) |
 | <a id="ut-matrix"></a>UT-MATRIX | **仕様とファイルの表**<br>・仕様とファイルの交わる所に、実装の印とテストの数を書く<br>・ほかのグループのファイルを、列に出さない<br>・同じ名前のファイルは、場所まで書く | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-matrixpage"></a>UT-MATRIXPAGE | **サイトの、仕様とファイルの表**<br>・その表だけに、見出しを固定する印を付ける | [SPEC-ARCH-004](traceability-matrix.ja.md#spec-arch-004) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-note"></a>UT-NOTE | **発表者ノートを読み取る**<br>・note: で始まるコメントを、書いた場面とページのノートにする<br>・1 つのページに書いた複数のノートは、順につなぐ<br>・最初の見出しより前のノートは、最初の場面に付ける<br>・ノートしかないページは作らず、前のページに付ける<br>・段落や箇条書きの中に書いたノートも拾い、コードの中は拾わない<br>・ほかのコメントは、ノートにしない | [SPEC-POINT-009](traceability-matrix.ja.md#spec-point-009) | [parse.test.ts](../../src/core/parse.test.ts) |
@@ -96,6 +97,10 @@
 | <a id="st-laser-04"></a>ST-LASER-04 | 出したままでも、場面の移動・ドラッグ・全体の表示とクリックができる | [SPEC-POINT-004](traceability-matrix.ja.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
 | <a id="st-laser-05"></a>ST-LASER-05 | ボタンでも出せ、指している間は、上の端へ行くまで操作の欄を出さない | [SPEC-POINT-001](traceability-matrix.ja.md#spec-point-001)<br>[SPEC-POINT-004](traceability-matrix.ja.md#spec-point-004) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
 | <a id="st-laser-06"></a>ST-LASER-06 | 書き出した HTML でも使える | [SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [laser.spec.ts](../../tests/e2e/laser.spec.ts) |
+| <a id="st-math-01"></a>ST-MATH-01 | 行の中と独立した行の数式を表示し、金額は文字のまま残す | [SPEC-CONTENT-006](traceability-matrix.ja.md#spec-content-006)<br>[SPEC-CONTENT-007](traceability-matrix.ja.md#spec-content-007) | [math.spec.ts](../../tests/e2e/math.spec.ts) |
+| <a id="st-math-02"></a>ST-MATH-02 | 読み取れない数式は、理由と元の文字を見せ、危険な命令は動かさない | [SPEC-CONTENT-008](traceability-matrix.ja.md#spec-content-008)<br>[SPEC-CONTENT-005](traceability-matrix.ja.md#spec-content-005) | [math.spec.ts](../../tests/e2e/math.spec.ts) |
+| <a id="st-math-03"></a>ST-MATH-03 | ページより広い数式は、番号が付いていても、収まるまで縮める | [SPEC-CONTENT-009](traceability-matrix.ja.md#spec-content-009) | [math.spec.ts](../../tests/e2e/math.spec.ts) |
+| <a id="st-math-04"></a>ST-MATH-04 | 書き出した HTML でも、ネットワークなしで同じ数式を表示する | [SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)<br>[SPEC-EXPORT-005](traceability-matrix.ja.md#spec-export-005) | [math.spec.ts](../../tests/e2e/math.spec.ts) |
 | <a id="st-memo-01"></a>ST-MEMO-01 | T を押してクリックした所に文字を書き、打っている間はキーで発表を動かさない | [SPEC-POINT-028](traceability-matrix.ja.md#spec-point-028) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
 | <a id="st-memo-02"></a>ST-MEMO-02 | 書いた文字をクリックして直し、空にすると消え、どちらも元に戻せる | [SPEC-POINT-028](traceability-matrix.ja.md#spec-point-028) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |
 | <a id="st-memo-03"></a>ST-MEMO-03 | 色と大きさを選べ、打っている途中でも変えられる | [SPEC-POINT-029](traceability-matrix.ja.md#spec-point-029) | [memo.spec.ts](../../tests/e2e/memo.spec.ts) |

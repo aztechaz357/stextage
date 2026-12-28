@@ -61,7 +61,11 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-content-002"></a>**[SPEC-CONTENT-002](traceability-matrix.md#spec-content-002)** | Shows images inside the opened folder. If an image is missing, shows its path | [REQ-CONTENT-01](requirements-spec.md#content) | Functional | UT 1, ST 1 | ✅ Implemented |
 | <a id="spec-content-003"></a>**[SPEC-CONTENT-003](traceability-matrix.md#spec-content-003)** | Colors code according to its language | [REQ-CONTENT-01](requirements-spec.md#content) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-content-004"></a>**[SPEC-CONTENT-004](traceability-matrix.md#spec-content-004)** | Opens links in a new tab so that the presentation stays open | [REQ-CONTENT-01](requirements-spec.md#content) | Functional | ST 1 | ✅ Implemented |
-| <a id="spec-content-005"></a>**[SPEC-CONTENT-005](traceability-matrix.md#spec-content-005)** | Never runs scripts written in the document | [REQ-CONTENT-02](requirements-spec.md#content) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-content-005"></a>**[SPEC-CONTENT-005](traceability-matrix.md#spec-content-005)** | Never runs scripts written in the document | [REQ-CONTENT-02](requirements-spec.md#content) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-content-006"></a>**[SPEC-CONTENT-006](traceability-matrix.md#spec-content-006)** | Shows $...$ as a formula within the line and $$...$$ as a formula on its own line | [REQ-CONTENT-04](requirements-spec.md#content) | Functional | UT 1, ST 1 | ✅ Implemented |
+| <a id="spec-content-007"></a>**[SPEC-CONTENT-007](traceability-matrix.md#spec-content-007)** | Does not treat amounts such as $5 and $10, \$, or a $ in code as formulas | [REQ-CONTENT-04](requirements-spec.md#content) | Functional | UT 1, ST 1 | ✅ Implemented |
+| <a id="spec-content-008"></a>**[SPEC-CONTENT-008](traceability-matrix.md#spec-content-008)** | If a formula cannot be read, shows the reason and the TeX source | [REQ-CONTENT-04](requirements-spec.md#content) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-content-009"></a>**[SPEC-CONTENT-009](traceability-matrix.md#spec-content-009)** | Shrinks a formula on its own line to fit if it is wider than the page | [REQ-CONTENT-04](requirements-spec.md#content) | Functional | ST 1 | ✅ Implemented |
 
 ## MOVE — Moving around
 
@@ -125,11 +129,11 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 
 | Specification | Content | Requirement | Kind | Verified by | Status |
 |---|---|---|---|---|---|
-| <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.md#spec-export-001)** | Saves one HTML file that contains the diagrams and the local images and works without a network | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.md#spec-export-001)** | Saves one HTML file that contains the diagrams, the formulas and the local images and works without a network | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002)** | The laser pointer and the spotlight also work in the exported file | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 3 | ✅ Implemented |
 | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](traceability-matrix.md#spec-export-003)** | The exported file starts with the spotlight that was in use when it was exported, so it also works on a phone, which has no keys | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](traceability-matrix.md#spec-export-004)** | Shows a guide to the main keys for `guideTime` (8000 ms) when the exported file is opened, and a guide to swiping on a touch screen. It is in Japanese if the browser is, and otherwise in English | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 1 | ✅ Implemented |
-| <a id="spec-export-005"></a>**[SPEC-EXPORT-005](traceability-matrix.md#spec-export-005)** | The exported file contains the license text of the libraries inside it | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-export-005"></a>**[SPEC-EXPORT-005](traceability-matrix.md#spec-export-005)** | The exported file contains the license text of the libraries inside it | [REQ-EXPORT-01](requirements-spec.md#export) | Functional | ST 2 | ✅ Implemented |
 
 ## PLACE — Other places to use it
 

@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) | **日本語**
 
+## 0.10.0
+
+- TeX で書いた数式を表示する。`$...$` は行の中に、`$$...$$` は独立した行に置く。書き出した HTML でも、ネットワークなしで表示できる
+
 ## 0.9.0
 
 - 名前を zoomd から Stextage に変えた。zoomd を使っていた場合は、Stextage を入れた後に zoomd を外す。Markdown と `talk.ink.json` は、そのまま使える

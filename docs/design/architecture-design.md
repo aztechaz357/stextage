@@ -33,6 +33,7 @@ What must hold:
 | Reading Markdown | marked | Gives data for each block, which is easy to split into scenes |
 | Cleaning HTML | DOMPurify | Removes scripts from documents made by others |
 | Diagrams | Mermaid 13 | Widely used in documents. Loaded only when there is a diagram |
+| Formulas | Temml | Turns TeX into MathML. The browser draws it, so exported files need no large fonts. Loaded only when there is a formula |
 | Code colors | highlight.js | Covers the languages needed and is small |
 | Camera movement | `interpolateZoom` in d3-interpolate | Calculates a path that zooms out and back in for distant scenes |
 | Checks and formatting | Biome 2 | One fast tool for both |
@@ -121,6 +122,7 @@ Only images from the web written in the document are loaded from their sites. Th
 
 ## 6. Current limits
 
-- Formulas and footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/stextage/issues/8))
+- Formulas look different depending on the math font of the device. Without one, some symbols may have the wrong size
+- Footnotes are not shown as in papers ([#8](https://github.com/aztechaz357/stextage/issues/8))
 - The browser app does not notice changes to the chosen file. Open it again after editing, or use the command
 - Exporting with the command needs Chrome or Edge

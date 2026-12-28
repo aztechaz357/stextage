@@ -1,6 +1,8 @@
 import playerScript from 'virtual:player';
 import license from '../../node_modules/d3-interpolate/LICENSE?raw';
+import mathLicense from '../../node_modules/temml/LICENSE?raw';
 import type { RenderedDeck } from '../viewer/deck.ts';
+import mathCss from '../viewer/math.css?inline';
 import playerCss from '../viewer/player.css?inline';
 import icon from './icon.svg?raw';
 
@@ -13,6 +15,8 @@ export function exportHtml(
 ): string {
   // </script> で途切れないように、< を JSON の書き方で逃がす
   const data = JSON.stringify({ ...deck, spotlight, ink }, withoutNotes).replaceAll('<', '\\u003c');
+  // 数式の見た目とフォントは、使う発表にだけ入れる
+  const math = data.includes('\\u003cmath');
   const script = playerScript.replaceAll('</script', '<\\/script');
   return `<!doctype html>
 <html${deck.lang ? ` lang="${escapeHtml(deck.lang)}"` : ''}>
@@ -21,7 +25,7 @@ export function exportHtml(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(deck.title)}</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
-<style>${playerCss}</style>
+<style>${math ? mathCss : ''}${playerCss}</style>
 </head>
 <body>
 <script type="application/json" id="deck">${data}</script>
@@ -29,7 +33,15 @@ export function exportHtml(
 Stextage. Includes d3-interpolate and d3-color, under this license:
 
 ${license.trim()}
--->
+${
+  math
+    ? `
+The styles and the font for formulas are from Temml, under this license:
+
+${mathLicense.trim()}
+`
+    : ''
+}-->
 <script>${script}</script>
 </body>
 </html>

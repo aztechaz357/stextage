@@ -76,6 +76,14 @@ Notes can have as many lines as you like:
 - numbers you must not forget
 - timing (3 minutes up to here) -->
 
+## Formulas
+
+Formulas written in TeX, such as $e^{i\pi} + 1 = 0$, appear as they should.
+
+$$
+f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+$$
+
 ## Long content becomes pages
 
 A horizontal rule starts a new page in the same scene.

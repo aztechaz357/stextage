@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.10.0
+
+- Formulas written in TeX: `$...$` within a line and `$$...$$` on its own line. They also work in exported HTML files without a network
+
 ## 0.9.0
 
 - The name changed from zoomd to Stextage. If you used zoomd, remove it after installing Stextage. Your Markdown and `talk.ink.json` files work as before
