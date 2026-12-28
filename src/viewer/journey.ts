@@ -1,0 +1,125 @@
+import type { Route } from '../core/flow.ts';
+import type { GameNode } from '../core/game.ts';
+
+const SVG = 'http://www.w3.org/2000/svg';
+const COLORS = ['#ffc400', '#e5342b', '#1e6fe0', '#157f3d', '#ff7ab6'];
+
+/** 選んで進む発表で、通った道を覚え、地図に出す */
+export interface Journey {
+  nodeOf(scene: string): GameNode | undefined;
+  /** 箱から箱へ進んだ */
+  travel(from: string, to: string): void;
+  /** 着いた箱を、見たことにする。演出は、着くたびに出す */
+  arrive(scene: string): void;
+  /** 箱を離れる */
+  leave(): void;
+}
+
+// @trace SPEC-GAME-005 SPEC-GAME-007
+export function createJourney(
+  viewport: HTMLElement,
+  world: HTMLElement,
+  nodes: GameNode[],
+  routes: Route[],
+  /** 場面と、それを入れている箱 */
+  owners: ReadonlyMap<string, string>,
+): Journey {
+  viewport.dataset.game = '';
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const nodeOf = (scene: string) => byId.get(owners.get(scene) ?? '');
+  const parts = (id: string) =>
+    [...world.querySelectorAll<HTMLElement>('[data-scene]')].filter(
+      (el) => owners.get(el.dataset.scene ?? '') === id,
+    );
+  for (const { id, kind } of nodes) for (const el of parts(id)) if (kind) el.dataset.kind = kind;
+
+  const lines = document.createElementNS(SVG, 'svg');
+  lines.classList.add('routes');
+  const drawn = routes.map((route) => {
+    const group = document.createElementNS(SVG, 'g');
+    group.toggleAttribute('data-back', route.back);
+    const path = document.createElementNS(SVG, 'path');
+    path.setAttribute('d', route.path);
+    const tip = document.createElementNS(SVG, 'path');
+    tip.classList.add('tip');
+    tip.setAttribute('d', 'M 0 0 L -44 -26 L -44 26 Z');
+    const { x, y, angle } = route.tip;
+    tip.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
+    group.append(path, tip);
+    lines.append(group);
+    const label = route.label ? document.createElement('div') : undefined;
+    if (label) {
+      label.className = 'route-label';
+      label.textContent = route.label ?? '';
+      label.style.transform = `translate(${route.middle.x}px, ${route.middle.y}px) translate(-50%, -50%)`;
+    }
+    return { route, group, label };
+  });
+  world.prepend(lines, ...drawn.flatMap(({ label }) => label ?? []));
+
+  let arrived: string | undefined;
+  return {
+    nodeOf,
+    travel(from, to) {
+      for (const { route, group, label } of drawn) {
+        if (route.from !== from || route.to !== to) continue;
+        group.setAttribute('data-taken', '');
+        label?.setAttribute('data-taken', '');
+        // 通った道を、通っていない道の上に重ねる
+        lines.append(group);
+      }
+      for (const el of world.querySelectorAll<HTMLElement>('[data-choice]')) {
+        const page = el.closest<HTMLElement>('.page')?.dataset.scene ?? '';
+        const target = owners.get(el.dataset.choice ?? '');
+        if (owners.get(page) === from && target === to) el.setAttribute('data-tried', '');
+      }
+    },
+    arrive(scene) {
+      const node = nodeOf(scene);
+      if (!node || arrived === node.id) return;
+      arrived = node.id;
+      for (const el of parts(node.id)) el.setAttribute('data-seen', '');
+      if (!node.kind) return;
+      viewport.dataset.kind = node.kind;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (node.kind === 'alert') shake(viewport);
+      else celebrate(viewport);
+    },
+    leave() {
+      arrived = undefined;
+      delete viewport.dataset.kind;
+    },
+  };
+}
+
+function shake(viewport: HTMLElement): void {
+  viewport.animate(
+    { translate: ['0', '-14px 6px', '12px -8px', '-8px -4px', '5px 3px', '0'] },
+    { duration: 420, easing: 'ease-out' },
+  );
+}
+
+function celebrate(viewport: HTMLElement): void {
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  viewport.append(layer);
+  const { clientWidth: w, clientHeight: h } = viewport;
+  const falls = Array.from({ length: 70 }, (_, i) => {
+    const piece = document.createElement('i');
+    piece.style.background = COLORS[i % COLORS.length] ?? '';
+    layer.append(piece);
+    const x = Math.random() * w;
+    const end = `${x + (Math.random() - 0.5) * 240}px ${h + 40}px`;
+    return piece.animate(
+      { translate: [`${x}px -40px`, end], rotate: ['0deg', `${360 + Math.random() * 720}deg`] },
+      {
+        duration: 1400 + Math.random() * 1400,
+        delay: Math.random() * 400,
+        easing: 'cubic-bezier(0.3, 0.2, 0.7, 1)',
+        fill: 'both',
+      },
+    ).finished;
+  });
+  // 途中で発表を閉じると、動きが取り消される
+  void Promise.allSettled(falls).then(() => layer.remove());
+}

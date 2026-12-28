@@ -1,0 +1,54 @@
+group: GAME
+title:
+  en: "Presentations you play"
+  ja: "選んで進む発表"
+summary:
+  en: "Moves on by choosing, and shows what each choice leads to."
+  ja: "自分で選んで進み、選んだ結果を見せる。"
+requirements:
+  - id: REQ-GAME-01
+    text:
+      en: "You can write questions, choices and their results in Markdown, and go on by choosing"
+      ja: "問いと選択肢と結果を Markdown に書き、選んで進められること"
+    reason:
+      en: "Seeing the result of your own choice makes you think and stays in memory longer than being told the answer"
+      ja: "答えを順に聞くより、自分で選んだ結果を見るほうが、考えるきっかけになり、記憶にも残るため"
+    status: implemented
+    specs:
+      - id: SPEC-GAME-001
+        text:
+          en: "In a document with <!-- scene: alert --> (failure) or <!-- scene: clear --> (success) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation"
+          ja: "見出しの前に <!-- scene: alert -->（失敗）か <!-- scene: clear -->（クリア）のある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く"
+      - id: SPEC-GAME-002
+        text:
+          en: "A click on a choice or its number key moves to its scene. → highlights the choices in turn, and Enter or Space decides"
+          ja: "選択肢のクリックか、その番号のキーで、行き先の場面へ移る。→ は選択肢を順に目立たせ、Enter かスペースで決める"
+      - id: SPEC-GAME-003
+        text:
+          en: "From a failure scene, → or a button returns to the question. From other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none"
+          ja: "失敗の場面では、→ かボタンで問いに戻る。選択肢のないほかの場面では、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する"
+      - id: SPEC-GAME-004
+        text:
+          en: "← returns to the scene seen just before, not the one written before"
+          ja: "← で、書いた順の前ではなく、直前に見ていた場面へ戻る"
+      - id: SPEC-GAME-005
+        text:
+          en: "Failure and success scenes change their look on arrival. When the system asks for less motion, nothing shakes or falls"
+          ja: "失敗とクリアの場面は、着いたときに見た目を変える。動きを減らす設定では、揺れや紙吹雪を出さない"
+  - id: REQ-GAME-02
+    text:
+      en: "The whole story can be seen as a map"
+      ja: "話の全体を、地図として見られること"
+    reason:
+      en: "To look back on the way taken, and to let people in a hurry go straight to any scene"
+      ja: "通った道を振り返れ、急ぐ人はどの場面へも直接行けるようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-GAME-006
+        text:
+          en: "Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, failures above and below it. Arrows with the words of the choices connect them"
+          ja: "場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、失敗の場面をその上下に置き、選択肢の言葉を付けた矢印で結ぶ"
+      - id: SPEC-GAME-007
+        text:
+          en: "Highlights the arrows taken, and fades the scenes not seen yet"
+          ja: "通った矢印を目立たせ、まだ見ていない場面を薄くする"

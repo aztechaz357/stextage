@@ -1,3 +1,5 @@
+import type { GameNode } from '../core/game.ts';
+
 /** 画面に出せる形にした発表。HTML は無害化済みで、画像も埋め込んである */
 export interface RenderedScene {
   title: string;
@@ -16,6 +18,8 @@ export interface RenderedDeck {
   /** 文書の言語。分からなければ付けない */
   lang?: string;
   scenes: RenderedScene[];
+  /** 選んで進む発表なら、場面のつながり */
+  game?: GameNode[];
   /** 番号を押すと出す、脚注と文献。ボタンの data-reference で選ぶ */
   references?: Record<string, { label: string; html: string }>;
   /** 最初から使う強調。書き出すときに、使っていれば付ける */

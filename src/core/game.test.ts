@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import { layoutFlow } from './flow.ts';
+import type { Rect, SizedScene } from './layout.ts';
+import { parseDeck, type Scene } from './parse.ts';
+
+const text = `# 題名
+
+## 問い
+
+- [左](#落ちた)
+- [右](#落ちた-1)
+- [**まっすぐ**](#Goal)
+
+<!-- scene: alert -->
+## 落ちた！
+
+<!-- scene: alert -->
+## 落ちた？
+
+<!-- scene: clear -->
+## GOAL!
+
+## まとめ
+
+### 細かい話
+`;
+const nodesOf = (source: string) => parseDeck(source).game?.nodes;
+
+// @verifies SPEC-GAME-001 SPEC-GAME-003
+describe('UT-GAME 選んで進む発表の読み取り', () => {
+  it('選択肢の行き先と、結果の種類を読む。同じ名前の見出しも見分ける', () => {
+    const nodes = nodesOf(text) ?? [];
+    expect(nodes.map(({ id, kind }) => [id, kind])).toEqual([
+      ['0', undefined],
+      ['1', undefined],
+      ['2', 'alert'],
+      ['3', 'alert'],
+      ['4', 'clear'],
+      ['5', undefined],
+    ]);
+    expect(nodes[1]?.choices.map(({ to }) => to)).toEqual(['2', '3', '4']);
+  });
+
+  it('次に進む場面から、選択肢の結果を除く', () => {
+    expect(nodesOf(text)?.map(({ next }) => next)).toEqual([
+      '1',
+      undefined,
+      '5',
+      '5',
+      '5',
+      undefined,
+    ]);
+  });
+
+  it('印か選択肢のどちらかがなければ、ふつうの発表にする', () => {
+    expect(nodesOf(text.replace(/<!-- scene.*-->\n/g, ''))).toBeUndefined();
+    expect(nodesOf(text.replace(/^- .*\n/gm, ''))).toBeUndefined();
+  });
+
+  it('見出しへのリンクでない項目がある一覧は、選択肢にしない', () => {
+    expect(nodesOf(text.replace('(#落ちた)', '(#ない見出し)'))).toBeUndefined();
+    expect(nodesOf(text.replace('- [左](#落ちた)', '- 左'))).toBeUndefined();
+  });
+});
+
+// @verifies SPEC-GAME-006
+describe('UT-FLOW フローチャートの配置', () => {
+  let count = 0;
+  const size = ({ children }: Scene): SizedScene => ({
+    id: String(count++),
+    pages: [{ w: 960, h: 300 + count * 40 }],
+    children: children.map(size),
+  });
+  const place = () => {
+    count = 0;
+    const deck = parseDeck(text);
+    const flow = layoutFlow(deck.scenes.map(size), deck.game?.nodes ?? []);
+    const rect = (id: string) => flow.frames.find((frame) => frame.id === id)?.rect as Rect;
+    return { flow, rect };
+  };
+  const centerY = ({ y, h }: Rect) => y + h / 2;
+
+  it('進む道を左から右へ真っすぐに、失敗の場面をその上下に置く', () => {
+    const { rect } = place();
+    const main = ['0', '1', '4', '5'].map(rect);
+    for (const [i, now] of main.entries()) {
+      expect(centerY(now)).toBeCloseTo(centerY(rect('0')));
+      const before = main[i - 1];
+      if (before) expect(now.x).toBeGreaterThan(before.x + before.w);
+    }
+    expect(rect('2').y + rect('2').h).toBeLessThan(rect('4').y);
+    expect(rect('3').y).toBeGreaterThan(rect('4').y + rect('4').h);
+  });
+
+  it('場面は重ならず、全体の範囲に入る', () => {
+    const { flow } = place();
+    const outer = flow.frames.filter(({ depth }) => depth < 2).map((frame) => frame.rect);
+    expect(outer).toHaveLength(6);
+    for (const [i, a] of outer.entries()) {
+      expect(Math.min(a.x, a.y)).toBeGreaterThanOrEqual(0);
+      expect(a.x + a.w).toBeLessThanOrEqual(flow.bounds.w);
+      expect(a.y + a.h).toBeLessThanOrEqual(flow.bounds.h);
+      for (const b of outer.slice(i + 1))
+        expect(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h).toBe(
+          false,
+        );
+    }
+  });
+
+  it('矢印で、選択肢の行き先と、失敗から問いに戻る道を結ぶ', () => {
+    const routes = place().flow.routes.map(({ from, to, back }) => [from, to, back]);
+    expect(routes).toEqual([
+      ['0', '1', false],
+      ['1', '2', false],
+      ['1', '3', false],
+      ['1', '4', false],
+      ['2', '1', true],
+      ['3', '1', true],
+      ['4', '5', false],
+    ]);
+  });
+});

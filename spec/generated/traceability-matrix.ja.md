@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 128 | 128 |
-| 実装済みの仕様 → 実装（制約を除く） | 127 | 127 |
-| テスト → 仕様 | 153 | 153 |
+| 実装済みの仕様 → テスト | 135 | 135 |
+| 実装済みの仕様 → 実装（制約を除く） | 134 | 134 |
+| テスト → 仕様 | 160 | 160 |
 | 計画中の要求 | 0 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -89,6 +89,18 @@
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-013"></a>**[SPEC-MOVE-013](specification.ja.md#spec-move-013)** マウスが `hideAfter`（2500 ms）止まったら、ボタンを隠す | [wakeToolbar](../../src/app/toolbar.ts) | [ST-MOVE-08](test-spec.ja.md#st-move-08) | ✅ |
 | [REQ-MOVE-04](requirements-spec.ja.md#move) | <a id="spec-move-014"></a>**[SPEC-MOVE-014](specification.ja.md#spec-move-014)** 使っている機能（全体・強調・図の強調・レーザー・ペン・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [setPressed](../../src/app/toolbar.ts) | [ST-MOVE-09](test-spec.ja.md#st-move-09) | ✅ |
 | [REQ-MOVE-05](requirements-spec.ja.md#move) | <a id="spec-move-015"></a>**[SPEC-MOVE-015](specification.ja.md#spec-move-015)** 左へのスワイプで次へ、右へのスワイプで前へ進む。1 本の指で、`swipeTime`（300 ms）以内に `swipeDistance`（50 px）以上、横へ払ったらスワイプとみなし、ほかの動きでは面を動かす。2 本の指で拡大している間は、場面を変えない | [onTouchMove](../../src/viewer/player.ts)<br>[swipe](../../src/viewer/player.ts) | [ST-SWIPE-01](test-spec.ja.md#st-swipe-01)<br>[ST-SWIPE-02](test-spec.ja.md#st-swipe-02)<br>[ST-SWIPE-03](test-spec.ja.md#st-swipe-03)<br>[ST-SWIPE-04](test-spec.ja.md#st-swipe-04)<br>[ST-SWIPE-05](test-spec.ja.md#st-swipe-05) | ✅ |
+
+### GAME — 選んで進む発表
+
+| 要求 | 仕様 | 実装 | テスト | 状態 |
+|---|---|---|---|---|
+| [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-001"></a>**[SPEC-GAME-001](specification.ja.md#spec-game-001)** 見出しの前に <!-- scene: alert -->（失敗）か <!-- scene: clear -->（クリア）のある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く | [readGame](../../src/core/game.ts) | [ST-GAME-01](test-spec.ja.md#st-game-01)<br>[ST-GAME-05](test-spec.ja.md#st-game-05)<br>[UT-GAME](test-spec.ja.md#ut-game) | ✅ |
+| [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-002"></a>**[SPEC-GAME-002](specification.ja.md#spec-game-002)** 選択肢のクリックか、その番号のキーで、行き先の場面へ移る。→ は選択肢を順に目立たせ、Enter かスペースで決める | [choose](../../src/viewer/player.ts)<br>[advanceGame](../../src/viewer/player.ts) | [ST-GAME-01](test-spec.ja.md#st-game-01)<br>[ST-GAME-02](test-spec.ja.md#st-game-02) | ✅ |
+| [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-003"></a>**[SPEC-GAME-003](specification.ja.md#spec-game-003)** 失敗の場面では、→ かボタンで問いに戻る。選択肢のないほかの場面では、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する | [readGame](../../src/core/game.ts)<br>[advanceGame](../../src/viewer/player.ts) | [ST-GAME-01](test-spec.ja.md#st-game-01)<br>[ST-GAME-02](test-spec.ja.md#st-game-02)<br>[UT-GAME](test-spec.ja.md#ut-game) | ✅ |
+| [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-004"></a>**[SPEC-GAME-004](specification.ja.md#spec-game-004)** ← で、書いた順の前ではなく、直前に見ていた場面へ戻る | [advanceGame](../../src/viewer/player.ts) | [ST-GAME-01](test-spec.ja.md#st-game-01) | ✅ |
+| [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-005"></a>**[SPEC-GAME-005](specification.ja.md#spec-game-005)** 失敗とクリアの場面は、着いたときに見た目を変える。動きを減らす設定では、揺れや紙吹雪を出さない | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-02](test-spec.ja.md#st-game-02)<br>[ST-GAME-03](test-spec.ja.md#st-game-03) | ✅ |
+| [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-006"></a>**[SPEC-GAME-006](specification.ja.md#spec-game-006)** 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、失敗の場面をその上下に置き、選択肢の言葉を付けた矢印で結ぶ | [layoutFlow](../../src/core/flow.ts) | [ST-GAME-04](test-spec.ja.md#st-game-04)<br>[UT-FLOW](test-spec.ja.md#ut-flow) | ✅ |
+| [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-007"></a>**[SPEC-GAME-007](specification.ja.md#spec-game-007)** 通った矢印を目立たせ、まだ見ていない場面を薄くする | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-04](test-spec.ja.md#st-game-04) | ✅ |
 
 ### POINT — 指す・強調する
 
@@ -280,6 +292,20 @@
 | [SPEC-MOVE-014](#spec-move-014) | ● |  |  |  | 1 |  |
 | [SPEC-MOVE-015](#spec-move-015) |  |  | ● |  | 5 |  |
 
+### GAME — 選んで進む発表
+
+<!-- matrix -->
+
+| 仕様 | [flow.ts](../../src/core/flow.ts) | [game.ts](../../src/core/game.ts) | [journey.ts](../../src/viewer/journey.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|
+| [SPEC-GAME-001](#spec-game-001) |  | ● |  |  | 1 | 2 |  |
+| [SPEC-GAME-002](#spec-game-002) |  |  |  | ● |  | 2 |  |
+| [SPEC-GAME-003](#spec-game-003) |  | ● |  | ● | 1 | 2 |  |
+| [SPEC-GAME-004](#spec-game-004) |  |  |  | ● |  | 1 |  |
+| [SPEC-GAME-005](#spec-game-005) |  |  | ● |  |  | 2 |  |
+| [SPEC-GAME-006](#spec-game-006) | ● |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-007](#spec-game-007) |  |  | ● |  |  | 1 |  |
+
 ### POINT — 指す・強調する
 
 <!-- matrix -->
@@ -427,6 +453,8 @@
 | [src/command/server.ts](../../src/command/server.ts) | [SPEC-PLACE-011](#spec-place-011)、[SPEC-PLACE-012](#spec-place-012)、[SPEC-PLACE-013](#spec-place-013) |
 | [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-010](#spec-move-010) |
 | [src/core/diagram-lines.ts](../../src/core/diagram-lines.ts) | [SPEC-PLACE-018](#spec-place-018) |
+| [src/core/flow.ts](../../src/core/flow.ts) | [SPEC-GAME-006](#spec-game-006) |
+| [src/core/game.ts](../../src/core/game.ts) | [SPEC-GAME-001](#spec-game-001)、[SPEC-GAME-003](#spec-game-003) |
 | [src/core/images.ts](../../src/core/images.ts) | [SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-012](#spec-place-012) |
 | [src/core/ink.ts](../../src/core/ink.ts) | [SPEC-POINT-023](#spec-point-023)、[SPEC-POINT-025](#spec-point-025)、[SPEC-POINT-026](#spec-point-026) |
 | [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007)、[SPEC-SCENE-008](#spec-scene-008)、[SPEC-SCENE-009](#spec-scene-009)、[SPEC-SCENE-010](#spec-scene-010) |
@@ -441,11 +469,12 @@
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-016](#spec-point-016)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-018](#spec-point-018)、[SPEC-POINT-019](#spec-point-019)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/exported.ts](../../src/viewer/exported.ts) | [SPEC-EXPORT-004](#spec-export-004) |
 | [src/viewer/figure.ts](../../src/viewer/figure.ts) | [SPEC-CONTENT-014](#spec-content-014) |
+| [src/viewer/journey.ts](../../src/viewer/journey.ts) | [SPEC-GAME-005](#spec-game-005)、[SPEC-GAME-007](#spec-game-007) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/lines.ts](../../src/viewer/lines.ts) | [SPEC-PLACE-017](#spec-place-017)、[SPEC-PLACE-018](#spec-place-018) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-029](#spec-point-029) |
 | [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-024](#spec-point-024)、[SPEC-POINT-025](#spec-point-025)、[SPEC-POINT-026](#spec-point-026)、[SPEC-POINT-027](#spec-point-027)、[SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-029](#spec-point-029)、[SPEC-POINT-030](#spec-point-030) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-CONTENT-009](#spec-content-009)、[SPEC-CONTENT-014](#spec-content-014)、[SPEC-CONTENT-015](#spec-content-015)、[SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-MOVE-015](#spec-move-015)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-017](#spec-place-017)、[SPEC-PLACE-018](#spec-place-018)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-035](#spec-point-035)、[SPEC-POINT-037](#spec-point-037)、[SPEC-POINT-038](#spec-point-038) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-CONTENT-009](#spec-content-009)、[SPEC-CONTENT-014](#spec-content-014)、[SPEC-CONTENT-015](#spec-content-015)、[SPEC-GAME-002](#spec-game-002)、[SPEC-GAME-003](#spec-game-003)、[SPEC-GAME-004](#spec-game-004)、[SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-003](#spec-move-003)、[SPEC-MOVE-004](#spec-move-004)、[SPEC-MOVE-005](#spec-move-005)、[SPEC-MOVE-006](#spec-move-006)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-009](#spec-move-009)、[SPEC-MOVE-011](#spec-move-011)、[SPEC-MOVE-012](#spec-move-012)、[SPEC-MOVE-015](#spec-move-015)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-017](#spec-place-017)、[SPEC-PLACE-018](#spec-place-018)、[SPEC-POINT-005](#spec-point-005)、[SPEC-POINT-006](#spec-point-006)、[SPEC-POINT-007](#spec-point-007)、[SPEC-POINT-008](#spec-point-008)、[SPEC-POINT-014](#spec-point-014)、[SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-022](#spec-point-022)、[SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-035](#spec-point-035)、[SPEC-POINT-037](#spec-point-037)、[SPEC-POINT-038](#spec-point-038) |
 | [src/viewer/reference.ts](../../src/viewer/reference.ts) | [SPEC-CONTENT-012](#spec-content-012) |
 | [src/viewer/split.ts](../../src/viewer/split.ts) | [SPEC-SCENE-004](#spec-scene-004)、[SPEC-SCENE-011](#spec-scene-011)、[SPEC-SCENE-012](#spec-scene-012)、[SPEC-SCENE-013](#spec-scene-013)、[SPEC-SCENE-014](#spec-scene-014) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001)、[SPEC-PLACE-002](#spec-place-002)、[SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-004](#spec-place-004)、[SPEC-PLACE-005](#spec-place-005)、[SPEC-PLACE-006](#spec-place-006)、[SPEC-PLACE-007](#spec-place-007)、[SPEC-PLACE-008](#spec-place-008)、[SPEC-PLACE-009](#spec-place-009)、[SPEC-PLACE-017](#spec-place-017)、[SPEC-PLACE-019](#spec-place-019)、[SPEC-POINT-030](#spec-point-030)、[SPEC-POINT-031](#spec-point-031)、[SPEC-POINT-032](#spec-point-032) |

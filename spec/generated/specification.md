@@ -94,6 +94,18 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.md#spec-move-014)** | Fills the buttons of the features in use (overview, spotlight, diagram spotlight, laser pointer, pen, notes, full screen), also when they are switched with keys | [REQ-MOVE-04](requirements-spec.md#move) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-move-015"></a>**[SPEC-MOVE-015](traceability-matrix.md#spec-move-015)** | Moves on with a swipe to the left and back with a swipe to the right: a sideways move of one finger within `swipeTime` (300 ms) and of at least `swipeDistance` (50 px). Other moves pan the canvas. Does not switch scenes while the page is zoomed in with two fingers | [REQ-MOVE-05](requirements-spec.md#move) | Functional | ST 5 | ✅ Implemented |
 
+## GAME — Presentations you play
+
+| Specification | Content | Requirement | Kind | Verified by | Status |
+|---|---|---|---|---|---|
+| <a id="spec-game-001"></a>**[SPEC-GAME-001](traceability-matrix.md#spec-game-001)** | In a document with <!-- scene: alert --> (failure) or <!-- scene: clear --> (success) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation | [REQ-GAME-01](requirements-spec.md#game) | Functional | UT 1, ST 2 | ✅ Implemented |
+| <a id="spec-game-002"></a>**[SPEC-GAME-002](traceability-matrix.md#spec-game-002)** | A click on a choice or its number key moves to its scene. → highlights the choices in turn, and Enter or Space decides | [REQ-GAME-01](requirements-spec.md#game) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-game-003"></a>**[SPEC-GAME-003](traceability-matrix.md#spec-game-003)** | From a failure scene, → or a button returns to the question. From other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none | [REQ-GAME-01](requirements-spec.md#game) | Functional | UT 1, ST 2 | ✅ Implemented |
+| <a id="spec-game-004"></a>**[SPEC-GAME-004](traceability-matrix.md#spec-game-004)** | ← returns to the scene seen just before, not the one written before | [REQ-GAME-01](requirements-spec.md#game) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-game-005"></a>**[SPEC-GAME-005](traceability-matrix.md#spec-game-005)** | Failure and success scenes change their look on arrival. When the system asks for less motion, nothing shakes or falls | [REQ-GAME-01](requirements-spec.md#game) | Functional | ST 2 | ✅ Implemented |
+| <a id="spec-game-006"></a>**[SPEC-GAME-006](traceability-matrix.md#spec-game-006)** | Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, failures above and below it. Arrows with the words of the choices connect them | [REQ-GAME-02](requirements-spec.md#game) | Functional | UT 1, ST 1 | ✅ Implemented |
+| <a id="spec-game-007"></a>**[SPEC-GAME-007](traceability-matrix.md#spec-game-007)** | Highlights the arrows taken, and fades the scenes not seen yet | [REQ-GAME-02](requirements-spec.md#game) | Functional | ST 1 | ✅ Implemented |
+
 ## POINT — Pointing and emphasis
 
 | Specification | Content | Requirement | Kind | Verified by | Status |

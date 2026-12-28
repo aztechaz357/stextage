@@ -25,13 +25,18 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
     title: scene.title,
     notes: scene.notes,
     lines: scene.lines,
-    pages: await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context, deck))),
+    pages: withRetry(
+      scene,
+      await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context, deck))),
+      context,
+    ),
     children: await Promise.all(scene.children.map(renderScene)),
   });
   return {
     title: deck.title || context.path.replace(/^.*\//, ''),
     ...(deck.lang && { lang: deck.lang }),
     scenes: await Promise.all(deck.scenes.map(renderScene)),
+    ...(deck.game && { game: deck.game.nodes }),
     references: Object.fromEntries(
       await Promise.all(
         deck.references.map(async ({ id, label, tokens }) => [
@@ -43,16 +48,24 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
+/** 失敗の場面の最後に、問いへ戻るボタンを付ける */
+function withRetry({ kind }: Scene, pages: string[], { messages }: Context): string[] {
+  if (kind !== 'alert') return pages;
+  const button = `<button type="button" class="retry">${messages.retry}</button>`;
+  return pages.map((page, i) => (i === pages.length - 1 ? page + button : page));
+}
+
 // @trace SPEC-CONTENT-004 SPEC-CONTENT-005
 async function renderPage(
   tokens: Token[],
   context: Context,
-  marks?: Pick<Deck, 'lines' | 'boxes'>,
+  marks?: Pick<Deck, 'lines' | 'boxes' | 'game'>,
 ): Promise<string> {
   const markOf = (token: Token) =>
     blockMark(
       context.markLines ? linesFor(token, marks?.lines.get(token)) : '',
       marks?.boxes.has(token) ?? false,
+      marks?.game?.choices.get(token),
     );
   const source = tokens.some(markOf)
     ? tokens.map((token) => markOf(token) + markdown.parser([token])).join('')
@@ -107,24 +120,40 @@ function linesFor(token: Token, start: number | undefined): string {
  * ブロックの直前に置く、行と囲みの印。どちらもなければ、空の文字列。
  * label なら、HTML で書いた SVG の途中に入っても、SVG を終わらせない
  */
-function blockMark(lines: string, box: boolean): string {
-  if (!lines && !box) return '';
-  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}></label>`;
+function blockMark(lines: string, box: boolean, choices: string[] | undefined): string {
+  if (!lines && !box && !choices) return '';
+  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}${choices ? ` data-choices="${choices.join(' ')}"` : ''}></label>`;
 }
 
 /** 印を外し、次の要素に行と囲みを付ける。一覧なら、行は項目に付ける */
 function attachMarks(body: HTMLElement): void {
-  for (const mark of body.querySelectorAll(`label:is([${LINES}], [${BOX}])`)) {
+  for (const mark of body.querySelectorAll(`label:is([${LINES}], [${BOX}], [data-choices])`)) {
     const [whole = '', ...items] = (mark.getAttribute(LINES) ?? '').split(' ');
     const block = mark.nextElementSibling;
     mark.remove();
     if (!block) continue;
+    const choices = mark.getAttribute('data-choices');
+    if (choices) markChoices(block, choices.split(' '));
     if (mark.hasAttribute(BOX)) block.setAttribute(BOX, '');
     if (!whole) continue;
     if (block.matches('ul, ol') && block.children.length === items.length)
       for (const [i, item] of [...block.children].entries())
         item.setAttribute(LINES, items[i] ?? whole);
     else block.setAttribute(LINES, whole);
+  }
+}
+
+/** 一覧の項目を、押して選ぶカードにする */
+function markChoices(list: Element, targets: string[]): void {
+  list.classList.add('choices');
+  for (const [i, item] of [...list.children].entries()) {
+    item.setAttribute('data-choice', targets[i] ?? '');
+    const link = item.querySelector('a');
+    if (!link) continue;
+    const button = list.ownerDocument.createElement('button');
+    button.type = 'button';
+    button.append(...link.childNodes);
+    link.replaceWith(button);
   }
 }
 

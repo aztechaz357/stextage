@@ -1,0 +1,128 @@
+import { pathToFileURL } from 'node:url';
+import { expect, type Page, test } from '@playwright/test';
+
+const viewport = (page: Page) => page.locator('.viewport');
+const at = (page: Page, stop: number) =>
+  expect(viewport(page)).toHaveAttribute('data-stop', String(stop));
+const press = async (page: Page, ...keys: string[]) => {
+  for (const key of keys) await page.keyboard.press(key);
+};
+const text = `# 題名
+
+## 問い
+
+- [左](#落ちた)
+- [右](#着いた)
+
+  近道
+
+<!-- scene: alert -->
+## 落ちた！
+
+<!-- scene: clear -->
+## 着いた！
+
+## まとめ
+`;
+
+async function open(page: Page, source = text): Promise<void> {
+  await page.goto('/');
+  await page
+    .locator('#file-input')
+    .setInputFiles({ name: 'a.md', mimeType: 'text/markdown', buffer: Buffer.from(source) });
+  await expect(viewport(page)).toBeVisible();
+}
+
+// @verifies SPEC-GAME-001 SPEC-GAME-002 SPEC-GAME-003 SPEC-GAME-004
+test('ST-GAME-01 → と Enter で選び、失敗したら問いに戻って、選び直せる', async ({ page }) => {
+  await open(page);
+  await press(page, 'ArrowRight');
+  await at(page, 1);
+  await press(page, 'ArrowRight');
+  await expect(page.locator('[data-picked]')).toContainText('左');
+  await at(page, 1);
+  await press(page, 'Enter');
+  await at(page, 2);
+  await press(page, 'ArrowRight');
+  await at(page, 1);
+  await press(page, 'ArrowRight', 'ArrowRight');
+  await expect(page.locator('[data-picked]')).toContainText('右');
+  await press(page, 'Space');
+  await at(page, 3);
+  await press(page, 'ArrowRight');
+  await at(page, 4);
+  await press(page, 'ArrowRight');
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  // 書いた順の前ではなく、見ていた順に戻る
+  await press(page, 'ArrowLeft', 'ArrowLeft');
+  await at(page, 3);
+  await press(page, 'ArrowLeft');
+  await at(page, 1);
+  await press(page, 'ArrowLeft');
+  await at(page, 2);
+});
+
+// @verifies SPEC-GAME-002 SPEC-GAME-003 SPEC-GAME-005
+test('ST-GAME-02 クリックと番号のキーでも選べ、着くと見た目が変わる', async ({ page }) => {
+  await open(page);
+  await press(page, 'ArrowRight');
+  await expect(viewport(page)).not.toHaveAttribute('data-moving');
+  await page.getByRole('button', { name: '左' }).click();
+  await at(page, 2);
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'alert');
+  await page.getByRole('button', { name: '選び直す' }).click();
+  await at(page, 1);
+  await expect(viewport(page)).not.toHaveAttribute('data-kind');
+  await press(page, '2');
+  await at(page, 3);
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'clear');
+  await expect(page.locator('.confetti')).toHaveCount(1);
+});
+
+// @verifies SPEC-GAME-005
+test('ST-GAME-03 動きを減らす設定では、紙吹雪を出さない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await press(page, 'ArrowRight', '2');
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'clear');
+  await expect(page.locator('.confetti')).toHaveCount(0);
+});
+
+// @verifies SPEC-GAME-006 SPEC-GAME-007
+test('ST-GAME-04 地図に通った道が残り、書き出した HTML でも選んで進める', async ({
+  page,
+  context,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await expect(page.locator('.route-label')).toHaveText(['左', '右']);
+  await press(page, 'ArrowRight', '1');
+  await expect(page.locator('.route-label[data-taken]')).toHaveText(['左']);
+  await expect(page.locator('.page[data-seen]')).toHaveCount(3);
+  await press(page, 'o');
+  await page.locator('.page', { hasText: 'まとめ' }).click();
+  await at(page, 4);
+
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('game.html');
+  await download.saveAs(path);
+  const exported = await context.newPage();
+  await exported.goto(pathToFileURL(path).href);
+  await expect(viewport(exported)).toBeVisible();
+  await press(exported, 'ArrowRight', '2');
+  await at(exported, 3);
+  await expect(viewport(exported)).toHaveAttribute('data-kind', 'clear');
+});
+
+// @verifies SPEC-GAME-001
+test('ST-GAME-05 印のない文書の目次は、ふつうのリンクのまま', async ({ page }) => {
+  await open(page, text.replace(/<!-- scene.*-->\n/g, ''));
+  await expect(viewport(page)).not.toHaveAttribute('data-game');
+  await expect(page.locator('.page li a')).toHaveCount(2);
+  await press(page, 'ArrowRight', 'ArrowRight');
+  await at(page, 2);
+});

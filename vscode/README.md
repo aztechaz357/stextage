@@ -82,6 +82,7 @@ flowchart LR
 - `[^1]` becomes a footnote number, with its text written as `[^1]: text`. With a numbered list under a heading such as "References", `[1]`, `[1, 3]` and `[2-4]` in the text are linked to its entries. Click a number to read the entry on the spot.
 - `<!-- note: what to say -->` is a speaker note. It is never shown in the presentation or put in exported files.
 - `<!-- box -->` before a paragraph, a formula, an image or another block draws a box around it when you press → during the presentation. With several, they are boxed one at a time in order.
+- To let people choose what happens next, write a question as a list of links to headings, and put `<!-- scene: alert -->` (failure) or `<!-- scene: clear -->` (success) before the headings of the results. Choose with a click, a number key, or → and Enter. The overview becomes a map of the choices. Example (in Japanese): [examples/game.ja.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.ja.md)
 
 ## Privacy
 

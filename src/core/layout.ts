@@ -46,9 +46,9 @@ const CHILD_SCALE = 0.32;
 const MIN_TITLE_SCALE = 1.6;
 const MAX_TITLE_SCALE = 4;
 
-type Placed = Omit<Layout, 'stops' | 'bounds'>;
+export type Placed = Omit<Layout, 'stops' | 'bounds'>;
 /** 左上を (0, 0) とした、配置済みのまとまり */
-interface Block extends Size, Placed {}
+export interface Block extends Size, Placed {}
 
 // @trace SPEC-SCENE-007 SPEC-SCENE-010
 export function layoutDeck(scenes: SizedScene[]): Layout {
@@ -108,7 +108,7 @@ function ring(scene: SizedScene): Block {
 
 // @trace SPEC-SCENE-008
 /** ページを並べ、その下か右に、縮めた子を並べて、1 つの枠にする */
-function nest(scene: SizedScene, depth: number): Block {
+export function nest(scene: SizedScene, depth: number): Block {
   const children = scene.children.map((child) => nest(child, depth + 1));
   const pageBlocks = scene.pages.map(
     (size, page): Block => ({
@@ -174,12 +174,12 @@ const place = (blocks: Block[], { cells, w, h }: Grid, scale: number): Block => 
   ...merge(blocks.map((b, i) => move(b, cells[i]?.x ?? 0, cells[i]?.y ?? 0, scale))),
 });
 
-const merge = (parts: Placed[]): Placed => ({
+export const merge = (parts: Placed[]): Placed => ({
   frames: parts.flatMap((p) => p.frames),
   pages: parts.flatMap((p) => p.pages),
 });
 
-function move({ frames, pages }: Placed, dx: number, dy: number, k: number): Placed {
+export function move({ frames, pages }: Placed, dx: number, dy: number, k: number): Placed {
   const moved = <T extends { rect: Rect; scale: number }>(item: T): T => ({
     ...item,
     scale: item.scale * k,
@@ -208,7 +208,7 @@ function separate(rects: Rect[], gap: number): boolean {
 }
 
 // @trace SPEC-SCENE-009
-function stopsOf(scenes: SizedScene[], { frames, pages }: Placed): Layout['stops'] {
+export function stopsOf(scenes: SizedScene[], { frames, pages }: Placed): Layout['stops'] {
   const frameById = new Map(frames.map((f) => [f.id, f.rect]));
   const pagesById = Map.groupBy(pages, (p) => p.id);
   const visit = (scene: SizedScene): Layout['stops'] => {

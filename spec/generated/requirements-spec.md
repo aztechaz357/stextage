@@ -17,6 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
+| [GAME Presentations you play](#game) | 2 | 7 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 19 | Implemented |
@@ -227,6 +228,33 @@ Moves a camera across the canvas.
 | **Requirement** | **REQ-MOVE-05** | **You can go through the scenes on a phone** | ✅ Implemented |
 | Reason |  | A phone has no keys, and an exported file has no buttons |  |
 | Specification | [SPEC-MOVE-015](specification.md#spec-move-015) | Moves on with a swipe to the left and back with a swipe to the right: a sideways move of one finger within `swipeTime` (300 ms) and of at least `swipeDistance` (50 px). Other moves pan the canvas. Does not switch scenes while the page is zoomed in with two fingers |  |
+
+<a id="game"></a>
+
+## GAME — Presentations you play
+
+Moves on by choosing, and shows what each choice leads to.
+
+### REQ-GAME-01 You can write questions, choices and their results in Markdown, and go on by choosing
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-01** | **You can write questions, choices and their results in Markdown, and go on by choosing** | ✅ Implemented |
+| Reason |  | Seeing the result of your own choice makes you think and stays in memory longer than being told the answer |  |
+| Specification | [SPEC-GAME-001](specification.md#spec-game-001) | In a document with <!-- scene: alert --> (failure) or <!-- scene: clear --> (success) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation |  |
+| Specification | [SPEC-GAME-002](specification.md#spec-game-002) | A click on a choice or its number key moves to its scene. → highlights the choices in turn, and Enter or Space decides |  |
+| Specification | [SPEC-GAME-003](specification.md#spec-game-003) | From a failure scene, → or a button returns to the question. From other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none |  |
+| Specification | [SPEC-GAME-004](specification.md#spec-game-004) | ← returns to the scene seen just before, not the one written before |  |
+| Specification | [SPEC-GAME-005](specification.md#spec-game-005) | Failure and success scenes change their look on arrival. When the system asks for less motion, nothing shakes or falls |  |
+
+### REQ-GAME-02 The whole story can be seen as a map
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-02** | **The whole story can be seen as a map** | ✅ Implemented |
+| Reason |  | To look back on the way taken, and to let people in a hurry go straight to any scene |  |
+| Specification | [SPEC-GAME-006](specification.md#spec-game-006) | Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, failures above and below it. Arrows with the words of the choices connect them |  |
+| Specification | [SPEC-GAME-007](specification.md#spec-game-007) | Highlights the arrows taken, and fades the scenes not seen yet |  |
 
 <a id="point"></a>
 
