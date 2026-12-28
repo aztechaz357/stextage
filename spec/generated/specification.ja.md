@@ -162,6 +162,9 @@
 | <a id="spec-place-009"></a>**[SPEC-PLACE-009](traceability-matrix.ja.md#spec-place-009)** | P かボタンで、発表者ノートを別の窓に出す。その窓のキーとボタンでも発表を動かせ、発表を閉じるとノートも閉じる | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-007"></a>**[SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007)** | エディタのカーソルがある所の場面を開く。発表がもう開いていれば、同じボタンやコマンドでそこへ移る | [REQ-PLACE-03](requirements-spec.ja.md#place) | 機能 | UT 2、ST 1 | ✅ 実装済 |
 | <a id="spec-place-008"></a>**[SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008)** | 発表の画面の E かボタンで、いまの場面を書いた行へ移る | [REQ-PLACE-03](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-place-017"></a>**[SPEC-PLACE-017](traceability-matrix.ja.md#spec-place-017)** | 同期（H かボタン）を使っている間、いまのページを書いた行をエディタで目立たせ、見える所まで動かす。強調を使っていれば、いまの段落か項目の行だけにする。全体の表示では、何も目立たせない | [REQ-PLACE-05](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-018"></a>**[SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018)** | 図の強調を使っていれば、いまのブロックか矢印を書いた行を目立たせる。行を見分けられなければ、図の全体にする | [REQ-PLACE-05](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-place-019"></a>**[SPEC-PLACE-019](traceability-matrix.ja.md#spec-place-019)** | エディタで書いている間は、エディタを動かさない。文書が見えていなければ、発表を隠さない所に出す | [REQ-PLACE-05](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 
 ## PRIVACY — ファイルを外へ送らない
 

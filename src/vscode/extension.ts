@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { type Messages, messagesFor, pickLanguage } from '../app/messages.ts';
+import type { Lines } from '../core/diagram-lines.ts';
 import { imageIn, ROOT } from '../core/images.ts';
 import { inkPath } from '../core/paths.ts';
 import { parseInk } from '../core/saved.ts';
@@ -10,6 +11,8 @@ import type { FromNotes, FromView, ToNotes, ToView } from './protocol.ts';
 const UPDATE_DELAY = 300;
 /** 画面が前に出るのを待つ、いちばん長い時間（ミリ秒） */
 const FRONT_TIMEOUT = 5000;
+/** 話している所を示す線と、スクロールバーの目印の色 */
+const SYNC_COLOR = '#e8792b';
 
 // @trace SPEC-PLACE-005
 const language = pickLanguage(null, null, vscode.env.language);
@@ -90,8 +93,10 @@ function open(
     if (ready) timer = setTimeout(() => update(), UPDATE_DELAY);
   });
   const notes = notesFor(uri, extension, post);
+  const sync = syncFor(uri, panel, post);
   panel.onDidDispose(() => {
     notes.close();
+    sync.close();
     clearTimeout(timer);
     changes.dispose();
     views.delete(uri.toString());
@@ -105,8 +110,11 @@ function open(
     } else if (message.type === 'save') post({ type: 'saved', done: await ink.save(message.ink) });
     else if (message.type === 'edit') await editAt(uri, message.line);
     else if (message.type === 'notes') notes.toggle();
-    else if (message.type === 'position') notes.show(message.position);
-    else if (message.type === 'shown') {
+    else if (message.type === 'sync') await sync.toggle();
+    else if (message.type === 'position') {
+      notes.show(message.position);
+      sync.show(message.position.lines);
+    } else if (message.type === 'shown') {
       // 開いたときのフォーカスは、届かないことがある。ほかへ移っていたら奪わない。
       // 移ったという知らせは遅れて届くので、届いているときは何もしない
       if (panel.active && !message.focused) {
@@ -120,6 +128,63 @@ function open(
     }
   });
   panel.webview.html = pageHtml(panel.webview, extension, 'view');
+}
+
+// @trace SPEC-PLACE-017 SPEC-PLACE-019
+/** 発表で話している所を書いた行を、エディタで目立たせる */
+function syncFor(uri: vscode.Uri, panel: vscode.WebviewPanel, post: (message: ToView) => void) {
+  const decoration = vscode.window.createTextEditorDecorationType({
+    isWholeLine: true,
+    // テーマの色には、選択などと見分けにくいものがあるので、決めた色にする
+    backgroundColor: 'rgb(234 92 0 / 33%)',
+    borderWidth: '0 0 0 3px',
+    borderStyle: 'solid',
+    borderColor: SYNC_COLOR,
+    overviewRulerColor: SYNC_COLOR,
+    overviewRulerLane: vscode.OverviewRulerLane.Full,
+  });
+  let on = false;
+  let lines: Lines | undefined;
+  const isSource = (editor: vscode.TextEditor | undefined) =>
+    editor?.document.uri.toString() === uri.toString();
+
+  function apply(): void {
+    const range = on && lines && new vscode.Range(lines.first, 0, lines.last, 0);
+    for (const editor of vscode.window.visibleTextEditors.filter(isSource))
+      editor.setDecorations(decoration, range ? [editor.document.validateRange(range)] : []);
+    // 書いている間は、書いている所から動かさない
+    if (range && !isSource(vscode.window.activeTextEditor))
+      editorOf(uri)?.revealRange(range, vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+  }
+
+  const changes = [
+    vscode.window.onDidChangeVisibleTextEditors(apply),
+    vscode.window.onDidChangeActiveTextEditor(apply),
+  ];
+  return {
+    async toggle(): Promise<void> {
+      on = !on;
+      post({ type: 'sync', on });
+      if (on && !editorOf(uri)) {
+        // 発表を隠さない列に出す
+        const free =
+          panel.viewColumn === vscode.ViewColumn.One
+            ? vscode.ViewColumn.Beside
+            : vscode.ViewColumn.One;
+        const viewColumn = columnOf(uri) ?? free;
+        await vscode.window.showTextDocument(uri, { viewColumn, preserveFocus: true });
+      }
+      apply();
+    },
+    show(next: Lines | undefined): void {
+      lines = next;
+      apply();
+    },
+    close(): void {
+      decoration.dispose();
+      for (const change of changes) change.dispose();
+    },
+  };
 }
 
 // @trace SPEC-PLACE-009

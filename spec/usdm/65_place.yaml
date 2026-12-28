@@ -109,3 +109,24 @@ requirements:
         text:
           en: "Moves to the line where the current scene is written, with E or a button in the presentation"
           ja: "発表の画面の E かボタンで、いまの場面を書いた行へ移る"
+  - id: REQ-PLACE-05
+    text:
+      en: "You can see in the editor which text you are presenting"
+      ja: "いま話している所の文章が、エディタの中で分かること"
+    reason:
+      en: "While presenting or checking a document, you want to compare what is on screen with its source"
+      ja: "発表や見直しの間に、画面に出ているものと元の文章を見比べたいため"
+    status: implemented
+    specs:
+      - id: SPEC-PLACE-017
+        text:
+          en: "While syncing is on (H or a button), highlights the lines of the current page in the editor and scrolls to them. With the spotlight on, highlights only the current paragraph or list item. In the overview, highlights nothing"
+          ja: "同期（H かボタン）を使っている間、いまのページを書いた行をエディタで目立たせ、見える所まで動かす。強調を使っていれば、いまの段落か項目の行だけにする。全体の表示では、何も目立たせない"
+      - id: SPEC-PLACE-018
+        text:
+          en: "With the diagram spotlight on, highlights the lines where the current block or arrow is written. If they cannot be found, highlights the whole diagram"
+          ja: "図の強調を使っていれば、いまのブロックか矢印を書いた行を目立たせる。行を見分けられなければ、図の全体にする"
+      - id: SPEC-PLACE-019
+        text:
+          en: "Does not scroll the editor while you are writing in it. If the document is not visible, shows it without hiding the presentation"
+          ja: "エディタで書いている間は、エディタを動かさない。文書が見えていなければ、発表を隠さない所に出す"

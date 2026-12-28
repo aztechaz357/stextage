@@ -323,3 +323,124 @@ test('ST-VSCODE-08 書いたものを文書の隣に保存し、次に開くと�
   await expect(again.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
   expect(await readFile(file, 'utf8')).toContain('"marks":[]');
 });
+
+/** エディタで目立たせている行の文字。上から順に並べる */
+const highlighted = (window: Page) =>
+  window.evaluate(() => {
+    const top = (el: Element) => Math.round(el.getBoundingClientRect().top);
+    const editor = document.querySelector('.monaco-editor');
+    const marks = [...(editor?.querySelectorAll('.view-overlays [class*="ced-"]') ?? [])]
+      .filter((el) => getComputedStyle(el).borderLeftStyle === 'solid')
+      .map(top);
+    return [...(editor?.querySelectorAll('.view-line') ?? [])]
+      .filter((line) => marks.some((mark) => Math.abs(mark - top(line)) < 3))
+      .sort((a, b) => top(a) - top(b))
+      .map((line) => (line.textContent ?? '').replaceAll('\u00a0', ' ').trim());
+  });
+
+const SYNC = `# Top
+
+Intro
+
+## List
+
+- one
+- two
+  more
+
+## Diagram
+
+\`\`\`mermaid
+classDiagram
+  class User {
+    -id : int
+  }
+  class Order
+  User --> Order
+\`\`\`
+`;
+
+// @verifies SPEC-PLACE-017 SPEC-PLACE-018
+test('ST-VSCODE-09 原稿と同期すると、場面・項目・図のブロックを書いた行をエディタで目立たせる', async ({
+  window,
+  folder,
+}, info) => {
+  const file = join(folder, 'files/workspace/docs/talk.md');
+  // 離れた場面へ移ると、エディタも動く
+  await writeFile(file, `${SYNC}\n${'text\n\n'.repeat(60)}## Far\n\nend\n`);
+  const talk = await openTalk(window);
+  await expect(talk.locator('[data-current] h1')).toHaveText('Top');
+  expect(await highlighted(window)).toEqual([]);
+  await window.keyboard.press('h');
+  await expect(talk.locator('#sync')).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => highlighted(window)).toEqual(['# Top', '', 'Intro']);
+
+  await window.keyboard.press('ArrowRight');
+  await expect.poll(() => highlighted(window)).toEqual(['## List', '', '- one', '- two', 'more']);
+  await window.keyboard.press('s');
+  await expect.poll(() => highlighted(window)).toEqual(['- one']);
+  await window.keyboard.press('ArrowRight');
+  await expect.poll(() => highlighted(window)).toEqual(['- two', 'more']);
+
+  await window.keyboard.press('d');
+  await window.keyboard.press('ArrowRight');
+  await expect(talk.locator('[data-current] h2')).toHaveText('Diagram');
+  await expect.poll(() => highlighted(window)).toEqual(['class User {', '-id : int', '}']);
+  await expect(talk.locator('.viewport')).not.toHaveAttribute('data-moving');
+  await window.screenshot({ path: info.outputPath('sync.png') });
+  await talk.locator('[data-current] [data-ast="n:Order"]').click();
+  await expect.poll(() => highlighted(window)).toEqual(['class Order']);
+
+  await window.keyboard.press('d');
+  await window.keyboard.press('End');
+  await expect.poll(() => highlighted(window)).toEqual(['## Far', '', 'end']);
+  await window.keyboard.press('o');
+  await expect.poll(() => highlighted(window)).toEqual([]);
+  await window.keyboard.press('o');
+  await expect.poll(() => highlighted(window)).toEqual(['## Far', '', 'end']);
+  await talk.getByRole('button', { name: 'Sync with editor' }).click();
+  await expect.poll(() => highlighted(window)).toEqual([]);
+
+  // 書き出したファイルには、行の番号を入れない
+  await talk.getByRole('button', { name: 'Export as HTML' }).click();
+  await window.locator('.quick-input-widget input[type="text"]').press('Enter');
+  await expect(async () => {
+    const html = await readFile(join(folder, 'files/workspace/docs/talk.html'), 'utf8');
+    expect(html).toContain('data-ast');
+    expect(html).not.toMatch(/data-source-lines=/);
+  }).toPass({ timeout: 15_000 });
+});
+
+// @verifies SPEC-PLACE-019
+test('ST-VSCODE-10 書いている間はエディタを動かさず、隠れた文書は発表を隠さずに出す', async ({
+  window,
+  folder,
+}) => {
+  const file = join(folder, 'files/workspace/docs/talk.md');
+  await writeFile(file, `# Top\n\n${'text\n\n'.repeat(60)}## Far\n\nend\n`);
+  const talk = await openTalk(window);
+  await window.keyboard.press('h');
+  await expect.poll(() => highlighted(window)).toContain('# Top');
+  await window.locator('.monaco-editor .view-lines').first().click();
+  await window.keyboard.press('Control+End');
+  await window.keyboard.type('NEW');
+  await expect(talk.locator('.world')).toContainText('NEW');
+  await expect(window.locator('.monaco-editor .view-lines').first()).toContainText('NEW');
+
+  // 文書を閉じてから同期し直すと、発表の横にもう一度出る
+  await window.keyboard.press('Control+s');
+  await expect.poll(() => readFile(file, 'utf8')).toContain('NEW');
+  await expect(async () => {
+    await window.getByRole('tab', { name: 'talk.md', exact: true }).getByRole('button').click();
+  }).toPass();
+  await expect(window.getByRole('tab', { name: 'talk.md', exact: true })).toHaveCount(0);
+  await talk.locator('.viewport').click({ position: { x: 5, y: 200 } });
+  await expectFocus(window, talk);
+  await window.keyboard.press('h');
+  await expect(talk.locator('#sync')).toHaveAttribute('aria-pressed', 'false');
+  await window.keyboard.press('h');
+  // 列が 2 つになると、名前に列の番号が付く
+  await expect(window.getByRole('tab', { name: /^talk\.md/ })).toBeVisible();
+  await expect.poll(() => highlighted(window)).toContain('# Top');
+  await expect(talk.locator('.viewport')).toBeVisible();
+});

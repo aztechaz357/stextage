@@ -40,18 +40,24 @@ const edit = document.createElement('button');
 edit.id = 'edit';
 edit.type = 'button';
 edit.textContent = messagesFor(pageLanguage).edit;
-toolbar.querySelector('#export')?.before(edit);
+const sync = document.createElement('button');
+sync.id = 'sync';
+sync.type = 'button';
+sync.ariaPressed = 'false';
+sync.textContent = messagesFor(pageLanguage).sync;
+toolbar.querySelector('#export')?.before(sync, edit);
 onClick('overview', () => player?.toggleOverview());
 onClick('spotlight', () => player?.toggleSpotlight('text'));
 onClick('diagram-spotlight', () => player?.toggleSpotlight('diagram'));
 onClick('laser', () => player?.toggleLaser());
 onClick('pen', () => player?.togglePen());
 if (document.fullscreenEnabled) onClick('fullscreen', toggleFullscreen);
+onClick('sync', toggleSync);
 onClick('edit', editScene);
 onClick('notes', toggleNotes);
 addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-  const action = { e: editScene, p: toggleNotes }[event.key.toLowerCase()];
+  const action = { e: editScene, h: toggleSync, p: toggleNotes }[event.key.toLowerCase()];
   if (!action) return;
   // 移った先に、この文字を入れない
   event.preventDefault();
@@ -82,6 +88,11 @@ function editScene(): void {
   if (player) vscode.postMessage({ type: 'edit', line: player.place().line });
 }
 
+// @trace SPEC-PLACE-017
+function toggleSync(): void {
+  if (player) vscode.postMessage({ type: 'sync' });
+}
+
 // @trace SPEC-PLACE-009
 /** 発表の画面からは窓を開けないので、VS Code に頼む */
 function toggleNotes(): void {
@@ -109,7 +120,12 @@ async function show({ path, text, language, line }: Source): Promise<void> {
       message.textContent = messages.empty;
       return;
     }
-    const rendered = await renderDeck(parsed, { path, messages, readFile: readImage });
+    const rendered = await renderDeck(parsed, {
+      path,
+      messages,
+      readFile: readImage,
+      markLines: true,
+    });
     rendered.ink = ink;
     const next = document.createElement('div');
     toolbar.before(next);
@@ -164,6 +180,7 @@ addEventListener('message', ({ data }: MessageEvent<ToView>) => {
   } else if (data.type === 'saved') saving?.(data.done);
   else if (data.type === 'focus') focus();
   else if (data.type === 'notes') setPressed('notes', data.open);
+  else if (data.type === 'sync') setPressed('sync', data.on);
   else if (data.type === 'move') player?.advance(data.direction);
   else if (data.type === 'press') dispatchEvent(new KeyboardEvent('keydown', data.init));
   else if (data.type === 'image') {

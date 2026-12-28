@@ -12,8 +12,8 @@ Every test. Each name gives the condition and the expected result; the steps are
 
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
-| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 122 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 111 |
+| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 127 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 113 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -24,6 +24,7 @@ A test repeated with different values counts as one.
 |---|---|---|---|
 | <a id="ut-camera"></a>UT-CAMERA | **The camera that shows a scene**<br>• On a … screen, the scene is centered and fits<br>• A movement starts and ends exactly at the given places<br>• A movement to a distant place zooms out and then in<br>• Moves smoothly without stopping when the centers differ by only …<br>• The time is neither too long nor too short | [SPEC-MOVE-001](traceability-matrix.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-citation"></a>UT-CITATION | **Linking references**<br>• Links one number, a list of numbers and a range<br>• Form of the references: …<br>• Heading of the references: …<br>• Does not link missing numbers, links, code and numbers inside the list<br>• Without a heading for references, numbers stay as text | [SPEC-CONTENT-011](traceability-matrix.md#spec-content-011)<br>[SPEC-CONTENT-013](traceability-matrix.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
+| <a id="ut-diagline"></a>UT-DIAGLINE | **Lines where the parts of a diagram are written**<br>• In a flowchart, picks the line with the shape, not names inside labels or styling lines<br>• In class and ER diagrams, picks up to the end of the body<br>• In a state diagram, picks nested frames, the start and end, and notes of several lines<br>• In a sequence diagram, counts repeated messages between the same two<br>• Does not guess parts it cannot find | [SPEC-PLACE-018](traceability-matrix.md#spec-place-018) | [diagram-lines.test.ts](../../src/core/diagram-lines.test.ts) |
 | <a id="ut-doc"></a>UT-DOC | **Contents of the specification and the matrix**<br>• Lists the requirement, constants, kind and verification of each specification<br>• Specification numbers link to the same specification in the specification and the matrix<br>• Shows the progress of each group in the overview<br>• Writes the same contents in English | [SPEC-ARCH-002](traceability-matrix.md#spec-arch-002) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-facts"></a>UT-FACTS | **What is shown only on the site**<br>• Links to code lead to the line of the declaration<br>• Shows the result next to the test number in the language of the page, and nothing if there is no result<br>• Does not show "Passed" if any test with the same number failed or did not run | [SPEC-ARCH-005](traceability-matrix.md#spec-arch-005) | [pages.test.ts](../../tests/trace/pages.test.ts) |
 | <a id="ut-figure"></a>UT-FIGURE | **The area shown when zooming in on a figure**<br>• Fills the screen with the figure at the center<br>• Fits a tall figure to its height<br>• Zooms in on a small image only up to the limit<br>• Does not zoom in when the figure is already large enough | [SPEC-CONTENT-014](traceability-matrix.md#spec-content-014) | [figure.test.ts](../../src/viewer/figure.test.ts) |
@@ -169,6 +170,8 @@ A test repeated with different values counts as one.
 | <a id="st-vscode-06"></a>ST-VSCODE-06 | The E key and the button move to the line where the scene is written | [SPEC-PLACE-008](traceability-matrix.md#spec-place-008) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-07"></a>ST-VSCODE-07 | Shows the notes in a separate window, which also controls the presentation | [SPEC-PLACE-009](traceability-matrix.md#spec-place-009) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-08"></a>ST-VSCODE-08 | Saves what was written next to the document, brings it back at the next opening, and asks if the file was changed elsewhere | [SPEC-POINT-030](traceability-matrix.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.md#spec-point-031)<br>[SPEC-POINT-032](traceability-matrix.md#spec-point-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-09"></a>ST-VSCODE-09 | Syncing highlights the lines of the scene, the item and the diagram block in the editor | [SPEC-PLACE-017](traceability-matrix.md#spec-place-017)<br>[SPEC-PLACE-018](traceability-matrix.md#spec-place-018) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-10"></a>ST-VSCODE-10 | Does not scroll the editor while writing, and shows a hidden document without hiding the presentation | [SPEC-PLACE-019](traceability-matrix.md#spec-place-019) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## Static checks (SA)
 

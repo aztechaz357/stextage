@@ -2,6 +2,7 @@ import playerScript from 'virtual:player';
 import license from '../../node_modules/d3-interpolate/LICENSE?raw';
 import mathLicense from '../../node_modules/temml/LICENSE?raw';
 import type { RenderedDeck } from '../viewer/deck.ts';
+import { LINES } from '../viewer/lines.ts';
 import mathCss from '../viewer/math.css?inline';
 import playerCss from '../viewer/player.css?inline';
 import referenceCss from '../viewer/reference.css?inline';
@@ -51,8 +52,17 @@ ${mathLicense.trim()}
 
 // @trace SPEC-POINT-012
 /** 渡した相手に、話す人だけのメモを見せない。再生に使わない行の番号も除く */
-const withoutNotes = (key: string, value: unknown) =>
-  key === 'notes' || key === 'lines' ? undefined : value;
+function withoutNotes(key: string, value: unknown): unknown {
+  if (key === 'notes' || key === 'lines') return undefined;
+  return key === 'pages' ? (value as string[]).map(withoutLines) : value;
+}
+
+function withoutLines(html: string): string {
+  if (!html.includes(LINES)) return html;
+  const { body } = new DOMParser().parseFromString(html, 'text/html');
+  for (const el of body.querySelectorAll(`[${LINES}]`)) el.removeAttribute(LINES);
+  return body.innerHTML;
+}
 
 const escapeHtml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

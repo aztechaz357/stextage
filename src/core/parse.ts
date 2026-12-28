@@ -20,6 +20,8 @@ export interface Deck {
   scenes: Scene[];
   /** 番号を押すと出す、脚注と文献 */
   references: Reference[];
+  /** ブロックごとの、元の文書での最初の行（0 から） */
+  lines: ReadonlyMap<Token, number>;
 }
 
 // @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006
@@ -35,9 +37,11 @@ export function parseDeck(source: string): Deck {
   /** 次に読むものの行 */
   let next = countLines(text) - countLines(body);
 
+  const lines = new Map<Token, number>();
   const tokens = markdown.lexer(body);
   for (const token of tokens) {
     const line = next;
+    lines.set(token, line);
     next += countLines(token.raw);
     const note = noteOf(token);
     if (note && current) current.notes.push(joinNotes(current.notes.pop(), note));
@@ -79,11 +83,12 @@ export function parseDeck(source: string): Deck {
     lang: lang ?? (/[\u3041-\u30ff]/.test(body) ? 'ja' : undefined),
     scenes,
     references,
+    lines,
   };
 }
 
 /** 改行の数 */
-const countLines = (text: string) => text.split('\n').length - 1;
+export const countLines = (text: string) => text.split('\n').length - 1;
 
 interface FrontMatter {
   title: string | undefined;

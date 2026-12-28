@@ -22,6 +22,7 @@ The presentation opens beside the editor. Keep writing: it follows your edits wi
 - **Shows your images.** Images in your workspace appear as they are.
 - **Points at what you are talking about.** Fade everything except the current item, or use the laser pointer.
 - **Takes you to the right place.** Go from the cursor to its scene, and from a scene back to the line where it is written.
+- **Highlights the text you are presenting.** Press H, and the editor highlights the lines of the current scene and follows as you move. With S or D on, it highlights only the current item, or the lines of the diagram block you click.
 - **Shows your speaker notes.** Press P to open them in a separate window with the next scene and the elapsed time. Put it on your own screen while the audience sees the presentation.
 - **Lets you draw as you talk.** Press W and circle a word or sketch on the canvas with a mouse or a pen tablet, or press T and click to type a short text. What you add stays with its scene. Click **Save** to keep it in `talk.ink.json` next to `talk.md`, and it comes back the next time you open the presentation. Your Markdown does not change.
 - **Exports one HTML file.** Click **Export as HTML** and share the file. It opens in any browser, without VS Code or Stextage. If the spotlight is on when you export, the file starts with it on. If you wrote on the canvas, you choose whether to include it.
@@ -43,6 +44,7 @@ Click the presentation first if you were typing in the editor.
 | Click an image, a diagram or a table | Zoom in on it. Click again or press Esc to return (while the diagram spotlight is on, a click on a diagram selects a block) |
 | P | Open or close the speaker notes |
 | E | Edit this scene: move to its line in the editor |
+| H | Sync with the editor on or off: highlight the lines you are presenting |
 | S | Spotlight one paragraph or list item at a time |
 | D | Spotlight one diagram block at a time |
 | L | Laser pointer |
