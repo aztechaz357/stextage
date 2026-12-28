@@ -35,6 +35,37 @@
   height: 100%;
   pointer-events: none;
 }
+/* 話している所の囲み。文章の上に重ねるだけで、位置は変えない */
+.world > .box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.box rect {
+  fill: none;
+  stroke: #e8590c;
+  stroke-width: 5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .box rect {
+    animation: draw-box 0.7s ease-in-out;
+  }
+}
+@keyframes draw-box {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
 /* ペンの線。書いた所の下にある文字や図は、そのまま操作できる */
 .ink {
   position: absolute;

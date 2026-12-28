@@ -66,6 +66,7 @@ To add formulas, diagrams, footnotes, speaker notes and more, see [Writing Markd
 | --- | --- |
 | Highlight one paragraph or list item at a time | Press S, then → to move on. The rest fades. Press S again to stop |
 | Highlight one block of a Mermaid diagram at a time | Press D, then → to move on, or click a block or an arrow. The arrows into the block are highlighted too, and the rest of the diagram fades. Press D again to stop |
+| Draw a box around a paragraph, a formula or an image | Write `<!-- box -->` before it in the Markdown, then press → |
 | Point with a laser | L. Press again to turn it off |
 | Change the color of the laser | C while the laser is on (red, green, blue, pink) |
 
@@ -131,6 +132,7 @@ This uses the Chrome or Edge on your computer. If `talk.html` already exists, it
 - `---` starts a new page within the same scene. Content that does not fit on one screen is also split into pages. Long tables, lists and code are split between rows, items and lines, and the header row and the numbers continue on the next page.
 - Front matter is not shown. `title` sets the document title, and `lang` (such as `en`) sets its language.
 - `<!-- note: what to say -->` becomes the speaker note of that scene. It appears only in the separate window opened with P, never on the audience screen or in exported HTML.
+- `<!-- box -->` before a paragraph, a formula, an image or another block draws a box around it when you press → during the presentation. With several, they are boxed one at a time in order.
 - ` ```mermaid ` code blocks are drawn as diagrams. D highlights one block at a time in flowcharts, state, class and ER diagrams, and one message or note at a time in sequence diagrams. Click an arrow to highlight it.
 - `$x^2$` is a formula within the line and `$$...$$` a formula on its own line, written in TeX. Wide formulas shrink to the width of the page. If a `$` such as in an amount is taken as a formula, write `\$`.
 - `[^1]` becomes a footnote number, with its text written as `[^1]: text`. With a numbered list under a heading such as "References", `[1]`, `[1, 3]` and `[2-4]` in the text are linked to its entries. Click a number to read the entry on the spot.

@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [POINT Pointing and emphasis](#point) | 7 | 33 | Implemented |
+| [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 19 | Implemented |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
@@ -320,6 +320,18 @@ Shows listeners where to look.
 | Specification | [SPEC-POINT-032](specification.md#spec-point-032) | In VS Code, asks before overwriting a file that it could not read or that something else has changed |  |
 | Specification | [SPEC-POINT-033](specification.md#spec-point-033) | When something is written on the canvas, exporting asks whether to include it |  |
 
+### REQ-POINT-08 You can draw a box around what you are talking about
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-POINT-08** | **You can draw a box around what you are talking about** | ✅ Implemented |
+| Reason |  | Drawing around it with the pen each time is rough and has to be repeated at every talk |  |
+| Specification | [SPEC-POINT-034](specification.md#spec-point-034) | <!-- box --> marks the block right after it on the same page, such as a paragraph, a formula or an image, to be boxed. The mark itself is not shown |  |
+| Specification | [SPEC-POINT-035](specification.md#spec-point-035) | No box is shown when a page opens. Each step forward draws a box around the next marked block, one at a time in the order they are written, and removes the one before. After the last one it moves to the next scene. Stepping back goes in reverse |  |
+| Specification | [SPEC-POINT-036](specification.md#spec-point-036) | The box fits the content, and does not change where the text is or how pages are split. When the system asks for less motion, it appears at once |  |
+| Specification | [SPEC-POINT-037](specification.md#spec-point-037) | While a spotlight has items to go through on the page, its order is used, and the box is shown when the current item is marked |  |
+| Specification | [SPEC-POINT-038](specification.md#spec-point-038) | Shows no box in the overview and while moving freely |  |
+
 <a id="export"></a>
 
 ## EXPORT — Export
@@ -400,7 +412,7 @@ Ways to use it outside the browser page.
 |---|---|---|---|
 | **Requirement** | **REQ-PLACE-05** | **You can see in the editor which text you are presenting** | ✅ Implemented |
 | Reason |  | While presenting or checking a document, you want to compare what is on screen with its source |  |
-| Specification | [SPEC-PLACE-017](specification.md#spec-place-017) | While syncing is on (H or a button), highlights the lines of the current page in the editor and scrolls to them. With the spotlight on, highlights only the current paragraph or list item. In the overview, highlights nothing |  |
+| Specification | [SPEC-PLACE-017](specification.md#spec-place-017) | While syncing is on (H or a button), highlights the lines of the current page in the editor and scrolls to them. With the spotlight on, highlights only the current paragraph or list item. While a box is shown, highlights only the boxed block. In the overview, highlights nothing |  |
 | Specification | [SPEC-PLACE-018](specification.md#spec-place-018) | With the diagram spotlight on, highlights the lines where the current block or arrow is written. If they cannot be found, highlights the whole diagram |  |
 | Specification | [SPEC-PLACE-019](specification.md#spec-place-019) | Does not scroll the editor while you are writing in it. If the document is not visible, shows it without hiding the presentation |  |
 

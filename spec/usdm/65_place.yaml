@@ -120,8 +120,8 @@ requirements:
     specs:
       - id: SPEC-PLACE-017
         text:
-          en: "While syncing is on (H or a button), highlights the lines of the current page in the editor and scrolls to them. With the spotlight on, highlights only the current paragraph or list item. In the overview, highlights nothing"
-          ja: "同期（H かボタン）を使っている間、いまのページを書いた行をエディタで目立たせ、見える所まで動かす。強調を使っていれば、いまの段落か項目の行だけにする。全体の表示では、何も目立たせない"
+          en: "While syncing is on (H or a button), highlights the lines of the current page in the editor and scrolls to them. With the spotlight on, highlights only the current paragraph or list item. While a box is shown, highlights only the boxed block. In the overview, highlights nothing"
+          ja: "同期（H かボタン）を使っている間、いまのページを書いた行をエディタで目立たせ、見える所まで動かす。強調を使っていれば、いまの段落か項目の行だけにする。囲みを出していれば、囲んだブロックの行だけにする。全体の表示では、何も目立たせない"
       - id: SPEC-PLACE-018
         text:
           en: "With the diagram spotlight on, highlights the lines where the current block or arrow is written. If they cannot be found, highlights the whole diagram"

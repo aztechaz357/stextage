@@ -131,13 +131,18 @@
 | <a id="spec-point-031"></a>**[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031)** | そのファイルを文書と一緒に開くと、書いたものが同じ場面に戻る。読めないファイルのときは、そのことを知らせ、書いたものなしで開く | [REQ-POINT-07](requirements-spec.ja.md#point) | 機能 | UT 1、ST 3 | ✅ 実装済 |
 | <a id="spec-point-032"></a>**[SPEC-POINT-032](traceability-matrix.ja.md#spec-point-032)** | VS Code では、読めなかったファイルや、ほかで変わったファイルは、上書きする前に聞く | [REQ-POINT-07](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-point-033"></a>**[SPEC-POINT-033](traceability-matrix.ja.md#spec-point-033)** | 面の上に何か書いてあるときに書き出すと、それを含めるかを聞く | [REQ-POINT-07](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-034"></a>**[SPEC-POINT-034](traceability-matrix.ja.md#spec-point-034)** | <!-- box --> を書くと、同じページのすぐ後のブロック（段落・数式・画像など）を囲む対象にする。印そのものは表示しない | [REQ-POINT-08](requirements-spec.ja.md#point) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-point-035"></a>**[SPEC-POINT-035](traceability-matrix.ja.md#spec-point-035)** | ページを開いたときは、まだ囲まない。次へ進むたびに、書いた順に 1 つずつ線を引くように囲み、前の囲みは消す。最後まで進むと次の場面へ移る。前へ戻ると、逆にたどる | [REQ-POINT-08](requirements-spec.ja.md#point) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-point-036"></a>**[SPEC-POINT-036](traceability-matrix.ja.md#spec-point-036)** | 囲みは中身の大きさに合わせ、文章の位置とページの分け方を変えない。動きを減らす設定では、すぐに出す | [REQ-POINT-08](requirements-spec.ja.md#point) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-point-037"></a>**[SPEC-POINT-037](traceability-matrix.ja.md#spec-point-037)** | 強調か図の強調でたどる項目がページにあれば、その順番で進み、いまの項目に印があるときに囲む | [REQ-POINT-08](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-point-038"></a>**[SPEC-POINT-038](traceability-matrix.ja.md#spec-point-038)** | 全体の表示と、自由に動かしている間は、囲まない | [REQ-POINT-08](requirements-spec.ja.md#point) | 機能 | ST 1 | ✅ 実装済 |
 
 ## EXPORT — 書き出し
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
 | <a id="spec-export-001"></a>**[SPEC-EXPORT-001](traceability-matrix.ja.md#spec-export-001)** | 図・数式・手元の画像を入れた 1 つの HTML にし、ネットワークがなくても発表できる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
-| <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-export-002"></a>**[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002)** | 書き出したファイルでも、レーザーポインターと強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 4 | ✅ 実装済 |
 | <a id="spec-export-003"></a>**[SPEC-EXPORT-003](traceability-matrix.ja.md#spec-export-003)** | 書き出したときに使っていた強調を、書き出したファイルでも最初から使う。キーのないスマホでも、強調を使える | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-export-004"></a>**[SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004)** | 書き出したファイルを開くと、`guideTime`（8000 ms）の間、主なキーの案内を出す。タッチ画面では、スワイプの案内を出す。ブラウザの表示言語が日本語なら日本語、ほかは英語にする | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-export-005"></a>**[SPEC-EXPORT-005](traceability-matrix.ja.md#spec-export-005)** | 書き出したファイルに、中で使っている部品のライセンスの全文を入れる | [REQ-EXPORT-01](requirements-spec.ja.md#export) | 機能 | ST 2 | ✅ 実装済 |
@@ -147,7 +152,7 @@
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
 | <a id="spec-place-010"></a>**[SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010)** | stextage talk.md で、発表をブラウザで開き、そのアドレスを出す。開けないファイルのときは、理由を出して終わる | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
-| <a id="spec-place-011"></a>**[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011)** | ファイルを保存するたびに、新しい内容に変える。いま見ている場面と、使っている機能は変えない | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-011"></a>**[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011)** | ファイルを保存するたびに、新しい内容に変える。いま見ている場面と、使っている機能は変えない | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-place-012"></a>**[SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012)** | コマンドを動かしたフォルダ（文書がその外なら、文書のあるフォルダ）の中の画像を表示し、ほかのファイルはブラウザに渡さない。talk.ink.json に保存した書き込みも戻す | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-place-013"></a>**[SPEC-PLACE-013](traceability-matrix.ja.md#spec-place-013)** | 発表を開けるのは、このパソコンだけにする。ほかの Web ページからは読めない | [REQ-PLACE-01](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-014"></a>**[SPEC-PLACE-014](traceability-matrix.ja.md#spec-place-014)** | stextage talk.md --export talk.html で、ブラウザの窓を出さずに、書き出しのボタンと同じ HTML を作る。文書をまちがって上書きしないよう、.html か .htm で終わる名前だけを受け付ける | [REQ-PLACE-04](requirements-spec.ja.md#place) | 機能 | ST 2 | ✅ 実装済 |
@@ -162,7 +167,7 @@
 | <a id="spec-place-009"></a>**[SPEC-PLACE-009](traceability-matrix.ja.md#spec-place-009)** | P かボタンで、発表者ノートを別の窓に出す。その窓のキーとボタンでも発表を動かせ、発表を閉じるとノートも閉じる | [REQ-PLACE-02](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-007"></a>**[SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007)** | エディタのカーソルがある所の場面を開く。発表がもう開いていれば、同じボタンやコマンドでそこへ移る | [REQ-PLACE-03](requirements-spec.ja.md#place) | 機能 | UT 2、ST 1 | ✅ 実装済 |
 | <a id="spec-place-008"></a>**[SPEC-PLACE-008](traceability-matrix.ja.md#spec-place-008)** | 発表の画面の E かボタンで、いまの場面を書いた行へ移る | [REQ-PLACE-03](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
-| <a id="spec-place-017"></a>**[SPEC-PLACE-017](traceability-matrix.ja.md#spec-place-017)** | 同期（H かボタン）を使っている間、いまのページを書いた行をエディタで目立たせ、見える所まで動かす。強調を使っていれば、いまの段落か項目の行だけにする。全体の表示では、何も目立たせない | [REQ-PLACE-05](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-place-017"></a>**[SPEC-PLACE-017](traceability-matrix.ja.md#spec-place-017)** | 同期（H かボタン）を使っている間、いまのページを書いた行をエディタで目立たせ、見える所まで動かす。強調を使っていれば、いまの段落か項目の行だけにする。囲みを出していれば、囲んだブロックの行だけにする。全体の表示では、何も目立たせない | [REQ-PLACE-05](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-place-018"></a>**[SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018)** | 図の強調を使っていれば、いまのブロックか矢印を書いた行を目立たせる。行を見分けられなければ、図の全体にする | [REQ-PLACE-05](requirements-spec.ja.md#place) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-place-019"></a>**[SPEC-PLACE-019](traceability-matrix.ja.md#spec-place-019)** | エディタで書いている間は、エディタを動かさない。文書が見えていなければ、発表を隠さない所に出す | [REQ-PLACE-05](requirements-spec.ja.md#place) | 機能 | ST 1 | ✅ 実装済 |
 

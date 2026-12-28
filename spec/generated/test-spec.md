@@ -12,8 +12,8 @@ Every test. Each name gives the condition and the expected result; the steps are
 
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
-| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 127 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 113 |
+| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 130 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 118 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -22,6 +22,7 @@ A test repeated with different values counts as one.
 
 | ID | What it checks | Specifications | Test code |
 |---|---|---|---|
+| <a id="ut-box"></a>UT-BOX | **Box marks**<br>• Only the block right after a mark is boxed<br>• Other comments may come between or before<br>• Does not cross headings or separators, and ignores examples in code and other comments | [SPEC-POINT-034](traceability-matrix.md#spec-point-034) | [parse.test.ts](../../src/core/parse.test.ts) |
 | <a id="ut-camera"></a>UT-CAMERA | **The camera that shows a scene**<br>• On a … screen, the scene is centered and fits<br>• A movement starts and ends exactly at the given places<br>• A movement to a distant place zooms out and then in<br>• Moves smoothly without stopping when the centers differ by only …<br>• The time is neither too long nor too short | [SPEC-MOVE-001](traceability-matrix.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-citation"></a>UT-CITATION | **Linking references**<br>• Links one number, a list of numbers and a range<br>• Form of the references: …<br>• Heading of the references: …<br>• Does not link missing numbers, links, code and numbers inside the list<br>• Without a heading for references, numbers stay as text | [SPEC-CONTENT-011](traceability-matrix.md#spec-content-011)<br>[SPEC-CONTENT-013](traceability-matrix.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-diagline"></a>UT-DIAGLINE | **Lines where the parts of a diagram are written**<br>• In a flowchart, picks the line with the shape, not names inside labels or styling lines<br>• In class and ER diagrams, picks up to the end of the body<br>• In a state diagram, picks nested frames, the start and end, and notes of several lines<br>• In a sequence diagram, counts repeated messages between the same two<br>• Does not guess parts it cannot find | [SPEC-PLACE-018](traceability-matrix.md#spec-place-018) | [diagram-lines.test.ts](../../src/core/diagram-lines.test.ts) |
@@ -59,6 +60,11 @@ A test repeated with different values counts as one.
 
 | ID | What it checks | Specifications | Test code |
 |---|---|---|---|
+| <a id="st-box-01"></a>ST-BOX-01 | → boxes the marked blocks in order, then moves to the next scene. ← goes in reverse | [SPEC-POINT-034](traceability-matrix.md#spec-point-034)<br>[SPEC-POINT-035](traceability-matrix.md#spec-point-035)<br>[SPEC-POINT-036](traceability-matrix.md#spec-point-036) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-02"></a>ST-BOX-02 | Boxes do not move the text. With reduced motion they appear at once | [SPEC-POINT-036](traceability-matrix.md#spec-point-036) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-03"></a>ST-BOX-03 | With the spotlight on, boxes only marked items. No box in the overview or while moving freely | [SPEC-POINT-037](traceability-matrix.md#spec-point-037)<br>[SPEC-POINT-038](traceability-matrix.md#spec-point-038) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-04"></a>ST-BOX-04 | Images, diagrams, tables and lists can be boxed, also in the exported HTML | [SPEC-POINT-034](traceability-matrix.md#spec-point-034)<br>[SPEC-POINT-035](traceability-matrix.md#spec-point-035)<br>[SPEC-EXPORT-002](traceability-matrix.md#spec-export-002) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-05"></a>ST-BOX-05 | Saving while a box is shown keeps the box on the same block with the new content | [SPEC-POINT-035](traceability-matrix.md#spec-point-035)<br>[SPEC-PLACE-011](traceability-matrix.md#spec-place-011) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-01"></a>ST-COMMAND-01 | Opens from the command, and each save shows the new content on the same scene | [SPEC-PLACE-010](traceability-matrix.md#spec-place-010)<br>[SPEC-PLACE-011](traceability-matrix.md#spec-place-011)<br>[SPEC-PLACE-012](traceability-matrix.md#spec-place-012) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-02"></a>ST-COMMAND-02 | Refuses addresses without the key, connections under another name, and files outside the folder | [SPEC-PLACE-012](traceability-matrix.md#spec-place-012)<br>[SPEC-PLACE-013](traceability-matrix.md#spec-place-013) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-03"></a>ST-COMMAND-03 | Prints the usage and the version, and ends with the reason when a file cannot be opened | [SPEC-PLACE-010](traceability-matrix.md#spec-place-010) | [command.spec.ts](../../tests/command/command.spec.ts) |

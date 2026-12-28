@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 127 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 113 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 130 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 118 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -22,6 +22,7 @@
 
 | ID | 確かめること | 検証する仕様 | テストコード |
 |---|---|---|---|
+| <a id="ut-box"></a>UT-BOX | **囲む印**<br>・印のすぐ後のブロックだけを、囲む対象にする<br>・間や前にほかのコメントがあってもよい<br>・見出しと区切り線をまたがず、コードの中の例やほかのコメントは使わない | [SPEC-POINT-034](traceability-matrix.ja.md#spec-point-034) | [parse.test.ts](../../src/core/parse.test.ts) |
 | <a id="ut-camera"></a>UT-CAMERA | **場面を映すカメラ**<br>・… の画面で、場面が中央に、はみ出さずに入る<br>・移動の始まりと終わりは、指定した位置に一致する<br>・遠くへ移るときは、いったん引いてから寄る<br>・中心が … だけ違うときも、止まらずに滑らかに移る<br>・時間は、長すぎも短すぎもしない | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-citation"></a>UT-CITATION | **文献を結び付ける**<br>・1 つ・並べた番号・範囲を結び付ける<br>・文献の書き方: …<br>・文献の見出し: …<br>・ない番号・リンク・コード・一覧の中の番号は、結び付けない<br>・文献の見出しがなければ、番号は文字のまま残す | [SPEC-CONTENT-011](traceability-matrix.ja.md#spec-content-011)<br>[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-diagline"></a>UT-DIAGLINE | **図の部品を書いた行**<br>・フローチャートでは、形を書いた行を選び、文字の中の名前や見た目の行は選ばない<br>・クラス図と ER 図では、中身の終わりまでを選ぶ<br>・状態遷移図では、入れ子の枠・始まりと終わり・何行ものメモを選ぶ<br>・シーケンス図では、同じ相手への何本目かを数える<br>・見分けられない部品は、推測しない | [SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018) | [diagram-lines.test.ts](../../src/core/diagram-lines.test.ts) |
@@ -59,6 +60,11 @@
 
 | ID | 確かめること | 検証する仕様 | テストコード |
 |---|---|---|---|
+| <a id="st-box-01"></a>ST-BOX-01 | → で印の付いた所を順に囲み、終わると次の場面へ移る。← で逆にたどる | [SPEC-POINT-034](traceability-matrix.ja.md#spec-point-034)<br>[SPEC-POINT-035](traceability-matrix.ja.md#spec-point-035)<br>[SPEC-POINT-036](traceability-matrix.ja.md#spec-point-036) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-02"></a>ST-BOX-02 | 囲んでも文章の位置は変わらない。動きを減らす設定では、すぐに出す | [SPEC-POINT-036](traceability-matrix.ja.md#spec-point-036) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-03"></a>ST-BOX-03 | 強調の間は、いまの項目に印があるときだけ囲む。全体の表示と自由な移動では囲まない | [SPEC-POINT-037](traceability-matrix.ja.md#spec-point-037)<br>[SPEC-POINT-038](traceability-matrix.ja.md#spec-point-038) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-04"></a>ST-BOX-04 | 画像・図・表・一覧も囲め、書き出した HTML でも使える | [SPEC-POINT-034](traceability-matrix.ja.md#spec-point-034)<br>[SPEC-POINT-035](traceability-matrix.ja.md#spec-point-035)<br>[SPEC-EXPORT-002](traceability-matrix.ja.md#spec-export-002) | [box.spec.ts](../../tests/e2e/box.spec.ts) |
+| <a id="st-box-05"></a>ST-BOX-05 | 囲んでいる間に保存しても、同じ所を囲んだまま新しい内容に変わる | [SPEC-POINT-035](traceability-matrix.ja.md#spec-point-035)<br>[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-01"></a>ST-COMMAND-01 | コマンドで開き、保存するたびに、いまの場面のまま新しい内容に変わる | [SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010)<br>[SPEC-PLACE-011](traceability-matrix.ja.md#spec-place-011)<br>[SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-02"></a>ST-COMMAND-02 | 合言葉のない URL・ほかの名前での接続・フォルダの外のファイルを断る | [SPEC-PLACE-012](traceability-matrix.ja.md#spec-place-012)<br>[SPEC-PLACE-013](traceability-matrix.ja.md#spec-place-013) | [command.spec.ts](../../tests/command/command.spec.ts) |
 | <a id="st-command-03"></a>ST-COMMAND-03 | 使い方と版を出し、開けないファイルのときは理由を出して終わる | [SPEC-PLACE-010](traceability-matrix.ja.md#spec-place-010) | [command.spec.ts](../../tests/command/command.spec.ts) |

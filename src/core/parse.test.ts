@@ -143,3 +143,25 @@ describe('UT-LINE 場面を書いた行を覚える', () => {
     expect(linesOf('\n\n前の文\n\n# A\n\n---\n\n---\n\n文\n')).toEqual([[2], [4, 10]]);
   });
 });
+
+// @verifies SPEC-POINT-034
+describe('UT-BOX 囲む印', () => {
+  const boxed = (source: string) => [...parseDeck(source).boxes].map((token) => token.raw.trim());
+
+  it('印のすぐ後のブロックだけを、囲む対象にする', () => {
+    expect(boxed('# A\n\n<!-- box -->\n一\n\n二\n\n<!-- BOX -->\n\n$$\nx\n$$\n')).toEqual([
+      '一',
+      '$$\nx\n$$',
+    ]);
+  });
+
+  it('間や前にほかのコメントがあってもよい', () => {
+    expect(boxed('# A\n\n<!-- box -->\n<!-- note: 話 -->\n\n一\n')).toEqual(['一']);
+    expect(boxed('# A\n\n<!-- note: 話 --> <!-- box -->\n\n一\n')).toEqual(['一']);
+  });
+
+  it('見出しと区切り線をまたがず、コードの中の例やほかのコメントは使わない', () => {
+    expect(boxed('# A\n\n<!-- box -->\n\n## B\n\n一\n\n<!-- box -->\n\n---\n\n二\n')).toEqual([]);
+    expect(boxed('# A\n\n```html\n<!-- box -->\n```\n\n<!-- boxes -->\n\n一\n')).toEqual([]);
+  });
+});
