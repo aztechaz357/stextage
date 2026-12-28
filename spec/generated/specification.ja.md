@@ -94,6 +94,18 @@
 | <a id="spec-move-014"></a>**[SPEC-MOVE-014](traceability-matrix.ja.md#spec-move-014)** | 使っている機能（全体・強調・図の強調・レーザー・ペン・ノート・全画面）のボタンを塗りつぶす。キーで切り替えたときも同じ | [REQ-MOVE-04](requirements-spec.ja.md#move) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-move-015"></a>**[SPEC-MOVE-015](traceability-matrix.ja.md#spec-move-015)** | 左へのスワイプで次へ、右へのスワイプで前へ進む。1 本の指で、`swipeTime`（300 ms）以内に `swipeDistance`（50 px）以上、横へ払ったらスワイプとみなし、ほかの動きでは面を動かす。2 本の指で拡大している間は、場面を変えない | [REQ-MOVE-05](requirements-spec.ja.md#move) | 機能 | ST 5 | ✅ 実装済 |
 
+## GAME — 選んで進む発表
+
+| 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
+|---|---|---|---|---|---|
+| <a id="spec-game-001"></a>**[SPEC-GAME-001](traceability-matrix.ja.md#spec-game-001)** | 見出しの前に <!-- scene: alert -->（失敗）か <!-- scene: clear -->（クリア）のある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-game-002"></a>**[SPEC-GAME-002](traceability-matrix.ja.md#spec-game-002)** | 選択肢のクリックか、その番号のキーで、行き先の場面へ移る。→ は選択肢を順に目立たせ、Enter かスペースで決める | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-game-003"></a>**[SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003)** | 失敗の場面では、→ かボタンで問いに戻る。選択肢のないほかの場面では、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-game-004"></a>**[SPEC-GAME-004](traceability-matrix.ja.md#spec-game-004)** | ← で、書いた順の前ではなく、直前に見ていた場面へ戻る | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-game-005"></a>**[SPEC-GAME-005](traceability-matrix.ja.md#spec-game-005)** | 失敗とクリアの場面は、着いたときに見た目を変える。動きを減らす設定では、揺れや紙吹雪を出さない | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-game-006"></a>**[SPEC-GAME-006](traceability-matrix.ja.md#spec-game-006)** | 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、失敗の場面をその上下に置き、選択肢の言葉を付けた矢印で結ぶ | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-007"></a>**[SPEC-GAME-007](traceability-matrix.ja.md#spec-game-007)** | 通った矢印を目立たせ、まだ見ていない場面を薄くする | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
+
 ## POINT — 指す・強調する
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |

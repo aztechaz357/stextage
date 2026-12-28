@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.15.0
+
+- Presentations you play: write choices as a list of links to headings, and put `<!-- scene: alert -->` or `<!-- scene: clear -->` before the headings of the results. The scenes are placed like a flowchart, and the overview becomes a map of the way taken. Also works in exported HTML files
+
 ## 0.14.0
 
 - Write `<!-- box -->` before a paragraph, a formula, an image or another block, and → draws a box around it. With several, they are boxed one at a time in order. Also works in exported HTML files

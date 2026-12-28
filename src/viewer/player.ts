@@ -8,6 +8,8 @@ import {
   zoomAt,
 } from '../core/camera.ts';
 import type { Lines } from '../core/diagram-lines.ts';
+import { layoutFlow } from '../core/flow.ts';
+import type { GameNode } from '../core/game.ts';
 import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
@@ -16,6 +18,7 @@ import { BOX, createBox } from './box.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { figureAt, figureRect, viewOfFigure } from './figure.ts';
+import { createJourney } from './journey.ts';
 import { createLaser } from './laser.ts';
 import { linesOf } from './lines.ts';
 import { createPen, type PenState } from './pen.ts';
@@ -100,8 +103,17 @@ export async function startPlayer(
   /** ノートは聞く人の画面に入れないよう、要素とは別に持つ */
   const details = new Map<HTMLElement, Detail>();
   const sized = await buildPages(deck.scenes, world, pageElements, details);
-  const layout = layoutDeck(sized);
-  drawWorld(world, layout, sized, pageElements);
+  const flow = deck.game && layoutFlow(sized, deck.game);
+  const layout: Layout = flow ?? layoutDeck(sized);
+  drawWorld(world, layout, sized, pageElements, flow !== undefined);
+  const journey =
+    flow &&
+    deck.game &&
+    createJourney(viewport, world, deck.game, flow.routes, ownersOf(sized, deck.game));
+  /** 選んで進む発表で、前に見ていた場面。← で戻る */
+  const past: number[] = [];
+  /** キーで選びかけている選択肢 */
+  let picked: number | undefined;
 
   const box = createBox(world);
   const card = createReferenceCard(viewport, deck.references);
@@ -186,7 +198,7 @@ export async function startPlayer(
       total: layout.stops.length,
       title: detailOf(index)?.title ?? '',
       note: detailOf(index)?.note ?? '',
-      next: detailOf(index + 1)?.title,
+      next: journey ? nextTitle() : detailOf(index + 1)?.title,
       lines: linesNow(),
     });
   }
@@ -239,6 +251,8 @@ export async function startPlayer(
   // @trace SPEC-MOVE-004
   function updateState(): void {
     card.close();
+    if (overview || free) journey?.leave();
+    showPicked();
     viewport.dataset.mode = overview ? 'overview' : 'scene';
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
@@ -271,6 +285,7 @@ export async function startPlayer(
     goal = to;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       show(to);
+      arrive();
       return;
     }
     const start = performance.now();
@@ -279,7 +294,10 @@ export async function startPlayer(
       const t = Math.min(1, Math.max(0, (now - start) / duration));
       show(at(t));
       if (t < 1) animation = requestAnimationFrame(step);
-      else delete viewport.dataset.moving;
+      else {
+        delete viewport.dataset.moving;
+        arrive();
+      }
     };
     animation = requestAnimationFrame(step);
   }
@@ -377,16 +395,113 @@ export async function startPlayer(
   }
 
   // @trace SPEC-MOVE-003
-  function go(next: number, nextStep = 0): void {
+  function go(next: number, nextStep = 0, returning = false): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
     if (clamped === index && !overview && !free) return;
     if (clamped !== index) {
+      if (!returning) past.push(index);
+      picked = undefined;
+      if (nodeAt(clamped) !== nodeAt(index)) journey?.leave();
       step = nextStep;
       arrow = undefined;
     }
     index = clamped;
     overview = false;
     moveCamera();
+  }
+
+  const nodeAt = (stop: number) => journey?.nodeOf(layout.stops[stop]?.id ?? '');
+
+  /** 着いた場面の演出を出す */
+  function arrive(): void {
+    if (!overview && !free) journey?.arrive(layout.stops[index]?.id ?? '');
+  }
+
+  const choicesOf = (stop: number) => [
+    ...(pageOf(stop)?.querySelectorAll<HTMLElement>('[data-choice]') ?? []),
+  ];
+
+  function showPicked(): void {
+    for (const el of world.querySelectorAll('[data-picked]')) el.removeAttribute('data-picked');
+    if (picked !== undefined) choicesOf(index)[picked]?.setAttribute('data-picked', '');
+  }
+
+  function pick(next: number | undefined): void {
+    picked = next;
+    if (free) moveCamera();
+    else updateState();
+  }
+
+  /** 場面へ進み、通った道を地図に残す */
+  function travel(scene: string | undefined): void {
+    const stop = layout.stops.findIndex(({ id }) => id === scene);
+    if (stop < 0) return;
+    const [from, to] = [nodeAt(index), nodeAt(stop)];
+    if (from && to) journey?.travel(from.id, to.id);
+    // 押したボタンにフォーカスを残すと、次の Enter でもう一度押される
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    go(stop);
+  }
+
+  // @trace SPEC-GAME-002
+  function choose(choice: HTMLElement | undefined): boolean {
+    if (!choice || overview) return false;
+    travel(choice.dataset.choice);
+    return true;
+  }
+
+  /** 失敗の場面から戻る問い。直前に選んだ問いを優先する */
+  function askerOf(id: string): string | undefined {
+    const asks = (stop: number) =>
+      choicesOf(stop).some((el) => journey?.nodeOf(el.dataset.choice ?? '')?.id === id);
+    const stop = past.findLast(asks) ?? layout.stops.findIndex((_, i) => asks(i));
+    return layout.stops[stop]?.id;
+  }
+
+  /** 選択肢のない場面の次。失敗なら問いへ戻る */
+  function following(): string | undefined {
+    const node = nodeAt(index);
+    const after = layout.stops[index + 1];
+    if (after && nodeAt(index + 1) === node) return after.id;
+    return (node?.kind === 'alert' ? askerOf(node.id) : undefined) ?? node?.next;
+  }
+
+  function nextTitle(): string | undefined {
+    const choices = choicesOf(index);
+    if (choices.length > 0)
+      return choices.map((el) => el.querySelector('button')?.textContent ?? '').join(' / ');
+    const scene = following();
+    return detailOf(layout.stops.findIndex(({ id }) => id === scene))?.title;
+  }
+
+  // @trace SPEC-GAME-002 SPEC-GAME-003 SPEC-GAME-004
+  /**
+   * 選んで進む発表で、次か前へ 1 つ進む。選択肢があれば、順に選びかけるだけで、進むのは決めてから。
+   * 前は、書いた順ではなく、直前に見ていた場面
+   */
+  function advanceGame(direction: 1 | -1): void {
+    if (overview) {
+      if (direction < 0 || following() || choicesOf(index).length > 0) go(index);
+      return;
+    }
+    const next = step + direction;
+    const choices = choicesOf(index);
+    if (picked === undefined && next >= 0 && next < stepsOf(index)) {
+      goToItem(next);
+    } else if (direction < 0 && picked !== undefined) {
+      pick(picked > 0 ? picked - 1 : undefined);
+    } else if (direction < 0) {
+      const before = past.pop();
+      if (before !== undefined) go(before, 0, true);
+    } else if (choices.length > 0) {
+      pick(picked === undefined ? 0 : (picked + 1) % choices.length);
+    } else if (layout.stops[index + 1] && nodeAt(index + 1) === nodeAt(index)) {
+      go(index + 1);
+    } else {
+      const scene = following();
+      if (scene !== undefined) travel(scene);
+      else toggleOverview();
+    }
   }
 
   /** ページの中の項目へ移るか、項目の順番はそのままで矢印を選ぶ */
@@ -403,6 +518,10 @@ export async function startPlayer(
    * 最後の場面の次は全体の表示で、そこから前へ戻ると最後の場面になる
    */
   function advance(direction: 1 | -1): void {
+    if (journey) {
+      advanceGame(direction);
+      return;
+    }
     const next = step + direction;
     if (!overview && next >= 0 && next < stepsOf(index)) {
       goToItem(next);
@@ -478,12 +597,20 @@ export async function startPlayer(
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     const onControl = (event.target as Element | null)?.closest?.('button, a, input, summary');
     if (onControl && (event.key === ' ' || event.key === 'Enter')) return;
+    /** 選びかけていれば決め、そうでなければ進む */
+    const decide = () => {
+      if (picked === undefined || !choose(choicesOf(index)[picked])) advance(1);
+    };
+    if (/^[1-9]$/.test(event.key) && !event.repeat) {
+      choose(choicesOf(index)[Number(event.key) - 1]);
+      return;
+    }
     const actions: Record<string, () => void> = {
       ArrowRight: () => advance(1),
       ArrowDown: () => advance(1),
       PageDown: () => advance(1),
-      Enter: () => advance(1),
-      ' ': () => advance(event.shiftKey ? -1 : 1),
+      Enter: decide,
+      ' ': () => (event.shiftKey ? advance(-1) : decide()),
       ArrowLeft: () => advance(-1),
       ArrowUp: () => advance(-1),
       PageUp: () => advance(-1),
@@ -612,6 +739,17 @@ export async function startPlayer(
         return;
       }
       if (pen.isOn()) return;
+      if (clicked.closest('button.retry')) {
+        const { scene } = clicked.closest<HTMLElement>('.page')?.dataset ?? {};
+        const node = journey?.nodeOf(scene ?? '');
+        travel(node && askerOf(node.id));
+        return;
+      }
+      const choice = clicked.closest<HTMLElement>('[data-choice]');
+      if (choice && !event.shiftKey) {
+        choose(choice);
+        return;
+      }
       const page = pageOf(index);
       const shape = figureAt(clicked);
       if (spotlight !== 'diagram' || !page || (shape && !shape.matches('.diagram'))) {
@@ -655,6 +793,7 @@ export async function startPlayer(
   box.finish();
   show(view);
   viewport.style.visibility = '';
+  arrive();
 
   return {
     place: () => ({
@@ -687,6 +826,19 @@ export async function startPlayer(
       viewport.remove();
     },
   };
+}
+
+/** 場面と、それを入れている箱。箱の中の小さな場面も含む */
+function ownersOf(scenes: SizedScene[], nodes: GameNode[]): Map<string, string> {
+  const ids = new Set(nodes.map(({ id }) => id));
+  const owners = new Map<string, string>();
+  const visit = (scene: SizedScene, parent: string): void => {
+    const owner = ids.has(scene.id) ? scene.id : parent;
+    owners.set(scene.id, owner);
+    for (const child of scene.children) visit(child, owner);
+  };
+  for (const scene of scenes) visit(scene, scene.id);
+  return owners;
 }
 
 /** ゆっくり動き始めて、ゆっくり止まる */
@@ -798,6 +950,8 @@ function drawWorld(
   layout: Layout,
   scenes: SizedScene[],
   pageElements: Map<string, HTMLElement[]>,
+  /** 選んで進む発表の矢印は、ここでは描かない */
+  game: boolean,
 ): void {
   const frameById = new Map(layout.frames.map((f) => [f.id, f]));
   const hubs = scenes.filter((scene) => scene.children.length > 0);
@@ -830,7 +984,7 @@ function drawWorld(
   svg.classList.add('spokes');
   svg.setAttribute('width', String(layout.bounds.w));
   svg.setAttribute('height', String(layout.bounds.h));
-  for (const hub of hubs) {
+  for (const hub of game ? [] : hubs) {
     const from = frameById.get(hub.id)?.rect;
     for (const child of hub.children) {
       const to = frameById.get(child.id)?.rect;

@@ -31,6 +31,7 @@ const english = {
   lastScene: 'This is the last scene',
   previous: 'Back',
   next: 'Next',
+  retry: 'Choose again',
   smaller: 'Smaller text',
   larger: 'Larger text',
   notesBlocked: 'The browser blocked the notes window. Allow pop-ups for this page and try again.',
@@ -67,6 +68,7 @@ const japanese: Messages = {
   lastScene: '最後の場面です',
   previous: '前へ',
   next: '次へ',
+  retry: '選び直す',
   smaller: '文字を小さく',
   larger: '文字を大きく',
   notesBlocked:

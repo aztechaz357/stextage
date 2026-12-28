@@ -1,0 +1,156 @@
+import type { GameNode } from './game.ts';
+import { type Layout, merge, move, nest, type Rect, type SizedScene, stopsOf } from './layout.ts';
+
+/** 箱と箱を結ぶ矢印。座標は面の上 */
+export interface Route {
+  from: string;
+  to: string;
+  label?: string;
+  /** 前の箱へ戻る矢印か */
+  back: boolean;
+  /** SVG の path の d */
+  path: string;
+  /** 矢印の先。angle は、右を 0 とした時計回りの角度 */
+  tip: { x: number; y: number; angle: number };
+  middle: { x: number; y: number };
+}
+
+/** 列の間隔。選択肢の言葉を載せる所は広くする */
+const GAP = 260;
+const LABEL_GAP = 760;
+/** 同じ列の、箱どうしの間隔 */
+const ROW_GAP = 130;
+
+interface Link {
+  from: string;
+  to: string;
+  label?: string;
+  back: boolean;
+}
+
+// @trace SPEC-GAME-006
+/** 左から右へ、選んだ順に並べる。進む道を真ん中に、失敗の場面をその上下に置く */
+export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { routes: Route[] } {
+  const byId = new Map<string, SizedScene>();
+  const visit = (scene: SizedScene): void => {
+    byId.set(scene.id, scene);
+    scene.children.forEach(visit);
+  };
+  scenes.forEach(visit);
+  const sized = nodes.flatMap((node) => {
+    const scene = byId.get(node.id);
+    return scene ? [node.title ? { ...scene, children: [] } : scene] : [];
+  });
+
+  const links = linksOf(nodes);
+  const columns = columnsOf(nodes, links);
+  const blocks = new Map(sized.map((scene) => [scene.id, nest(scene, scene === sized[0] ? 0 : 1)]));
+  const rects = new Map<string, Rect>();
+  let x = 0;
+  for (const column of columns) {
+    const items = column.flatMap(({ id }) => {
+      const block = blocks.get(id);
+      return block ? [{ id, w: block.w, h: block.h }] : [];
+    });
+    const width = Math.max(0, ...items.map(({ w }) => w));
+    const main = column.filter(({ kind }) => kind !== 'alert').length;
+    const middle = items.slice(0, main);
+    const height = middle.reduce((sum, { h }) => sum + h + ROW_GAP, -ROW_GAP);
+    let top = main ? -height / 2 : ROW_GAP / 2;
+    let bottom = top;
+    const put = ({ id, w, h }: (typeof items)[number], y: number) =>
+      rects.set(id, { x: x + (width - w) / 2, y, w, h });
+    for (const item of middle) {
+      put(item, bottom);
+      bottom += item.h + ROW_GAP;
+    }
+    for (const [i, item] of items.slice(main).entries()) {
+      if (i % 2 === 0) {
+        top -= item.h + ROW_GAP;
+        put(item, top);
+      } else {
+        put(item, bottom);
+        bottom += item.h + ROW_GAP;
+      }
+    }
+    const labelled = links.some(({ from, label }) => label && column.some(({ id }) => id === from));
+    x += width + (labelled ? LABEL_GAP : GAP);
+  }
+
+  const all = [...rects.values()];
+  const up = Math.min(...all.map((rect) => rect.y));
+  for (const rect of all) rect.y -= up;
+  const placed = merge(
+    [...blocks].map(([id, block]) => move(block, rects.get(id)?.x ?? 0, rects.get(id)?.y ?? 0, 1)),
+  );
+  return {
+    ...placed,
+    stops: stopsOf(sized, placed),
+    bounds: {
+      x: 0,
+      y: 0,
+      w: Math.max(...all.map((rect) => rect.x + rect.w)),
+      h: Math.max(...all.map((rect) => rect.y + rect.h)),
+    },
+    routes: links.flatMap((link) => {
+      const [from, to] = [rects.get(link.from), rects.get(link.to)];
+      return from && to ? [{ ...link, ...draw(from, to, link.back) }] : [];
+    }),
+  };
+}
+
+function linksOf(nodes: GameNode[]): Link[] {
+  const order = new Map(nodes.map(({ id }, i) => [id, i]));
+  const isBack = (from: string, to: string) => (order.get(to) ?? 0) <= (order.get(from) ?? 0);
+  return nodes.flatMap((node): Link[] => {
+    const from = node.id;
+    if (node.choices.length > 0)
+      return node.choices.map(({ label, to }) => ({ from, to, label, back: isBack(from, to) }));
+    if (node.kind === 'alert') {
+      const askers = nodes.filter(({ choices }) => choices.some(({ to }) => to === from));
+      if (askers.length > 0) return askers.map(({ id }) => ({ from, to: id, back: true }));
+    }
+    return node.next ? [{ from, to: node.next, back: false }] : [];
+  });
+}
+
+/** 前から進んでくる箱の、いちばん右の列の次に置く。列の中は、失敗の場面を後にする */
+function columnsOf(nodes: GameNode[], links: Link[]): GameNode[][] {
+  const at = new Map<string, number>();
+  let last = -1;
+  for (const { id } of nodes) {
+    const before = links.filter(({ to, back }) => to === id && !back);
+    last = before.length ? Math.max(...before.map(({ from }) => at.get(from) ?? 0)) + 1 : last + 1;
+    at.set(id, last);
+  }
+  const columns = Array.from({ length: Math.max(...at.values()) + 1 }, (): GameNode[] => []);
+  for (const node of nodes) columns[at.get(node.id) ?? 0]?.push(node);
+  return columns.map((column) => [
+    ...column.filter(({ kind }) => kind !== 'alert'),
+    ...column.filter(({ kind }) => kind === 'alert'),
+  ]);
+}
+
+function draw(from: Rect, to: Rect, back: boolean): Pick<Route, 'path' | 'tip' | 'middle'> {
+  if (!back) {
+    const [x1, y1, x2, y2] = [from.x + from.w, from.y + from.h / 2, to.x, to.y + to.h / 2];
+    const x = (x1 + x2) / 2;
+    return {
+      path: `M ${x1} ${y1} C ${x} ${y1} ${x} ${y2} ${x2} ${y2}`,
+      tip: { x: x2, y: y2, angle: 0 },
+      middle: { x, y: (y1 + y2) / 2 },
+    };
+  }
+  // 進む矢印と重ならないよう、外側を回って、上か下から入る
+  const below = from.y + from.h / 2 > to.y + to.h / 2 + 1;
+  const x = to.x + to.w / 2;
+  const end = below ? to.y + to.h : to.y;
+  const y = below
+    ? Math.max(from.y + from.h * 0.75, end + 80)
+    : Math.min(from.y + from.h * 0.25, end - 80);
+  return {
+    path: `M ${from.x} ${y} Q ${x} ${y} ${x} ${end}`,
+    tip: { x, y: end, angle: below ? -90 : 90 },
+    middle: { x: (from.x + x) / 2, y },
+  };
+}

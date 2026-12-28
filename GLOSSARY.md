@@ -19,6 +19,7 @@ The terms used in the documents of this repository. When you use a new term, add
 | Spotlight | Showing only the current item normally and fading the rest |
 | Diagram spotlight | Showing only the current block of a diagram and the arrows into it normally |
 | Box | The rectangle drawn during a presentation around what `<!-- box -->` marks |
+| Choice | An item of a list that moves to the scene of its result when chosen |
 | Block | One element of a diagram, such as a box or a circle. In a sequence diagram, one message or note |
 | Laser pointer | A point of light at the mouse position. The trail is the line it leaves when moved |
 | Pen | Lines drawn on the canvas by dragging. Each line belongs to the scene where it was drawn |

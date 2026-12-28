@@ -1,4 +1,5 @@
 import type { Token, Tokens } from 'marked';
+import { type Game, readGame, type SceneKind } from './game.ts';
 import { markdown } from './markdown.ts';
 import { linkReferences, type Reference } from './references.ts';
 
@@ -10,6 +11,8 @@ export interface Scene {
   notes: string[];
   /** ページごとの、元の文書での最初の行（0 から） */
   lines: number[];
+  /** `<!-- scene: … -->` で付けた、選んだ結果の種類 */
+  kind?: SceneKind;
   children: Scene[];
 }
 
@@ -24,6 +27,8 @@ export interface Deck {
   lines: ReadonlyMap<Token, number>;
   /** 囲む印を付けたブロック */
   boxes: ReadonlySet<Token>;
+  /** 選んで進む発表なら、場面のつながり */
+  game: Game | undefined;
 }
 
 // @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006
@@ -43,6 +48,8 @@ export function parseDeck(source: string): Deck {
   const boxes = new Set<Token>();
   /** 印を読んで、囲むブロックを待っているか */
   let boxNext = false;
+  /** 次の見出しの場面の種類 */
+  let kindNext: SceneKind | undefined;
   const tokens = markdown.lexer(body);
   for (const token of tokens) {
     const line = next;
@@ -52,6 +59,7 @@ export function parseDeck(source: string): Deck {
     if (note && current) current.notes.push(joinNotes(current.notes.pop(), note));
     else early = joinNotes(early, note);
     if (hasBoxMark(token)) boxNext = true;
+    kindNext = kindOf(token) ?? kindNext;
     if (['space', 'def', 'footnoteText'].includes(token.type) || isComment(token)) continue;
     const boxed = boxNext;
     boxNext = false;
@@ -63,8 +71,10 @@ export function parseDeck(source: string): Deck {
         pages: [[token]],
         notes: [early],
         lines: [line],
+        ...(kindNext && { kind: kindNext }),
         children: [],
       };
+      kindNext = undefined;
       early = '';
       (path.at(-1)?.scene.children ?? scenes).push(current);
       path.push({ level: heading.depth, scene: current });
@@ -94,6 +104,7 @@ export function parseDeck(source: string): Deck {
     references,
     lines,
     boxes,
+    game: readGame(scenes),
   };
 }
 
@@ -133,6 +144,12 @@ const isComment = (token: Token) =>
 const hasBoxMark = (token: Token) =>
   token.type === 'html' &&
   /^(?:\s*<!--(?:(?!-->)[\s\S])*-->)*?\s*<!--\s*box\s*-->/i.test(token.raw);
+
+/** `<!-- scene: alert -->` か `<!-- scene: clear -->` の種類 */
+function kindOf(token: Token): SceneKind | undefined {
+  if (token.type !== 'html') return;
+  return /<!--\s*scene:\s*(alert|clear)\s*-->/.exec(token.raw)?.[1] as SceneKind | undefined;
+}
 
 // @trace SPEC-POINT-009
 /** `<!-- note: 話す内容 -->` の中身。ほかのコメントは、作業のメモかもしれないので使わない */
