@@ -101,7 +101,7 @@
 |---|---|---|---|---|---|
 | <a id="spec-game-001"></a>**[SPEC-GAME-001](traceability-matrix.ja.md#spec-game-001)** | 見出しの前に <!-- scene: alert -->（失敗）、<!-- scene: warn -->（進めるが、代償がある）、<!-- scene: clear -->（クリア）、<!-- scene: ending -->（話の終わり）のどれかがある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
 | <a id="spec-game-002"></a>**[SPEC-GAME-002](traceability-matrix.ja.md#spec-game-002)** | 選択肢のクリックか、その番号のキーで、行き先の場面へ移る。→ は選択肢を順に目立たせ、Enter かスペースで決める | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
-| <a id="spec-game-003"></a>**[SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003)** | 失敗の場面では、→ かボタンで問いに戻る。代償の場面には、進むボタンと選び直すボタンを出し、→ では進む。選択肢のないほかの場面では、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-game-003"></a>**[SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003)** | 失敗の場面では、→ かボタンで問いに戻る。代償の場面には、進むボタンと選び直すボタンを出し、→ では進む。選択肢のないほかの場面では、行き先の指定がなければ、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 3 | ✅ 実装済 |
 | <a id="spec-game-004"></a>**[SPEC-GAME-004](traceability-matrix.ja.md#spec-game-004)** | ← で、書いた順の前ではなく、直前に見ていた場面へ戻る | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-game-005"></a>**[SPEC-GAME-005](traceability-matrix.ja.md#spec-game-005)** | 結果の場面は、着いたときに見た目を変える。色だけに頼らず見分けられるよう、種類ごとの印（✕・!・✓・⚑）を付ける。動きを減らす設定では、揺れや傾きや紙吹雪を出さない | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-game-008"></a>**[SPEC-GAME-008](traceability-matrix.ja.md#spec-game-008)** | 選択肢のある文書で、書き間違いなどの、ない種類が書いてあれば、使える種類と一緒にその場面で知らせる | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
@@ -110,6 +110,8 @@
 | <a id="spec-game-011"></a>**[SPEC-GAME-011](traceability-matrix.ja.md#spec-game-011)** | 選んでも学べることがない所を知らせる。どれを選んでも同じ場面へ進む一覧の上と、見出しのほかに何も書かれていない失敗の場面に出す。一覧の前に <!-- same --> と書いてあれば、わざとそうしたものとして、一覧の上には出さない | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-012"></a>**[SPEC-GAME-012](traceability-matrix.ja.md#spec-game-012)** | ブラウザ、書き出した HTML、VS Code で、選んで進める資料だけに切り替えを出す。通常モードは通常の配置で選択肢を本文に残し、全場面を原稿順に進む。どちらに切り替えても通った道を消して先頭に戻る。 | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-game-013"></a>**[SPEC-GAME-013](traceability-matrix.ja.md#spec-game-013)** | Markdown は従来どおり自動判定したモードで開く。書き出した HTML は、書き出したときのモードで開く。 | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-game-014"></a>**[SPEC-GAME-014](traceability-matrix.ja.md#spec-game-014)** | ゲームモードでは、選択肢のない通常・クリア・代償の場面で、見出し直前の <!-- next: #行き先 --> に従って進む。複数場面のループも地図に反映し、戻るときは通った道をたどる。通常モードでは原稿順に進む。 | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-game-015"></a>**[SPEC-GAME-015](traceability-matrix.ja.md#spec-game-015)** | 行き先がないか同じ場面を指すとき、または選択肢のある場面・失敗・結末で next を指定したときは、その場面で知らせ、従来の進み方を保つ。 | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-006"></a>**[SPEC-GAME-006](traceability-matrix.ja.md#spec-game-006)** | 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面と結末をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-007"></a>**[SPEC-GAME-007](traceability-matrix.ja.md#spec-game-007)** | 通った矢印を目立たせ、まだ見ていない場面を薄くする。まだ見ていない結末は、題名も中身も見せず、? だけを出す | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
 

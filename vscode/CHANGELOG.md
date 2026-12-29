@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.21.0
+
+- In game mode, set the next scene with `<!-- next: #target -->` before a heading.
+
 ## 0.20.0
 
 - Switch between game and normal modes for the same Markdown. Exported HTML opens in the selected mode.

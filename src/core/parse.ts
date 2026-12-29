@@ -21,6 +21,7 @@ export interface Scene {
   lines: number[];
   /** `<!-- scene: … -->` で付けた、選んだ結果の種類 */
   kind?: SceneKind;
+  nextTarget?: string;
   /** `<!-- scene: … -->` に書いてあった、知らない種類の名前 */
   unknownKind?: string;
   children: Scene[];
@@ -43,7 +44,7 @@ export interface Deck {
   brokenChoices: ReadonlyMap<Token, BrokenChoice[]>;
 }
 
-// @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006
+// @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006 SPEC-GAME-014
 export function parseDeck(source: string): Deck {
   const text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const { title, lang, body } = splitFrontMatter(text);
@@ -63,6 +64,7 @@ export function parseDeck(source: string): Deck {
   /** わざと同じ結果にしたと書いてあるブロック */
   const meantSame = new Set<Token>();
   let sameNext = false;
+  let nextTarget: string | undefined;
   /** 次の見出しの場面の種類 */
   let kindNext: string | undefined;
   const tokens = markdown.lexer(body);
@@ -75,8 +77,12 @@ export function parseDeck(source: string): Deck {
     else early = joinNotes(early, note);
     if (hasMark(token, 'box')) boxNext = true;
     if (hasMark(token, 'same')) sameNext = true;
+    if (isComment(token)) {
+      nextTarget = /<!--\s*next:\s*#([^\r\n]*?)\s*-->/i.exec(token.raw)?.[1] ?? nextTarget;
+    }
     kindNext = kindOf(token) ?? kindNext;
     if (['space', 'def', 'footnoteText'].includes(token.type) || isComment(token)) continue;
+    if (token.type !== 'heading') nextTarget = undefined;
     const boxed = boxNext;
     boxNext = false;
     if (sameNext) meantSame.add(token);
@@ -90,8 +96,10 @@ export function parseDeck(source: string): Deck {
         notes: [early],
         lines: [line],
         ...kindField(kindNext),
+        ...(nextTarget !== undefined && { nextTarget }),
         children: [],
       };
+      nextTarget = undefined;
       kindNext = undefined;
       early = '';
       (path.at(-1)?.scene.children ?? scenes).push(current);

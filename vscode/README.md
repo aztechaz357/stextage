@@ -118,6 +118,15 @@ Write the kind of the scene before the heading of each result.
 | `<!-- scene: clear -->` | Success | Moves to the next scene that is not the result of a choice |
 | `<!-- scene: ending -->` | The end of the story | Shows the map of the way taken. A button returns to the question chosen last |
 
+To bring separate explanations back to a shared review, put the destination just before each explanation's heading.
+
+```markdown
+<!-- next: #review -->
+## Checkout explained
+```
+
+In game mode this works on scenes without choices, including `clear` and the forward action on `warn`. You can return to an earlier question. A missing destination, a link to the same scene, or a directive on a question with choices, failure or ending shows a warning and leaves navigation unchanged. Normal mode follows source order.
+
 After the `#` of a link, write the heading changed as follows. These rules follow the links to headings on GitHub.
 
 | Rule | Heading | Link |

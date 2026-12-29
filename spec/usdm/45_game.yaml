@@ -25,8 +25,8 @@ requirements:
           ja: "選択肢のクリックか、その番号のキーで、行き先の場面へ移る。→ は選択肢を順に目立たせ、Enter かスペースで決める"
       - id: SPEC-GAME-003
         text:
-          en: "From a failure scene, → or a button returns to the question. A scene with a cost has buttons to go on and to choose again, and → goes on. From other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none"
-          ja: "失敗の場面では、→ かボタンで問いに戻る。代償の場面には、進むボタンと選び直すボタンを出し、→ では進む。選択肢のないほかの場面では、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する"
+          en: "From a failure scene, → or a button returns to the question. A scene with a cost has buttons to go on and to choose again, and → goes on. By default, from other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none"
+          ja: "失敗の場面では、→ かボタンで問いに戻る。代償の場面には、進むボタンと選び直すボタンを出し、→ では進む。選択肢のないほかの場面では、行き先の指定がなければ、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する"
       - id: SPEC-GAME-004
         text:
           en: "← returns to the scene seen just before, not the one written before"
@@ -59,6 +59,14 @@ requirements:
         text:
           en: "Markdown opens in the automatically detected mode. Exported HTML opens in the mode selected at export time."
           ja: "Markdown は従来どおり自動判定したモードで開く。書き出した HTML は、書き出したときのモードで開く。"
+      - id: SPEC-GAME-014
+        text:
+          en: "In game mode, <!-- next: #target --> before a heading sets the next scene for ordinary, clear and warn scenes without choices. The map follows this link, including loops. Back follows the path taken. Normal mode keeps source order."
+          ja: "ゲームモードでは、選択肢のない通常・クリア・代償の場面で、見出し直前の <!-- next: #行き先 --> に従って進む。複数場面のループも地図に反映し、戻るときは通った道をたどる。通常モードでは原稿順に進む。"
+      - id: SPEC-GAME-015
+        text:
+          en: "Show a warning at the source and keep the default behavior if next points to a missing heading or the same scene, or appears on a scene with choices, a failure or an ending."
+          ja: "行き先がないか同じ場面を指すとき、または選択肢のある場面・失敗・結末で next を指定したときは、その場面で知らせ、従来の進み方を保つ。"
   - id: REQ-GAME-02
     text:
       en: "The whole story can be seen as a map"

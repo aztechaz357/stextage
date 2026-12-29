@@ -30,7 +30,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
       scene,
       await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context, deck))),
       context,
-      deck.game?.unexplained.has(scene) ?? false,
+      deck.game,
     ),
     children: await Promise.all(scene.children.map(renderScene)),
   });
@@ -53,14 +53,15 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015
 /** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
-  { kind, unknownKind }: Scene,
+  scene: Scene,
   pages: string[],
   { messages }: Context,
-  unexplained: boolean,
+  game: Deck['game'],
 ): string[] {
+  const { kind, unknownKind } = scene;
   const button = (name: string, text: string) =>
     `<button type="button" class="${name}">${text}</button>`;
   const buttons =
@@ -70,8 +71,12 @@ function withGameParts(
   // 名前は英数字だけなので、そのまま HTML に入れてよい
   const text = unknownKind
     ? messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))
-    : unexplained && messages.reasonMissing;
-  const warning = text && `<div class="notice game-notice">${text}</div>`;
+    : game?.unexplained.has(scene) && messages.reasonMissing;
+  const issue = game?.nextWarnings.get(scene);
+  const warning = [text, issue && messages.nextWarning[issue]]
+    .filter(Boolean)
+    .map((message) => `<div class="notice game-notice">${message}</div>`)
+    .join('');
   return pages.map((page, i) => {
     const noticed = i === 0 && warning ? page.replace(/<\/h[1-6]>/, (end) => end + warning) : page;
     return buttons && i === pages.length - 1

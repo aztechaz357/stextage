@@ -92,7 +92,13 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
   }
 
   const all = [...rects.values()];
-  const up = Math.min(...all.map((rect) => rect.y));
+  // next で遠くの問いに戻る線が途中の場面に隠れないよう、地図の上に通す。
+  const loops = links.filter(
+    (link) =>
+      link.back &&
+      nodes.some((node) => node.id === link.from && node.next === link.to && node.kind !== 'alert'),
+  );
+  const up = Math.min(...all.map((rect) => rect.y)) - loops.length * ROW_GAP;
   for (const rect of all) rect.y -= up;
   const placed = merge(
     [...blocks].map(([id, block]) => move(block, rects.get(id)?.x ?? 0, rects.get(id)?.y ?? 0, 1)),
@@ -108,11 +114,16 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
     },
     routes: links.flatMap((link) => {
       const [from, to] = [rects.get(link.from), rects.get(link.to)];
-      return from && to ? [{ ...link, ...draw(from, to, link.back) }] : [];
+      if (!from || !to) return [];
+      const lane = loops.indexOf(link);
+      const route =
+        lane < 0 ? draw(from, to, link.back) : drawLoop(from, to, (lane + 0.5) * ROW_GAP);
+      return [{ ...link, ...route }];
     }),
   };
 }
 
+// @trace SPEC-GAME-014
 function linksOf(nodes: GameNode[]): Link[] {
   const order = new Map(nodes.map(({ id }, i) => [id, i]));
   const isBack = (from: string, to: string) => (order.get(to) ?? 0) <= (order.get(from) ?? 0);
@@ -124,7 +135,7 @@ function linksOf(nodes: GameNode[]): Link[] {
       const askers = nodes.filter(({ choices }) => choices.some(({ to }) => to === from));
       if (askers.length > 0) return askers.map(({ id }) => ({ from, to: id, back: true }));
     }
-    return node.next ? [{ from, to: node.next, back: false }] : [];
+    return node.next ? [{ from, to: node.next, back: isBack(from, node.next) }] : [];
   });
 }
 
@@ -145,6 +156,16 @@ function columnsOf(nodes: GameNode[], links: Link[]): GameNode[][] {
 /** 真ん中からの遠さの順 */
 const rank = (kind: GameNode['kind']) =>
   kind === 'alert' ? 2 : kind === 'warn' || kind === 'ending' ? 1 : 0;
+
+function drawLoop(from: Rect, to: Rect, y: number): Pick<Route, 'path' | 'tip' | 'middle'> {
+  const start = from.x + from.w / 2;
+  const x = to.x + to.w / 2;
+  return {
+    path: `M ${start} ${from.y} V ${y} H ${x} V ${to.y}`,
+    tip: { x, y: to.y, angle: 90 },
+    middle: { x: (start + x) / 2, y },
+  };
+}
 
 function draw(from: Rect, to: Rect, back: boolean): Pick<Route, 'path' | 'tip' | 'middle'> {
   if (!back) {
