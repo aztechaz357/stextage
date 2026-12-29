@@ -127,6 +127,8 @@ To bring separate explanations back to a shared review, put the destination just
 
 In game mode this works on scenes without choices, including `clear` and the forward action on `warn`. You can return to an earlier question. A missing destination, a link to the same scene, or a directive on a question with choices, failure or ending shows a warning and leaves navigation unchanged. Normal mode follows source order.
 
+Open [The queue](https://github.com/aztechaz357/stextage/blob/main/examples/next.md) and press → to reach the question. Choose 1 (Checkout) or 2 (Kitchen), then press → twice to go through the matching explanation to Review. Press → again to return to the question.
+
 After the `#` of a link, write the heading changed as follows. These rules follow the links to headings on GitHub.
 
 | Rule | Heading | Link |
