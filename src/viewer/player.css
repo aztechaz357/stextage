@@ -735,3 +735,36 @@
   height: 18px;
   border-radius: 2px;
 }
+
+.presentation-mode {
+  position: fixed;
+  z-index: 1;
+  left: 16px;
+  bottom: 12px;
+  padding: 8px 14px;
+  border: 1px solid #9aafad;
+  border-radius: 99px;
+  background: #fff;
+  color: #23434a;
+  font:
+    600 13px / 1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.presentation-mode:hover {
+  background: #e5f7f2;
+}
+.presentation-mode:focus-visible {
+  outline: 3px solid #00766a;
+  outline-offset: 2px;
+}
+
+/* 選択肢と短い補足を続けて読めるようにする */
+.page .choice-text > li > p:first-child,
+.page .choice-text > li > p:nth-child(2) {
+  display: inline;
+}
+.page .choice-text > li > p:first-child {
+  margin-right: 0.7em;
+  font-weight: 700;
+}

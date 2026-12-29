@@ -51,6 +51,14 @@ requirements:
         text:
           en: "Points out places where a choice teaches nothing: above a list whose choices all lead to the same scene, unless <!-- same --> before the list says it is meant, and in a failure scene with nothing but its heading"
           ja: "選んでも学べることがない所を知らせる。どれを選んでも同じ場面へ進む一覧の上と、見出しのほかに何も書かれていない失敗の場面に出す。一覧の前に <!-- same --> と書いてあれば、わざとそうしたものとして、一覧の上には出さない"
+      - id: SPEC-GAME-012
+        text:
+          en: "Only a playable deck offers a mode switch in the browser, exported HTML and VS Code. Normal mode uses the regular layout, keeps choices as text and visits all scenes in source order. Switching either way starts at the beginning with a fresh path."
+          ja: "ブラウザ、書き出した HTML、VS Code で、選んで進める資料だけに切り替えを出す。通常モードは通常の配置で選択肢を本文に残し、全場面を原稿順に進む。どちらに切り替えても通った道を消して先頭に戻る。"
+      - id: SPEC-GAME-013
+        text:
+          en: "Markdown opens in the automatically detected mode. Exported HTML opens in the mode selected at export time."
+          ja: "Markdown は従来どおり自動判定したモードで開く。書き出した HTML は、書き出したときのモードで開く。"
   - id: REQ-GAME-02
     text:
       en: "The whole story can be seen as a map"

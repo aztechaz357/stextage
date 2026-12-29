@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.20.0
+
+- Switch between game and normal modes for the same Markdown. Exported HTML opens in the selected mode.
+
 ## 0.19.1
 
 - Fixed quotes that could not be read in a dark color theme. Code and keys also keep their colors in any theme

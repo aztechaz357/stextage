@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 147 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 130 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 133 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -112,6 +112,8 @@ A test repeated with different values counts as one.
 | <a id="st-game-08"></a>ST-GAME-08 | The story stops at an ending, another way can be tried, and endings not seen yet are hidden | [SPEC-GAME-007](traceability-matrix.md#spec-game-007)<br>[SPEC-GAME-009](traceability-matrix.md#spec-game-009) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-09"></a>ST-GAME-09 | Points out choices that lead nowhere above the list | [SPEC-GAME-010](traceability-matrix.md#spec-game-010) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-10"></a>ST-GAME-10 | Points out a question with only one result and a failure without a reason | [SPEC-GAME-011](traceability-matrix.md#spec-game-011) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-11"></a>ST-GAME-11 | Shows all scenes in order in normal mode and restarts the game with a fresh path | [SPEC-GAME-012](traceability-matrix.md#spec-game-012) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-12"></a>ST-GAME-12 | Opens in the exported mode and allows switching modes in HTML | [SPEC-GAME-013](traceability-matrix.md#spec-game-013) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | Opening the exported HTML shows a guide to the controls for a short time | [SPEC-EXPORT-004](traceability-matrix.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | Shows the page, the demo and the messages all in English | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | Shows the page and the demo in Japanese in a Japanese browser | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
@@ -195,6 +197,7 @@ A test repeated with different values counts as one.
 | <a id="st-vscode-09"></a>ST-VSCODE-09 | Syncing highlights the lines of the scene, the item and the diagram block in the editor | [SPEC-PLACE-017](traceability-matrix.md#spec-place-017)<br>[SPEC-PLACE-018](traceability-matrix.md#spec-place-018) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-10"></a>ST-VSCODE-10 | Does not scroll the editor while writing, and shows a hidden document without hiding the presentation | [SPEC-PLACE-019](traceability-matrix.md#spec-place-019) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-11"></a>ST-VSCODE-11 | Keeps the colors of quotes, code and keys in a dark theme | [SPEC-PLACE-020](traceability-matrix.md#spec-place-020) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-12"></a>ST-VSCODE-12 | Switches a playable presentation to normal mode | [SPEC-GAME-012](traceability-matrix.md#spec-game-012) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## Static checks (SA)
 

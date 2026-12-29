@@ -66,11 +66,11 @@ addEventListener('keydown', (event) => {
 onClick('export', async () => {
   if (!deck || !player) return;
   const exported = deck;
-  const { spotlight, pen } = player.place();
+  const { spotlight, pen, normal } = player.place();
   const include = pen.marks.length > 0 && (await askInclude(messagesFor(pageLanguage)));
   if (include === undefined) return;
   const ink = include ? packInk(pen.marks) : undefined;
-  vscode.postMessage({ type: 'export', html: exportHtml(exported, { spotlight, ink }) });
+  vscode.postMessage({ type: 'export', html: exportHtml(exported, { spotlight, ink, normal }) });
 });
 
 /** 保存が終わるのを待っている所。続けて頼んだら、前の分は最後の結果を待たない */
