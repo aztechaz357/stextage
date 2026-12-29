@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
 
@@ -279,4 +280,54 @@ test('ST-GAME-12 書き出したときのモードで開き、HTML でも切り�
   await press(exported, 'ArrowRight', '2');
   await at(exported, 3);
   await expect(viewport(exported)).toHaveAttribute('data-kind', 'clear');
+});
+
+// @verifies SPEC-GAME-014
+test('ST-GAME-13 指定した解説だけを経て合流し、実際に通った道を戻る', async ({
+  page,
+  context,
+}, info) => {
+  await open(page, await readFile(new URL('../next.md', import.meta.url), 'utf8'));
+  await press(page, 'ArrowRight', '1', 'ArrowRight');
+  await at(page, 4);
+  await press(page, 'ArrowRight');
+  await at(page, 6);
+  await press(page, 'ArrowLeft');
+  await at(page, 4);
+  await press(page, 'ArrowRight', 'ArrowRight');
+  await at(page, 1);
+  await press(page, '2', 'ArrowRight');
+  await at(page, 5);
+  await press(page, 'ArrowRight');
+  await at(page, 6);
+  await press(page, 'ArrowLeft');
+  await at(page, 5);
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('flow.html');
+  await download.saveAs(path);
+  const exported = await context.newPage();
+  await exported.goto(pathToFileURL(path).href);
+  await expect(viewport(exported)).toBeVisible();
+  await press(exported, 'ArrowRight', '1', 'ArrowRight', 'ArrowRight');
+  await at(exported, 6);
+  await exported.locator('.presentation-mode').click();
+  for (let stop = 1; stop <= 6; stop++) {
+    await press(exported, 'ArrowRight');
+    await at(exported, stop);
+  }
+});
+
+// @verifies SPEC-GAME-015
+test('ST-GAME-14 行き先の指定を誤った場面で知らせ、元の順で進む', async ({ page }) => {
+  await open(page, text.replace('## 着いた！', '<!-- next: #ない -->\n## 着いた！'));
+  await press(page, 'ArrowRight', '2');
+  await expect(page.locator('.page[data-current] .notice')).toContainText(
+    'next の行き先が見つかりません',
+  );
+  await press(page, 'ArrowRight');
+  await at(page, 4);
 });

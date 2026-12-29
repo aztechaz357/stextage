@@ -484,3 +484,15 @@ test('ST-VSCODE-12 選んで進む発表を通常モードに切り替えられ�
   await window.keyboard.press('ArrowRight');
   await expect(talk.locator('.viewport')).toHaveAttribute('data-stop', '1');
 });
+
+// @verifies SPEC-GAME-014
+test('ST-VSCODE-13 指定した解説から振り返りへ進める', async ({ window, folder }) => {
+  await cp(join(root, 'tests/next.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+  await expect(view).toHaveAttribute('data-game');
+  await talk.locator('.page[data-current]').first().click();
+  for (const key of ['ArrowRight', '1', 'ArrowRight', 'ArrowRight'])
+    await window.keyboard.press(key);
+  await expect(view).toHaveAttribute('data-stop', '6');
+});

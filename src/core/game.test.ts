@@ -162,6 +162,14 @@ describe('UT-FLOW フローチャートの配置', () => {
     const rect = (id: string) => flow.frames.find((frame) => frame.id === id)?.rect as Rect;
     return { flow, rect };
   };
+  // @verifies SPEC-GAME-014
+  it('前の問いへの指定を戻る矢印で結ぶ', () => {
+    const { flow } = place(text.replace('## まとめ', '<!-- next: #問い -->\n## まとめ'));
+    const loop = flow.routes.find(({ from, to }) => from === '5' && to === '1');
+    expect(loop?.back).toBe(true);
+    expect(loop?.middle.y).toBeLessThan(Math.min(...flow.frames.map((frame) => frame.rect.y)));
+  });
+
   const centerY = ({ y, h }: Rect) => y + h / 2;
 
   it('進む道を左から右へ真っすぐに、失敗の場面をその上下に置く', () => {
@@ -249,5 +257,26 @@ describe('UT-FLOW フローチャートの配置', () => {
       ['3', '1', true],
       ['4', '5', false],
     ]);
+  });
+});
+
+// @verifies SPEC-GAME-015
+describe('UT-NEXT 次の場面の指定', () => {
+  it('競合、行き先の誤り、自分への指定を知らせ、元の進み方を保つ', () => {
+    const source = `${text}\n<!-- scene: ending -->\n## 終了\n`;
+    for (const [heading, target, reason] of [
+      ['問い', 'まとめ', 'conflict'],
+      ['落ちた！', 'まとめ', 'conflict'],
+      ['終了', '問い', 'conflict'],
+      ['GOAL!', '不明', 'missing'],
+      ['GOAL!', 'goal', 'self'],
+      ['まとめ', '細かい話', 'self'],
+    ]) {
+      const game = parseDeck(
+        source.replace(`## ${heading}`, `<!-- next: #${target} -->\n## ${heading}`),
+      ).game;
+      expect([...(game?.nextWarnings.values() ?? [])]).toEqual([reason]);
+      expect(game?.nodes).toEqual(nodesOf(source));
+    }
   });
 });

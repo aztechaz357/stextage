@@ -45,6 +45,11 @@ const english = {
       .join(', ')}`,
   choicesSame:
     'Every choice leads to the same scene. Write a different result for each, or <!-- same --> before the list if you mean it',
+  nextWarning: {
+    missing: 'The heading in next was not found. Check the link.',
+    self: 'The next destination is this scene. Choose a different scene.',
+    conflict: 'Choices, failures and endings take priority over next.',
+  },
   reasonMissing: 'This failure has no reason. Write below the heading why it does not work',
   smaller: 'Smaller text',
   larger: 'Larger text',
@@ -94,6 +99,11 @@ const japanese: Messages = {
       .join('、')}`,
   choicesSame:
     'どれを選んでも、同じ場面へ進みます。選んだ結果の違いを書いてください。わざとなら、一覧の前に <!-- same --> と書くと、この知らせは消えます',
+  nextWarning: {
+    missing: 'next の行き先が見つかりません。見出しへのリンクを確認してください。',
+    self: 'next の行き先がこの場面です。別の場面を指定してください。',
+    conflict: 'next よりも選択肢、失敗、結末の動きが優先されます。',
+  },
   reasonMissing: '失敗の理由がありません。なぜうまくいかないのかを、見出しの下に書いてください',
   smaller: '文字を小さく',
   larger: '文字を大きく',
