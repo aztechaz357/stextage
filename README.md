@@ -133,12 +133,62 @@ This uses the Chrome or Edge on your computer. If `talk.html` already exists, it
 - Front matter is not shown. `title` sets the document title, and `lang` (such as `en`) sets its language.
 - `<!-- note: what to say -->` becomes the speaker note of that scene. It appears only in the separate window opened with P, never on the audience screen or in exported HTML.
 - `<!-- box -->` before a paragraph, a formula, an image or another block draws a box around it when you press → during the presentation. With several, they are boxed one at a time in order.
-- To let people choose what happens next, write a question as a list of links to headings, and put `<!-- scene: alert -->` (failure) or `<!-- scene: clear -->` (success) before the headings of the results. Choose with a click, a number key, or → and Enter. The overview becomes a map of the choices. Example (in Japanese): [examples/game.ja.md](examples/game.ja.md)
+- With questions and choices, people choose what happens next. See [Presentations you play](#presentations-you-play).
 - ` ```mermaid ` code blocks are drawn as diagrams. D highlights one block at a time in flowcharts, state, class and ER diagrams, and one message or note at a time in sequence diagrams. Click an arrow to highlight it.
 - `$x^2$` is a formula within the line and `$$...$$` a formula on its own line, written in TeX. Wide formulas shrink to the width of the page. If a `$` such as in an amount is taken as a formula, write `\$`.
 - `[^1]` becomes a footnote number, with its text written as `[^1]: text`. With a numbered list under a heading such as "References", `[1]`, `[1, 3]` and `[2-4]` in the text are linked to its entries. Click a number to read the entry on the spot.
 
 Example: [examples/demo.md](examples/demo.md)
+
+### Presentations you play
+
+Write the choices of a question as a list of links to headings. Choosing one moves to the scene of that heading.
+
+```markdown
+# Beat the queue!
+
+## Where do you act?
+
+- [Add a cashier](#the-queue-is-just-as-long)
+- [Move a cashier to the kitchen](#the-queue-is-gone)
+
+<!-- scene: alert -->
+## The queue is just as long!
+
+There were already enough cashiers.
+
+<!-- scene: clear -->
+## The queue is gone!
+
+You helped the slowest step.
+```
+
+Write the kind of the scene before the heading of each result.
+
+| Write | Kind | Going on from it |
+| --- | --- | --- |
+| `<!-- scene: alert -->` | Failure | Returns to the question |
+| `<!-- scene: clear -->` | Success | Moves to the next scene that is not the result of a choice |
+
+After the `#` of a link, write the heading changed as follows. These rules follow the links to headings on GitHub.
+
+| Rule | Heading | Link |
+| --- | --- | --- |
+| Remove marks such as `!` `?` `,` | `Wait, what?` | `#wait-what` |
+| Turn spaces into `-` | `next step` | `#next-step` |
+| Use lowercase letters | `Stage Clear!` | `#stage-clear` |
+| Add a number from the second heading of the same name | the second `Failed` | `#failed-1` |
+
+- To choose, click or press the number key. You can also go through the choices with → and decide with Enter. ← returns to the scene you saw just before.
+- The overview (O) becomes a map of the way taken.
+- Indent the lines below a link to add an explanation or code to the choice.
+
+If the choices stay ordinary links, check these two things:
+
+- The document has `<!-- scene: alert -->` or `<!-- scene: clear -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
+- Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices.
+
+Example (in Japanese): [examples/game.ja.md](examples/game.ja.md)
 
 ## Development
 
