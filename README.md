@@ -171,6 +171,7 @@ Write the kind of the scene before the heading of each result.
 | `<!-- scene: alert -->` | Failure | Returns to the question |
 | `<!-- scene: warn -->` | Works, at a cost | Moves on like success. A button returns to the question |
 | `<!-- scene: clear -->` | Success | Moves to the next scene that is not the result of a choice |
+| `<!-- scene: ending -->` | The end of the story | Shows the map of the way taken. A button returns to the question chosen last |
 
 After the `#` of a link, write the heading changed as follows. These rules follow the links to headings on GitHub.
 
@@ -182,12 +183,12 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 | Add a number from the second heading of the same name | the second `Failed` | `#failed-1` |
 
 - To choose, click or press the number key. You can also go through the choices with → and decide with Enter. ← returns to the scene you saw just before.
-- The overview (O) becomes a map of the way taken.
+- The overview (O) becomes a map of the way taken. An ending not seen yet shows only `?`.
 - Indent the lines below a link to add an explanation or code to the choice.
 
 If the choices stay ordinary links, check these two things:
 
-- The document has `<!-- scene: alert -->`, `<!-- scene: warn -->` or `<!-- scene: clear -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
+- The document has `<!-- scene: alert -->`, `<!-- scene: warn -->`, `<!-- scene: clear -->` or `<!-- scene: ending -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
 - Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices.
 
 Example: [examples/game.md](examples/game.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=game))

@@ -50,6 +50,16 @@ The whole shop can now serve **40 people** an hour, so all 30 get their sandwich
 
 **Another way?** You found the slowest step, and that is right. But the two cashiers have nothing to do for more than half of the time.
 
+<!-- scene: ending -->
+## Ending: The queue is back
+
+A month later, word has spread and **50 people** come every hour. But the kitchen still makes only 40 sandwiches.
+
+> There is no money left to hire anyone else.
+> The two cashiers still have nothing to do for half of the time.
+
+**Take this home** The slowest step sets the speed of the whole. Before hiring, look for someone with time to spare.
+
 <!-- scene: clear -->
 ## The queue is gone!
 
@@ -64,14 +74,57 @@ Paying got slower, yet the whole shop is twice as fast.
 
 <!-- note: Say slowly: "one step got slower, and the whole got faster". -->
 
-## Take this home
+## Now 50 people come!
 
-The **slowest step** sets the speed of the whole.
+A month later, word has spread and **50 people** come every hour.
 
-1. Line up the steps and count how fast each one is
-2. Find the slowest one
-3. Help it, even if another step gets a little slower
+| | Take orders | Make | Take payment |
+| --- | --- | --- | --- |
+| Staff | 1 | 2 | 1 |
+| People served an hour | 60 | 40 | 40 |
 
-Which step is the slowest in your work?
+- [Hire another cook](#now-the-queue-is-at-the-cashier)
 
-<!-- note: Press → next to show the map of the way taken. -->
+  It worked last time.
+
+- [Order and pay by phone](#ending-a-shop-without-a-queue)
+
+  The free person cooks.
+
+- [Go on as you are](#ending-first-come-first-served)
+
+  It is fast enough now.
+
+<!-- note: Ask "how many slowest steps are there?" before they choose. -->
+
+<!-- scene: alert -->
+## Now the queue is at the cashier!
+
+The kitchen can now make 60 sandwiches an hour. Still, only **40 people** leave with one.
+
+> Finished sandwiches pile up next to the cashier.
+
+**Why?** Making and paying were equally slow. Speed up only one, and the other sets the speed of the whole.
+
+<!-- scene: ending -->
+## Ending: A shop without a queue
+
+6 in 10 people order and pay by phone, and three staff now cook.
+
+| People served an hour | Make | Order and pay | Whole shop |
+| --- | --- | --- | --- |
+| Before | **40** | **40** | **40** |
+| After | **60** | **60** | **60** |
+
+**Take this home** The slowest step sets the speed of the whole. Which step is the slowest in your work?
+
+<!-- note: Press → next to show the map of the way taken. A "?" is an ending not seen yet. -->
+
+<!-- scene: ending -->
+## Ending: First come, first served
+
+Of the 50 people, 40 get a sandwich. Every hour, **10 people** give up and leave.
+
+> "It's a good place, but there's always a queue."
+
+**Take this home** The slowest step sets the speed of the whole. When things around you change, count the speeds again.

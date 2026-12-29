@@ -1,8 +1,8 @@
 import type { Token, Tokens } from 'marked';
 import type { Scene } from './parse.ts';
 
-/** 選んだ結果の場面の種類。alert は失敗、warn は代償のある前進、clear はクリア */
-export const SCENE_KINDS = ['alert', 'warn', 'clear'] as const;
+/** 選んだ結果の場面の種類。alert は失敗、warn は代償のある前進、clear はクリア、ending は話の終わり */
+export const SCENE_KINDS = ['alert', 'warn', 'clear', 'ending'] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 
 /** フローチャートに並べる 1 つの箱。id は、場面を書いた順に数えた番号 */
@@ -68,7 +68,7 @@ export function readGame(scenes: Scene[]): Game | undefined {
   }
   const nodes = drafts.map(({ node }) => node);
   for (const [i, node] of nodes.entries()) {
-    if (node.choices.length > 0) continue;
+    if (node.choices.length > 0 || node.kind === 'ending') continue;
     // ほかの選択肢の結果には、選ばずに入らせない
     const next = nodes.slice(i + 1).find(({ id, kind }) => kind !== 'alert' && !chosen.has(id));
     if (next) node.next = next.id;

@@ -458,6 +458,13 @@ export async function startPlayer(
     return layout.stops[stop]?.id;
   }
 
+  /** 選択肢から直接は来ない結末から、選び直す問い。最後に選んだ問いか、前に書いてある問い */
+  function questionBefore(): string | undefined {
+    const asks = (stop: number) => choicesOf(stop).length > 0;
+    const stop = past.findLast(asks) ?? layout.stops.findLastIndex((_, i) => i < index && asks(i));
+    return layout.stops[stop]?.id;
+  }
+
   /** 選択肢のない場面の次。失敗なら問いへ戻る */
   function following(): string | undefined {
     const node = nodeAt(index);
@@ -747,7 +754,7 @@ export async function startPlayer(
       if (clicked.closest('button.retry')) {
         const { scene } = clicked.closest<HTMLElement>('.page')?.dataset ?? {};
         const node = journey?.nodeOf(scene ?? '');
-        travel(node && askerOf(node.id));
+        travel(node && (askerOf(node.id) ?? questionBefore()));
         return;
       }
       if (clicked.closest('button.proceed')) {

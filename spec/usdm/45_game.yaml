@@ -17,8 +17,8 @@ requirements:
     specs:
       - id: SPEC-GAME-001
         text:
-          en: "In a document with <!-- scene: alert --> (failure), <!-- scene: warn --> (works, at a cost) or <!-- scene: clear --> (success) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation"
-          ja: "見出しの前に <!-- scene: alert -->（失敗）、<!-- scene: warn -->（進めるが、代償がある）、<!-- scene: clear -->（クリア）のどれかがある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く"
+          en: "In a document with <!-- scene: alert --> (failure), <!-- scene: warn --> (works, at a cost), <!-- scene: clear --> (success) or <!-- scene: ending --> (the end of the story) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation"
+          ja: "見出しの前に <!-- scene: alert -->（失敗）、<!-- scene: warn -->（進めるが、代償がある）、<!-- scene: clear -->（クリア）、<!-- scene: ending -->（話の終わり）のどれかがある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く"
       - id: SPEC-GAME-002
         text:
           en: "A click on a choice or its number key moves to its scene. → highlights the choices in turn, and Enter or Space decides"
@@ -33,12 +33,16 @@ requirements:
           ja: "← で、書いた順の前ではなく、直前に見ていた場面へ戻る"
       - id: SPEC-GAME-005
         text:
-          en: "Scenes of results change their look on arrival, with a mark for each kind (✕, !, ✓) so that they differ not only in color. When the system asks for less motion, nothing shakes, tilts or falls"
-          ja: "結果の場面は、着いたときに見た目を変える。色だけに頼らず見分けられるよう、種類ごとの印（✕・!・✓）を付ける。動きを減らす設定では、揺れや傾きや紙吹雪を出さない"
+          en: "Scenes of results change their look on arrival, with a mark for each kind (✕, !, ✓, ⚑) so that they differ not only in color. When the system asks for less motion, nothing shakes, tilts or falls"
+          ja: "結果の場面は、着いたときに見た目を変える。色だけに頼らず見分けられるよう、種類ごとの印（✕・!・✓・⚑）を付ける。動きを減らす設定では、揺れや傾きや紙吹雪を出さない"
       - id: SPEC-GAME-008
         text:
           en: "In a document with choices, a kind that does not exist, such as a typo, is pointed out in that scene, with the kinds that can be used"
           ja: "選択肢のある文書で、書き間違いなどの、ない種類が書いてあれば、使える種類と一緒にその場面で知らせる"
+      - id: SPEC-GAME-009
+        text:
+          en: "The story stops at an ending: → shows the overview even when more scenes are written after it, and a button returns to the question chosen last"
+          ja: "結末の場面で話が終わる。後ろに場面が書いてあっても、→ で全体を表示する。ボタンで、最後に選んだ問いに戻る"
   - id: REQ-GAME-02
     text:
       en: "The whole story can be seen as a map"
@@ -50,9 +54,9 @@ requirements:
     specs:
       - id: SPEC-GAME-006
         text:
-          en: "Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost above and below it, and failures farther out. Arrows with the words of the choices connect them"
-          ja: "場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ"
+          en: "Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost and endings above and below it, and failures farther out. Arrows with the words of the choices connect them"
+          ja: "場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面と結末をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ"
       - id: SPEC-GAME-007
         text:
-          en: "Highlights the arrows taken, and fades the scenes not seen yet"
-          ja: "通った矢印を目立たせ、まだ見ていない場面を薄くする"
+          en: "Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text"
+          ja: "通った矢印を目立たせ、まだ見ていない場面を薄くする。まだ見ていない結末は、題名も中身も見せず、? だけを出す"

@@ -33,6 +33,7 @@ const english = {
   next: 'Next',
   retry: 'Choose again',
   proceed: 'Go on with this',
+  anotherWay: 'Try another way',
   sceneUnknown: (name: string, known: string) =>
     `There is no scene kind "${name}". Use one of these: ${known}`,
   smaller: 'Smaller text',
@@ -73,6 +74,7 @@ const japanese: Messages = {
   next: '次へ',
   retry: '選び直す',
   proceed: 'このまま進む',
+  anotherWay: '別の道を試す',
   sceneUnknown: (name, known) => `場面の種類「${name}」はありません。使える種類: ${known}`,
   smaller: '文字を小さく',
   larger: '文字を大きく',

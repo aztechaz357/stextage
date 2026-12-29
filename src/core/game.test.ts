@@ -64,6 +64,13 @@ describe('UT-GAME 選んで進む発表の読み取り', () => {
     expect(nodes?.[3]).toMatchObject({ kind: 'warn', next: '5' });
   });
 
+  it('結末の場面で話を終え、後ろの場面へは進まない', () => {
+    const nodes = nodesOf(`${text}\n<!-- scene: ending -->\n## 終わり\n\n## おまけ\n`);
+    expect(nodes?.[5]).toMatchObject({ next: '7' });
+    expect(nodes?.[6]).toMatchObject({ kind: 'ending' });
+    expect(nodes?.[6]?.next).toBeUndefined();
+  });
+
   it('見出しへのリンクでない項目がある一覧は、選択肢にしない', () => {
     expect(nodesOf(text.replace('(#落ちた)', '(#ない見出し)'))).toBeUndefined();
     expect(nodesOf(text.replace('- [左](#落ちた)', '- 左'))).toBeUndefined();
@@ -129,6 +136,41 @@ describe('UT-FLOW フローチャートの配置', () => {
     expect(centerY(rect('5'))).toBeCloseTo(centerY(rect('0')));
     expect(rect('4').y + rect('4').h).toBeLessThan(rect('5').y);
     expect(Math.min(rect('2').y, rect('3').y)).toBeLessThan(rect('4').y);
+  });
+
+  it('戻る矢印が、問いの上にある箱を横切らないよう、失敗の場面を下に置く', () => {
+    const { flow, rect } = place(`# 題名
+
+## 問い
+
+- [回り道](#回り道)
+- [近道](#近道)
+
+<!-- scene: warn -->
+## 回り道
+
+<!-- scene: ending -->
+## 回り道の結末
+
+<!-- scene: clear -->
+## 近道
+
+## 次の問い
+
+- [外れ](#外れ)
+- [当たり](#当たり)
+
+<!-- scene: alert -->
+## 外れ
+
+<!-- scene: ending -->
+## 当たり
+`);
+    // 回り道の結末 3 と次の問い 5 は同じ列、外れ 6 と当たり 7 はその次の列
+    expect(rect('3').y + rect('3').h).toBeLessThan(rect('5').y);
+    expect(rect('6').y).toBeGreaterThan(rect('7').y + rect('7').h);
+    const tip = flow.routes.find(({ from, to }) => from === '6' && to === '5')?.tip;
+    expect(tip?.y).toBe(rect('5').y + rect('5').h);
   });
 
   it('場面は重ならず、全体の範囲に入る', () => {

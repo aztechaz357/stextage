@@ -306,3 +306,6 @@
 "代償の場面を、進む道と失敗の場面の間に置く": "Places a scene with a cost between the way forward and the failures"
 "代償の場面からは、進むことも、選び直すこともできる": "From a scene with a cost you can go on or choose again"
 "ない種類を書くと、使える種類と一緒にその場面で知らせる": "An unknown kind is pointed out in the scene, with the kinds that can be used"
+"結末の場面で話を終え、後ろの場面へは進まない": "Ends the story at an ending, without going on to the scenes after it"
+"結末で話が終わり、別の道を試せる。見ていない結末は隠す": "The story stops at an ending, another way can be tried, and endings not seen yet are hidden"
+"戻る矢印が、問いの上にある箱を横切らないよう、失敗の場面を下に置く": "Places a failure below when a box above the question would be crossed by the arrow back"

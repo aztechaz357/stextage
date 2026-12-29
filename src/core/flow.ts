@@ -29,7 +29,7 @@ interface Link {
 }
 
 // @trace SPEC-GAME-006
-/** 左から右へ、選んだ順に並べる。進む道を真ん中に、代償の場面をその上下に、失敗をさらに外に置く */
+/** 左から右へ、選んだ順に並べる。進む道を真ん中に、代償と結末の場面をその上下に、失敗をさらに外に置く */
 export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { routes: Route[] } {
   const byId = new Map<string, SizedScene>();
   const visit = (scene: SizedScene): void => {
@@ -46,6 +46,17 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
   const columns = columnsOf(nodes, links);
   const blocks = new Map(sized.map((scene) => [scene.id, nest(scene, scene === sized[0] ? 0 : 1)]));
   const rects = new Map<string, Rect>();
+  /** 上に置くか。戻る矢印が、問いと同じ列のほかの箱を横切らない側を選ぶ */
+  const isAbove = (id: string, preferred: boolean): boolean => {
+    const back = links.find((link) => link.back && link.from === id);
+    const ask = back && rects.get(back.to);
+    if (!ask) return preferred;
+    const others = [...rects.values()].filter(
+      (rect) => rect !== ask && rect.x < ask.x + ask.w && rect.x + rect.w > ask.x,
+    );
+    const blocked = (above: boolean) => others.some((rect) => rect.y < ask.y === above);
+    return blocked(preferred) && !blocked(!preferred) ? !preferred : preferred;
+  };
   let x = 0;
   for (const column of columns) {
     const items = column.flatMap(({ id }) => {
@@ -53,7 +64,7 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
       return block ? [{ id, w: block.w, h: block.h }] : [];
     });
     const width = Math.max(0, ...items.map(({ w }) => w));
-    // 代償のある道しか進めない列では、それを真ん中に置く
+    // 代償か結末の場面しかない列では、それを真ん中に置く
     const main =
       column.filter(({ kind }) => rank(kind) === 0).length ||
       column.filter(({ kind }) => rank(kind) === 1).length;
@@ -68,7 +79,7 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
       bottom += item.h + ROW_GAP;
     }
     for (const [i, item] of items.slice(main).entries()) {
-      if (i % 2 === 0) {
+      if (isAbove(item.id, i % 2 === 0)) {
         top -= item.h + ROW_GAP;
         put(item, top);
       } else {
@@ -132,7 +143,8 @@ function columnsOf(nodes: GameNode[], links: Link[]): GameNode[][] {
 }
 
 /** 真ん中からの遠さの順 */
-const rank = (kind: GameNode['kind']) => (kind === 'alert' ? 2 : kind === 'warn' ? 1 : 0);
+const rank = (kind: GameNode['kind']) =>
+  kind === 'alert' ? 2 : kind === 'warn' || kind === 'ending' ? 1 : 0;
 
 function draw(from: Rect, to: Rect, back: boolean): Pick<Route, 'path' | 'tip' | 'middle'> {
   if (!back) {
