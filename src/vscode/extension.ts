@@ -367,7 +367,7 @@ async function saveHtml(source: vscode.Uri, html: string): Promise<void> {
   }
 }
 
-// @trace SPEC-PLACE-006
+// @trace SPEC-PLACE-006 SPEC-PLACE-020
 function pageHtml(webview: vscode.Webview, extension: vscode.Uri, name: 'view' | 'notes'): string {
   const file = (type: string) =>
     webview.asWebviewUri(vscode.Uri.joinPath(extension, `${name}.${type}`));

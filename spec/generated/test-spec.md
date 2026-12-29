@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 147 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 129 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 130 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -194,6 +194,7 @@ A test repeated with different values counts as one.
 | <a id="st-vscode-08"></a>ST-VSCODE-08 | Saves what was written next to the document, brings it back at the next opening, and asks if the file was changed elsewhere | [SPEC-POINT-030](traceability-matrix.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.md#spec-point-031)<br>[SPEC-POINT-032](traceability-matrix.md#spec-point-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-09"></a>ST-VSCODE-09 | Syncing highlights the lines of the scene, the item and the diagram block in the editor | [SPEC-PLACE-017](traceability-matrix.md#spec-place-017)<br>[SPEC-PLACE-018](traceability-matrix.md#spec-place-018) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-10"></a>ST-VSCODE-10 | Does not scroll the editor while writing, and shows a hidden document without hiding the presentation | [SPEC-PLACE-019](traceability-matrix.md#spec-place-019) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-11"></a>ST-VSCODE-11 | Keeps the colors of quotes, code and keys in a dark theme | [SPEC-PLACE-020](traceability-matrix.md#spec-place-020) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## Static checks (SA)
 

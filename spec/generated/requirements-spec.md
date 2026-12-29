@@ -20,7 +20,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [GAME Presentations you play](#game) | 2 | 11 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
-| [PLACE Other places to use it](#place) | 5 | 19 | Implemented |
+| [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
 | [PRIVACY Privacy](#privacy) | 1 | 3 | Implemented |
 | [LANG Language](#lang) | 2 | 6 | Implemented |
 | [ARCH Structure and development](#arch) | 2 | 7 | Implemented |
@@ -429,6 +429,7 @@ Ways to use it outside the browser page.
 | Specification | [SPEC-PLACE-005](specification.md#spec-place-005) | Uses the display language of VS Code |  |
 | Specification | [SPEC-PLACE-006](specification.md#spec-place-006) | The presentation view cannot send data out. Only images on the web are loaded from their sites |  |
 | Specification | [SPEC-PLACE-009](specification.md#spec-place-009) | Opens the speaker notes in a separate window with P or a button. Keys and buttons there also control the presentation, and closing the presentation closes the notes |  |
+| Specification | [SPEC-PLACE-020](specification.md#spec-place-020) | Shows quotes, code and keys in the same colors as in the browser, whatever the color theme of VS Code |  |
 
 ### REQ-PLACE-03 You can go back and forth between a scene and its heading in the editor
 
