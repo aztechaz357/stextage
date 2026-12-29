@@ -57,9 +57,36 @@ describe('UT-GAME 選んで進む発表の読み取り', () => {
     expect(nodesOf(text.replace(/^- .*\n/gm, ''))).toBeUndefined();
   });
 
+  it('代償の場面からは、先へ進める', () => {
+    const nodes = nodesOf(
+      text.replace('<!-- scene: alert -->\n## 落ちた？', '<!-- scene: warn -->\n## 落ちた？'),
+    );
+    expect(nodes?.[3]).toMatchObject({ kind: 'warn', next: '5' });
+  });
+
   it('見出しへのリンクでない項目がある一覧は、選択肢にしない', () => {
     expect(nodesOf(text.replace('(#落ちた)', '(#ない見出し)'))).toBeUndefined();
     expect(nodesOf(text.replace('- [左](#落ちた)', '- 左'))).toBeUndefined();
+  });
+});
+
+// @verifies SPEC-GAME-008
+describe('UT-KIND 場面の種類の書き間違い', () => {
+  const unknown = (source: string) =>
+    parseDeck(source).scenes.flatMap(({ children }) => children.map((c) => c.unknownKind));
+
+  it('選択肢のある文書では、ない種類の名前を残す', () => {
+    const wrong = text
+      .replaceAll('scene: alert', 'scene: alrt')
+      .replace('scene: clear', 'scene: CLEAR');
+    expect(unknown(wrong)).toEqual([undefined, 'alrt', 'alrt', undefined, undefined]);
+    expect(nodesOf(wrong)?.[4]?.kind).toBe('clear');
+    // 印が全部間違っていて、ふつうの発表として動くときも知らせる
+    expect(unknown(text.replace(/scene: \w+/g, 'scene: alrt'))).toContain('alrt');
+  });
+
+  it('選択肢のない文書では、書いた人のメモかもしれないので、何もしない', () => {
+    expect(unknown('# A\n\n<!-- scene: opening -->\n## B\n')).toEqual([undefined]);
   });
 });
 
@@ -71,9 +98,9 @@ describe('UT-FLOW フローチャートの配置', () => {
     pages: [{ w: 960, h: 300 + count * 40 }],
     children: children.map(size),
   });
-  const place = () => {
+  const place = (source = text) => {
     count = 0;
-    const deck = parseDeck(text);
+    const deck = parseDeck(source);
     const flow = layoutFlow(deck.scenes.map(size), deck.game?.nodes ?? []);
     const rect = (id: string) => flow.frames.find((frame) => frame.id === id)?.rect as Rect;
     return { flow, rect };
@@ -90,6 +117,18 @@ describe('UT-FLOW フローチャートの配置', () => {
     }
     expect(rect('2').y + rect('2').h).toBeLessThan(rect('4').y);
     expect(rect('3').y).toBeGreaterThan(rect('4').y + rect('4').h);
+  });
+
+  it('代償の場面を、進む道と失敗の場面の間に置く', () => {
+    const { rect } = place(
+      text
+        .replace('- [**ま', '- [横](#横道)\n- [**ま')
+        .replace('<!-- scene: clear', '<!-- scene: warn -->\n## 横道\n\n<!-- scene: clear'),
+    );
+    // 題名 0、問い 1、失敗 2 と 3、代償 4、クリア 5
+    expect(centerY(rect('5'))).toBeCloseTo(centerY(rect('0')));
+    expect(rect('4').y + rect('4').h).toBeLessThan(rect('5').y);
+    expect(Math.min(rect('2').y, rect('3').y)).toBeLessThan(rect('4').y);
   });
 
   it('場面は重ならず、全体の範囲に入る', () => {

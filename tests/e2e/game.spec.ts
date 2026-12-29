@@ -126,3 +126,30 @@ test('ST-GAME-05 印のない文書の目次は、ふつうのリンクのまま
   await press(page, 'ArrowRight', 'ArrowRight');
   await at(page, 2);
 });
+
+// @verifies SPEC-GAME-003 SPEC-GAME-005
+test('ST-GAME-06 代償の場面からは、進むことも、選び直すこともできる', async ({ page }) => {
+  await open(page, text.replace('scene: alert', 'scene: warn'));
+  await press(page, 'ArrowRight', '1');
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'warn');
+  await page.getByRole('button', { name: '選び直す' }).click();
+  await at(page, 1);
+  await press(page, '1');
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'warn');
+  await page.getByRole('button', { name: 'このまま進む' }).click();
+  await at(page, 4);
+  await press(page, 'ArrowLeft');
+  await at(page, 2);
+  await press(page, 'ArrowRight');
+  await at(page, 4);
+});
+
+// @verifies SPEC-GAME-008
+test('ST-GAME-07 ない種類を書くと、使える種類と一緒にその場面で知らせる', async ({ page }) => {
+  await open(page, text.replace('scene: alert', 'scene: wran'));
+  await press(page, 'ArrowRight', '1');
+  await expect(page.locator('.notice')).toHaveCount(1);
+  await expect(page.locator('.page[data-current] .notice')).toHaveText(
+    '場面の種類「wran」はありません。使える種類: alert, warn, clear',
+  );
+});

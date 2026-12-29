@@ -21,9 +21,9 @@ At lunch, **30 people** come every hour. The queue stretches out from the cashie
 
   The queue is at the cashiers.
 
-- [Take orders by phone](#the-orders-pile-up)
+- [Hire another cook](#the-queue-is-gone-but)
 
-  Ordering takes less time.
+  Making is the slowest step.
 
 - [Move a cashier to the kitchen](#the-queue-is-gone)
 
@@ -40,14 +40,15 @@ The cashiers can now serve 120 people an hour. Still, only **20 people** leave w
 
 **Why?** There were already enough cashiers. Where the queue forms is not always where the delay comes from.
 
-<!-- scene: alert -->
-## The orders pile up!
+<!-- scene: warn -->
+## The queue is gone, but...
 
-Orders come in fast. But the kitchen still makes only **20 sandwiches** an hour.
+The whole shop can now serve **40 people** an hour, so all 30 get their sandwich.
 
-> Every hour, 10 more orders pile up in the kitchen.
+> Wages go up by $600 a month.
+> That is $15 an hour × 2 hours × 20 days.
 
-**Why?** Speeding up a step before the slowest one only makes things pile up in front of it.
+**Another way?** You found the slowest step, and that is right. But the two cashiers have nothing to do for more than half of the time.
 
 <!-- scene: clear -->
 ## The queue is gone!

@@ -32,6 +32,9 @@ const english = {
   previous: 'Back',
   next: 'Next',
   retry: 'Choose again',
+  proceed: 'Go on with this',
+  sceneUnknown: (name: string, known: string) =>
+    `There is no scene kind "${name}". Use one of these: ${known}`,
   smaller: 'Smaller text',
   larger: 'Larger text',
   notesBlocked: 'The browser blocked the notes window. Allow pop-ups for this page and try again.',
@@ -69,6 +72,8 @@ const japanese: Messages = {
   previous: '前へ',
   next: '次へ',
   retry: '選び直す',
+  proceed: 'このまま進む',
+  sceneUnknown: (name, known) => `場面の種類「${name}」はありません。使える種類: ${known}`,
   smaller: '文字を小さく',
   larger: '文字を大きく',
   notesBlocked:

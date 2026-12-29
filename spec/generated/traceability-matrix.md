@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 136 | 136 |
-| Implemented specifications → code (constraints excluded) | 135 | 135 |
-| Tests → specifications | 161 | 161 |
+| Implemented specifications → tests | 137 | 137 |
+| Implemented specifications → code (constraints excluded) | 136 | 136 |
+| Tests → specifications | 164 | 164 |
 | Planned requirements | 0 | — |
 
 ## 2. Requirement → specification → code → test
@@ -95,12 +95,13 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Requirement | Specification | Code | Tests | Status |
 |---|---|---|---|---|
-| [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-001"></a>**[SPEC-GAME-001](specification.md#spec-game-001)** In a document with <!-- scene: alert --> (failure) or <!-- scene: clear --> (success) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation | [readGame](../../src/core/game.ts) | [ST-GAME-01](test-spec.md#st-game-01)<br>[ST-GAME-05](test-spec.md#st-game-05)<br>[UT-GAME](test-spec.md#ut-game) | ✅ |
+| [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-001"></a>**[SPEC-GAME-001](specification.md#spec-game-001)** In a document with <!-- scene: alert --> (failure), <!-- scene: warn --> (works, at a cost) or <!-- scene: clear --> (success) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation | [readGame](../../src/core/game.ts) | [ST-GAME-01](test-spec.md#st-game-01)<br>[ST-GAME-05](test-spec.md#st-game-05)<br>[UT-GAME](test-spec.md#ut-game) | ✅ |
 | [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-002"></a>**[SPEC-GAME-002](specification.md#spec-game-002)** A click on a choice or its number key moves to its scene. → highlights the choices in turn, and Enter or Space decides | [choose](../../src/viewer/player.ts)<br>[advanceGame](../../src/viewer/player.ts) | [ST-GAME-01](test-spec.md#st-game-01)<br>[ST-GAME-02](test-spec.md#st-game-02) | ✅ |
-| [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-003"></a>**[SPEC-GAME-003](specification.md#spec-game-003)** From a failure scene, → or a button returns to the question. From other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none | [readGame](../../src/core/game.ts)<br>[advanceGame](../../src/viewer/player.ts) | [ST-GAME-01](test-spec.md#st-game-01)<br>[ST-GAME-02](test-spec.md#st-game-02)<br>[UT-GAME](test-spec.md#ut-game) | ✅ |
+| [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-003"></a>**[SPEC-GAME-003](specification.md#spec-game-003)** From a failure scene, → or a button returns to the question. A scene with a cost has buttons to go on and to choose again, and → goes on. From other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none | [withGameParts](../../src/app/render.ts)<br>[readGame](../../src/core/game.ts)<br>[advanceGame](../../src/viewer/player.ts) | [ST-GAME-01](test-spec.md#st-game-01)<br>[ST-GAME-02](test-spec.md#st-game-02)<br>[ST-GAME-06](test-spec.md#st-game-06)<br>[UT-GAME](test-spec.md#ut-game) | ✅ |
 | [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-004"></a>**[SPEC-GAME-004](specification.md#spec-game-004)** ← returns to the scene seen just before, not the one written before | [advanceGame](../../src/viewer/player.ts) | [ST-GAME-01](test-spec.md#st-game-01) | ✅ |
-| [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-005"></a>**[SPEC-GAME-005](specification.md#spec-game-005)** Failure and success scenes change their look on arrival. When the system asks for less motion, nothing shakes or falls | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-02](test-spec.md#st-game-02)<br>[ST-GAME-03](test-spec.md#st-game-03) | ✅ |
-| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-006"></a>**[SPEC-GAME-006](specification.md#spec-game-006)** Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, failures above and below it. Arrows with the words of the choices connect them | [layoutFlow](../../src/core/flow.ts) | [ST-GAME-04](test-spec.md#st-game-04)<br>[UT-FLOW](test-spec.md#ut-flow) | ✅ |
+| [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-005"></a>**[SPEC-GAME-005](specification.md#spec-game-005)** Scenes of results change their look on arrival, with a mark for each kind (✕, !, ✓) so that they differ not only in color. When the system asks for less motion, nothing shakes, tilts or falls | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-02](test-spec.md#st-game-02)<br>[ST-GAME-03](test-spec.md#st-game-03)<br>[ST-GAME-06](test-spec.md#st-game-06) | ✅ |
+| [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-008"></a>**[SPEC-GAME-008](specification.md#spec-game-008)** In a document with choices, a kind that does not exist, such as a typo, is pointed out in that scene, with the kinds that can be used | [withGameParts](../../src/app/render.ts)<br>[kindField](../../src/core/parse.ts) | [ST-GAME-07](test-spec.md#st-game-07)<br>[UT-KIND](test-spec.md#ut-kind) | ✅ |
+| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-006"></a>**[SPEC-GAME-006](specification.md#spec-game-006)** Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost above and below it, and failures farther out. Arrows with the words of the choices connect them | [layoutFlow](../../src/core/flow.ts) | [ST-GAME-04](test-spec.md#st-game-04)<br>[UT-FLOW](test-spec.md#ut-flow) | ✅ |
 | [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-007"></a>**[SPEC-GAME-007](specification.md#spec-game-007)** Highlights the arrows taken, and fades the scenes not seen yet | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-04](test-spec.md#st-game-04) | ✅ |
 
 ### POINT — Pointing and emphasis
@@ -298,15 +299,16 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [flow.ts](../../src/core/flow.ts) | [game.ts](../../src/core/game.ts) | [journey.ts](../../src/viewer/journey.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|
-| [SPEC-GAME-001](#spec-game-001) |  | ● |  |  | 1 | 2 |  |
-| [SPEC-GAME-002](#spec-game-002) |  |  |  | ● |  | 2 |  |
-| [SPEC-GAME-003](#spec-game-003) |  | ● |  | ● | 1 | 2 |  |
-| [SPEC-GAME-004](#spec-game-004) |  |  |  | ● |  | 1 |  |
-| [SPEC-GAME-005](#spec-game-005) |  |  | ● |  |  | 2 |  |
-| [SPEC-GAME-006](#spec-game-006) | ● |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-007](#spec-game-007) |  |  | ● |  |  | 1 |  |
+| Specification | [render.ts](../../src/app/render.ts) | [flow.ts](../../src/core/flow.ts) | [game.ts](../../src/core/game.ts) | [parse.ts](../../src/core/parse.ts) | [journey.ts](../../src/viewer/journey.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-GAME-001](#spec-game-001) |  |  | ● |  |  |  | 1 | 2 |  |
+| [SPEC-GAME-002](#spec-game-002) |  |  |  |  |  | ● |  | 2 |  |
+| [SPEC-GAME-003](#spec-game-003) | ● |  | ● |  |  | ● | 1 | 3 |  |
+| [SPEC-GAME-004](#spec-game-004) |  |  |  |  |  | ● |  | 1 |  |
+| [SPEC-GAME-005](#spec-game-005) |  |  |  |  | ● |  |  | 3 |  |
+| [SPEC-GAME-008](#spec-game-008) | ● |  |  | ● |  |  | 1 | 1 |  |
+| [SPEC-GAME-006](#spec-game-006) |  | ● |  |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-007](#spec-game-007) |  |  |  |  | ● |  |  | 1 |  |
 
 ### POINT — Pointing and emphasis
 
@@ -447,7 +449,7 @@ Look up which specifications a file affects before changing it.
 | [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-OPEN-007](#spec-open-007), [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016), [SPEC-POINT-031](#spec-point-031) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
-| [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005), [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-008](#spec-content-008), [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-018](#spec-place-018) |
+| [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005), [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-008](#spec-content-008), [SPEC-GAME-003](#spec-game-003), [SPEC-GAME-008](#spec-game-008), [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-018](#spec-place-018) |
 | [src/app/toolbar.ts](../../src/app/toolbar.ts) | [SPEC-MOVE-013](#spec-move-013), [SPEC-MOVE-014](#spec-move-014) |
 | [src/command/browser.ts](../../src/command/browser.ts) | [SPEC-PLACE-014](#spec-place-014) |
 | [src/command/export.ts](../../src/command/export.ts) | [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-016](#spec-place-016) |
@@ -462,7 +464,7 @@ Look up which specifications a file affects before changing it.
 | [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007), [SPEC-SCENE-008](#spec-scene-008), [SPEC-SCENE-009](#spec-scene-009), [SPEC-SCENE-010](#spec-scene-010) |
 | [src/core/markdown.ts](../../src/core/markdown.ts) | [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-007](#spec-content-007), [SPEC-CONTENT-010](#spec-content-010), [SPEC-CONTENT-011](#spec-content-011), [SPEC-CONTENT-013](#spec-content-013) |
 | [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
-| [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-POINT-034](#spec-point-034), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
+| [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-GAME-008](#spec-game-008), [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-POINT-034](#spec-point-034), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002), [SPEC-POINT-030](#spec-point-030) |
 | [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-007](#spec-place-007) |
 | [src/core/references.ts](../../src/core/references.ts) | [SPEC-CONTENT-010](#spec-content-010), [SPEC-CONTENT-011](#spec-content-011), [SPEC-CONTENT-013](#spec-content-013) |

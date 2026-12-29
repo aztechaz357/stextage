@@ -29,7 +29,7 @@ interface Link {
 }
 
 // @trace SPEC-GAME-006
-/** 左から右へ、選んだ順に並べる。進む道を真ん中に、失敗の場面をその上下に置く */
+/** 左から右へ、選んだ順に並べる。進む道を真ん中に、代償の場面をその上下に、失敗をさらに外に置く */
 export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { routes: Route[] } {
   const byId = new Map<string, SizedScene>();
   const visit = (scene: SizedScene): void => {
@@ -53,7 +53,10 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
       return block ? [{ id, w: block.w, h: block.h }] : [];
     });
     const width = Math.max(0, ...items.map(({ w }) => w));
-    const main = column.filter(({ kind }) => kind !== 'alert').length;
+    // 代償のある道しか進めない列では、それを真ん中に置く
+    const main =
+      column.filter(({ kind }) => rank(kind) === 0).length ||
+      column.filter(({ kind }) => rank(kind) === 1).length;
     const middle = items.slice(0, main);
     const height = middle.reduce((sum, { h }) => sum + h + ROW_GAP, -ROW_GAP);
     let top = main ? -height / 2 : ROW_GAP / 2;
@@ -114,7 +117,7 @@ function linksOf(nodes: GameNode[]): Link[] {
   });
 }
 
-/** 前から進んでくる箱の、いちばん右の列の次に置く。列の中は、失敗の場面を後にする */
+/** 前から進んでくる箱の、いちばん右の列の次に置く。列の中は、真ん中に置くものから順に並べる */
 function columnsOf(nodes: GameNode[], links: Link[]): GameNode[][] {
   const at = new Map<string, number>();
   let last = -1;
@@ -125,11 +128,11 @@ function columnsOf(nodes: GameNode[], links: Link[]): GameNode[][] {
   }
   const columns = Array.from({ length: Math.max(...at.values()) + 1 }, (): GameNode[] => []);
   for (const node of nodes) columns[at.get(node.id) ?? 0]?.push(node);
-  return columns.map((column) => [
-    ...column.filter(({ kind }) => kind !== 'alert'),
-    ...column.filter(({ kind }) => kind === 'alert'),
-  ]);
+  return columns.map((column) => column.sort((a, b) => rank(a.kind) - rank(b.kind)));
 }
+
+/** 真ん中からの遠さの順 */
+const rank = (kind: GameNode['kind']) => (kind === 'alert' ? 2 : kind === 'warn' ? 1 : 0);
 
 function draw(from: Rect, to: Rect, back: boolean): Pick<Route, 'path' | 'tip' | 'middle'> {
   if (!back) {
