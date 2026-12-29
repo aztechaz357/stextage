@@ -41,6 +41,7 @@ The cashiers can now serve 120 people an hour. Still, only **20 people** leave w
 **Why?** There were already enough cashiers. Where the queue forms is not always where the delay comes from.
 
 <!-- scene: warn -->
+<!-- next: #ending-the-queue-is-back -->
 ## The queue is gone, but...
 
 The whole shop can now serve **40 people** an hour, so all 30 get their sandwich.
@@ -61,6 +62,7 @@ A month later, word has spread and **50 people** come every hour. But the kitche
 **Take this home** The slowest step sets the speed of the whole. Before hiring, look for someone with time to spare.
 
 <!-- scene: clear -->
+<!-- next: #now-50-people-come -->
 ## The queue is gone!
 
 All 30 people get their sandwich, without hiring anyone.
