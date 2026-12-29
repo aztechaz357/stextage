@@ -99,12 +99,13 @@
 
 | 仕様 | 内容 | 上位の要求 | 種別 | 検証 | 状態 |
 |---|---|---|---|---|---|
-| <a id="spec-game-001"></a>**[SPEC-GAME-001](traceability-matrix.ja.md#spec-game-001)** | 見出しの前に <!-- scene: alert -->（失敗）か <!-- scene: clear -->（クリア）のある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-game-001"></a>**[SPEC-GAME-001](traceability-matrix.ja.md#spec-game-001)** | 見出しの前に <!-- scene: alert -->（失敗）、<!-- scene: warn -->（進めるが、代償がある）、<!-- scene: clear -->（クリア）のどれかがある文書で、すべての項目が見出しへのリンクで始まる一覧を、選択肢にする。どちらかがなければ、ふつうの発表として動く | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
 | <a id="spec-game-002"></a>**[SPEC-GAME-002](traceability-matrix.ja.md#spec-game-002)** | 選択肢のクリックか、その番号のキーで、行き先の場面へ移る。→ は選択肢を順に目立たせ、Enter かスペースで決める | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
-| <a id="spec-game-003"></a>**[SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003)** | 失敗の場面では、→ かボタンで問いに戻る。選択肢のないほかの場面では、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-game-003"></a>**[SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003)** | 失敗の場面では、→ かボタンで問いに戻る。代償の場面には、進むボタンと選び直すボタンを出し、→ では進む。選択肢のないほかの場面では、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 3 | ✅ 実装済 |
 | <a id="spec-game-004"></a>**[SPEC-GAME-004](traceability-matrix.ja.md#spec-game-004)** | ← で、書いた順の前ではなく、直前に見ていた場面へ戻る | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-game-005"></a>**[SPEC-GAME-005](traceability-matrix.ja.md#spec-game-005)** | 失敗とクリアの場面は、着いたときに見た目を変える。動きを減らす設定では、揺れや紙吹雪を出さない | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
-| <a id="spec-game-006"></a>**[SPEC-GAME-006](traceability-matrix.ja.md#spec-game-006)** | 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、失敗の場面をその上下に置き、選択肢の言葉を付けた矢印で結ぶ | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-005"></a>**[SPEC-GAME-005](traceability-matrix.ja.md#spec-game-005)** | 結果の場面は、着いたときに見た目を変える。色だけに頼らず見分けられるよう、種類ごとの印（✕・!・✓）を付ける。動きを減らす設定では、揺れや傾きや紙吹雪を出さない | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-game-008"></a>**[SPEC-GAME-008](traceability-matrix.ja.md#spec-game-008)** | 選択肢のある文書で、書き間違いなどの、ない種類が書いてあれば、使える種類と一緒にその場面で知らせる | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-006"></a>**[SPEC-GAME-006](traceability-matrix.ja.md#spec-game-006)** | 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-007"></a>**[SPEC-GAME-007](traceability-matrix.ja.md#spec-game-007)** | 通った矢印を目立たせ、まだ見ていない場面を薄くする | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する

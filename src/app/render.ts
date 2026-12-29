@@ -2,6 +2,7 @@ import DOMPurify from 'dompurify';
 import hljs from 'highlight.js/lib/common';
 import type { Token, Tokens } from 'marked';
 import { findInDiagram } from '../core/diagram-lines.ts';
+import { SCENE_KINDS } from '../core/game.ts';
 import { markdown } from '../core/markdown.ts';
 import { countLines, type Deck, type Scene } from '../core/parse.ts';
 import { resolveLocalPath } from '../core/paths.ts';
@@ -25,7 +26,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
     title: scene.title,
     notes: scene.notes,
     lines: scene.lines,
-    pages: withRetry(
+    pages: withGameParts(
       scene,
       await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context, deck))),
       context,
@@ -48,11 +49,28 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-/** 失敗の場面の最後に、問いへ戻るボタンを付ける */
-function withRetry({ kind }: Scene, pages: string[], { messages }: Context): string[] {
-  if (kind !== 'alert') return pages;
-  const button = `<button type="button" class="retry">${messages.retry}</button>`;
-  return pages.map((page, i) => (i === pages.length - 1 ? page + button : page));
+// @trace SPEC-GAME-003 SPEC-GAME-008
+/** 失敗と代償の場面の最後に、選び直すボタンを付ける。知らない種類なら、見出しの下で知らせる */
+function withGameParts(
+  { kind, unknownKind }: Scene,
+  pages: string[],
+  { messages }: Context,
+): string[] {
+  const button = (name: string, text: string) =>
+    `<button type="button" class="${name}">${text}</button>`;
+  const buttons =
+    (kind === 'warn' ? button('proceed', messages.proceed) : '') +
+    (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '');
+  // 名前は英数字だけなので、そのまま HTML に入れてよい
+  const warning =
+    unknownKind &&
+    `<div class="notice">${messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))}</div>`;
+  return pages.map((page, i) => {
+    const noticed = i === 0 && warning ? page.replace(/<\/h[1-6]>/, (end) => end + warning) : page;
+    return buttons && i === pages.length - 1
+      ? `${noticed}<div class="moves">${buttons}</div>`
+      : noticed;
+  });
 }
 
 // @trace SPEC-CONTENT-004 SPEC-CONTENT-005

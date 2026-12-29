@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.16.0
+
+- Presentations you play: `<!-- scene: warn -->` marks a result that works at a cost. You can go on from it or choose again. Results carry a mark for their kind (✕, !, ✓), and a mistyped kind is pointed out in the scene
+
 ## 0.15.0
 
 - Presentations you play: write choices as a list of links to headings, and put `<!-- scene: alert -->` or `<!-- scene: clear -->` before the headings of the results. The scenes are placed like a flowchart, and the overview becomes a map of the way taken. Also works in exported HTML files

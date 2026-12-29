@@ -498,10 +498,15 @@ export async function startPlayer(
     } else if (layout.stops[index + 1] && nodeAt(index + 1) === nodeAt(index)) {
       go(index + 1);
     } else {
-      const scene = following();
-      if (scene !== undefined) travel(scene);
-      else toggleOverview();
+      leaveScene();
     }
+  }
+
+  /** 次の場面へ進む。なければ、通った道の地図を見せる */
+  function leaveScene(): void {
+    const scene = following();
+    if (scene !== undefined) travel(scene);
+    else toggleOverview();
   }
 
   /** ページの中の項目へ移るか、項目の順番はそのままで矢印を選ぶ */
@@ -743,6 +748,10 @@ export async function startPlayer(
         const { scene } = clicked.closest<HTMLElement>('.page')?.dataset ?? {};
         const node = journey?.nodeOf(scene ?? '');
         travel(node && askerOf(node.id));
+        return;
+      }
+      if (clicked.closest('button.proceed')) {
+        leaveScene();
         return;
       }
       const choice = clicked.closest<HTMLElement>('[data-choice]');

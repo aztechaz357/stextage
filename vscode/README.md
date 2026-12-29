@@ -112,6 +112,7 @@ Write the kind of the scene before the heading of each result.
 | Write | Kind | Going on from it |
 | --- | --- | --- |
 | `<!-- scene: alert -->` | Failure | Returns to the question |
+| `<!-- scene: warn -->` | Works, at a cost | Moves on like success. A button returns to the question |
 | `<!-- scene: clear -->` | Success | Moves to the next scene that is not the result of a choice |
 
 After the `#` of a link, write the heading changed as follows. These rules follow the links to headings on GitHub.
@@ -129,7 +130,7 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 
 If the choices stay ordinary links, check these two things:
 
-- The document has `<!-- scene: alert -->` or `<!-- scene: clear -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
+- The document has `<!-- scene: alert -->`, `<!-- scene: warn -->` or `<!-- scene: clear -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
 - Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices.
 
 Example: [examples/game.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=game))

@@ -1,5 +1,5 @@
 import type { Token, Tokens } from 'marked';
-import { type Game, readGame, type SceneKind } from './game.ts';
+import { type Game, hasChoices, readGame, SCENE_KINDS, type SceneKind } from './game.ts';
 import { markdown } from './markdown.ts';
 import { linkReferences, type Reference } from './references.ts';
 
@@ -13,6 +13,8 @@ export interface Scene {
   lines: number[];
   /** `<!-- scene: … -->` で付けた、選んだ結果の種類 */
   kind?: SceneKind;
+  /** `<!-- scene: … -->` に書いてあった、知らない種類の名前 */
+  unknownKind?: string;
   children: Scene[];
 }
 
@@ -49,7 +51,7 @@ export function parseDeck(source: string): Deck {
   /** 印を読んで、囲むブロックを待っているか */
   let boxNext = false;
   /** 次の見出しの場面の種類 */
-  let kindNext: SceneKind | undefined;
+  let kindNext: string | undefined;
   const tokens = markdown.lexer(body);
   for (const token of tokens) {
     const line = next;
@@ -71,7 +73,7 @@ export function parseDeck(source: string): Deck {
         pages: [[token]],
         notes: [early],
         lines: [line],
-        ...(kindNext && { kind: kindNext }),
+        ...kindField(kindNext),
         children: [],
       };
       kindNext = undefined;
@@ -96,6 +98,9 @@ export function parseDeck(source: string): Deck {
   }
   dropEmptyPages(scenes);
   const references = linkReferences(tokens, scenes);
+  const game = readGame(scenes);
+  // ふつうの発表では、書いた人だけのメモかもしれないので、知らせない
+  if (!game && !hasChoices(scenes)) dropUnknownKinds(scenes);
   return {
     title: title ?? firstTitle(scenes),
     // かながあれば日本語とみなす
@@ -104,7 +109,7 @@ export function parseDeck(source: string): Deck {
     references,
     lines,
     boxes,
-    game: readGame(scenes),
+    game,
   };
 }
 
@@ -145,10 +150,24 @@ const hasBoxMark = (token: Token) =>
   token.type === 'html' &&
   /^(?:\s*<!--(?:(?!-->)[\s\S])*-->)*?\s*<!--\s*box\s*-->/i.test(token.raw);
 
-/** `<!-- scene: alert -->` か `<!-- scene: clear -->` の種類 */
-function kindOf(token: Token): SceneKind | undefined {
+/** `<!-- scene: alert -->` のように書いた、種類の名前 */
+function kindOf(token: Token): string | undefined {
   if (token.type !== 'html') return;
-  return /<!--\s*scene:\s*(alert|clear)\s*-->/.exec(token.raw)?.[1] as SceneKind | undefined;
+  return /<!--\s*scene:\s*([\w-]+)\s*-->/i.exec(token.raw)?.[1]?.toLowerCase();
+}
+
+// @trace SPEC-GAME-008
+function kindField(name: string | undefined): Pick<Scene, 'kind' | 'unknownKind'> {
+  if (!name) return {};
+  const kind = SCENE_KINDS.find((known) => known === name);
+  return kind ? { kind } : { unknownKind: name };
+}
+
+function dropUnknownKinds(scenes: Scene[]): void {
+  for (const scene of scenes) {
+    delete scene.unknownKind;
+    dropUnknownKinds(scene.children);
+  }
 }
 
 // @trace SPEC-POINT-009

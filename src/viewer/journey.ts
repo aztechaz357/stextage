@@ -83,6 +83,7 @@ export function createJourney(
       viewport.dataset.kind = node.kind;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (node.kind === 'alert') shake(viewport);
+      else if (node.kind === 'warn') tilt(viewport);
       else celebrate(viewport);
     },
     leave() {
@@ -96,6 +97,14 @@ function shake(viewport: HTMLElement): void {
   viewport.animate(
     { translate: ['0', '-14px 6px', '12px -8px', '-8px -4px', '5px 3px', '0'] },
     { duration: 420, easing: 'ease-out' },
+  );
+}
+
+/** 傾いてから、少しずつ落ち着く */
+function tilt(viewport: HTMLElement): void {
+  viewport.animate(
+    { rotate: ['0deg', '-1.2deg', '0.8deg', '-0.4deg', '0deg'] },
+    { duration: 900, easing: 'ease-in-out' },
   );
 }
 

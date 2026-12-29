@@ -449,6 +449,9 @@
 .viewport[data-kind="alert"] {
   background-color: #061a1c;
 }
+.viewport[data-kind="warn"] {
+  background-color: #cbbfa6;
+}
 .viewport[data-kind="clear"] {
   background-color: #ffe27a;
 }
@@ -533,6 +536,36 @@
 .page[data-kind="alert"][data-seen] :is(th, td) {
   border-color: #2f5558;
 }
+/* 色が見分けにくくても、引いて見ても、結果の種類が分かるようにする */
+.frame[data-kind][data-seen]::after {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #e8590c;
+  color: #fff;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  content: "✕";
+}
+.frame[data-kind="warn"][data-seen]::after {
+  background: #7a5200;
+  content: "!";
+}
+.frame[data-kind="clear"][data-seen]::after {
+  background: #157f3d;
+  content: "✓";
+}
+.frame[data-kind="warn"][data-seen] {
+  outline: 12px dashed #a87412;
+  outline-offset: -12px;
+  background: #fdf3dc;
+}
 .frame[data-kind="clear"][data-seen] {
   box-shadow:
     0 0 0 14px #ffc400,
@@ -609,8 +642,12 @@
   padding: 12px 16px;
   font-size: 18px;
 }
-.page .retry {
-  display: block;
+.page .moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.page :is(.retry, .proceed) {
   padding: 10px 28px;
   border: 0;
   border-radius: 99px;
@@ -619,6 +656,16 @@
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+.page .proceed {
+  background: #17262b;
+  color: #fff;
+}
+.page .proceed::after {
+  content: " →";
+}
+.page .proceed:hover {
+  background: #12454a;
 }
 .page .retry::before {
   content: "← ";

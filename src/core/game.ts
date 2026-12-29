@@ -1,8 +1,9 @@
 import type { Token, Tokens } from 'marked';
 import type { Scene } from './parse.ts';
 
-/** 選んだ結果の場面の種類。alert は失敗、clear はクリア */
-export type SceneKind = 'alert' | 'clear';
+/** 選んだ結果の場面の種類。alert は失敗、warn は代償のある前進、clear はクリア */
+export const SCENE_KINDS = ['alert', 'warn', 'clear'] as const;
+export type SceneKind = (typeof SCENE_KINDS)[number];
 
 /** フローチャートに並べる 1 つの箱。id は、場面を書いた順に数えた番号 */
 export interface GameNode {
@@ -28,18 +29,7 @@ export interface Game {
  * `<!-- scene: … -->` の印がある文書だけを対象にする
  */
 export function readGame(scenes: Scene[]): Game | undefined {
-  const ids = new Map<Scene, string>();
-  const targets = new Map<string, string>();
-  const number = (scene: Scene): void => {
-    const id = String(ids.size);
-    ids.set(scene, id);
-    const slug = slugOf(scene.title);
-    let name = slug;
-    for (let i = 1; targets.has(name); i++) name = `${slug}-${i}`;
-    targets.set(name, id);
-    scene.children.forEach(number);
-  };
-  scenes.forEach(number);
+  const { ids, targets } = numberScenes(scenes);
   if (![...ids.keys()].some((scene) => scene.kind)) return;
 
   const choices = new Map<Token, string[]>();
@@ -84,6 +74,31 @@ export function readGame(scenes: Scene[]): Game | undefined {
     if (next) node.next = next.id;
   }
   return { nodes, choices };
+}
+
+/** 場面に書いた順の番号を付け、見出しへのリンクの名前から引けるようにする */
+function numberScenes(scenes: Scene[]) {
+  const ids = new Map<Scene, string>();
+  const targets = new Map<string, string>();
+  const number = (scene: Scene): void => {
+    const id = String(ids.size);
+    ids.set(scene, id);
+    const slug = slugOf(scene.title);
+    let name = slug;
+    for (let i = 1; targets.has(name); i++) name = `${slug}-${i}`;
+    targets.set(name, id);
+    scene.children.forEach(number);
+  };
+  scenes.forEach(number);
+  return { ids, targets };
+}
+
+/** 選択肢として書いた一覧があるか。種類の印がまだなくてもよい */
+export function hasChoices(scenes: Scene[]): boolean {
+  const { ids, targets } = numberScenes(scenes);
+  return [...ids.keys()].some(({ pages }) =>
+    pages.flat().some((token) => choicesIn(token, targets)),
+  );
 }
 
 /** すべての項目が、文書の中の見出しへのリンクで始まる一覧 */
