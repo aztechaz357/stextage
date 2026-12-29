@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 145 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 128 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 147 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 129 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -35,6 +35,7 @@
 | <a id="ut-footnote"></a>UT-FOOTNOTE | **脚注を結び付ける**<br>・出てくる順に数え、中身は面の上に置かない<br>・何行も続く中身と、1 語だけの中身を読む<br>・すぐ下の区切り線・見出し・一覧は、中身に含めない<br>・脚注の中の脚注も、続けて数える<br>・中身のない脚注とコードの中は、書いた文字のまま残す<br>・見出しの脚注は、題名に入れない | [SPEC-CONTENT-010](traceability-matrix.ja.md#spec-content-010)<br>[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-free"></a>UT-FREE | **自由な移動とズーム**<br>・… 倍にしても、マウスの下の場所は動かない<br>・引ける限界でも全体が見え、寄れる限界でも、いちばん小さな場面より近くまで寄れる<br>・ドラッグした分だけ、中身がマウスに付いて動く<br>・どれだけ動かしても、内容を見失わない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-game"></a>UT-GAME | **選んで進む発表の読み取り**<br>・選択肢の行き先と、結果の種類を読む。同じ名前の見出しも見分ける<br>・次に進む場面から、選択肢の結果を除く<br>・印か選択肢のどちらかがなければ、ふつうの発表にする<br>・代償の場面からは、先へ進める<br>・結末の場面で話を終え、後ろの場面へは進まない<br>・見出しへのリンクでない項目がある一覧は、選択肢にしない | [SPEC-GAME-001](traceability-matrix.ja.md#spec-game-001)<br>[SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003) | [game.test.ts](../../src/core/game.test.ts) |
+| <a id="ut-holes"></a>UT-HOLES | **話の穴**<br>・見出しだけの失敗を挙げ、ノートだけのものも含める<br>・すべての選択肢が同じ場面へ進む一覧を挙げる。選択肢が 1 つなら挙げない | [SPEC-GAME-011](traceability-matrix.ja.md#spec-game-011) | [game.test.ts](../../src/core/game.test.ts) |
 | <a id="ut-image"></a>UT-IMAGE | **拡張機能が読んでよい画像を決める**<br>・フォルダの中の画像を、フォルダからのパスと種類にする<br>・フォルダの外は読まない: …<br>・画像でないものは読まない: … | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003) | [images.test.ts](../../src/core/images.test.ts) |
 | <a id="ut-ink"></a>UT-INK | **ペンの線**<br>・筆圧が強いほど太くし、マウスでは選んだ太さにする<br>・消しゴムは、点の間の線に触れても当たる<br>・場面が増えても、題名が変わっても、書いた場面に付いていく | [SPEC-POINT-023](traceability-matrix.ja.md#spec-point-023)<br>[SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [ink.test.ts](../../src/core/ink.test.ts) |
 | <a id="ut-kind"></a>UT-KIND | **場面の種類の書き間違い**<br>・選択肢のある文書では、ない種類の名前を残す<br>・選択肢のない文書では、書いた人のメモかもしれないので、何もしない | [SPEC-GAME-008](traceability-matrix.ja.md#spec-game-008) | [game.test.ts](../../src/core/game.test.ts) |
@@ -110,6 +111,7 @@
 | <a id="st-game-07"></a>ST-GAME-07 | ない種類を書くと、使える種類と一緒にその場面で知らせる | [SPEC-GAME-008](traceability-matrix.ja.md#spec-game-008) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-08"></a>ST-GAME-08 | 結末で話が終わり、別の道を試せる。見ていない結末は隠す | [SPEC-GAME-007](traceability-matrix.ja.md#spec-game-007)<br>[SPEC-GAME-009](traceability-matrix.ja.md#spec-game-009) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-09"></a>ST-GAME-09 | 選択肢の行き先がなければ、一覧の上で知らせる | [SPEC-GAME-010](traceability-matrix.ja.md#spec-game-010) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-10"></a>ST-GAME-10 | 結果が変わらない問いと、理由のない失敗を、その場面で知らせる | [SPEC-GAME-011](traceability-matrix.ja.md#spec-game-011) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | 書き出した HTML を開くと、操作の案内を少しの間だけ出す | [SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | 画面・見本・知らせを、すべて英語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | 日本語のブラウザでは、画面も見本も日本語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |

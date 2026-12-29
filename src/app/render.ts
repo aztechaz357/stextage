@@ -30,6 +30,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
       scene,
       await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context, deck))),
       context,
+      deck.game?.unexplained.has(scene) ?? false,
     ),
     children: await Promise.all(scene.children.map(renderScene)),
   });
@@ -49,12 +50,13 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009
-/** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類なら、見出しの下で知らせる */
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011
+/** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
   { kind, unknownKind }: Scene,
   pages: string[],
   { messages }: Context,
+  unexplained: boolean,
 ): string[] {
   const button = (name: string, text: string) =>
     `<button type="button" class="${name}">${text}</button>`;
@@ -63,9 +65,10 @@ function withGameParts(
     (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
     (kind === 'ending' ? button('retry', messages.anotherWay) : '');
   // 名前は英数字だけなので、そのまま HTML に入れてよい
-  const warning =
-    unknownKind &&
-    `<div class="notice">${messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))}</div>`;
+  const text = unknownKind
+    ? messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))
+    : unexplained && messages.reasonMissing;
+  const warning = text && `<div class="notice">${text}</div>`;
   return pages.map((page, i) => {
     const noticed = i === 0 && warning ? page.replace(/<\/h[1-6]>/, (end) => end + warning) : page;
     return buttons && i === pages.length - 1
@@ -86,7 +89,11 @@ async function renderPage(
       context.markLines ? linesFor(token, marks?.lines.get(token)) : '',
       marks?.boxes.has(token) ?? false,
       marks?.game?.choices.get(token),
-      broken && context.messages.choicesBroken(broken),
+      broken
+        ? context.messages.choicesBroken(broken)
+        : marks?.game?.sameWay.has(token)
+          ? context.messages.choicesSame
+          : undefined,
     );
   };
   const source = tokens.some(markOf)

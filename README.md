@@ -186,6 +186,8 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 - The overview (O) becomes a map of the way taken. An ending not seen yet shows only `?`.
 - Indent the lines below a link to add an explanation or code to the choice.
 
+A question whose choices all lead to the same scene, and a failure with nothing but its heading, are pointed out in the scene. Filling them in also fills gaps in the explanation.
+
 If the choices stay ordinary links, check these two things:
 
 - The document has `<!-- scene: alert -->`, `<!-- scene: warn -->`, `<!-- scene: clear -->` or `<!-- scene: ending -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.

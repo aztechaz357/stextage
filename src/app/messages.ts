@@ -41,6 +41,8 @@ const english = {
     `These links lead to no heading, so the list does not work as choices: ${choices
       .map(({ label, name, hint }) => `"${label}" (#${name}${hint ? ` → #${hint}` : ''})`)
       .join(', ')}`,
+  choicesSame: 'Every choice leads to the same scene. Write a different result for each',
+  reasonMissing: 'This failure has no reason. Write below the heading why it does not work',
   smaller: 'Smaller text',
   larger: 'Larger text',
   notesBlocked: 'The browser blocked the notes window. Allow pop-ups for this page and try again.',
@@ -85,6 +87,8 @@ const japanese: Messages = {
     `リンク先の見出しがないので、選択肢になりません: ${choices
       .map(({ label, name, hint }) => `「${label}」（#${name}${hint ? ` → #${hint}` : ''}）`)
       .join('、')}`,
+  choicesSame: 'どれを選んでも、同じ場面へ進みます。選んだ結果の違いを書いてください',
+  reasonMissing: '失敗の理由がありません。なぜうまくいかないのかを、見出しの下に書いてください',
   smaller: '文字を小さく',
   larger: '文字を大きく',
   notesBlocked:

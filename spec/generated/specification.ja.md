@@ -107,6 +107,7 @@
 | <a id="spec-game-008"></a>**[SPEC-GAME-008](traceability-matrix.ja.md#spec-game-008)** | 選択肢のある文書で、書き間違いなどの、ない種類が書いてあれば、使える種類と一緒にその場面で知らせる | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-009"></a>**[SPEC-GAME-009](traceability-matrix.ja.md#spec-game-009)** | 結末の場面で話が終わる。後ろに場面が書いてあっても、→ で全体を表示する。ボタンで、最後に選んだ問いに戻る | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-game-010"></a>**[SPEC-GAME-010](traceability-matrix.ja.md#spec-game-010)** | 場面の種類を書いた文書で、選択肢の一覧に、行き先の見出しがないリンクがあれば、一覧の上ですべて知らせる。見出しとの違いが記号や大文字だけなら、正しいリンクも出す | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-011"></a>**[SPEC-GAME-011](traceability-matrix.ja.md#spec-game-011)** | 選んでも学べることがない所を知らせる。どれを選んでも同じ場面へ進む一覧の上と、見出しのほかに何も書かれていない失敗の場面に出す | [REQ-GAME-01](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-006"></a>**[SPEC-GAME-006](traceability-matrix.ja.md#spec-game-006)** | 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面と結末をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-007"></a>**[SPEC-GAME-007](traceability-matrix.ja.md#spec-game-007)** | 通った矢印を目立たせ、まだ見ていない場面を薄くする。まだ見ていない結末は、題名も中身も見せず、? だけを出す | [REQ-GAME-02](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
 
