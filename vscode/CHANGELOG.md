@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.18.0
+
+- Presentations you play: links in a list of choices that lead to no heading are pointed out above the list, with the right link when only marks or capital letters differ
+
 ## 0.17.0
 
 - Presentations you play: `<!-- scene: ending -->` ends the story, so that each way can have its own ending. A button returns to the question chosen last, and the map shows an ending not seen yet only as `?`

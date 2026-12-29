@@ -132,7 +132,7 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 If the choices stay ordinary links, check these two things:
 
 - The document has `<!-- scene: alert -->`, `<!-- scene: warn -->`, `<!-- scene: clear -->` or `<!-- scene: ending -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
-- Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices.
+- Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices, and the links that lead nowhere are shown above it.
 
 Example: [examples/game.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=game))
 

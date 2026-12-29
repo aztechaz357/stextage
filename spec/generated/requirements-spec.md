@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 2 | 9 | Implemented |
+| [GAME Presentations you play](#game) | 2 | 10 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 19 | Implemented |
@@ -249,6 +249,7 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-005](specification.md#spec-game-005) | Scenes of results change their look on arrival, with a mark for each kind (✕, !, ✓, ⚑) so that they differ not only in color. When the system asks for less motion, nothing shakes, tilts or falls |  |
 | Specification | [SPEC-GAME-008](specification.md#spec-game-008) | In a document with choices, a kind that does not exist, such as a typo, is pointed out in that scene, with the kinds that can be used |  |
 | Specification | [SPEC-GAME-009](specification.md#spec-game-009) | The story stops at an ending: → shows the overview even when more scenes are written after it, and a button returns to the question chosen last |  |
+| Specification | [SPEC-GAME-010](specification.md#spec-game-010) | In a document with a kind of scene, when links in a list of choices lead to no heading, points out all of them above the list. If only marks or capital letters differ from a heading, also shows the right link |  |
 
 ### REQ-GAME-02 The whole story can be seen as a map
 

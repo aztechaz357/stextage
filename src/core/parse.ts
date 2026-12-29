@@ -1,5 +1,13 @@
 import type { Token, Tokens } from 'marked';
-import { type Game, hasChoices, readGame, SCENE_KINDS, type SceneKind } from './game.ts';
+import {
+  type BrokenChoice,
+  findBrokenChoices,
+  type Game,
+  hasChoices,
+  readGame,
+  SCENE_KINDS,
+  type SceneKind,
+} from './game.ts';
 import { markdown } from './markdown.ts';
 import { linkReferences, type Reference } from './references.ts';
 
@@ -31,6 +39,8 @@ export interface Deck {
   boxes: ReadonlySet<Token>;
   /** 選んで進む発表なら、場面のつながり */
   game: Game | undefined;
+  /** 行き先のない項目があるために、選択肢にならない一覧 */
+  brokenChoices: ReadonlyMap<Token, BrokenChoice[]>;
 }
 
 // @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006
@@ -99,8 +109,9 @@ export function parseDeck(source: string): Deck {
   dropEmptyPages(scenes);
   const references = linkReferences(tokens, scenes);
   const game = readGame(scenes);
+  const brokenChoices = findBrokenChoices(scenes);
   // ふつうの発表では、書いた人だけのメモかもしれないので、知らせない
-  if (!game && !hasChoices(scenes)) dropUnknownKinds(scenes);
+  if (!game && !hasChoices(scenes) && brokenChoices.size === 0) dropUnknownKinds(scenes);
   return {
     title: title ?? firstTitle(scenes),
     // かながあれば日本語とみなす
@@ -110,6 +121,7 @@ export function parseDeck(source: string): Deck {
     lines,
     boxes,
     game,
+    brokenChoices,
   };
 }
 

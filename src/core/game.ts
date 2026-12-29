@@ -17,6 +17,14 @@ export interface GameNode {
   next?: string;
 }
 
+/** 行き先の見出しがない選択肢。name は、リンクの # の後ろ */
+export interface BrokenChoice {
+  label: string;
+  name: string;
+  /** 記号や大文字を直せば合う、見出しの名前 */
+  hint?: string;
+}
+
 export interface Game {
   nodes: GameNode[];
   /** 選択肢の一覧と、項目ごとの行き先の場面 */
@@ -101,20 +109,49 @@ export function hasChoices(scenes: Scene[]): boolean {
   );
 }
 
+// @trace SPEC-GAME-010
+/**
+ * 行き先のない項目があるために、選択肢にならない一覧。
+ * 目次かもしれない文書では知らせないよう、種類の印がある文書だけで探す
+ */
+export function findBrokenChoices(scenes: Scene[]): Map<Token, BrokenChoice[]> {
+  const { ids, targets } = numberScenes(scenes);
+  const parts = [...ids.keys()];
+  const broken = new Map<Token, BrokenChoice[]>();
+  if (!parts.some(({ kind }) => kind)) return broken;
+  for (const token of parts.flatMap(({ pages }) => pages.flat())) {
+    const lost = (linksIn(token) ?? []).flatMap(({ label, name }): BrokenChoice[] => {
+      if (targets.has(name.toLowerCase())) return [];
+      const slug = slugOf(name);
+      return [{ label, name, ...(targets.has(slug) && { hint: slug }) }];
+    });
+    if (lost.length > 0) broken.set(token, lost);
+  }
+  return broken;
+}
+
 /** すべての項目が、文書の中の見出しへのリンクで始まる一覧 */
 function choicesIn(
   token: Token,
   targets: ReadonlyMap<string, string>,
 ): { label: string; to: string }[] | undefined {
+  const found = linksIn(token)?.map(({ label, name }) => {
+    const to = targets.get(name.toLowerCase());
+    return to === undefined ? undefined : { label, to };
+  });
+  return found?.every((choice) => choice !== undefined) ? found : undefined;
+}
+
+/** すべての項目が # へのリンクで始まる一覧の、リンク。行き先があるかは問わない */
+function linksIn(token: Token): { label: string; name: string }[] | undefined {
   if (token.type !== 'list') return;
   const found = (token as Tokens.List).items.map((item) => {
     const [first] = item.tokens;
     const link = first && 'tokens' in first ? first.tokens?.[0] : undefined;
     if (link?.type !== 'link' || !link.href.startsWith('#')) return undefined;
-    const to = targets.get(decode(link.href.slice(1)));
-    return to === undefined ? undefined : { label: String(link.text), to };
+    return { label: String(link.text), name: decode(link.href.slice(1)) };
   });
-  return found.every((choice) => choice !== undefined) ? found : undefined;
+  return found.every((link) => link !== undefined) ? found : undefined;
 }
 
 /** GitHub と同じ決まりの、見出しへのリンクの名前 */
@@ -127,8 +164,8 @@ const slugOf = (title: string) =>
 
 function decode(text: string): string {
   try {
-    return decodeURIComponent(text).toLowerCase();
+    return decodeURIComponent(text);
   } catch {
-    return text.toLowerCase();
+    return text;
   }
 }

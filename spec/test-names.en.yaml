@@ -309,3 +309,7 @@
 "結末の場面で話を終え、後ろの場面へは進まない": "Ends the story at an ending, without going on to the scenes after it"
 "結末で話が終わり、別の道を試せる。見ていない結末は隠す": "The story stops at an ending, another way can be tried, and endings not seen yet are hidden"
 "戻る矢印が、問いの上にある箱を横切らないよう、失敗の場面を下に置く": "Places a failure below when a box above the question would be crossed by the arrow back"
+"行き先のない選択肢": "Choices that lead nowhere"
+"行き先のないリンクをすべて挙げ、記号や大文字の違いなら正しい名前を添える": "Lists all links that lead nowhere, with the right name when only marks or capital letters differ"
+"種類の印がない文書と、リンクでない項目がある一覧では、知らせない": "Says nothing in a document without kinds, or for a list with items that are not links"
+"選択肢の行き先がなければ、一覧の上で知らせる": "Points out choices that lead nowhere above the list"

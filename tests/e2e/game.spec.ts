@@ -185,3 +185,19 @@ test('ST-GAME-08 結末で話が終わり、別の道を試せる。見ていな
   await press(page, 'o');
   await expect(page.locator('h2', { hasText: '着いた！' })).toBeVisible();
 });
+
+// @verifies SPEC-GAME-010
+test('ST-GAME-09 選択肢の行き先がなければ、一覧の上で知らせる', async ({ page }) => {
+  await open(
+    page,
+    text.replace('[左](#落ちた)', '[左 "<" & 上](#落ちた！)').replace('(#着いた)', '(#無い)'),
+  );
+  await press(page, 'ArrowRight');
+  await at(page, 1);
+  const notice = page.locator('.page[data-current] .notice');
+  await expect(notice).toHaveText(
+    'リンク先の見出しがないので、選択肢になりません: 「左 "<" & 上」（#落ちた！ → #落ちた）、「右」（#無い）',
+  );
+  await expect(page.locator('.notice + ul > li')).toHaveCount(2);
+  await expect(page.locator('.notice')).toHaveCount(1);
+});

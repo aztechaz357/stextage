@@ -78,14 +78,17 @@ function withGameParts(
 async function renderPage(
   tokens: Token[],
   context: Context,
-  marks?: Pick<Deck, 'lines' | 'boxes' | 'game'>,
+  marks?: Pick<Deck, 'lines' | 'boxes' | 'game' | 'brokenChoices'>,
 ): Promise<string> {
-  const markOf = (token: Token) =>
-    blockMark(
+  const markOf = (token: Token) => {
+    const broken = marks?.brokenChoices.get(token);
+    return blockMark(
       context.markLines ? linesFor(token, marks?.lines.get(token)) : '',
       marks?.boxes.has(token) ?? false,
       marks?.game?.choices.get(token),
+      broken && context.messages.choicesBroken(broken),
     );
+  };
   const source = tokens.some(markOf)
     ? tokens.map((token) => markOf(token) + markdown.parser([token])).join('')
     : markdown.parser(tokens);
@@ -135,24 +138,38 @@ function linesFor(token: Token, start: number | undefined): string {
   return marks.join(' ');
 }
 
+/** 一覧の前に出す知らせを、印に載せる属性 */
+const WARNING = 'data-warning';
+
 /**
- * ブロックの直前に置く、行と囲みの印。どちらもなければ、空の文字列。
+ * ブロックの直前に置く、行と囲みと選択肢の印。どちらもなければ、空の文字列。
  * label なら、HTML で書いた SVG の途中に入っても、SVG を終わらせない
  */
-function blockMark(lines: string, box: boolean, choices: string[] | undefined): string {
-  if (!lines && !box && !choices) return '';
-  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}${choices ? ` data-choices="${choices.join(' ')}"` : ''}></label>`;
+function blockMark(
+  lines: string,
+  box: boolean,
+  choices: string[] | undefined,
+  warning: string | undefined,
+): string {
+  if (!lines && !box && !choices && !warning) return '';
+  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}${choices ? ` data-choices="${choices.join(' ')}"` : ''}${warning ? ` ${WARNING}="${escapeHtml(warning)}"` : ''}></label>`;
 }
+
+const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** 印を外し、次の要素に行と囲みを付ける。一覧なら、行は項目に付ける */
 function attachMarks(body: HTMLElement): void {
-  for (const mark of body.querySelectorAll(`label:is([${LINES}], [${BOX}], [data-choices])`)) {
+  for (const mark of body.querySelectorAll(
+    `label:is([${LINES}], [${BOX}], [data-choices], [${WARNING}])`,
+  )) {
     const [whole = '', ...items] = (mark.getAttribute(LINES) ?? '').split(' ');
     const block = mark.nextElementSibling;
     mark.remove();
     if (!block) continue;
     const choices = mark.getAttribute('data-choices');
     if (choices) markChoices(block, choices.split(' '));
+    const warning = mark.getAttribute(WARNING);
+    if (warning) block.before(notice(body.ownerDocument, warning));
     if (mark.hasAttribute(BOX)) block.setAttribute(BOX, '');
     if (!whole) continue;
     if (block.matches('ul, ol') && block.children.length === items.length)

@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 138 | 138 |
-| 実装済みの仕様 → 実装（制約を除く） | 137 | 137 |
-| テスト → 仕様 | 165 | 165 |
+| 実装済みの仕様 → テスト | 139 | 139 |
+| 実装済みの仕様 → 実装（制約を除く） | 138 | 138 |
+| テスト → 仕様 | 167 | 167 |
 | 計画中の要求 | 0 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -102,6 +102,7 @@
 | [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-005"></a>**[SPEC-GAME-005](specification.ja.md#spec-game-005)** 結果の場面は、着いたときに見た目を変える。色だけに頼らず見分けられるよう、種類ごとの印（✕・!・✓・⚑）を付ける。動きを減らす設定では、揺れや傾きや紙吹雪を出さない | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-02](test-spec.ja.md#st-game-02)<br>[ST-GAME-03](test-spec.ja.md#st-game-03)<br>[ST-GAME-06](test-spec.ja.md#st-game-06) | ✅ |
 | [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-008"></a>**[SPEC-GAME-008](specification.ja.md#spec-game-008)** 選択肢のある文書で、書き間違いなどの、ない種類が書いてあれば、使える種類と一緒にその場面で知らせる | [withGameParts](../../src/app/render.ts)<br>[kindField](../../src/core/parse.ts) | [ST-GAME-07](test-spec.ja.md#st-game-07)<br>[UT-KIND](test-spec.ja.md#ut-kind) | ✅ |
 | [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-009"></a>**[SPEC-GAME-009](specification.ja.md#spec-game-009)** 結末の場面で話が終わる。後ろに場面が書いてあっても、→ で全体を表示する。ボタンで、最後に選んだ問いに戻る | [withGameParts](../../src/app/render.ts) | [ST-GAME-08](test-spec.ja.md#st-game-08) | ✅ |
+| [REQ-GAME-01](requirements-spec.ja.md#game) | <a id="spec-game-010"></a>**[SPEC-GAME-010](specification.ja.md#spec-game-010)** 場面の種類を書いた文書で、選択肢の一覧に、行き先の見出しがないリンクがあれば、一覧の上ですべて知らせる。見出しとの違いが記号や大文字だけなら、正しいリンクも出す | [findBrokenChoices](../../src/core/game.ts) | [ST-GAME-09](test-spec.ja.md#st-game-09)<br>[UT-BROKEN](test-spec.ja.md#ut-broken) | ✅ |
 | [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-006"></a>**[SPEC-GAME-006](specification.ja.md#spec-game-006)** 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面と結末をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ | [layoutFlow](../../src/core/flow.ts) | [ST-GAME-04](test-spec.ja.md#st-game-04)<br>[UT-FLOW](test-spec.ja.md#ut-flow) | ✅ |
 | [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-007"></a>**[SPEC-GAME-007](specification.ja.md#spec-game-007)** 通った矢印を目立たせ、まだ見ていない場面を薄くする。まだ見ていない結末は、題名も中身も見せず、? だけを出す | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-04](test-spec.ja.md#st-game-04)<br>[ST-GAME-08](test-spec.ja.md#st-game-08) | ✅ |
 
@@ -309,6 +310,7 @@
 | [SPEC-GAME-005](#spec-game-005) |  |  |  |  | ● |  |  | 3 |  |
 | [SPEC-GAME-008](#spec-game-008) | ● |  |  | ● |  |  | 1 | 1 |  |
 | [SPEC-GAME-009](#spec-game-009) | ● |  |  |  |  |  |  | 1 |  |
+| [SPEC-GAME-010](#spec-game-010) |  |  | ● |  |  |  | 1 | 1 |  |
 | [SPEC-GAME-006](#spec-game-006) |  | ● |  |  |  |  | 1 | 1 |  |
 | [SPEC-GAME-007](#spec-game-007) |  |  |  |  | ● |  |  | 2 |  |
 
@@ -460,7 +462,7 @@
 | [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-010](#spec-move-010) |
 | [src/core/diagram-lines.ts](../../src/core/diagram-lines.ts) | [SPEC-PLACE-018](#spec-place-018) |
 | [src/core/flow.ts](../../src/core/flow.ts) | [SPEC-GAME-006](#spec-game-006) |
-| [src/core/game.ts](../../src/core/game.ts) | [SPEC-GAME-001](#spec-game-001)、[SPEC-GAME-003](#spec-game-003) |
+| [src/core/game.ts](../../src/core/game.ts) | [SPEC-GAME-001](#spec-game-001)、[SPEC-GAME-003](#spec-game-003)、[SPEC-GAME-010](#spec-game-010) |
 | [src/core/images.ts](../../src/core/images.ts) | [SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-012](#spec-place-012) |
 | [src/core/ink.ts](../../src/core/ink.ts) | [SPEC-POINT-023](#spec-point-023)、[SPEC-POINT-025](#spec-point-025)、[SPEC-POINT-026](#spec-point-026) |
 | [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007)、[SPEC-SCENE-008](#spec-scene-008)、[SPEC-SCENE-009](#spec-scene-009)、[SPEC-SCENE-010](#spec-scene-010) |

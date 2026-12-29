@@ -43,6 +43,10 @@ requirements:
         text:
           en: "The story stops at an ending: → shows the overview even when more scenes are written after it, and a button returns to the question chosen last"
           ja: "結末の場面で話が終わる。後ろに場面が書いてあっても、→ で全体を表示する。ボタンで、最後に選んだ問いに戻る"
+      - id: SPEC-GAME-010
+        text:
+          en: "In a document with a kind of scene, when links in a list of choices lead to no heading, points out all of them above the list. If only marks or capital letters differ from a heading, also shows the right link"
+          ja: "場面の種類を書いた文書で、選択肢の一覧に、行き先の見出しがないリンクがあれば、一覧の上ですべて知らせる。見出しとの違いが記号や大文字だけなら、正しいリンクも出す"
   - id: REQ-GAME-02
     text:
       en: "The whole story can be seen as a map"
