@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.17.0
+
+- Presentations you play: `<!-- scene: ending -->` ends the story, so that each way can have its own ending. A button returns to the question chosen last, and the map shows an ending not seen yet only as `?`
+
 ## 0.16.0
 
 - Presentations you play: `<!-- scene: warn -->` marks a result that works at a cost. You can go on from it or choose again. Results carry a mark for their kind (✕, !, ✓), and a mistyped kind is pointed out in the scene

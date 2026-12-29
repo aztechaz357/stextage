@@ -150,6 +150,38 @@ test('ST-GAME-07 ない種類を書くと、使える種類と一緒にその場
   await press(page, 'ArrowRight', '1');
   await expect(page.locator('.notice')).toHaveCount(1);
   await expect(page.locator('.page[data-current] .notice')).toHaveText(
-    '場面の種類「wran」はありません。使える種類: alert, warn, clear',
+    '場面の種類「wran」はありません。使える種類: alert, warn, clear, ending',
   );
+});
+
+// @verifies SPEC-GAME-007 SPEC-GAME-009
+test('ST-GAME-08 結末で話が終わり、別の道を試せる。見ていない結末は隠す', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // 左は代償の場面を通って結末へ、右は結末へ直接進む
+  await open(
+    page,
+    text
+      .replace('scene: alert', 'scene: warn')
+      .replace('<!-- scene: clear', '<!-- scene: ending -->\n## 左の結末\n\n<!-- scene: clear')
+      .replace('scene: clear', 'scene: ending'),
+  );
+  await press(page, 'ArrowRight', '1', 'ArrowRight');
+  await at(page, 3);
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'ending');
+  await expect(page.getByRole('heading', { name: '左の結末' })).toBeVisible();
+  await press(page, 'ArrowRight');
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  await expect(page.getByRole('heading', { name: '左の結末' })).toBeVisible();
+  await expect(page.locator('h2', { hasText: '着いた！' })).toBeHidden();
+  await press(page, 'ArrowLeft');
+  await at(page, 3);
+  await page.getByRole('button', { name: '別の道を試す' }).click();
+  await at(page, 1);
+  await press(page, '2');
+  await at(page, 4);
+  await expect(page.getByRole('heading', { name: '着いた！' })).toBeVisible();
+  await page.getByRole('button', { name: '別の道を試す' }).last().click();
+  await at(page, 1);
+  await press(page, 'o');
+  await expect(page.locator('h2', { hasText: '着いた！' })).toBeVisible();
 });

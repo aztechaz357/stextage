@@ -452,6 +452,9 @@
 .viewport[data-kind="warn"] {
   background-color: #cbbfa6;
 }
+.viewport[data-kind="ending"] {
+  background-color: #aebfd6;
+}
 .viewport[data-kind="clear"] {
   background-color: #ffe27a;
 }
@@ -557,6 +560,10 @@
   background: #7a5200;
   content: "!";
 }
+.frame[data-kind="ending"][data-seen]::after {
+  background: #274690;
+  content: "⚑";
+}
 .frame[data-kind="clear"][data-seen]::after {
   background: #157f3d;
   content: "✓";
@@ -565,6 +572,32 @@
   outline: 12px dashed #a87412;
   outline-offset: -12px;
   background: #fdf3dc;
+}
+.frame[data-kind="ending"][data-seen] {
+  outline: 18px double #274690;
+  outline-offset: -18px;
+}
+/* 見ていない結末は、あることだけを見せる。着くまでは、題名も読ませない */
+.viewport[data-game]
+  .page[data-kind="ending"]:not([data-seen], .viewport[data-mode="scene"] [data-current])
+  > * {
+  visibility: hidden;
+}
+.viewport[data-game] .frame[data-kind="ending"]:not([data-seen])::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #274690;
+  font-size: 220px;
+  font-weight: 700;
+  line-height: 1;
+  content: "?";
+}
+/* 向かっている間は、? を中身に重ねない */
+.viewport[data-mode="scene"]:has(.page[data-kind="ending"][data-current])
+  .frame[data-kind="ending"]:not([data-seen])::after {
+  content: none;
 }
 .frame[data-kind="clear"][data-seen] {
   box-shadow:

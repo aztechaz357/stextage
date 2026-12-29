@@ -49,8 +49,8 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008
-/** 失敗と代償の場面の最後に、選び直すボタンを付ける。知らない種類なら、見出しの下で知らせる */
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009
+/** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類なら、見出しの下で知らせる */
 function withGameParts(
   { kind, unknownKind }: Scene,
   pages: string[],
@@ -60,7 +60,8 @@ function withGameParts(
     `<button type="button" class="${name}">${text}</button>`;
   const buttons =
     (kind === 'warn' ? button('proceed', messages.proceed) : '') +
-    (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '');
+    (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
+    (kind === 'ending' ? button('retry', messages.anotherWay) : '');
   // 名前は英数字だけなので、そのまま HTML に入れてよい
   const warning =
     unknownKind &&

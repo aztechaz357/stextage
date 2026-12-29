@@ -61,6 +61,8 @@ export function createJourney(
   return {
     nodeOf,
     travel(from, to) {
+      // 着ききる前に次を選んでも、通った場面として残す
+      for (const el of parts(from)) el.setAttribute('data-seen', '');
       for (const { route, group, label } of drawn) {
         if (route.from !== from || route.to !== to) continue;
         group.setAttribute('data-taken', '');
@@ -84,7 +86,7 @@ export function createJourney(
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (node.kind === 'alert') shake(viewport);
       else if (node.kind === 'warn') tilt(viewport);
-      else celebrate(viewport);
+      else if (node.kind === 'clear') celebrate(viewport);
     },
     leave() {
       arrived = undefined;
