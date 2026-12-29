@@ -313,3 +313,7 @@
 "行き先のないリンクをすべて挙げ、記号や大文字の違いなら正しい名前を添える": "Lists all links that lead nowhere, with the right name when only marks or capital letters differ"
 "種類の印がない文書と、リンクでない項目がある一覧では、知らせない": "Says nothing in a document without kinds, or for a list with items that are not links"
 "選択肢の行き先がなければ、一覧の上で知らせる": "Points out choices that lead nowhere above the list"
+"話の穴": "Holes in the story"
+"見出しだけの失敗を挙げ、ノートだけのものも含める": "Lists failures with only a heading, including those with only a note"
+"すべての選択肢が同じ場面へ進む一覧を挙げる。選択肢が 1 つなら挙げない": "Lists a list whose choices all lead to the same scene, but not a list with one choice"
+"結果が変わらない問いと、理由のない失敗を、その場面で知らせる": "Points out a question with only one result and a failure without a reason"

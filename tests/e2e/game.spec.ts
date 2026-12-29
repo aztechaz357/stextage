@@ -190,14 +190,41 @@ test('ST-GAME-08 結末で話が終わり、別の道を試せる。見ていな
 test('ST-GAME-09 選択肢の行き先がなければ、一覧の上で知らせる', async ({ page }) => {
   await open(
     page,
-    text.replace('[左](#落ちた)', '[左 "<" & 上](#落ちた！)').replace('(#着いた)', '(#無い)'),
+    text.replace('[左](#落ちた)', '[左 "<" & --> 上](#落ちた！)').replace('(#着いた)', '(#無い)'),
   );
   await press(page, 'ArrowRight');
   await at(page, 1);
   const notice = page.locator('.page[data-current] .notice');
   await expect(notice).toHaveText(
-    'リンク先の見出しがないので、選択肢になりません: 「左 "<" & 上」（#落ちた！ → #落ちた）、「右」（#無い）',
+    'リンク先の見出しがないので、選択肢になりません: 「左 "<" & --> 上」（#落ちた！ → #落ちた）、「右」（#無い）',
   );
   await expect(page.locator('.notice + ul > li')).toHaveCount(2);
   await expect(page.locator('.notice')).toHaveCount(1);
+});
+
+// @verifies SPEC-GAME-011
+test('ST-GAME-10 結果が変わらない問いと、理由のない失敗を、その場面で知らせる', async ({
+  page,
+}) => {
+  await open(page, text.replace('(#着いた)', '(#落ちた)'));
+  const notice = page.locator('.page[data-current] .notice');
+  await press(page, 'ArrowRight');
+  await at(page, 1);
+  await expect(notice).toHaveText(
+    'どれを選んでも、同じ場面へ進みます。選んだ結果の違いを書いてください。わざとなら、一覧の前に <!-- same --> と書くと、この知らせは消えます',
+  );
+  await press(page, '2');
+  await at(page, 2);
+  await expect(notice).toHaveText(
+    '失敗の理由がありません。なぜうまくいかないのかを、見出しの下に書いてください',
+  );
+  await open(
+    page,
+    text
+      .replace('(#着いた)', '(#落ちた)')
+      .replace('- [左]', '<!-- same -->\n- [左]')
+      .replace('## 落ちた！', '## 落ちた！\n\n足場がなかった。'),
+  );
+  await expect(page.locator('[data-choice]')).toHaveCount(2);
+  await expect(page.locator('.notice')).toHaveCount(0);
 });

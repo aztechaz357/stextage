@@ -30,6 +30,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
       scene,
       await Promise.all(scene.pages.map((tokens) => renderPage(tokens, context, deck))),
       context,
+      deck.game?.unexplained.has(scene) ?? false,
     ),
     children: await Promise.all(scene.children.map(renderScene)),
   });
@@ -49,12 +50,13 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009
-/** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類なら、見出しの下で知らせる */
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011
+/** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
   { kind, unknownKind }: Scene,
   pages: string[],
   { messages }: Context,
+  unexplained: boolean,
 ): string[] {
   const button = (name: string, text: string) =>
     `<button type="button" class="${name}">${text}</button>`;
@@ -63,9 +65,10 @@ function withGameParts(
     (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
     (kind === 'ending' ? button('retry', messages.anotherWay) : '');
   // 名前は英数字だけなので、そのまま HTML に入れてよい
-  const warning =
-    unknownKind &&
-    `<div class="notice">${messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))}</div>`;
+  const text = unknownKind
+    ? messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))
+    : unexplained && messages.reasonMissing;
+  const warning = text && `<div class="notice">${text}</div>`;
   return pages.map((page, i) => {
     const noticed = i === 0 && warning ? page.replace(/<\/h[1-6]>/, (end) => end + warning) : page;
     return buttons && i === pages.length - 1
@@ -80,15 +83,24 @@ async function renderPage(
   context: Context,
   marks?: Pick<Deck, 'lines' | 'boxes' | 'game' | 'brokenChoices'>,
 ): Promise<string> {
-  const markOf = (token: Token) => {
+  /** 一覧ごとの知らせ。文を印に載せると、--> などを含むときに無害化で消えるので、番号だけを載せる */
+  const warnings = new Map<Token, string>();
+  for (const token of tokens) {
     const broken = marks?.brokenChoices.get(token);
-    return blockMark(
+    const warning = broken
+      ? context.messages.choicesBroken(broken)
+      : marks?.game?.sameWay.has(token)
+        ? context.messages.choicesSame
+        : undefined;
+    if (warning) warnings.set(token, warning);
+  }
+  const markOf = (token: Token) =>
+    blockMark(
       context.markLines ? linesFor(token, marks?.lines.get(token)) : '',
       marks?.boxes.has(token) ?? false,
       marks?.game?.choices.get(token),
-      broken && context.messages.choicesBroken(broken),
+      [...warnings.keys()].indexOf(token),
     );
-  };
   const source = tokens.some(markOf)
     ? tokens.map((token) => markOf(token) + markdown.parser([token])).join('')
     : markdown.parser(tokens);
@@ -99,7 +111,7 @@ async function renderPage(
   // 画面とは別の文書で組み立て、途中で画像を読みに行かせない
   const { body } = new DOMParser().parseFromString(html, 'text/html');
   wrapText(body);
-  attachMarks(body);
+  attachMarks(body, [...warnings.values()]);
   for (const link of body.querySelectorAll('a')) {
     link.target = '_blank';
     link.rel = 'noopener';
@@ -138,7 +150,7 @@ function linesFor(token: Token, start: number | undefined): string {
   return marks.join(' ');
 }
 
-/** 一覧の前に出す知らせを、印に載せる属性 */
+/** 一覧の前に出す知らせの番号を、印に載せる属性 */
 const WARNING = 'data-warning';
 
 /**
@@ -149,16 +161,14 @@ function blockMark(
   lines: string,
   box: boolean,
   choices: string[] | undefined,
-  warning: string | undefined,
+  warning: number,
 ): string {
-  if (!lines && !box && !choices && !warning) return '';
-  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}${choices ? ` data-choices="${choices.join(' ')}"` : ''}${warning ? ` ${WARNING}="${escapeHtml(warning)}"` : ''}></label>`;
+  if (!lines && !box && !choices && warning < 0) return '';
+  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}${choices ? ` data-choices="${choices.join(' ')}"` : ''}${warning < 0 ? '' : ` ${WARNING}="${warning}"`}></label>`;
 }
 
-const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-
 /** 印を外し、次の要素に行と囲みを付ける。一覧なら、行は項目に付ける */
-function attachMarks(body: HTMLElement): void {
+function attachMarks(body: HTMLElement, warnings: string[]): void {
   for (const mark of body.querySelectorAll(
     `label:is([${LINES}], [${BOX}], [data-choices], [${WARNING}])`,
   )) {
@@ -168,7 +178,7 @@ function attachMarks(body: HTMLElement): void {
     if (!block) continue;
     const choices = mark.getAttribute('data-choices');
     if (choices) markChoices(block, choices.split(' '));
-    const warning = mark.getAttribute(WARNING);
+    const warning = warnings[Number(mark.getAttribute(WARNING) ?? -1)];
     if (warning) block.before(notice(body.ownerDocument, warning));
     if (mark.hasAttribute(BOX)) block.setAttribute(BOX, '');
     if (!whole) continue;

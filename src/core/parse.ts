@@ -60,6 +60,9 @@ export function parseDeck(source: string): Deck {
   const boxes = new Set<Token>();
   /** 印を読んで、囲むブロックを待っているか */
   let boxNext = false;
+  /** わざと同じ結果にしたと書いてあるブロック */
+  const meantSame = new Set<Token>();
+  let sameNext = false;
   /** 次の見出しの場面の種類 */
   let kindNext: string | undefined;
   const tokens = markdown.lexer(body);
@@ -70,11 +73,14 @@ export function parseDeck(source: string): Deck {
     const note = noteOf(token);
     if (note && current) current.notes.push(joinNotes(current.notes.pop(), note));
     else early = joinNotes(early, note);
-    if (hasBoxMark(token)) boxNext = true;
+    if (hasMark(token, 'box')) boxNext = true;
+    if (hasMark(token, 'same')) sameNext = true;
     kindNext = kindOf(token) ?? kindNext;
     if (['space', 'def', 'footnoteText'].includes(token.type) || isComment(token)) continue;
     const boxed = boxNext;
     boxNext = false;
+    if (sameNext) meantSame.add(token);
+    sameNext = false;
     if (token.type === 'heading') {
       const heading = token as Tokens.Heading;
       while ((path.at(-1)?.level ?? 0) >= heading.depth) path.pop();
@@ -108,7 +114,7 @@ export function parseDeck(source: string): Deck {
   }
   dropEmptyPages(scenes);
   const references = linkReferences(tokens, scenes);
-  const game = readGame(scenes);
+  const game = readGame(scenes, meantSame);
   const brokenChoices = findBrokenChoices(scenes);
   // ふつうの発表では、書いた人だけのメモかもしれないので、知らせない
   if (!game && !hasChoices(scenes) && brokenChoices.size === 0) dropUnknownKinds(scenes);
@@ -156,11 +162,13 @@ function splitFrontMatter(text: string): FrontMatter {
 const isComment = (token: Token) =>
   token.type === 'html' && token.raw.replace(/<!--[\s\S]*?-->/g, '').trim() === '';
 
-// @trace SPEC-POINT-034
-/** `<!-- box -->` で始まるか。前にほかのコメントがあってもよい */
-const hasBoxMark = (token: Token) =>
+// @trace SPEC-POINT-034 SPEC-GAME-011
+/** `<!-- box -->` のような印で始まるか。前にほかのコメントがあってもよい */
+const hasMark = (token: Token, name: 'box' | 'same') =>
   token.type === 'html' &&
-  /^(?:\s*<!--(?:(?!-->)[\s\S])*-->)*?\s*<!--\s*box\s*-->/i.test(token.raw);
+  new RegExp(`^(?:\\s*<!--(?:(?!-->)[\\s\\S])*-->)*?\\s*<!--\\s*${name}\\s*-->`, 'i').test(
+    token.raw,
+  );
 
 /** `<!-- scene: alert -->` のように書いた、種類の名前 */
 function kindOf(token: Token): string | undefined {

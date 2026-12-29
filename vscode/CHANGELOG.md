@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.19.0
+
+- Presentations you play: points out a question whose choices all lead to the same scene, and a failure with nothing but its heading. Write `<!-- same -->` before the list if the same scene is what you mean
+
 ## 0.18.0
 
 - Presentations you play: links in a list of choices that lead to no heading are pointed out above the list, with the right link when only marks or capital letters differ

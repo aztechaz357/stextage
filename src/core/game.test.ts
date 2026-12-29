@@ -119,6 +119,34 @@ describe('UT-BROKEN 行き先のない選択肢', () => {
   });
 });
 
+// @verifies SPEC-GAME-011
+describe('UT-HOLES 話の穴', () => {
+  const holes = (source: string) => {
+    const { game } = parseDeck(source);
+    return [game?.sameWay.size, [...(game?.unexplained ?? [])].map(({ title }) => title)];
+  };
+
+  it('見出しだけの失敗を挙げ、ノートだけのものも含める', () => {
+    expect(holes(text)).toEqual([0, ['落ちた！', '落ちた？']]);
+    const noted = text.replace('## 落ちた！\n', '## 落ちた！\n\n<!-- note: 間をとる -->\n');
+    expect(holes(noted)).toEqual([0, ['落ちた！', '落ちた？']]);
+    const explained = text
+      .replace('## 落ちた！\n', '## 落ちた！\n\n足場がなかった。\n')
+      .replace('## 落ちた？\n', '## 落ちた？\n\n### なぜ\n');
+    expect(holes(explained)).toEqual([0, []]);
+  });
+
+  it('すべての選択肢が同じ場面へ進む一覧を挙げる。選択肢が 1 つなら挙げない', () => {
+    const same = text.replace('(#落ちた-1)', '(#落ちた)').replace('(#Goal)', '(#落ちた)');
+    expect(holes(same)[0]).toBe(1);
+    // わざとそうした一覧。印は、次のブロックだけに効く
+    expect(holes(same.replace('- [左]', '<!-- same -->\n- [左]'))[0]).toBe(0);
+    expect(holes(same.replace('- [左]', '<!-- note: a -->\n<!-- same -->\n\n- [左]'))[0]).toBe(0);
+    expect(holes(same.replace('- [左]', '<!-- same -->\n文。\n\n- [左]'))[0]).toBe(1);
+    expect(holes(text.replace(/- \[(左|右).*\n/g, ''))[0]).toBe(0);
+  });
+});
+
 // @verifies SPEC-GAME-006
 describe('UT-FLOW フローチャートの配置', () => {
   let count = 0;

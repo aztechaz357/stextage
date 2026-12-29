@@ -29,6 +29,10 @@ export interface Game {
   nodes: GameNode[];
   /** 選択肢の一覧と、項目ごとの行き先の場面 */
   choices: ReadonlyMap<Token, string[]>;
+  /** どれを選んでも同じ場面へ進む一覧。わざとそうしたものは除く */
+  sameWay: ReadonlySet<Token>;
+  /** 見出しだけで、理由の書かれていない失敗の場面 */
+  unexplained: ReadonlySet<Scene>;
 }
 
 // @trace SPEC-GAME-001 SPEC-GAME-003
@@ -36,7 +40,11 @@ export interface Game {
  * 選んで進む発表として読む。目次のリンクと間違えないよう、
  * `<!-- scene: … -->` の印がある文書だけを対象にする
  */
-export function readGame(scenes: Scene[]): Game | undefined {
+export function readGame(
+  scenes: Scene[],
+  /** 前に `<!-- same -->` と書いてある一覧 */
+  meantSame: ReadonlySet<Token>,
+): Game | undefined {
   const { ids, targets } = numberScenes(scenes);
   if (![...ids.keys()].some((scene) => scene.kind)) return;
 
@@ -81,8 +89,31 @@ export function readGame(scenes: Scene[]): Game | undefined {
     const next = nodes.slice(i + 1).find(({ id, kind }) => kind !== 'alert' && !chosen.has(id));
     if (next) node.next = next.id;
   }
-  return { nodes, choices };
+  return { nodes, choices, ...findHoles([...ids.keys()], choices, meantSame) };
 }
+
+// @trace SPEC-GAME-011
+/** 選んだ結果から学べることがない所を探す */
+function findHoles(
+  scenes: Scene[],
+  choices: ReadonlyMap<Token, string[]>,
+  meantSame: ReadonlySet<Token>,
+): Pick<Game, 'sameWay' | 'unexplained'> {
+  const same = [...choices].filter(
+    ([token, to]) => to.length > 1 && new Set(to).size === 1 && !meantSame.has(token),
+  );
+  const silent = ({ kind, pages, children }: Scene) =>
+    kind === 'alert' && children.length === 0 && !pages.flat().some(hasContent);
+  return {
+    sameWay: new Set(same.map(([token]) => token)),
+    unexplained: new Set(scenes.filter(silent)),
+  };
+}
+
+/** 見出しのほかに、聞く人に見えるものか */
+const hasContent = ({ type, raw }: Token) =>
+  !['heading', 'space', 'def'].includes(type) &&
+  !(type === 'html' && raw.replace(/<!--[\s\S]*?-->/g, '').trim() === '');
 
 /** 場面に書いた順の番号を付け、見出しへのリンクの名前から引けるようにする */
 function numberScenes(scenes: Scene[]) {
