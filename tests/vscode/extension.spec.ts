@@ -487,7 +487,7 @@ test('ST-VSCODE-12 選んで進む発表を通常モードに切り替えられ�
 
 // @verifies SPEC-GAME-014
 test('ST-VSCODE-13 指定した解説から振り返りへ進める', async ({ window, folder }) => {
-  await cp(join(root, 'tests/next.md'), join(folder, 'files/workspace/docs/talk.md'));
+  await cp(join(root, 'examples/next.md'), join(folder, 'files/workspace/docs/talk.md'));
   const talk = await openTalk(window);
   const view = talk.locator('.viewport');
   await expect(view).toHaveAttribute('data-game');

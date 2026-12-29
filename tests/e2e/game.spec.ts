@@ -287,7 +287,7 @@ test('ST-GAME-13 指定した解説だけを経て合流し、実際に通った
   page,
   context,
 }, info) => {
-  await open(page, await readFile(new URL('../next.md', import.meta.url), 'utf8'));
+  await open(page, await readFile(new URL('../../examples/next.ja.md', import.meta.url), 'utf8'));
   await press(page, 'ArrowRight', '1', 'ArrowRight');
   await at(page, 4);
   await press(page, 'ArrowRight');
