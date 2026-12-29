@@ -139,6 +139,10 @@ describe('UT-HOLES 話の穴', () => {
   it('すべての選択肢が同じ場面へ進む一覧を挙げる。選択肢が 1 つなら挙げない', () => {
     const same = text.replace('(#落ちた-1)', '(#落ちた)').replace('(#Goal)', '(#落ちた)');
     expect(holes(same)[0]).toBe(1);
+    // わざとそうした一覧。印は、次のブロックだけに効く
+    expect(holes(same.replace('- [左]', '<!-- same -->\n- [左]'))[0]).toBe(0);
+    expect(holes(same.replace('- [左]', '<!-- note: a -->\n<!-- same -->\n\n- [左]'))[0]).toBe(0);
+    expect(holes(same.replace('- [左]', '<!-- same -->\n文。\n\n- [左]'))[0]).toBe(1);
     expect(holes(text.replace(/- \[(左|右).*\n/g, ''))[0]).toBe(0);
   });
 });

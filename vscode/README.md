@@ -129,7 +129,7 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 - The overview (O) becomes a map of the way taken. An ending not seen yet shows only `?`.
 - Indent the lines below a link to add an explanation or code to the choice.
 
-A question whose choices all lead to the same scene, and a failure with nothing but its heading, are pointed out in the scene. Filling them in also fills gaps in the explanation.
+A question whose choices all lead to the same scene, and a failure with nothing but its heading, are pointed out in the scene. Filling them in also fills gaps in the explanation. If the same scene is what you mean, write `<!-- same -->` before the list, and it is not pointed out.
 
 If the choices stay ordinary links, check these two things:
 

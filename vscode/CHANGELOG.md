@@ -4,7 +4,7 @@
 
 ## 0.19.0
 
-- Presentations you play: points out a question whose choices all lead to the same scene, and a failure with nothing but its heading
+- Presentations you play: points out a question whose choices all lead to the same scene, and a failure with nothing but its heading. Write `<!-- same -->` before the list if the same scene is what you mean
 
 ## 0.18.0
 
