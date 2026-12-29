@@ -123,5 +123,10 @@ test('ST-OPEN-04 応用の見本を、ボタンと URL で開いて遊べる', a
     await page.keyboard.press('1');
     await expect(heading).toHaveText(wrong);
     await expect(viewport(page)).toHaveAttribute('data-kind', 'alert');
+    const extraPages = page.locator('.page:not([data-page="0"])');
+    await expect(extraPages).toHaveCount(0);
+    await page.locator('.presentation-mode').click();
+    await expect(heading).toHaveText(title);
+    await expect(extraPages).toHaveCount(0);
   }
 });

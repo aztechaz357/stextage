@@ -59,6 +59,7 @@ export type Mode = 'overview' | 'spotlight' | 'diagram-spotlight' | 'laser' | 'p
 
 /** 文書を直して作り直すときに、引き継ぐもの */
 export interface PlayerState extends Place {
+  normal: boolean | undefined;
   overview: boolean;
   spotlight: Spotlight | undefined;
   step: number;
@@ -80,6 +81,7 @@ export interface Player {
   destroy(): void;
 }
 
+// @trace SPEC-GAME-012 SPEC-GAME-013
 export async function startPlayer(
   host: HTMLElement,
   deck: RenderedDeck,
@@ -90,6 +92,63 @@ export async function startPlayer(
   /** 面の上に書いたものを保存する */
   onSave?: (marks: Mark[]) => Promise<boolean>,
 ): Promise<Player> {
+  const labels = deck.modeLabels;
+  let normal = deck.game ? (previous?.()?.normal ?? deck.normal ?? false) : undefined;
+  const mount = (state?: () => PlayerState | undefined) =>
+    mountPlayer(host, deck, normal, onChange, onMode, state, onSave);
+  host.replaceChildren();
+  let active = await mount(previous);
+  if (!labels || !deck.game) return active;
+
+  // 画面を作り直しても、操作の欄や発表者ノートからは同じ窓を操作できるようにする
+  const button = element('button', 'presentation-mode');
+  button.type = 'button';
+  button.textContent = normal ? labels.toGame : labels.toNormal;
+  host.append(button);
+  let closed = false;
+  button.onclick = async () => {
+    button.blur();
+    button.disabled = true;
+    normal = !normal;
+    try {
+      const next = await mount(() => active.place());
+      if (closed) {
+        next.destroy();
+        return;
+      }
+      active.destroy();
+      active = next;
+      button.textContent = normal ? labels.toGame : labels.toNormal;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  return {
+    place: () => active.place(),
+    goToLine: (line) => active.goToLine(line),
+    advance: (direction) => active.advance(direction),
+    toggleOverview: () => active.toggleOverview(),
+    toggleLaser: () => active.toggleLaser(),
+    togglePen: () => active.togglePen(),
+    toggleSpotlight: (kind) => active.toggleSpotlight(kind),
+    destroy() {
+      closed = true;
+      button.remove();
+      active.destroy();
+    },
+  };
+}
+
+// @trace SPEC-GAME-012 SPEC-GAME-013
+async function mountPlayer(
+  host: HTMLElement,
+  deck: RenderedDeck,
+  normal: boolean | undefined,
+  onChange?: (position: Position) => void,
+  onMode?: (mode: Mode, on: boolean) => void,
+  previous?: () => PlayerState | undefined,
+  onSave?: (marks: Mark[]) => Promise<boolean>,
+): Promise<Player> {
   const viewport = element('div', 'viewport');
   if (deck.lang) viewport.lang = deck.lang;
   const world = element('div', 'world');
@@ -97,13 +156,13 @@ export async function startPlayer(
   viewport.append(world, counter);
   // 大きさを測って並べ終わるまでは、見せない
   viewport.style.visibility = 'hidden';
-  host.replaceChildren(viewport);
+  host.append(viewport);
 
   const pageElements = new Map<string, HTMLElement[]>();
   /** ノートは聞く人の画面に入れないよう、要素とは別に持つ */
   const details = new Map<HTMLElement, Detail>();
-  const sized = await buildPages(deck.scenes, world, pageElements, details);
-  const flow = deck.game && layoutFlow(sized, deck.game);
+  const sized = await buildPages(deck.scenes, world, pageElements, details, normal);
+  const flow = normal ? undefined : deck.game && layoutFlow(sized, deck.game);
   const layout: Layout = flow ?? layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements, flow !== undefined);
   const journey =
@@ -162,11 +221,14 @@ export async function startPlayer(
       if (deck.ink) pen.open(parseInk(deck.ink));
       return;
     }
-    const titles = layout.stops.map((_, stop) => detailOf(stop)?.title ?? '');
-    index = findPlace(titles, state);
-    overview = state.overview;
     spotlight = state.spotlight;
-    step = Math.max(0, Math.min(state.step, stepsOf(index) - 1));
+    // モードの切り替えでは場所と進行だけをリセットし、ペンや強調は引き継ぐ
+    if (normal === undefined || state.normal === undefined || normal === state.normal) {
+      const titles = layout.stops.map((_, stop) => detailOf(stop)?.title ?? '');
+      index = findPlace(titles, state);
+      overview = state.overview;
+      step = Math.max(0, Math.min(state.step, stepsOf(index) - 1));
+    }
     if (state.laser) laser.toggle();
     pen.resume(state.pen);
   }
@@ -813,6 +875,7 @@ export async function startPlayer(
 
   return {
     place: () => ({
+      normal,
       index,
       title: detailOf(index)?.title ?? '',
       overview,
@@ -884,6 +947,7 @@ async function buildPages(
   world: HTMLElement,
   pageElements: Map<string, HTMLElement[]>,
   details: Map<HTMLElement, Detail>,
+  normal: boolean | undefined,
 ): Promise<SizedScene[]> {
   const drafts: { id: string; scene: RenderedScene; sections: HTMLElement[] }[] = [];
   const visit = (scene: RenderedScene): SizedScene => {
@@ -891,6 +955,18 @@ async function buildPages(
     const sections = scene.pages.map((html) => {
       const section = element('section', 'page');
       section.innerHTML = html;
+      if (normal) {
+        // 高さを測る前に選択肢を本文に戻す。説明や行番号は残す
+        for (const el of section.querySelectorAll('.moves, .game-notice')) el.remove();
+        for (const list of section.querySelectorAll('.choices')) {
+          list.classList.replace('choices', 'choice-text');
+          for (const item of list.children) {
+            item.removeAttribute('data-choice');
+            const button = item.querySelector('button');
+            if (button) button.replaceWith(...button.childNodes);
+          }
+        }
+      }
       return section;
     });
     drafts.push({ id, scene, sections });

@@ -8,6 +8,8 @@ The terms used in the documents of this repository. When you use a new term, add
 
 | Term | Meaning |
 |---|---|
+| Normal mode | Shows every scene in source order |
+| Game mode | Follows the path determined by the choices you make |
 | Markdown | A way to write documents where marks such as `#` and `-` show headings and lists |
 | Canvas | The one big plane on which all scenes are arranged |
 | Scene | The content of one heading. The unit shown at one time in a presentation |

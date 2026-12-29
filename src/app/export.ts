@@ -13,10 +13,13 @@ import icon from './icon.svg?raw';
 export function exportHtml(
   deck: RenderedDeck,
   /** ink は、含めると選んだときだけ渡す。deck にあっても使わない */
-  { spotlight, ink }: Pick<RenderedDeck, 'spotlight' | 'ink'>,
+  { spotlight, ink, normal }: Pick<RenderedDeck, 'spotlight' | 'ink' | 'normal'>,
 ): string {
   // </script> で途切れないように、< を JSON の書き方で逃がす
-  const data = JSON.stringify({ ...deck, spotlight, ink }, withoutNotes).replaceAll('<', '\\u003c');
+  const data = JSON.stringify({ ...deck, spotlight, ink, normal }, withoutNotes).replaceAll(
+    '<',
+    '\\u003c',
+  );
   // 数式の見た目とフォントは、使う発表にだけ入れる
   const math = data.includes('\\u003cmath');
   const script = playerScript.replaceAll('</script', '<\\/script');

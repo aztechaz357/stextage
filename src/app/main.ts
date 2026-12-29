@@ -233,11 +233,11 @@ onClick('fullscreen', toggleFullscreen);
 onClick('export', async () => {
   if (!current || !player) return;
   const { deck, name } = current;
-  const { spotlight, pen } = player.place();
+  const { spotlight, pen, normal } = player.place();
   const include = pen.marks.length > 0 && (await askInclude(messages));
   if (include === undefined) return;
   const ink = include ? packInk(pen.marks) : undefined;
-  download(`${name}.html`, exportHtml(deck, { spotlight, ink }), 'text/html');
+  download(`${name}.html`, exportHtml(deck, { spotlight, ink, normal }), 'text/html');
 });
 
 for (const input of [fileInput, folderInput]) {

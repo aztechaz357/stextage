@@ -38,7 +38,10 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
     title: deck.title || context.path.replace(/^.*\//, ''),
     ...(deck.lang && { lang: deck.lang }),
     scenes: await Promise.all(deck.scenes.map(renderScene)),
-    ...(deck.game && { game: deck.game.nodes }),
+    ...(deck.game && {
+      game: deck.game.nodes,
+      modeLabels: { toNormal: context.messages.toNormal, toGame: context.messages.toGame },
+    }),
     references: Object.fromEntries(
       await Promise.all(
         deck.references.map(async ({ id, label, tokens }) => [
@@ -68,7 +71,7 @@ function withGameParts(
   const text = unknownKind
     ? messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))
     : unexplained && messages.reasonMissing;
-  const warning = text && `<div class="notice">${text}</div>`;
+  const warning = text && `<div class="notice game-notice">${text}</div>`;
   return pages.map((page, i) => {
     const noticed = i === 0 && warning ? page.replace(/<\/h[1-6]>/, (end) => end + warning) : page;
     return buttons && i === pages.length - 1
@@ -179,7 +182,11 @@ function attachMarks(body: HTMLElement, warnings: string[]): void {
     const choices = mark.getAttribute('data-choices');
     if (choices) markChoices(block, choices.split(' '));
     const warning = warnings[Number(mark.getAttribute(WARNING) ?? -1)];
-    if (warning) block.before(notice(body.ownerDocument, warning));
+    if (warning) {
+      const message = notice(body.ownerDocument, warning);
+      message.classList.add('game-notice');
+      block.before(message);
+    }
     if (mark.hasAttribute(BOX)) block.setAttribute(BOX, '');
     if (!whole) continue;
     if (block.matches('ul, ol') && block.children.length === items.length)

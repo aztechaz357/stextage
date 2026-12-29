@@ -122,6 +122,7 @@ test('ST-GAME-04 地図に通った道が残り、書き出した HTML でも選
 test('ST-GAME-05 印のない文書の目次は、ふつうのリンクのまま', async ({ page }) => {
   await open(page, text.replace(/<!-- scene.*-->\n/g, ''));
   await expect(viewport(page)).not.toHaveAttribute('data-game');
+  await expect(page.locator('.presentation-mode')).toHaveCount(0);
   await expect(page.locator('.page li a')).toHaveCount(2);
   await press(page, 'ArrowRight', 'ArrowRight');
   await at(page, 2);
@@ -227,4 +228,55 @@ test('ST-GAME-10 結果が変わらない問いと、理由のない失敗を、
   );
   await expect(page.locator('[data-choice]')).toHaveCount(2);
   await expect(page.locator('.notice')).toHaveCount(0);
+});
+
+// @verifies SPEC-GAME-012
+test('ST-GAME-11 通常モードで全場面を順に見せ、ゲームに戻すと先頭から選び直せる', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await press(page, 'ArrowRight', '2');
+  await at(page, 3);
+  await page.getByRole('button', { name: '通常モードに切り替える' }).click();
+  await at(page, 0);
+  await expect(page.locator('.route-label, .moves, [data-choice], .notice')).toHaveCount(0);
+  await expect(page.locator('.page li')).toHaveText(['左', /右.*近道/s]);
+  for (const stop of [1, 2, 3, 4]) {
+    await press(page, 'ArrowRight');
+    await at(page, stop);
+  }
+  await page.getByRole('button', { name: 'ゲームモードに切り替える' }).click();
+  await at(page, 0);
+  await expect(page.locator('[data-taken]')).toHaveCount(0);
+  await press(page, 'ArrowRight', '1');
+  await at(page, 2);
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'alert');
+});
+
+// @verifies SPEC-GAME-013
+test('ST-GAME-12 書き出したときのモードで開き、HTML でも切り替えられる', async ({
+  page,
+  context,
+}, info) => {
+  await open(page);
+  await page.locator('.presentation-mode').click();
+  await expect(viewport(page)).not.toHaveAttribute('data-game');
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('normal.html');
+  await download.saveAs(path);
+  const exported = await context.newPage();
+  await exported.goto(pathToFileURL(path).href);
+  await expect(viewport(exported)).toBeVisible();
+  await press(exported, 'ArrowRight', 'ArrowRight', 'ArrowRight');
+  await at(exported, 3);
+  await exported.locator('.presentation-mode').click();
+  await at(exported, 0);
+  await press(exported, 'ArrowRight', '2');
+  await at(exported, 3);
+  await expect(viewport(exported)).toHaveAttribute('data-kind', 'clear');
 });

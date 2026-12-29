@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 2 | 11 | Implemented |
+| [GAME Presentations you play](#game) | 2 | 13 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -251,6 +251,8 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-009](specification.md#spec-game-009) | The story stops at an ending: → shows the overview even when more scenes are written after it, and a button returns to the question chosen last |  |
 | Specification | [SPEC-GAME-010](specification.md#spec-game-010) | In a document with a kind of scene, when links in a list of choices lead to no heading, points out all of them above the list. If only marks or capital letters differ from a heading, also shows the right link |  |
 | Specification | [SPEC-GAME-011](specification.md#spec-game-011) | Points out places where a choice teaches nothing: above a list whose choices all lead to the same scene, unless <!-- same --> before the list says it is meant, and in a failure scene with nothing but its heading |  |
+| Specification | [SPEC-GAME-012](specification.md#spec-game-012) | Only a playable deck offers a mode switch in the browser, exported HTML and VS Code. Normal mode uses the regular layout, keeps choices as text and visits all scenes in source order. Switching either way starts at the beginning with a fresh path. |  |
+| Specification | [SPEC-GAME-013](specification.md#spec-game-013) | Markdown opens in the automatically detected mode. Exported HTML opens in the mode selected at export time. |  |
 
 ### REQ-GAME-02 The whole story can be seen as a map
 

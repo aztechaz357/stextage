@@ -472,3 +472,15 @@ test('ST-VSCODE-11 暗いテーマでも、引用・コード・キーの色を�
   expect(styles.key).toEqual({ color, backgroundColor: clear });
   expect(styles.code.color).toBe(color);
 });
+
+// @verifies SPEC-GAME-012
+test('ST-VSCODE-12 選んで進む発表を通常モードに切り替えられる', async ({ window, folder }) => {
+  await cp(join(root, 'examples/game.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  await expect(talk.locator('.viewport')).toHaveAttribute('data-game');
+  await talk.getByRole('button', { name: 'Switch to normal mode' }).click();
+  await expect(talk.locator('.viewport')).not.toHaveAttribute('data-game');
+  await expect(talk.locator('[data-choice]')).toHaveCount(0);
+  await window.keyboard.press('ArrowRight');
+  await expect(talk.locator('.viewport')).toHaveAttribute('data-stop', '1');
+});

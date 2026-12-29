@@ -5,7 +5,7 @@ import { startPlayer } from './player.ts';
 const GUIDE_MS = 8000;
 
 // @trace SPEC-EXPORT-004
-/** 渡された人は操作を知らず、ボタンもないので、開いた直後だけ操作を案内する */
+/** 渡された人はキー操作を知らないので、開いた直後だけ操作を案内する */
 function showGuide(): void {
   const japanese = /^ja\b/i.test(navigator.language);
   const touch = matchMedia('(pointer: coarse)').matches;

@@ -20,6 +20,9 @@ export interface RenderedDeck {
   scenes: RenderedScene[];
   /** 選んで進む発表なら、場面のつながり */
   game?: GameNode[];
+  modeLabels?: { toNormal: string; toGame: string };
+  /** ゲーム対応の原稿を通常モードで開く */
+  normal?: boolean | undefined;
   /** 番号を押すと出す、脚注と文献。ボタンの data-reference で選ぶ */
   references?: Record<string, { label: string; html: string }>;
   /** 最初から使う強調。書き出すときに、使っていれば付ける */

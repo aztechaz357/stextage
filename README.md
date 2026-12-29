@@ -143,6 +143,8 @@ Example: [examples/demo.md](examples/demo.md)
 
 ### Presentations you play
 
+Playable presentations open in game mode. To review every outcome, click “Switch to normal mode” at the bottom left. Choices stay in the text and → visits every scene in source order. Switching either way restarts the presentation and clears the path. Exported HTML opens in the mode selected when you exported it and includes the same switch.
+
 Write the choices of a question as a list of links to headings. Choosing one moves to the scene of that heading.
 
 ```markdown

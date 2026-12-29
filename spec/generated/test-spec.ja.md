@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 147 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 130 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 133 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -112,6 +112,8 @@
 | <a id="st-game-08"></a>ST-GAME-08 | 結末で話が終わり、別の道を試せる。見ていない結末は隠す | [SPEC-GAME-007](traceability-matrix.ja.md#spec-game-007)<br>[SPEC-GAME-009](traceability-matrix.ja.md#spec-game-009) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-09"></a>ST-GAME-09 | 選択肢の行き先がなければ、一覧の上で知らせる | [SPEC-GAME-010](traceability-matrix.ja.md#spec-game-010) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-10"></a>ST-GAME-10 | 結果が変わらない問いと、理由のない失敗を、その場面で知らせる | [SPEC-GAME-011](traceability-matrix.ja.md#spec-game-011) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-11"></a>ST-GAME-11 | 通常モードで全場面を順に見せ、ゲームに戻すと先頭から選び直せる | [SPEC-GAME-012](traceability-matrix.ja.md#spec-game-012) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-12"></a>ST-GAME-12 | 書き出したときのモードで開き、HTML でも切り替えられる | [SPEC-GAME-013](traceability-matrix.ja.md#spec-game-013) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | 書き出した HTML を開くと、操作の案内を少しの間だけ出す | [SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | 画面・見本・知らせを、すべて英語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | 日本語のブラウザでは、画面も見本も日本語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
@@ -195,6 +197,7 @@
 | <a id="st-vscode-09"></a>ST-VSCODE-09 | 原稿と同期すると、場面・項目・図のブロックを書いた行をエディタで目立たせる | [SPEC-PLACE-017](traceability-matrix.ja.md#spec-place-017)<br>[SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-10"></a>ST-VSCODE-10 | 書いている間はエディタを動かさず、隠れた文書は発表を隠さずに出す | [SPEC-PLACE-019](traceability-matrix.ja.md#spec-place-019) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-11"></a>ST-VSCODE-11 | 暗いテーマでも、引用・コード・キーの色を変えない | [SPEC-PLACE-020](traceability-matrix.ja.md#spec-place-020) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-12"></a>ST-VSCODE-12 | 選んで進む発表を通常モードに切り替えられる | [SPEC-GAME-012](traceability-matrix.ja.md#spec-game-012) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 
