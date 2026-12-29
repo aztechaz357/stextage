@@ -95,6 +95,7 @@ export const japanesePage: Record<string, string> = {
   openFile: 'ファイルを開く',
   openFolder: 'フォルダを開く（画像があるとき）',
   openDemo: '見本を見る',
+  openGame: '応用の見本: 選んで進む',
   privacyTitle: 'ファイルは、外へ送りません',
   privacy:
     '読み込みから書き出しまで、このブラウザの中だけで行います。文書が Web 上の画像を使っているときだけ、その画像を元のサイトから読み込みます。',

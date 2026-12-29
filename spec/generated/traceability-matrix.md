@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 135 | 135 |
-| Implemented specifications → code (constraints excluded) | 134 | 134 |
-| Tests → specifications | 160 | 160 |
+| Implemented specifications → tests | 136 | 136 |
+| Implemented specifications → code (constraints excluded) | 135 | 135 |
+| Tests → specifications | 161 | 161 |
 | Planned requirements | 0 | — |
 
 ## 2. Requirement → specification → code → test
@@ -29,6 +29,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-OPEN-01](requirements-spec.md#open) | <a id="spec-open-003"></a>**[SPEC-OPEN-003](specification.md#spec-open-003)** If a folder has two or more Markdown files, lets you choose one. Ignores node_modules and .git | [fromInput](../../src/app/files.ts)<br>[openFiles](../../src/app/main.ts) | [ST-OPEN-01](test-spec.md#st-open-01)<br>[UT-FILES](test-spec.md#ut-files) | ✅ |
 | [REQ-OPEN-01](requirements-spec.md#open) | <a id="spec-open-004"></a>**[SPEC-OPEN-004](specification.md#spec-open-004)** Says so when there is no Markdown file or nothing to show | [openFiles](../../src/app/main.ts) | [ST-LANG-01](test-spec.md#st-lang-01)<br>[ST-OPEN-01](test-spec.md#st-open-01) | ✅ |
 | [REQ-OPEN-02](requirements-spec.md#open) | <a id="spec-open-005"></a>**[SPEC-OPEN-005](specification.md#spec-open-005)** Opens a built-in demo with one button | [language](../../src/app/main.ts) | [ST-LANG-02](test-spec.md#st-lang-02) | ✅ |
+| [REQ-OPEN-02](requirements-spec.md#open) | <a id="spec-open-007"></a>**[SPEC-OPEN-007](specification.md#spec-open-007)** Opens an advanced demo, a presentation you play, with another button. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo | [openDemo](../../src/app/main.ts) | [ST-OPEN-04](test-spec.md#st-open-04) | ✅ |
 | [REQ-OPEN-03](requirements-spec.md#open) | <a id="spec-open-006"></a>**[SPEC-OPEN-006](specification.md#spec-open-006)** Shows the Stextage logo in the tabs of the app, the documents and exported files, in the notes window, and on the start page | [exportHtml](../../src/app/export.ts)<br>[openNotes](../../src/app/notes.ts)<br>[layout](../../spec/tools/pages.ts) | [ST-NOTE-06](test-spec.md#st-note-06)<br>[ST-OPEN-03](test-spec.md#st-open-03)<br>[UT-PAGE](test-spec.md#ut-page) | ✅ |
 
 ### SCENE — Scenes from headings
@@ -225,6 +226,7 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-OPEN-003](#spec-open-003) |  |  | ● | ● |  | 1 | 1 |  |
 | [SPEC-OPEN-004](#spec-open-004) |  |  |  | ● |  |  | 2 |  |
 | [SPEC-OPEN-005](#spec-open-005) |  |  |  | ● |  |  | 1 |  |
+| [SPEC-OPEN-007](#spec-open-007) |  |  |  | ● |  |  | 1 |  |
 | [SPEC-OPEN-006](#spec-open-006) | ● | ● |  |  | ● | 1 | 2 |  |
 
 ### SCENE — Scenes from headings
@@ -442,7 +444,7 @@ Look up which specifications a file affects before changing it.
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001), [SPEC-EXPORT-002](#spec-export-002), [SPEC-EXPORT-003](#spec-export-003), [SPEC-EXPORT-005](#spec-export-005), [SPEC-LANG-006](#spec-lang-006), [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |
 | [src/app/live.ts](../../src/app/live.ts) | [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014) |
-| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016), [SPEC-POINT-031](#spec-point-031) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-OPEN-007](#spec-open-007), [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016), [SPEC-POINT-031](#spec-point-031) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005), [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-008](#spec-content-008), [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-018](#spec-place-018) |

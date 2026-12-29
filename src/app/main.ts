@@ -1,5 +1,7 @@
 import japaneseDemo from '../../examples/demo.ja.md?raw';
 import englishDemo from '../../examples/demo.md?raw';
+import japaneseGame from '../../examples/game.ja.md?raw';
+import englishGame from '../../examples/game.md?raw';
 import { parseDeck } from '../core/parse.ts';
 import { inkPath } from '../core/paths.ts';
 import { packInk, parseInk } from '../core/saved.ts';
@@ -205,12 +207,21 @@ addEventListener('keydown', (event) => {
 // 発表のページを離れたら、動かせなくなる窓を残さない
 addEventListener('pagehide', () => notes?.close());
 
+// @trace SPEC-OPEN-007
+/** アプリに入っている見本を、選んでいる言語で開く。game は、選んで進む発表 */
+function openDemo(kind: 'demo' | 'game'): void {
+  const demos = {
+    demo: { en: englishDemo, ja: japaneseDemo },
+    game: { en: englishGame, ja: japaneseGame },
+  };
+  const name = `${kind}.md`;
+  openFiles(new Map([[name, new File([demos[kind][language]], name)]]));
+}
+
 onClick('open-file', () => fileInput.click());
 onClick('open-folder', () => folderInput.click());
-onClick('open-demo', () => {
-  const demo = language === 'ja' ? japaneseDemo : englishDemo;
-  openFiles(new Map([['demo.md', new File([demo], 'demo.md')]]));
-});
+onClick('open-demo', () => openDemo('demo'));
+onClick('open-game', () => openDemo('game'));
 onClick('close', close);
 onClick('overview', () => player?.toggleOverview());
 onClick('spotlight', () => player?.toggleSpotlight('text'));
@@ -299,4 +310,8 @@ if (isLive() && exporting !== null) {
       showError(error);
     }
   });
+} else {
+  // 人に URL を送るだけで、見てもらえるようにする
+  const demo = new URLSearchParams(location.search).get('demo');
+  if (demo === 'demo' || demo === 'game') openDemo(demo);
 }

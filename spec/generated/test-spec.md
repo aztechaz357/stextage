@@ -13,7 +13,7 @@ Every test. Each name gives the condition and the expected result; the steps are
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
 | `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 137 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 123 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 124 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -144,6 +144,7 @@ A test repeated with different values counts as one.
 | <a id="st-open-01"></a>ST-OPEN-01 | Lets you choose if there are several Markdown files, and says so if there are none | [SPEC-OPEN-001](traceability-matrix.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.md#spec-open-003)<br>[SPEC-OPEN-004](traceability-matrix.md#spec-open-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-open-02"></a>ST-OPEN-02 | Opens a dropped file or folder | [SPEC-OPEN-002](traceability-matrix.md#spec-open-002) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-open-03"></a>ST-OPEN-03 | Shows the logo in the tab and on the start page, and puts it in the exported HTML | [SPEC-OPEN-006](traceability-matrix.md#spec-open-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-open-04"></a>ST-OPEN-04 | The advanced demo opens with a button and from the address, and can be played | [SPEC-OPEN-007](traceability-matrix.md#spec-open-007) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-pen-01"></a>ST-PEN-01 | W draws a line where you drag, and pressing it again returns to moving | [SPEC-POINT-022](traceability-matrix.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-02"></a>ST-PEN-02 | While it is on, → moves between scenes, clicks do not, and Esc ends it | [SPEC-POINT-022](traceability-matrix.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-03"></a>ST-PEN-03 | Lines stay where they were drawn when moving and zooming | [SPEC-POINT-026](traceability-matrix.md#spec-point-026) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |

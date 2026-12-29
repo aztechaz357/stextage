@@ -44,6 +44,10 @@ requirements:
         text:
           en: "Opens a built-in demo with one button"
           ja: "ボタン 1 つで、用意した見本を開く"
+      - id: SPEC-OPEN-007
+        text:
+          en: "Opens an advanced demo, a presentation you play, with another button. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo"
+          ja: "別のボタンで、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く"
   - id: REQ-OPEN-03
     text:
       en: "You can tell Stextage apart among many tabs"

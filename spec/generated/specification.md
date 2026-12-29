@@ -33,6 +33,7 @@ Lists each specification in [Requirements (USDM)](requirements-spec.md) with its
 | <a id="spec-open-003"></a>**[SPEC-OPEN-003](traceability-matrix.md#spec-open-003)** | If a folder has two or more Markdown files, lets you choose one. Ignores node_modules and .git | [REQ-OPEN-01](requirements-spec.md#open) | Functional | UT 1, ST 1 | ✅ Implemented |
 | <a id="spec-open-004"></a>**[SPEC-OPEN-004](traceability-matrix.md#spec-open-004)** | Says so when there is no Markdown file or nothing to show | [REQ-OPEN-01](requirements-spec.md#open) | Functional | ST 2 | ✅ Implemented |
 | <a id="spec-open-005"></a>**[SPEC-OPEN-005](traceability-matrix.md#spec-open-005)** | Opens a built-in demo with one button | [REQ-OPEN-02](requirements-spec.md#open) | Functional | ST 1 | ✅ Implemented |
+| <a id="spec-open-007"></a>**[SPEC-OPEN-007](traceability-matrix.md#spec-open-007)** | Opens an advanced demo, a presentation you play, with another button. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo | [REQ-OPEN-02](requirements-spec.md#open) | Functional | ST 1 | ✅ Implemented |
 | <a id="spec-open-006"></a>**[SPEC-OPEN-006](traceability-matrix.md#spec-open-006)** | Shows the Stextage logo in the tabs of the app, the documents and exported files, in the notes window, and on the start page | [REQ-OPEN-03](requirements-spec.md#open) | Functional | UT 1, ST 2 | ✅ Implemented |
 
 ## SCENE — Scenes from headings
