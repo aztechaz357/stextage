@@ -1,3 +1,4 @@
+import type { BrokenChoice } from '../core/game.ts';
 export type Language = 'en' | 'ja';
 
 const isLanguage = (value: string | null): value is Language => value === 'en' || value === 'ja';
@@ -36,6 +37,10 @@ const english = {
   anotherWay: 'Try another way',
   sceneUnknown: (name: string, known: string) =>
     `There is no scene kind "${name}". Use one of these: ${known}`,
+  choicesBroken: (choices: BrokenChoice[]) =>
+    `These links lead to no heading, so the list does not work as choices: ${choices
+      .map(({ label, name, hint }) => `"${label}" (#${name}${hint ? ` → #${hint}` : ''})`)
+      .join(', ')}`,
   smaller: 'Smaller text',
   larger: 'Larger text',
   notesBlocked: 'The browser blocked the notes window. Allow pop-ups for this page and try again.',
@@ -76,6 +81,10 @@ const japanese: Messages = {
   proceed: 'このまま進む',
   anotherWay: '別の道を試す',
   sceneUnknown: (name, known) => `場面の種類「${name}」はありません。使える種類: ${known}`,
+  choicesBroken: (choices) =>
+    `リンク先の見出しがないので、選択肢になりません: ${choices
+      .map(({ label, name, hint }) => `「${label}」（#${name}${hint ? ` → #${hint}` : ''}）`)
+      .join('、')}`,
   smaller: '文字を小さく',
   larger: '文字を大きく',
   notesBlocked:

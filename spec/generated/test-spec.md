@@ -12,8 +12,8 @@ Every test. Each name gives the condition and the expected result; the steps are
 
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
-| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 143 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 127 |
+| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 145 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 128 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -23,6 +23,7 @@ A test repeated with different values counts as one.
 | ID | What it checks | Specifications | Test code |
 |---|---|---|---|
 | <a id="ut-box"></a>UT-BOX | **Box marks**<br>• Only the block right after a mark is boxed<br>• Other comments may come between or before<br>• Does not cross headings or separators, and ignores examples in code and other comments | [SPEC-POINT-034](traceability-matrix.md#spec-point-034) | [parse.test.ts](../../src/core/parse.test.ts) |
+| <a id="ut-broken"></a>UT-BROKEN | **Choices that lead nowhere**<br>• Lists all links that lead nowhere, with the right name when only marks or capital letters differ<br>• Says nothing in a document without kinds, or for a list with items that are not links | [SPEC-GAME-010](traceability-matrix.md#spec-game-010) | [game.test.ts](../../src/core/game.test.ts) |
 | <a id="ut-camera"></a>UT-CAMERA | **The camera that shows a scene**<br>• On a … screen, the scene is centered and fits<br>• A movement starts and ends exactly at the given places<br>• A movement to a distant place zooms out and then in<br>• Moves smoothly without stopping when the centers differ by only …<br>• The time is neither too long nor too short | [SPEC-MOVE-001](traceability-matrix.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-citation"></a>UT-CITATION | **Linking references**<br>• Links one number, a list of numbers and a range<br>• Form of the references: …<br>• Heading of the references: …<br>• Does not link missing numbers, links, code and numbers inside the list<br>• Without a heading for references, numbers stay as text | [SPEC-CONTENT-011](traceability-matrix.md#spec-content-011)<br>[SPEC-CONTENT-013](traceability-matrix.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-diagline"></a>UT-DIAGLINE | **Lines where the parts of a diagram are written**<br>• In a flowchart, picks the line with the shape, not names inside labels or styling lines<br>• In class and ER diagrams, picks up to the end of the body<br>• In a state diagram, picks nested frames, the start and end, and notes of several lines<br>• In a sequence diagram, counts repeated messages between the same two<br>• Does not guess parts it cannot find | [SPEC-PLACE-018](traceability-matrix.md#spec-place-018) | [diagram-lines.test.ts](../../src/core/diagram-lines.test.ts) |
@@ -108,6 +109,7 @@ A test repeated with different values counts as one.
 | <a id="st-game-06"></a>ST-GAME-06 | From a scene with a cost you can go on or choose again | [SPEC-GAME-003](traceability-matrix.md#spec-game-003)<br>[SPEC-GAME-005](traceability-matrix.md#spec-game-005) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-07"></a>ST-GAME-07 | An unknown kind is pointed out in the scene, with the kinds that can be used | [SPEC-GAME-008](traceability-matrix.md#spec-game-008) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-08"></a>ST-GAME-08 | The story stops at an ending, another way can be tried, and endings not seen yet are hidden | [SPEC-GAME-007](traceability-matrix.md#spec-game-007)<br>[SPEC-GAME-009](traceability-matrix.md#spec-game-009) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-09"></a>ST-GAME-09 | Points out choices that lead nowhere above the list | [SPEC-GAME-010](traceability-matrix.md#spec-game-010) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | Opening the exported HTML shows a guide to the controls for a short time | [SPEC-EXPORT-004](traceability-matrix.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | Shows the page, the demo and the messages all in English | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | Shows the page and the demo in Japanese in a Japanese browser | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |

@@ -97,6 +97,28 @@ describe('UT-KIND 場面の種類の書き間違い', () => {
   });
 });
 
+// @verifies SPEC-GAME-010
+describe('UT-BROKEN 行き先のない選択肢', () => {
+  const broken = (source: string) => [...parseDeck(source).brokenChoices.values()];
+
+  it('行き先のないリンクをすべて挙げ、記号や大文字の違いなら正しい名前を添える', () => {
+    const wrong = text.replace('(#落ちた)', '(#落ちた！)').replace('(#落ちた-1)', '(#ない見出し)');
+    expect(broken(wrong)).toEqual([
+      [
+        { label: '左', name: '落ちた！', hint: '落ちた' },
+        { label: '右', name: 'ない見出し' },
+      ],
+    ]);
+    expect(broken(text)).toEqual([]);
+  });
+
+  it('種類の印がない文書と、リンクでない項目がある一覧では、知らせない', () => {
+    const wrong = text.replace('(#落ちた)', '(#ない見出し)');
+    expect(broken(wrong.replace(/<!-- scene.*-->\n/g, ''))).toEqual([]);
+    expect(broken(wrong.replace('- [右](#落ちた-1)', '- 右'))).toEqual([]);
+  });
+});
+
 // @verifies SPEC-GAME-006
 describe('UT-FLOW フローチャートの配置', () => {
   let count = 0;

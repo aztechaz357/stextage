@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 143 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 127 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 145 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 128 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -23,6 +23,7 @@
 | ID | 確かめること | 検証する仕様 | テストコード |
 |---|---|---|---|
 | <a id="ut-box"></a>UT-BOX | **囲む印**<br>・印のすぐ後のブロックだけを、囲む対象にする<br>・間や前にほかのコメントがあってもよい<br>・見出しと区切り線をまたがず、コードの中の例やほかのコメントは使わない | [SPEC-POINT-034](traceability-matrix.ja.md#spec-point-034) | [parse.test.ts](../../src/core/parse.test.ts) |
+| <a id="ut-broken"></a>UT-BROKEN | **行き先のない選択肢**<br>・行き先のないリンクをすべて挙げ、記号や大文字の違いなら正しい名前を添える<br>・種類の印がない文書と、リンクでない項目がある一覧では、知らせない | [SPEC-GAME-010](traceability-matrix.ja.md#spec-game-010) | [game.test.ts](../../src/core/game.test.ts) |
 | <a id="ut-camera"></a>UT-CAMERA | **場面を映すカメラ**<br>・… の画面で、場面が中央に、はみ出さずに入る<br>・移動の始まりと終わりは、指定した位置に一致する<br>・遠くへ移るときは、いったん引いてから寄る<br>・中心が … だけ違うときも、止まらずに滑らかに移る<br>・時間は、長すぎも短すぎもしない | [SPEC-MOVE-001](traceability-matrix.ja.md#spec-move-001)<br>[SPEC-MOVE-002](traceability-matrix.ja.md#spec-move-002) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-citation"></a>UT-CITATION | **文献を結び付ける**<br>・1 つ・並べた番号・範囲を結び付ける<br>・文献の書き方: …<br>・文献の見出し: …<br>・ない番号・リンク・コード・一覧の中の番号は、結び付けない<br>・文献の見出しがなければ、番号は文字のまま残す | [SPEC-CONTENT-011](traceability-matrix.ja.md#spec-content-011)<br>[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-diagline"></a>UT-DIAGLINE | **図の部品を書いた行**<br>・フローチャートでは、形を書いた行を選び、文字の中の名前や見た目の行は選ばない<br>・クラス図と ER 図では、中身の終わりまでを選ぶ<br>・状態遷移図では、入れ子の枠・始まりと終わり・何行ものメモを選ぶ<br>・シーケンス図では、同じ相手への何本目かを数える<br>・見分けられない部品は、推測しない | [SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018) | [diagram-lines.test.ts](../../src/core/diagram-lines.test.ts) |
@@ -108,6 +109,7 @@
 | <a id="st-game-06"></a>ST-GAME-06 | 代償の場面からは、進むことも、選び直すこともできる | [SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003)<br>[SPEC-GAME-005](traceability-matrix.ja.md#spec-game-005) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-07"></a>ST-GAME-07 | ない種類を書くと、使える種類と一緒にその場面で知らせる | [SPEC-GAME-008](traceability-matrix.ja.md#spec-game-008) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-08"></a>ST-GAME-08 | 結末で話が終わり、別の道を試せる。見ていない結末は隠す | [SPEC-GAME-007](traceability-matrix.ja.md#spec-game-007)<br>[SPEC-GAME-009](traceability-matrix.ja.md#spec-game-009) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-09"></a>ST-GAME-09 | 選択肢の行き先がなければ、一覧の上で知らせる | [SPEC-GAME-010](traceability-matrix.ja.md#spec-game-010) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | 書き出した HTML を開くと、操作の案内を少しの間だけ出す | [SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | 画面・見本・知らせを、すべて英語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | 日本語のブラウザでは、画面も見本も日本語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
