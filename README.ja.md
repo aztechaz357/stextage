@@ -38,6 +38,7 @@ npm run dev
 | Markdown を発表にする | ファイルをドロップする。「ファイルを開く」でも選べる |
 | 手元の画像も出す | 画像ごとフォルダをドロップする。「フォルダを開く」でも選べる |
 | まず試してみる | 「見本を見る」を押す |
+| 選んで進む発表を試す | 「応用の見本: 選んで進む」を押すか、[このリンク](https://aztechaz357.github.io/stextage/?lang=ja&demo=game)を開く |
 | 書きながら、見え方を確かめる | [VS Code の拡張機能](#vs-code-の拡張機能)か、[コマンド](#コマンド)を使う |
 | 発表を 1 つのファイルにして渡す | 「HTML に書き出す」を押す。コマンドなら `--export` を付ける |
 | 画面の言語を変える | 最初の画面の右上で選ぶ |
@@ -195,7 +196,7 @@ stextage talk.md --export talk.html
 - 文書のどこかに、`<!-- scene: alert -->` か `<!-- scene: clear -->` がある。ない文書では、目次と間違えないよう、選択肢にしません。
 - 一覧のすべての項目が、文書の中にある見出しへのリンクで始まっている。**見出しを書き換えたら、リンクも直します。** 1 つでも行き先がないと、一覧の全体が選択肢になりません。
 
-例: [examples/game.ja.md](examples/game.ja.md)
+例: [examples/game.ja.md](examples/game.ja.md)（[遊んでみる](https://aztechaz357.github.io/stextage/?lang=ja&demo=game)）
 
 ## 開発
 

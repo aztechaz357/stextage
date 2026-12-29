@@ -132,7 +132,7 @@ flowchart LR
 - 文書のどこかに、`<!-- scene: alert -->` か `<!-- scene: clear -->` がある。ない文書では、目次と間違えないよう、選択肢にしません。
 - 一覧のすべての項目が、文書の中にある見出しへのリンクで始まっている。**見出しを書き換えたら、リンクも直します。** 1 つでも行き先がないと、一覧の全体が選択肢になりません。
 
-例: [examples/game.ja.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.ja.md)
+例: [examples/game.ja.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.ja.md)（[遊んでみる](https://aztechaz357.github.io/stextage/?lang=ja&demo=game)）
 
 ## ファイルの扱い
 

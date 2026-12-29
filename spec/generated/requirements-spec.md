@@ -13,7 +13,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 
 | Group | Requirements | Specifications | Status |
 |---|---|---|---|
-| [OPEN Opening a document](#open) | 3 | 6 | Implemented |
+| [OPEN Opening a document](#open) | 3 | 7 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
@@ -49,6 +49,7 @@ How a Markdown file becomes ready to present.
 | **Requirement** | **REQ-OPEN-02** | **You can see what it does before preparing a file** | ✅ Implemented |
 | Reason |  | Zooming is hard to imagine from words alone |  |
 | Specification | [SPEC-OPEN-005](specification.md#spec-open-005) | Opens a built-in demo with one button |  |
+| Specification | [SPEC-OPEN-007](specification.md#spec-open-007) | Opens an advanced demo, a presentation you play, with another button. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo |  |
 
 ### REQ-OPEN-03 You can tell Stextage apart among many tabs
 

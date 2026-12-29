@@ -31,6 +31,7 @@ Look up what you want to do to find how. The main features also have buttons at 
 | Turn Markdown into a presentation | Drop the file, or choose it with "Open a file" |
 | Show local images too | Drop the whole folder, or choose it with "Open a folder" |
 | Just try it | Click "See a demo" |
+| Try a presentation you play by choosing | Click "Advanced demo: play by choosing", or open [this link](https://aztechaz357.github.io/stextage/?lang=en&demo=game) |
 | See how it looks while you write | Use the [VS Code extension](#vs-code-extension) or the [command](#command) |
 | Share the presentation as one file | Click "Export as HTML", or add `--export` to the command |
 | Change the language of the interface | Choose it at the top right of the start page |
@@ -188,7 +189,7 @@ If the choices stay ordinary links, check these two things:
 - The document has `<!-- scene: alert -->` or `<!-- scene: clear -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
 - Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices.
 
-Example (in Japanese): [examples/game.ja.md](examples/game.ja.md)
+Example: [examples/game.md](examples/game.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=game))
 
 ## Development
 

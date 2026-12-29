@@ -106,3 +106,22 @@ test('ST-OPEN-03 タブと最初の画面にロゴを出し、書き出した HT
     /<link rel="icon" href="data:image\/svg\+xml[^"]{100,}"/,
   );
 });
+
+// @verifies SPEC-OPEN-007
+test('ST-OPEN-04 応用の見本を、ボタンと URL で開いて遊べる', async ({ page }) => {
+  const heading = page.locator('.page[data-current] :is(h1, h2)');
+  for (const [lang, name, title, wrong] of [
+    ['ja', '応用の見本: 選んで進む', '行列を消せ！', '列が短くならない！'],
+    ['en', 'Advanced demo: play by choosing', 'Beat the queue!', 'The queue is just as long!'],
+  ] as const) {
+    await page.goto(`/?lang=${lang}`);
+    await page.getByRole('button', { name }).click();
+    await expect(heading).toHaveText(title);
+    await page.goto(`/?lang=${lang}&demo=game`);
+    await expect(heading).toHaveText(title);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('1');
+    await expect(heading).toHaveText(wrong);
+    await expect(viewport(page)).toHaveAttribute('data-kind', 'alert');
+  }
+});

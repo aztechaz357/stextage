@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 137 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 123 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 124 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -144,6 +144,7 @@
 | <a id="st-open-01"></a>ST-OPEN-01 | 複数の Markdown があれば選べ、なければ知らせる | [SPEC-OPEN-001](traceability-matrix.ja.md#spec-open-001)<br>[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [present.spec.ts](../../tests/e2e/present.spec.ts) |
 | <a id="st-open-02"></a>ST-OPEN-02 | ファイルやフォルダをドロップすると開く | [SPEC-OPEN-002](traceability-matrix.ja.md#spec-open-002) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-open-03"></a>ST-OPEN-03 | タブと最初の画面にロゴを出し、書き出した HTML にも入れる | [SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
+| <a id="st-open-04"></a>ST-OPEN-04 | 応用の見本を、ボタンと URL で開いて遊べる | [SPEC-OPEN-007](traceability-matrix.ja.md#spec-open-007) | [open.spec.ts](../../tests/e2e/open.spec.ts) |
 | <a id="st-pen-01"></a>ST-PEN-01 | W で、ドラッグした所に線を引き、もう一度押すと移動に戻る | [SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-02"></a>ST-PEN-02 | 使っている間も → で場面を移れ、クリックでは移らず、Esc で終える | [SPEC-POINT-022](traceability-matrix.ja.md#spec-point-022) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |
 | <a id="st-pen-03"></a>ST-PEN-03 | 場面を移ってもズームしても、書いた所に残る | [SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [pen.spec.ts](../../tests/e2e/pen.spec.ts) |

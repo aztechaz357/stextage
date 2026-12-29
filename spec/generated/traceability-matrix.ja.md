@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 135 | 135 |
-| 実装済みの仕様 → 実装（制約を除く） | 134 | 134 |
-| テスト → 仕様 | 160 | 160 |
+| 実装済みの仕様 → テスト | 136 | 136 |
+| 実装済みの仕様 → 実装（制約を除く） | 135 | 135 |
+| テスト → 仕様 | 161 | 161 |
 | 計画中の要求 | 0 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -29,6 +29,7 @@
 | [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-003"></a>**[SPEC-OPEN-003](specification.ja.md#spec-open-003)** フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない | [fromInput](../../src/app/files.ts)<br>[openFiles](../../src/app/main.ts) | [ST-OPEN-01](test-spec.ja.md#st-open-01)<br>[UT-FILES](test-spec.ja.md#ut-files) | ✅ |
 | [REQ-OPEN-01](requirements-spec.ja.md#open) | <a id="spec-open-004"></a>**[SPEC-OPEN-004](specification.ja.md#spec-open-004)** Markdown がないときと、表示する内容がないときは、そう知らせる | [openFiles](../../src/app/main.ts) | [ST-LANG-01](test-spec.ja.md#st-lang-01)<br>[ST-OPEN-01](test-spec.ja.md#st-open-01) | ✅ |
 | [REQ-OPEN-02](requirements-spec.ja.md#open) | <a id="spec-open-005"></a>**[SPEC-OPEN-005](specification.ja.md#spec-open-005)** ボタン 1 つで、用意した見本を開く | [language](../../src/app/main.ts) | [ST-LANG-02](test-spec.ja.md#st-lang-02) | ✅ |
+| [REQ-OPEN-02](requirements-spec.ja.md#open) | <a id="spec-open-007"></a>**[SPEC-OPEN-007](specification.ja.md#spec-open-007)** 別のボタンで、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く | [openDemo](../../src/app/main.ts) | [ST-OPEN-04](test-spec.ja.md#st-open-04) | ✅ |
 | [REQ-OPEN-03](requirements-spec.ja.md#open) | <a id="spec-open-006"></a>**[SPEC-OPEN-006](specification.ja.md#spec-open-006)** アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、Stextage のロゴを出す | [exportHtml](../../src/app/export.ts)<br>[openNotes](../../src/app/notes.ts)<br>[layout](../../spec/tools/pages.ts) | [ST-NOTE-06](test-spec.ja.md#st-note-06)<br>[ST-OPEN-03](test-spec.ja.md#st-open-03)<br>[UT-PAGE](test-spec.ja.md#ut-page) | ✅ |
 
 ### SCENE — 見出しから場面を作る
@@ -225,6 +226,7 @@
 | [SPEC-OPEN-003](#spec-open-003) |  |  | ● | ● |  | 1 | 1 |  |
 | [SPEC-OPEN-004](#spec-open-004) |  |  |  | ● |  |  | 2 |  |
 | [SPEC-OPEN-005](#spec-open-005) |  |  |  | ● |  |  | 1 |  |
+| [SPEC-OPEN-007](#spec-open-007) |  |  |  | ● |  |  | 1 |  |
 | [SPEC-OPEN-006](#spec-open-006) | ● | ● |  |  | ● | 1 | 2 |  |
 
 ### SCENE — 見出しから場面を作る
@@ -442,7 +444,7 @@
 | [src/app/export.ts](../../src/app/export.ts) | [SPEC-EXPORT-001](#spec-export-001)、[SPEC-EXPORT-002](#spec-export-002)、[SPEC-EXPORT-003](#spec-export-003)、[SPEC-EXPORT-005](#spec-export-005)、[SPEC-LANG-006](#spec-lang-006)、[SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-012](#spec-point-012) |
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-002](#spec-open-002)、[SPEC-OPEN-003](#spec-open-003) |
 | [src/app/live.ts](../../src/app/live.ts) | [SPEC-PLACE-011](#spec-place-011)、[SPEC-PLACE-014](#spec-place-014) |
-| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-003](#spec-open-003)、[SPEC-OPEN-004](#spec-open-004)、[SPEC-OPEN-005](#spec-open-005)、[SPEC-PLACE-011](#spec-place-011)、[SPEC-PLACE-014](#spec-place-014)、[SPEC-PLACE-015](#spec-place-015)、[SPEC-PLACE-016](#spec-place-016)、[SPEC-POINT-031](#spec-point-031) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002)、[SPEC-LANG-004](#spec-lang-004)、[SPEC-OPEN-001](#spec-open-001)、[SPEC-OPEN-003](#spec-open-003)、[SPEC-OPEN-004](#spec-open-004)、[SPEC-OPEN-005](#spec-open-005)、[SPEC-OPEN-007](#spec-open-007)、[SPEC-PLACE-011](#spec-place-011)、[SPEC-PLACE-014](#spec-place-014)、[SPEC-PLACE-015](#spec-place-015)、[SPEC-PLACE-016](#spec-place-016)、[SPEC-POINT-031](#spec-point-031) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001)、[SPEC-LANG-003](#spec-lang-003)、[SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-OPEN-006](#spec-open-006)、[SPEC-POINT-010](#spec-point-010)、[SPEC-POINT-011](#spec-point-011)、[SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001)、[SPEC-CONTENT-002](#spec-content-002)、[SPEC-CONTENT-003](#spec-content-003)、[SPEC-CONTENT-004](#spec-content-004)、[SPEC-CONTENT-005](#spec-content-005)、[SPEC-CONTENT-006](#spec-content-006)、[SPEC-CONTENT-008](#spec-content-008)、[SPEC-PLACE-017](#spec-place-017)、[SPEC-PLACE-018](#spec-place-018) |

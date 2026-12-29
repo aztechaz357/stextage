@@ -132,7 +132,7 @@ If the choices stay ordinary links, check these two things:
 - The document has `<!-- scene: alert -->` or `<!-- scene: clear -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
 - Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices.
 
-Example (in Japanese): [examples/game.ja.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.ja.md)
+Example: [examples/game.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=game))
 
 ## Privacy
 
