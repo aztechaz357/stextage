@@ -348,6 +348,17 @@
 .page li > p {
   margin: 0;
 }
+/* VS Code は、これらに配色テーマの色を付ける。紙の面には合わないので、先に消しておく */
+.viewport :is(blockquote, code, kbd) {
+  background: none;
+  color: inherit;
+}
+.viewport kbd {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  vertical-align: baseline;
+}
 .page blockquote {
   padding-left: 24px;
   border-left: 6px solid #d9a441;

@@ -20,7 +20,7 @@
 | [GAME 選んで進む発表](#game) | 2 | 11 | 実装済 |
 | [POINT 指す・強調する](#point) | 8 | 38 | 実装済 |
 | [EXPORT 書き出し](#export) | 1 | 5 | 実装済 |
-| [PLACE ほかの使い方](#place) | 5 | 19 | 実装済 |
+| [PLACE ほかの使い方](#place) | 5 | 20 | 実装済 |
 | [PRIVACY ファイルを外へ送らない](#privacy) | 1 | 3 | 実装済 |
 | [LANG 表示する言語](#lang) | 2 | 6 | 実装済 |
 | [ARCH 構造と開発](#arch) | 2 | 7 | 実装済 |
@@ -429,6 +429,7 @@ Markdown のファイルを、発表できる状態にする。
 | 仕様 | [SPEC-PLACE-005](specification.ja.md#spec-place-005) | 画面の言葉を、VS Code の表示言語に合わせる |  |
 | 仕様 | [SPEC-PLACE-006](specification.ja.md#spec-place-006) | 発表の画面からは、外へ送れない。Web 上の画像だけは、元のサイトから読み込む |  |
 | 仕様 | [SPEC-PLACE-009](specification.ja.md#spec-place-009) | P かボタンで、発表者ノートを別の窓に出す。その窓のキーとボタンでも発表を動かせ、発表を閉じるとノートも閉じる |  |
+| 仕様 | [SPEC-PLACE-020](specification.ja.md#spec-place-020) | 引用・コード・キー（kbd）を、VS Code の配色テーマに関係なく、ブラウザと同じ色で出す |  |
 
 ### REQ-PLACE-03 場面と、エディタの中の見出しを行き来できること
 

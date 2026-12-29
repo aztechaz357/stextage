@@ -13,7 +13,7 @@
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
 | `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 147 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 129 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 130 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -194,6 +194,7 @@
 | <a id="st-vscode-08"></a>ST-VSCODE-08 | 書いたものを文書の隣に保存し、次に開くと戻り、ほかで変わっていれば聞く | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031)<br>[SPEC-POINT-032](traceability-matrix.ja.md#spec-point-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-09"></a>ST-VSCODE-09 | 原稿と同期すると、場面・項目・図のブロックを書いた行をエディタで目立たせる | [SPEC-PLACE-017](traceability-matrix.ja.md#spec-place-017)<br>[SPEC-PLACE-018](traceability-matrix.ja.md#spec-place-018) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-10"></a>ST-VSCODE-10 | 書いている間はエディタを動かさず、隠れた文書は発表を隠さずに出す | [SPEC-PLACE-019](traceability-matrix.ja.md#spec-place-019) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-11"></a>ST-VSCODE-11 | 暗いテーマでも、引用・コード・キーの色を変えない | [SPEC-PLACE-020](traceability-matrix.ja.md#spec-place-020) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 

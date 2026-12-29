@@ -35,6 +35,7 @@ const test = base.extend<Fixtures>({
       'window.dialogStyle': 'custom',
       'files.autoSave': 'off',
       'workbench.startupEditor': 'none',
+      'workbench.colorTheme': 'Default Dark Modern',
       'telemetry.telemetryLevel': 'off',
       'update.mode': 'none',
       'chat.disableAIFeatures': true,
@@ -443,4 +444,31 @@ test('ST-VSCODE-10 書いている間はエディタを動かさず、隠れた�
   await expect(window.getByRole('tab', { name: /^talk\.md/ })).toBeVisible();
   await expect.poll(() => highlighted(window)).toContain('# Top');
   await expect(talk.locator('.viewport')).toBeVisible();
+});
+
+// @verifies SPEC-PLACE-020
+test('ST-VSCODE-11 暗いテーマでも、引用・コード・キーの色を変えない', async ({
+  window,
+  folder,
+}, info) => {
+  const source = '# Talk\n\n## Quote\n\n> Quoted `code`\n\nPress <kbd>Enter</kbd>\n';
+  await writeFile(join(folder, 'files/workspace/docs/talk.md'), source);
+  const talk = await openTalk(window);
+  await expect(talk.locator('body')).toHaveClass(/vscode-dark/);
+  await expect(talk.locator('.page blockquote')).toHaveCount(1);
+  await window.keyboard.press('ArrowRight');
+  await expect(talk.locator('.viewport')).not.toHaveAttribute('data-moving');
+  await window.screenshot({ path: info.outputPath('dark.png') });
+  const styles = await talk.locator('[data-current]').evaluate((page) => {
+    const of = (name: string) => {
+      const { color, backgroundColor } = getComputedStyle(page.querySelector(name) ?? page);
+      return { color, backgroundColor };
+    };
+    return { page: of(':scope > p'), quote: of('blockquote'), code: of('code'), key: of('kbd') };
+  });
+  const clear = 'rgba(0, 0, 0, 0)';
+  const { color } = styles.page;
+  expect(styles.quote).toEqual({ color, backgroundColor: clear });
+  expect(styles.key).toEqual({ color, backgroundColor: clear });
+  expect(styles.code.color).toBe(color);
 });
