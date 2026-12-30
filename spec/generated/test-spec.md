@@ -12,8 +12,8 @@ Every test. Each name gives the condition and the expected result; the steps are
 
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
-| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 157 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 145 |
+| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 160 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 148 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -62,6 +62,7 @@ A test repeated with different values counts as one.
 | <a id="ut-text"></a>UT-TEXT | **Texts of the page in English and Japanese**<br>• Every text in index.html has a Japanese version, and no Japanese text is unused | [SPEC-LANG-003](traceability-matrix.md#spec-lang-003) | [messages.test.ts](../../src/app/messages.test.ts) |
 | <a id="ut-trace"></a>UT-TRACE | **Checking the links between requirements, specifications and tests**<br>• Reports nothing when everything is in place<br>• Finds this problem: …<br>• Finds browser tests that share a number<br>• Does not require code or tests for planned specifications<br>• Does not require a code tag for constraints<br>• Connects a tag with the declaration right after it | [SPEC-ARCH-002](traceability-matrix.md#spec-arch-002) | [trace.test.ts](../../tests/trace/trace.test.ts) |
 | <a id="ut-words"></a>UT-WORDS | **English and Japanese in the documents**<br>• Chooses one language from a pair of texts<br>• Finds this problem: …<br>• Reports nothing when everything is in place<br>• Translates test names, and finds missing and unused translations<br>• Removes value placeholders from names<br>• Finds where the headings, tables, lists or diagrams differ between the English and Japanese versions<br>• The word 日本語 in the language switch may stay in the English version | [SPEC-LANG-005](traceability-matrix.md#spec-lang-005) | [languages.test.ts](../../tests/trace/languages.test.ts) |
+| <a id="ut-wrap"></a>UT-WRAP | **Wrapped game map**<br>• Wrapping before questions enlarges scenes in both demos and a five-question story<br>• Cross-row paths and dashed retries avoid scenes and choice labels<br>• Keeps a single-question story on one row | [SPEC-GAME-025](traceability-matrix.md#spec-game-025)<br>[SPEC-GAME-026](traceability-matrix.md#spec-game-026) | [flow-wrap.test.ts](../../src/core/flow-wrap.test.ts) |
 
 ## System tests (ST)
 
@@ -124,6 +125,8 @@ A test repeated with different values counts as one.
 | <a id="st-game-18"></a>ST-GAME-18 | Checking flow preserves progress and stays hidden in normal mode | [SPEC-GAME-019](traceability-matrix.md#spec-game-019)<br>[SPEC-GAME-020](traceability-matrix.md#spec-game-020)<br>[SPEC-GAME-021](traceability-matrix.md#spec-game-021) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-19"></a>ST-GAME-19 | Keeps unseen endings hidden during playback after reading them on the author map | [SPEC-GAME-022](traceability-matrix.md#spec-game-022)<br>[SPEC-GAME-023](traceability-matrix.md#spec-game-023) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-20"></a>ST-GAME-20 | Shows returns from a shared hint by question and preserves playback history | [SPEC-GAME-022](traceability-matrix.md#spec-game-022)<br>[SPEC-GAME-023](traceability-matrix.md#spec-game-023) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-21"></a>ST-GAME-21 | Wraps a long map and preserves its arrangement on resize and in exported HTML | [SPEC-GAME-025](traceability-matrix.md#spec-game-025)<br>[SPEC-GAME-026](traceability-matrix.md#spec-game-026) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-22"></a>ST-GAME-22 | Places questions on separate rows in both demos and keeps choice labels clear of frames | [SPEC-GAME-025](traceability-matrix.md#spec-game-025)<br>[SPEC-GAME-026](traceability-matrix.md#spec-game-026) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | Opening the exported HTML shows a guide to the controls for a short time | [SPEC-EXPORT-004](traceability-matrix.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | Shows the page, the demo and the messages all in English | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | Shows the page and the demo in Japanese in a Japanese browser | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
@@ -212,6 +215,7 @@ A test repeated with different values counts as one.
 | <a id="st-vscode-14"></a>ST-VSCODE-14 | Continues to a hint and returns to the last question answered | [SPEC-GAME-016](traceability-matrix.md#spec-game-016)<br>[SPEC-GAME-017](traceability-matrix.md#spec-game-017) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-15"></a>ST-VSCODE-15 | Updates the flow check when editing the source | [SPEC-GAME-019](traceability-matrix.md#spec-game-019)<br>[SPEC-GAME-021](traceability-matrix.md#spec-game-021) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-16"></a>ST-VSCODE-16 | Jumps to the selected scene heading with Go to source | [SPEC-GAME-022](traceability-matrix.md#spec-game-022)<br>[SPEC-GAME-023](traceability-matrix.md#spec-game-023)<br>[SPEC-GAME-024](traceability-matrix.md#spec-game-024) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-17"></a>ST-VSCODE-17 | Follows choices into the next row of a long map | [SPEC-GAME-025](traceability-matrix.md#spec-game-025) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## Static checks (SA)
 

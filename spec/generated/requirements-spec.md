@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 3 | 24 | Implemented |
+| [GAME Presentations you play](#game) | 3 | 26 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -267,6 +267,8 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-006](specification.md#spec-game-006) | Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost and endings above and below it, and failures farther out. Arrows with the words of the choices connect them |  |
 | Specification | [SPEC-GAME-007](specification.md#spec-game-007) | Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text |  |
 | Specification | [SPEC-GAME-018](specification.md#spec-game-018) | Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken. |  |
+| Specification | [SPEC-GAME-025](specification.md#spec-game-025) | When a game map fits at a larger scale in a 16:9 overview, wrap it before a question. Read each row left to right, then move down. Keep questions with their results where possible and show shared scenes once. Preserve short layouts and keep the arrangement stable on resize in the browser, exported HTML and VS Code. |  |
+| Specification | [SPEC-GAME-026](specification.md#spec-game-026) | Include arrows and choice labels in the wrapped overview. Route cross-row arrows, including dashed retries, clear of scenes and labels. Measure the labels with the presentation font. |  |
 
 ### REQ-GAME-03 Authors can check the paths through a game before sharing it
 

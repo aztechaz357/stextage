@@ -150,12 +150,14 @@ describe('UT-HOLES 話の穴', () => {
 // @verifies SPEC-GAME-006
 describe('UT-FLOW フローチャートの配置', () => {
   let count = 0;
+  let heightScale = 1;
   const size = ({ children }: Scene): SizedScene => ({
     id: String(count++),
-    pages: [{ w: 960, h: 300 + count * 40 }],
+    pages: [{ w: 960, h: heightScale * (300 + count * 40) }],
     children: children.map(size),
   });
-  const place = (source = text) => {
+  const place = (source = text, pageHeightScale = 1) => {
+    heightScale = pageHeightScale;
     count = 0;
     const deck = parseDeck(source);
     const flow = layoutFlow(deck.scenes.map(size), deck.game?.nodes ?? []);
@@ -215,7 +217,7 @@ describe('UT-FLOW フローチャートの配置', () => {
   });
 
   it('戻る矢印が、問いの上にある箱を横切らないよう、失敗の場面を下に置く', () => {
-    const { flow, rect } = place(`# 題名
+    const source = `# 題名
 
 ## 問い
 
@@ -241,7 +243,18 @@ describe('UT-FLOW フローチャートの配置', () => {
 
 <!-- scene: ending -->
 ## 当たり
-`);
+`;
+
+    const wrapped = place(source);
+    const retry = wrapped.flow.routes.find(({ from, to }) => from === '6' && to === '5');
+    const question = wrapped.rect('5');
+    expect(retry?.retry).toBe(true);
+    expect(retry?.tip.y).toBeGreaterThanOrEqual(question.y);
+    expect(retry?.tip.y).toBeLessThanOrEqual(question.y + question.h);
+    expect([question.x, question.x + question.w]).toContain(retry?.tip.x);
+    expect(question.y).toBeGreaterThan(wrapped.rect('3').y + wrapped.rect('3').h);
+
+    const { flow, rect } = place(source, 2);
     // 回り道の結末 3 と次の問い 5 は同じ列、外れ 6 と当たり 7 はその次の列
     expect(rect('3').y + rect('3').h).toBeLessThan(rect('5').y);
     expect(rect('6').y).toBeGreaterThan(rect('7').y + rect('7').h);

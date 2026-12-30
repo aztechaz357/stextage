@@ -1,5 +1,6 @@
 import type { Route } from '../core/flow.ts';
 import type { GameNode } from '../core/game.ts';
+import type { Size } from '../core/layout.ts';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const COLORS = ['#ffc400', '#e5342b', '#1e6fe0', '#157f3d', '#ff7ab6'];
@@ -13,6 +14,31 @@ export interface Journey {
   arrive(scene: string): void;
   /** 箱を離れる */
   leave(): void;
+}
+
+function routeLabel(text: string) {
+  const label = document.createElement('div');
+  label.className = 'route-label';
+  label.textContent = text;
+  return label;
+}
+
+// @trace SPEC-GAME-026
+/** フォントによって行数が変わるので、表示と同じ面でまとめて測る。 */
+export function measureRouteLabels(world: HTMLElement, nodes: GameNode[]): Map<string, Size> {
+  const labels = new Map<string, HTMLElement>();
+  for (const { choices } of nodes) {
+    for (const { label } of choices) {
+      if (label && !labels.has(label)) labels.set(label, routeLabel(label));
+    }
+  }
+  world.append(...labels.values());
+  const sizes = new Map<string, Size>();
+  for (const [text, label] of labels) {
+    sizes.set(text, { w: label.offsetWidth, h: label.offsetHeight });
+  }
+  for (const label of labels.values()) label.remove();
+  return sizes;
 }
 
 // @trace SPEC-GAME-005 SPEC-GAME-007 SPEC-GAME-018
@@ -47,10 +73,8 @@ export function createJourney(
     tip.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
     group.append(path, tip);
     lines.append(group);
-    const label = route.label ? document.createElement('div') : undefined;
+    const label = route.label ? routeLabel(route.label) : undefined;
     if (label) {
-      label.className = 'route-label';
-      label.textContent = route.label ?? '';
       label.style.transform = `translate(${route.middle.x}px, ${route.middle.y}px) translate(-50%, -50%)`;
     }
     return { route, group, label };

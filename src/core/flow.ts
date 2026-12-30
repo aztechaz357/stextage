@@ -1,5 +1,16 @@
+import { flowBounds, wrapFlow } from './flow-wrap.ts';
 import type { GameNode } from './game.ts';
-import { type Layout, merge, move, nest, type Rect, type SizedScene, stopsOf } from './layout.ts';
+import {
+  type Block,
+  type Layout,
+  merge,
+  move,
+  nest,
+  type Rect,
+  type Size,
+  type SizedScene,
+  stopsOf,
+} from './layout.ts';
 
 /** 箱と箱を結ぶ矢印。座標は面の上 */
 export interface Route extends Link {
@@ -28,7 +39,11 @@ export interface Link {
 
 // @trace SPEC-GAME-006
 /** 左から右へ、選んだ順に並べる。進む道を真ん中に、代償と結末の場面をその上下に、失敗をさらに外に置く */
-export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { routes: Route[] } {
+export function layoutFlow(
+  scenes: SizedScene[],
+  nodes: GameNode[],
+  labelSizes: ReadonlyMap<string, Size> = new Map(),
+): Layout & { routes: Route[] } {
   const byId = new Map<string, SizedScene>();
   const visit = (scene: SizedScene): void => {
     byId.set(scene.id, scene);
@@ -43,6 +58,52 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
   const links = linksOf(nodes);
   const columns = columnsOf(nodes, links);
   const blocks = new Map(sized.map((scene) => [scene.id, nest(scene, scene === sized[0] ? 0 : 1)]));
+  const rects = placeColumns(columns, blocks, links);
+  const all = [...rects.values()];
+  // next で遠くの問いに戻る線が途中の場面に隠れないよう、地図の上に通す。
+  const loops = links.filter(
+    (link) =>
+      link.back &&
+      (!link.retry || nodes.some((node) => node.id === link.from && node.nextMode === 'retry')),
+  );
+  const up = Math.min(...all.map((rect) => rect.y)) - loops.length * ROW_GAP;
+  for (const rect of all) rect.y -= up;
+  const routes = links.flatMap((link) => {
+    const [from, to] = [rects.get(link.from), rects.get(link.to)];
+    if (!from || !to) return [];
+    const lane = loops.indexOf(link);
+    const route = lane < 0 ? draw(from, to, link.back) : drawLoop(from, to, (lane + 0.5) * ROW_GAP);
+    return [{ ...link, ...route }];
+  });
+  const bounds = flowBounds(rects, routes, labelSizes);
+  const result = wrapFlow(
+    nodes,
+    columns,
+    links,
+    (row) => placeColumns(row, blocks, links, 64),
+    bounds,
+    labelSizes,
+  );
+  const positions = result?.rects ?? rects;
+  const placed = merge(
+    [...blocks].map(([id, block]) =>
+      move(block, positions.get(id)?.x ?? 0, positions.get(id)?.y ?? 0, 1),
+    ),
+  );
+  return {
+    ...placed,
+    stops: stopsOf(sized, placed),
+    bounds: result?.bounds ?? bounds,
+    routes: result?.routes ?? routes,
+  };
+}
+
+function placeColumns(
+  columns: GameNode[][],
+  blocks: ReadonlyMap<string, Block>,
+  links: Link[],
+  gap = ROW_GAP,
+): Map<string, Rect> {
   const rects = new Map<string, Rect>();
   /** 上に置くか。戻る矢印が、問いと同じ列のほかの箱を横切らない側を選ぶ */
   const isAbove = (id: string, preferred: boolean): boolean => {
@@ -67,58 +128,29 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
       column.filter(({ kind }) => rank(kind) === 0).length ||
       column.filter(({ kind }) => rank(kind) === 1).length;
     const middle = items.slice(0, main);
-    const height = middle.reduce((sum, { h }) => sum + h + ROW_GAP, -ROW_GAP);
-    let top = main ? -height / 2 : ROW_GAP / 2;
+    const height = middle.reduce((sum, { h }) => sum + h + gap, -gap);
+    let top = main ? -height / 2 : gap / 2;
     let bottom = top;
     const put = ({ id, w, h }: (typeof items)[number], y: number) =>
       rects.set(id, { x: x + (width - w) / 2, y, w, h });
     for (const item of middle) {
       put(item, bottom);
-      bottom += item.h + ROW_GAP;
+      bottom += item.h + gap;
     }
     for (const [i, item] of items.slice(main).entries()) {
       if (isAbove(item.id, i % 2 === 0)) {
-        top -= item.h + ROW_GAP;
+        top -= item.h + gap;
         put(item, top);
       } else {
         put(item, bottom);
-        bottom += item.h + ROW_GAP;
+        bottom += item.h + gap;
       }
     }
     const labelled = links.some(({ from, label }) => label && column.some(({ id }) => id === from));
     x += width + (labelled ? LABEL_GAP : GAP);
   }
 
-  const all = [...rects.values()];
-  // next で遠くの問いに戻る線が途中の場面に隠れないよう、地図の上に通す。
-  const loops = links.filter(
-    (link) =>
-      link.back &&
-      (!link.retry || nodes.some((node) => node.id === link.from && node.nextMode === 'retry')),
-  );
-  const up = Math.min(...all.map((rect) => rect.y)) - loops.length * ROW_GAP;
-  for (const rect of all) rect.y -= up;
-  const placed = merge(
-    [...blocks].map(([id, block]) => move(block, rects.get(id)?.x ?? 0, rects.get(id)?.y ?? 0, 1)),
-  );
-  return {
-    ...placed,
-    stops: stopsOf(sized, placed),
-    bounds: {
-      x: 0,
-      y: 0,
-      w: Math.max(...all.map((rect) => rect.x + rect.w)),
-      h: Math.max(...all.map((rect) => rect.y + rect.h)),
-    },
-    routes: links.flatMap((link) => {
-      const [from, to] = [rects.get(link.from), rects.get(link.to)];
-      if (!from || !to) return [];
-      const lane = loops.indexOf(link);
-      const route =
-        lane < 0 ? draw(from, to, link.back) : drawLoop(from, to, (lane + 0.5) * ROW_GAP);
-      return [{ ...link, ...route }];
-    }),
-  };
+  return rects;
 }
 
 // @trace SPEC-GAME-017 SPEC-GAME-018

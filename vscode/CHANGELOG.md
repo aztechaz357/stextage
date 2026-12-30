@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.25.0
+
+- Long game maps now wrap before a question to make scenes larger in the overview.
+
 ## 0.24.0
 
 - Check flow now maps all paths and unseen endings. Select a finding to highlight its route and use Go to source to jump to a scene heading.

@@ -226,6 +226,7 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 
 - To choose, click or press the number key. You can also go through the choices with → and decide with Enter. ← returns to the scene you saw just before.
 - The overview (O) becomes a map of the way taken. An ending not seen yet shows only `?`.
+- Long maps wrap before a question when this makes scenes larger in a 16:9 overview. Read each row from left to right, starting again on the left below. Resizing the window keeps the same arrangement.
 - Indent the lines below a link to add an explanation or code to the choice.
 
 **Check the flow before sharing**

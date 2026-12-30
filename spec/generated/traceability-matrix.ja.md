@@ -13,9 +13,9 @@
 
 | 対象 | 件数 | つながりあり |
 |---|---|---|
-| 実装済みの仕様 → テスト | 154 | 154 |
-| 実装済みの仕様 → 実装（制約を除く） | 153 | 153 |
-| テスト → 仕様 | 187 | 187 |
+| 実装済みの仕様 → テスト | 156 | 156 |
+| 実装済みの仕様 → 実装（制約を除く） | 155 | 155 |
+| テスト → 仕様 | 191 | 191 |
 | 計画中の要求 | 0 | — |
 
 ## 2. 要求 → 仕様 → 実装 → テスト
@@ -113,6 +113,8 @@
 | [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-006"></a>**[SPEC-GAME-006](specification.ja.md#spec-game-006)** 場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面と結末をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ | [layoutFlow](../../src/core/flow.ts) | [ST-GAME-04](test-spec.ja.md#st-game-04)<br>[UT-FLOW](test-spec.ja.md#ut-flow) | ✅ |
 | [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-007"></a>**[SPEC-GAME-007](specification.ja.md#spec-game-007)** 通った矢印を目立たせ、まだ見ていない場面を薄くする。まだ見ていない結末は、題名も中身も見せず、? だけを出す | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-04](test-spec.ja.md#st-game-04)<br>[ST-GAME-08](test-spec.ja.md#st-game-08) | ✅ |
 | [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-018"></a>**[SPEC-GAME-018](specification.ja.md#spec-game-018)** 通常の進行を実線、選び直しと @retry を破線で描く。共通のヒントから戻れる各問いへの道を示し、実際に通った道を目立たせる。 | [retrySources](../../src/core/flow.ts)<br>[linksOf](../../src/core/flow.ts)<br>[createJourney](../../src/viewer/journey.ts) | [ST-GAME-15](test-spec.ja.md#st-game-15) | ✅ |
+| [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-025"></a>**[SPEC-GAME-025](specification.ja.md#spec-game-025)** ゲームの地図を 16:9 の全体表示で大きく見せられるとき、問いの前で自動的に段を折り返す。各段を左から右、上の段から下の段へ読み、問いと結果はできるだけ同じ段に置く。共有する場面は一度だけ置く。短い話の配置は維持し、ブラウザ、書き出した HTML、VS Code で窓の大きさを変えても並びを保つ。 | [wrapFlow](../../src/core/flow-wrap.ts) | [ST-GAME-21](test-spec.ja.md#st-game-21)<br>[ST-GAME-22](test-spec.ja.md#st-game-22)<br>[ST-VSCODE-17](test-spec.ja.md#st-vscode-17)<br>[UT-WRAP](test-spec.ja.md#ut-wrap) | ✅ |
+| [REQ-GAME-02](requirements-spec.ja.md#game) | <a id="spec-game-026"></a>**[SPEC-GAME-026](specification.ja.md#spec-game-026)** 折り返した地図の全体表示に矢印と選択肢の言葉を収める。選び直しの破線を含め、段をまたぐ矢印が場面や選択肢の言葉に重ならないようにする。選択肢の言葉は発表のフォントで測る。 | [routeFlow](../../src/core/flow-wrap.ts)<br>[measureRouteLabels](../../src/viewer/journey.ts) | [ST-GAME-21](test-spec.ja.md#st-game-21)<br>[ST-GAME-22](test-spec.ja.md#st-game-22)<br>[UT-WRAP](test-spec.ja.md#ut-wrap) | ✅ |
 | [REQ-GAME-03](requirements-spec.ja.md#game) | <a id="spec-game-019"></a>**[SPEC-GAME-019](specification.ja.md#spec-game-019)** 先頭から到達できない場面は結末後の補足も含めて警告する。選択肢、標準の進行、next、選び直しを問いの履歴に従ってたどる。←、地図からの直接移動、結末からの再プレイは含めない。 | [reachable](../../src/core/check-flow.ts)<br>[checkFlow](../../src/core/check-flow.ts) | [ST-GAME-18](test-spec.ja.md#st-game-18)<br>[ST-VSCODE-15](test-spec.ja.md#st-vscode-15)<br>[UT-FLOWCHECK](test-spec.ja.md#ut-flowcheck) | ✅ |
 | [REQ-GAME-03](requirements-spec.ja.md#game) | <a id="spec-game-020"></a>**[SPEC-GAME-020](specification.ja.md#spec-game-020)** 循環の経路を示し、選び直しても終了できない場合は警告する。→ だけでは循環しても選び直しで抜けられる場合は参考情報とする。出口のある選択肢や再挑戦による繰り返しは報告しない。 | [reachable](../../src/core/check-flow.ts)<br>[checkFlow](../../src/core/check-flow.ts) | [ST-GAME-18](test-spec.ja.md#st-game-18)<br>[UT-FLOWCHECK](test-spec.ja.md#ut-flowcheck) | ✅ |
 | [REQ-GAME-03](requirements-spec.ja.md#game) | <a id="spec-game-021"></a>**[SPEC-GAME-021](specification.ja.md#spec-game-021)** ブラウザと VS Code のゲームモードで「フローを確認」を押したとき、現在の原稿の検証結果を見出しと行番号付きで一覧表示する。再生を変えず、リンク切れの通知を重ねない。通常モードと書き出した HTML には出さない。 | [setFlowCheck](../../src/app/flow-check.ts) | [ST-GAME-17](test-spec.ja.md#st-game-17)<br>[ST-GAME-18](test-spec.ja.md#st-game-18)<br>[ST-VSCODE-15](test-spec.ja.md#st-vscode-15) | ✅ |
@@ -316,32 +318,34 @@
 
 <!-- matrix -->
 
-| 仕様 | [src/app/author-map.ts](../../src/app/author-map.ts) | [flow-check.ts](../../src/app/flow-check.ts) | [render.ts](../../src/app/render.ts) | [src/core/author-map.ts](../../src/core/author-map.ts) | [check-flow.ts](../../src/core/check-flow.ts) | [flow.ts](../../src/core/flow.ts) | [game.ts](../../src/core/game.ts) | [parse.ts](../../src/core/parse.ts) | [journey.ts](../../src/viewer/journey.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [SPEC-GAME-001](#spec-game-001) |  |  |  |  |  |  | ● |  |  |  | 1 | 2 |  |
-| [SPEC-GAME-002](#spec-game-002) |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
-| [SPEC-GAME-003](#spec-game-003) |  |  | ● |  |  |  | ● |  |  | ● | 1 | 3 |  |
-| [SPEC-GAME-004](#spec-game-004) |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
-| [SPEC-GAME-005](#spec-game-005) |  |  |  |  |  |  |  |  | ● |  |  | 3 |  |
-| [SPEC-GAME-008](#spec-game-008) |  |  | ● |  |  |  |  | ● |  |  | 1 | 1 |  |
-| [SPEC-GAME-009](#spec-game-009) |  |  | ● |  |  |  |  |  |  |  |  | 1 |  |
-| [SPEC-GAME-010](#spec-game-010) |  |  |  |  |  |  | ● |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-011](#spec-game-011) |  |  | ● |  |  |  | ● | ● |  |  | 1 | 1 |  |
-| [SPEC-GAME-012](#spec-game-012) |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
-| [SPEC-GAME-013](#spec-game-013) |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
-| [SPEC-GAME-014](#spec-game-014) |  |  |  |  |  | ● | ● | ● |  |  |  | 2 |  |
-| [SPEC-GAME-015](#spec-game-015) |  |  | ● |  |  |  | ● |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-016](#spec-game-016) |  |  | ● |  |  | ● | ● |  |  | ● |  | 3 |  |
-| [SPEC-GAME-017](#spec-game-017) |  |  | ● |  |  | ● | ● | ● |  | ● |  | 4 |  |
-| [SPEC-GAME-006](#spec-game-006) |  |  |  |  |  | ● |  |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-007](#spec-game-007) |  |  |  |  |  |  |  |  | ● |  |  | 2 |  |
-| [SPEC-GAME-018](#spec-game-018) |  |  |  |  |  | ● |  |  | ● |  |  | 1 |  |
-| [SPEC-GAME-019](#spec-game-019) |  |  |  |  | ● |  |  |  |  |  | 1 | 2 |  |
-| [SPEC-GAME-020](#spec-game-020) |  |  |  |  | ● |  |  |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-021](#spec-game-021) |  | ● |  |  |  |  |  |  |  |  |  | 3 |  |
-| [SPEC-GAME-022](#spec-game-022) | ● |  |  | ● | ● |  |  |  |  |  |  | 3 |  |
-| [SPEC-GAME-023](#spec-game-023) | ● |  |  | ● | ● |  |  |  |  |  |  | 3 |  |
-| [SPEC-GAME-024](#spec-game-024) | ● |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| 仕様 | [src/app/author-map.ts](../../src/app/author-map.ts) | [flow-check.ts](../../src/app/flow-check.ts) | [render.ts](../../src/app/render.ts) | [src/core/author-map.ts](../../src/core/author-map.ts) | [check-flow.ts](../../src/core/check-flow.ts) | [flow-wrap.ts](../../src/core/flow-wrap.ts) | [flow.ts](../../src/core/flow.ts) | [game.ts](../../src/core/game.ts) | [parse.ts](../../src/core/parse.ts) | [journey.ts](../../src/viewer/journey.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-GAME-001](#spec-game-001) |  |  |  |  |  |  |  | ● |  |  |  | 1 | 2 |  |
+| [SPEC-GAME-002](#spec-game-002) |  |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
+| [SPEC-GAME-003](#spec-game-003) |  |  | ● |  |  |  |  | ● |  |  | ● | 1 | 3 |  |
+| [SPEC-GAME-004](#spec-game-004) |  |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
+| [SPEC-GAME-005](#spec-game-005) |  |  |  |  |  |  |  |  |  | ● |  |  | 3 |  |
+| [SPEC-GAME-008](#spec-game-008) |  |  | ● |  |  |  |  |  | ● |  |  | 1 | 1 |  |
+| [SPEC-GAME-009](#spec-game-009) |  |  | ● |  |  |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-GAME-010](#spec-game-010) |  |  |  |  |  |  |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-011](#spec-game-011) |  |  | ● |  |  |  |  | ● | ● |  |  | 1 | 1 |  |
+| [SPEC-GAME-012](#spec-game-012) |  |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
+| [SPEC-GAME-013](#spec-game-013) |  |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
+| [SPEC-GAME-014](#spec-game-014) |  |  |  |  |  |  | ● | ● | ● |  |  |  | 2 |  |
+| [SPEC-GAME-015](#spec-game-015) |  |  | ● |  |  |  |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-016](#spec-game-016) |  |  | ● |  |  |  | ● | ● |  |  | ● |  | 3 |  |
+| [SPEC-GAME-017](#spec-game-017) |  |  | ● |  |  |  | ● | ● | ● |  | ● |  | 4 |  |
+| [SPEC-GAME-006](#spec-game-006) |  |  |  |  |  |  | ● |  |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-007](#spec-game-007) |  |  |  |  |  |  |  |  |  | ● |  |  | 2 |  |
+| [SPEC-GAME-018](#spec-game-018) |  |  |  |  |  |  | ● |  |  | ● |  |  | 1 |  |
+| [SPEC-GAME-025](#spec-game-025) |  |  |  |  |  | ● |  |  |  |  |  | 1 | 3 |  |
+| [SPEC-GAME-026](#spec-game-026) |  |  |  |  |  | ● |  |  |  | ● |  | 1 | 2 |  |
+| [SPEC-GAME-019](#spec-game-019) |  |  |  |  | ● |  |  |  |  |  |  | 1 | 2 |  |
+| [SPEC-GAME-020](#spec-game-020) |  |  |  |  | ● |  |  |  |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-021](#spec-game-021) |  | ● |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| [SPEC-GAME-022](#spec-game-022) | ● |  |  | ● | ● |  |  |  |  |  |  |  | 3 |  |
+| [SPEC-GAME-023](#spec-game-023) | ● |  |  | ● | ● |  |  |  |  |  |  |  | 3 |  |
+| [SPEC-GAME-024](#spec-game-024) | ● |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 
 ### POINT — 指す・強調する
 
@@ -495,6 +499,7 @@
 | [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001)、[SPEC-MOVE-002](#spec-move-002)、[SPEC-MOVE-007](#spec-move-007)、[SPEC-MOVE-008](#spec-move-008)、[SPEC-MOVE-010](#spec-move-010) |
 | [src/core/check-flow.ts](../../src/core/check-flow.ts) | [SPEC-GAME-019](#spec-game-019)、[SPEC-GAME-020](#spec-game-020)、[SPEC-GAME-022](#spec-game-022)、[SPEC-GAME-023](#spec-game-023) |
 | [src/core/diagram-lines.ts](../../src/core/diagram-lines.ts) | [SPEC-PLACE-018](#spec-place-018) |
+| [src/core/flow-wrap.ts](../../src/core/flow-wrap.ts) | [SPEC-GAME-025](#spec-game-025)、[SPEC-GAME-026](#spec-game-026) |
 | [src/core/flow.ts](../../src/core/flow.ts) | [SPEC-GAME-006](#spec-game-006)、[SPEC-GAME-014](#spec-game-014)、[SPEC-GAME-016](#spec-game-016)、[SPEC-GAME-017](#spec-game-017)、[SPEC-GAME-018](#spec-game-018) |
 | [src/core/game.ts](../../src/core/game.ts) | [SPEC-GAME-001](#spec-game-001)、[SPEC-GAME-003](#spec-game-003)、[SPEC-GAME-010](#spec-game-010)、[SPEC-GAME-011](#spec-game-011)、[SPEC-GAME-014](#spec-game-014)、[SPEC-GAME-015](#spec-game-015)、[SPEC-GAME-016](#spec-game-016)、[SPEC-GAME-017](#spec-game-017) |
 | [src/core/images.ts](../../src/core/images.ts) | [SPEC-PLACE-003](#spec-place-003)、[SPEC-PLACE-012](#spec-place-012) |
@@ -511,7 +516,7 @@
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015)、[SPEC-POINT-016](#spec-point-016)、[SPEC-POINT-017](#spec-point-017)、[SPEC-POINT-018](#spec-point-018)、[SPEC-POINT-019](#spec-point-019)、[SPEC-POINT-020](#spec-point-020)、[SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/exported.ts](../../src/viewer/exported.ts) | [SPEC-EXPORT-004](#spec-export-004) |
 | [src/viewer/figure.ts](../../src/viewer/figure.ts) | [SPEC-CONTENT-014](#spec-content-014) |
-| [src/viewer/journey.ts](../../src/viewer/journey.ts) | [SPEC-GAME-005](#spec-game-005)、[SPEC-GAME-007](#spec-game-007)、[SPEC-GAME-018](#spec-game-018) |
+| [src/viewer/journey.ts](../../src/viewer/journey.ts) | [SPEC-GAME-005](#spec-game-005)、[SPEC-GAME-007](#spec-game-007)、[SPEC-GAME-018](#spec-game-018)、[SPEC-GAME-026](#spec-game-026) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001)、[SPEC-POINT-002](#spec-point-002)、[SPEC-POINT-003](#spec-point-003)、[SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/lines.ts](../../src/viewer/lines.ts) | [SPEC-PLACE-017](#spec-place-017)、[SPEC-PLACE-018](#spec-place-018) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028)、[SPEC-POINT-029](#spec-point-029) |

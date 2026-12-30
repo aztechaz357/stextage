@@ -511,3 +511,80 @@ test('ST-GAME-20 共通のヒントの戻り先を問いごとに示し、再生
   await press(page, 'ArrowLeft');
   await at(page, 4);
 });
+
+// @verifies SPEC-GAME-025 SPEC-GAME-026
+test('ST-GAME-21 長い地図を折り返し、窓の大きさや書き出しで並びを変えない', async ({
+  page,
+  context,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await readFile(new URL('../five-questions.md', import.meta.url), 'utf8'));
+  const positions = (target: Page) =>
+    target
+      .locator('.frame')
+      .evaluateAll((frames) =>
+        frames.map((frame) => [
+          frame.getAttribute('data-scene'),
+          (frame as HTMLElement).style.transform,
+        ]),
+      );
+  await press(page, 'o');
+  const initial = await positions(page);
+  const first = await page.locator('.page[data-scene="1"]').boundingBox();
+  const last = await page.locator('.page[data-scene="13"]').boundingBox();
+  if (!first || !last) throw Error('問いが見つかりません');
+  expect(last.y).toBeGreaterThan(first.y + first.height);
+  // 1 段では、場面の幅は画面の 6% に届かない。
+  expect(first.width).toBeGreaterThan((page.viewportSize()?.width ?? 0) * 0.06);
+  await page.setViewportSize({ width: 840, height: 860 });
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  expect(await positions(page)).toEqual(initial);
+  await page.mouse.move(410, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('wrapped.html');
+  await download.saveAs(path);
+  const exported = await context.newPage();
+  await exported.emulateMedia({ reducedMotion: 'reduce' });
+  await exported.goto(pathToFileURL(path).href);
+  await expect(viewport(exported)).toHaveAttribute('data-game');
+  expect(await positions(exported)).toEqual(initial);
+  await press(exported, 'ArrowRight');
+  for (let i = 0; i < 4; i++) await press(exported, '2', 'ArrowRight');
+  await at(exported, 13);
+  await press(exported, '1', 'ArrowRight');
+  await at(exported, 13);
+  await press(exported, 'ArrowLeft');
+  await at(exported, 14);
+});
+
+// @verifies SPEC-GAME-025 SPEC-GAME-026
+test('ST-GAME-22 日英の見本で問いを別の段に並べ、選択肢の言葉を枠に重ねない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const lang of ['ja', 'en']) {
+    await page.goto(`/?lang=${lang}&demo=game`);
+    await expect(viewport(page)).toHaveAttribute('data-game');
+    await press(page, 'o');
+    await expect(page.locator('.page')).toHaveCount(10);
+    const first = await page.locator('.page[data-scene="1"]').boundingBox();
+    const next = await page.locator('.page[data-scene="6"]').boundingBox();
+    if (!first || !next) throw Error('見本の問いが見つかりません');
+    expect(next.y).toBeGreaterThan(first.y + first.height);
+    await expect(page.locator('.route-label')).toHaveCount(6);
+    const overlaps = await page.locator('.route-label').evaluateAll((labels) => {
+      const frames = Array.from(document.querySelectorAll('.frame'));
+      return labels
+        .filter((label, index) => {
+          const a = label.getBoundingClientRect();
+          return [...frames, ...labels.slice(index + 1)].some((other) => {
+            const b = other.getBoundingClientRect();
+            return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+          });
+        })
+        .map((el) => el.textContent);
+    });
+    expect(overlaps).toEqual([]);
+  }
+});

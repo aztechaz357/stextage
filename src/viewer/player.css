@@ -509,6 +509,7 @@
   box-sizing: border-box;
   width: max-content;
   max-width: 600px;
+  overflow-wrap: anywhere;
   text-wrap: balance;
   padding: 10px 28px;
   border: 5px solid #a9bbb7;

@@ -18,7 +18,7 @@ import { BOX, createBox } from './box.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { figureAt, figureRect, viewOfFigure } from './figure.ts';
-import { createJourney } from './journey.ts';
+import { createJourney, measureRouteLabels } from './journey.ts';
 import { createLaser } from './laser.ts';
 import { linesOf } from './lines.ts';
 import { createPen, type PenState } from './pen.ts';
@@ -162,7 +162,9 @@ async function mountPlayer(
   /** ノートは聞く人の画面に入れないよう、要素とは別に持つ */
   const details = new Map<HTMLElement, Detail>();
   const sized = await buildPages(deck.scenes, world, pageElements, details, normal);
-  const flow = normal ? undefined : deck.game && layoutFlow(sized, deck.game);
+  const flow = normal
+    ? undefined
+    : deck.game && layoutFlow(sized, deck.game, measureRouteLabels(world, deck.game));
   const layout: Layout = flow ?? layoutDeck(sized);
   drawWorld(world, layout, sized, pageElements, flow !== undefined);
   const journey =

@@ -96,6 +96,14 @@ requirements:
         text:
           en: "Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken."
           ja: "通常の進行を実線、選び直しと @retry を破線で描く。共通のヒントから戻れる各問いへの道を示し、実際に通った道を目立たせる。"
+      - id: SPEC-GAME-025
+        text:
+          en: "When a game map fits at a larger scale in a 16:9 overview, wrap it before a question. Read each row left to right, then move down. Keep questions with their results where possible and show shared scenes once. Preserve short layouts and keep the arrangement stable on resize in the browser, exported HTML and VS Code."
+          ja: "ゲームの地図を 16:9 の全体表示で大きく見せられるとき、問いの前で自動的に段を折り返す。各段を左から右、上の段から下の段へ読み、問いと結果はできるだけ同じ段に置く。共有する場面は一度だけ置く。短い話の配置は維持し、ブラウザ、書き出した HTML、VS Code で窓の大きさを変えても並びを保つ。"
+      - id: SPEC-GAME-026
+        text:
+          en: "Include arrows and choice labels in the wrapped overview. Route cross-row arrows, including dashed retries, clear of scenes and labels. Measure the labels with the presentation font."
+          ja: "折り返した地図の全体表示に矢印と選択肢の言葉を収める。選び直しの破線を含め、段をまたぐ矢印が場面や選択肢の言葉に重ならないようにする。選択肢の言葉は発表のフォントで測る。"
   - id: REQ-GAME-03
     text:
       en: "Authors can check the paths through a game before sharing it"

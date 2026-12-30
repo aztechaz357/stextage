@@ -87,6 +87,8 @@ flowchart TD
 
 Page heights are measured by actually drawing the page, because they depend on fonts and text widths and cannot be calculated.
 
+In game mode the viewer measures choice labels in the presentation font and passes their dimensions and scene sizes to `layoutFlow`. The layout compares overview scales at 16:9 and wraps before questions. Cross-row arrows use the outer margins and the space between rows. Resizing the window only adjusts the camera.
+
 ### 4.4 Camera and free movement
 
 - The camera is three numbers: the center and the width of what it shows. Moving between scenes, dragging and zooming only change these three.

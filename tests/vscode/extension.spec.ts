@@ -542,3 +542,23 @@ test('ST-VSCODE-16 地図で選んだ場面の見出しへ原稿へ移動ボタ�
   await result.getByRole('button', { name: 'Go to source' }).click();
   await expect(currentLine(window)).toHaveText('27');
 });
+
+// @verifies SPEC-GAME-025
+test('ST-VSCODE-17 長い地図の次の段へ選んで進める', async ({ window, folder }) => {
+  await cp(join(root, 'tests/five-questions.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+  await expect(view).toHaveAttribute('data-game');
+  const y = (id: number) =>
+    talk
+      .locator(`.frame[data-scene="${id}"]`)
+      .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
+  expect(await y(13)).toBeGreaterThan(await y(1));
+  await talk.locator('.page[data-current]').first().click();
+  await window.keyboard.press('ArrowRight');
+  for (let i = 0; i < 4; i++) {
+    await window.keyboard.press('2');
+    await window.keyboard.press('ArrowRight');
+  }
+  await expect(view).toHaveAttribute('data-stop', '13');
+});
