@@ -142,7 +142,9 @@ async function show({ path, text, language, line }: Source): Promise<void> {
     stage?.remove();
     player = started;
     stage = next;
-    setFlowCheck(parsed.game, messages);
+    setFlowCheck(parsed.game, messages, rendered, (line) =>
+      vscode.postMessage({ type: 'edit', line }),
+    );
     if (line !== undefined) player.goToLine(line);
     deck = rendered;
     message.textContent = '';

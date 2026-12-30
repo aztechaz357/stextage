@@ -117,3 +117,15 @@ requirements:
         text:
           en: "Check flow in browser and VS Code game mode lists current findings by heading and source line on request without changing playback or repeating broken link notices. Omit the check from normal mode and exported HTML."
           ja: "ブラウザと VS Code のゲームモードで「フローを確認」を押したとき、現在の原稿の検証結果を見出しと行番号付きで一覧表示する。再生を変えず、リンク切れの通知を重ねない。通常モードと書き出した HTML には出さない。"
+      - id: SPEC-GAME-022
+        text:
+          en: "In Check flow, show all scenes, including unseen endings. Show the selected scene's content and distinguish choices, default steps, fixed next, Choose again and @retry. Explain returns from shared hints by question."
+          ja: "フローを確認すると未閲覧の結末を含む全場面が地図に並ぶ。選んだ場面の本文を表示し、選択肢、順送り、固定の next、選び直し、@retry を区別する。共通のヒントからの戻り先を問い別に示す。"
+      - id: SPEC-GAME-023
+        text:
+          en: "Show the reason for each finding in words and highlight its scenes and route when selected. Keep the player's position, history, traversed paths and hidden endings unchanged."
+          ja: "検証結果の理由を言葉で示し、選ぶと該当する場面と経路を強調する。再生位置、履歴、通った道、未閲覧の結末の状態を変えない。"
+      - id: SPEC-GAME-024
+        text:
+          en: "Only in VS Code, Go to source moves the cursor to the heading of the scene selected on the author map."
+          ja: "VS Code だけで、作成者用の地図で選んだ場面の見出しに「原稿へ移動」で移る。"

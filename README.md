@@ -230,7 +230,9 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 
 **Check the flow before sharing**
 
-Click **Check flow** in the game toolbar in your browser or VS Code. The list shows headings and source line numbers.
+Click **Check flow** in the game toolbar in your browser or VS Code. The author map shows every path, including unseen endings. Select a finding to highlight its scenes and the path of a loop.
+
+Arrows show numbered choices, default steps (Continue) and fixed `next` targets. Dashed arrows show Choose again and `@retry`. Select a scene to read its content and destinations. For a shared hint, check where each question sends you back. In VS Code, **Go to source** takes you to the selected heading.
 
 - **Warning** — A scene is unreachable from the start, or a loop has no way to finish even after retrying. This includes an appendix after an ending if no path leads to it.
 - **Note** — Pressing → repeatedly loops through scenes such as Failure → Hint → Failure, but **Choose again** offers an exit. To return to the question from the hint, put `<!-- next: @retry -->` before the hint heading.

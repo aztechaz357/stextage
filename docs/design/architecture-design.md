@@ -77,6 +77,8 @@ flowchart TD
 
 `SA-LAYER` finds violations.
 
+`core/author-map.ts` arranges scenes and arrows using the source and histories from flow validation. `app/author-map.ts` shows findings and content independently of playback. Only VS Code supplies a callback to jump to the heading line.
+
 ### 4.3 Arrangement
 
 1. Put `#` in the center and the `##` scenes on an ellipse around it. Widen the ellipse while anything overlaps.

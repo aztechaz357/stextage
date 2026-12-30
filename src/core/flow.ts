@@ -16,7 +16,7 @@ const LABEL_GAP = 760;
 /** 同じ列の、箱どうしの間隔 */
 const ROW_GAP = 130;
 
-interface Link {
+export interface Link {
   from: string;
   to: string;
   label?: string;
@@ -147,7 +147,7 @@ function retrySources(nodes: GameNode[]) {
 }
 
 // @trace SPEC-GAME-014 SPEC-GAME-016 SPEC-GAME-018
-function linksOf(nodes: GameNode[]): Link[] {
+export function linksOf(nodes: GameNode[]): Link[] {
   const sources = retrySources(nodes);
   const order = new Map(nodes.map(({ id }, i) => [id, i]));
   const isBack = (from: string, to: string) => (order.get(to) ?? 0) <= (order.get(from) ?? 0);
@@ -169,7 +169,7 @@ function linksOf(nodes: GameNode[]): Link[] {
 }
 
 /** 前から進んでくる箱の、いちばん右の列の次に置く。列の中は、真ん中に置くものから順に並べる */
-function columnsOf(nodes: GameNode[], links: Link[]): GameNode[][] {
+export function columnsOf(nodes: GameNode[], links: Link[]): GameNode[][] {
   const at = new Map<string, number>();
   let last = -1;
   for (const { id } of nodes) {

@@ -526,3 +526,19 @@ test('ST-VSCODE-15 フローの検証結果が原稿の編集に追従する', a
   await result.getByRole('button', { name: 'Close' }).click();
   await expect(result).toHaveCount(0);
 });
+
+// @verifies SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-024
+test('ST-VSCODE-16 地図で選んだ場面の見出しへ原稿へ移動ボタンで移る', async ({
+  window,
+  folder,
+}) => {
+  await cp(join(root, 'tests/retry.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  await talk.getByRole('button', { name: 'Check flow' }).click();
+  const result = talk.getByRole('dialog');
+  await result.locator('li button').filter({ hasText: 'Line 27' }).click();
+  await expect(result.locator('article')).toContainText('Line 27');
+  await expect(talk.locator('.viewport')).toHaveAttribute('data-stop', '0');
+  await result.getByRole('button', { name: 'Go to source' }).click();
+  await expect(currentLine(window)).toHaveText('27');
+});
