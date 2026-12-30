@@ -2,6 +2,11 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.22.0
+
+- Game mode now follows a valid `next` on an `alert` scene. Earlier versions showed a warning and ignored it. Remove `next` from existing failure scenes to keep the default return to the question.
+- Use `<!-- next: @retry -->` to return from a shared hint to the last question answered. The map shows retry paths as dashed lines.
+
 ## 0.21.0
 
 - In game mode, set the next scene with `<!-- next: #target -->` before a heading.

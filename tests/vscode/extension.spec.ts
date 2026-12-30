@@ -496,3 +496,16 @@ test('ST-VSCODE-13 指定した解説から振り返りへ進める', async ({ w
     await window.keyboard.press(key);
   await expect(view).toHaveAttribute('data-stop', '6');
 });
+
+// @verifies SPEC-GAME-016 SPEC-GAME-017
+test('ST-VSCODE-14 失敗からヒントへ進み、最後に選んだ問いへ戻る', async ({ window, folder }) => {
+  await cp(join(root, 'tests/retry.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+  await expect(view).toHaveAttribute('data-game');
+  await talk.locator('.page[data-current]').first().click();
+  for (const key of ['ArrowRight', '2', '1', 'ArrowRight']) await window.keyboard.press(key);
+  await expect(view).toHaveAttribute('data-stop', '4');
+  await window.keyboard.press('ArrowRight');
+  await expect(view).toHaveAttribute('data-stop', '2');
+});

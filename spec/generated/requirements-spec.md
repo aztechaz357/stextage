@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 2 | 15 | Implemented |
+| [GAME Presentations you play](#game) | 2 | 18 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -244,7 +244,7 @@ Moves on by choosing, and shows what each choice leads to.
 | Reason |  | Seeing the result of your own choice makes you think and stays in memory longer than being told the answer |  |
 | Specification | [SPEC-GAME-001](specification.md#spec-game-001) | In a document with <!-- scene: alert --> (failure), <!-- scene: warn --> (works, at a cost), <!-- scene: clear --> (success) or <!-- scene: ending --> (the end of the story) before a heading, a list whose items all start with a link to a heading becomes the choices. Without either, the document works as an ordinary presentation |  |
 | Specification | [SPEC-GAME-002](specification.md#spec-game-002) | A click on a choice or its number key moves to its scene. → highlights the choices in turn, and Enter or Space decides |  |
-| Specification | [SPEC-GAME-003](specification.md#spec-game-003) | From a failure scene, → or a button returns to the question. A scene with a cost has buttons to go on and to choose again, and → goes on. By default, from other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none |  |
+| Specification | [SPEC-GAME-003](specification.md#spec-game-003) | By default, → or a button returns from a failure to the question. A scene with a cost has buttons to go on and to choose again, and → goes on. By default, from other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none |  |
 | Specification | [SPEC-GAME-004](specification.md#spec-game-004) | ← returns to the scene seen just before, not the one written before |  |
 | Specification | [SPEC-GAME-005](specification.md#spec-game-005) | Scenes of results change their look on arrival, with a mark for each kind (✕, !, ✓, ⚑) so that they differ not only in color. When the system asks for less motion, nothing shakes, tilts or falls |  |
 | Specification | [SPEC-GAME-008](specification.md#spec-game-008) | In a document with choices, a kind that does not exist, such as a typo, is pointed out in that scene, with the kinds that can be used |  |
@@ -254,7 +254,9 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-012](specification.md#spec-game-012) | Only a playable deck offers a mode switch in the browser, exported HTML and VS Code. Normal mode uses the regular layout, keeps choices as text and visits all scenes in source order. Switching either way starts at the beginning with a fresh path. |  |
 | Specification | [SPEC-GAME-013](specification.md#spec-game-013) | Markdown opens in the automatically detected mode. Exported HTML opens in the mode selected at export time. |  |
 | Specification | [SPEC-GAME-014](specification.md#spec-game-014) | In game mode, <!-- next: #target --> before a heading sets the next scene for ordinary, clear and warn scenes without choices. The map follows this link, including loops. Back follows the path taken. Normal mode keeps source order. |  |
-| Specification | [SPEC-GAME-015](specification.md#spec-game-015) | Show a warning at the source and keep the default behavior if next points to a missing heading or the same scene, or appears on a scene with choices, a failure or an ending. |  |
+| Specification | [SPEC-GAME-015](specification.md#spec-game-015) | Show a warning at the source and keep the default behavior if next points to a missing heading or the same scene, or appears on a scene with choices or an ending. |  |
+| Specification | [SPEC-GAME-016](specification.md#spec-game-016) | On a failure without choices, a valid next keeps the failure effects and shows both buttons used for a cost. The forward button and → follow next. Choose again returns to the last question answered. |  |
+| Specification | [SPEC-GAME-017](specification.md#spec-game-017) | Where next is allowed, <!-- next: @retry --> returns to the last question answered on the current path. With no answer yet, show a warning and use the default action. ← retraces the actual path. |  |
 
 ### REQ-GAME-02 The whole story can be seen as a map
 
@@ -264,6 +266,7 @@ Moves on by choosing, and shows what each choice leads to.
 | Reason |  | To look back on the way taken, and to let people in a hurry go straight to any scene |  |
 | Specification | [SPEC-GAME-006](specification.md#spec-game-006) | Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost and endings above and below it, and failures farther out. Arrows with the words of the choices connect them |  |
 | Specification | [SPEC-GAME-007](specification.md#spec-game-007) | Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text |  |
+| Specification | [SPEC-GAME-018](specification.md#spec-game-018) | Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken. |  |
 
 <a id="point"></a>
 

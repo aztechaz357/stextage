@@ -170,7 +170,7 @@ Write the kind of the scene before the heading of each result.
 
 | Write | Kind | Going on from it |
 | --- | --- | --- |
-| `<!-- scene: alert -->` | Failure | Returns to the question |
+| `<!-- scene: alert -->` | Failure | Returns to the question by default |
 | `<!-- scene: warn -->` | Works, at a cost | Moves on like success. A button returns to the question |
 | `<!-- scene: clear -->` | Success | Moves to the next scene that is not the result of a choice |
 | `<!-- scene: ending -->` | The end of the story | Shows the map of the way taken. A button returns to the question chosen last |
@@ -182,7 +182,36 @@ To bring separate explanations back to a shared review, put the destination just
 ## Checkout explained
 ```
 
-In game mode this works on scenes without choices, including `clear` and the forward action on `warn`. You can return to an earlier question. A missing destination, a link to the same scene, or a directive on a question with choices, failure or ending shows a warning and leaves navigation unchanged. Normal mode follows source order.
+In game mode, use `next` on scenes without choices. For example, show a hint after a failed attempt and let the player try again.
+
+```markdown
+## How can we shorten the line?
+
+- [Open another register](#failure)
+- [Add a cook](#success)
+
+<!-- scene: alert -->
+<!-- next: #hint -->
+## Failure
+
+We take more orders, but the line keeps growing.
+
+<!-- next: @retry -->
+## Hint
+
+Orders are piling up in the kitchen.
+
+<!-- scene: ending -->
+## Success
+
+The line is gone.
+```
+
+On failure, click **Go on with this** or press → for the hint. **Choose again** returns directly to the question. The map shows solid lines for progress and dashed lines for retries.
+
+At the hint, press → to follow `@retry` back to the last question you answered. Several questions can share the same hint. Pressing ← retraces your steps, taking you back to the failure in this example.
+
+You can also use `next` on `clear` and `warn`. A missing heading, a link to the same scene, a directive on an ending or a scene with choices, or an `@retry` before any answer shows a warning and leaves the default behavior in place. Normal mode follows source order.
 
 Open [The queue](examples/next.md) and press → to reach the question. Choose 1 (Checkout) or 2 (Kitchen), then press → twice to go through the matching explanation to Review. Press → again to return to the question.
 

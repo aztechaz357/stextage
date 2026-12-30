@@ -2,12 +2,7 @@ import type { GameNode } from './game.ts';
 import { type Layout, merge, move, nest, type Rect, type SizedScene, stopsOf } from './layout.ts';
 
 /** 箱と箱を結ぶ矢印。座標は面の上 */
-export interface Route {
-  from: string;
-  to: string;
-  label?: string;
-  /** 前の箱へ戻る矢印か */
-  back: boolean;
+export interface Route extends Link {
   /** SVG の path の d */
   path: string;
   /** 矢印の先。angle は、右を 0 とした時計回りの角度 */
@@ -25,7 +20,10 @@ interface Link {
   from: string;
   to: string;
   label?: string;
+  /** 配置上、前の箱へ戻るか */
   back: boolean;
+  /** 原稿順にかかわらず、問いへの再挑戦だけを破線にする */
+  retry?: boolean;
 }
 
 // @trace SPEC-GAME-006
@@ -96,7 +94,7 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
   const loops = links.filter(
     (link) =>
       link.back &&
-      nodes.some((node) => node.id === link.from && node.next === link.to && node.kind !== 'alert'),
+      (!link.retry || nodes.some((node) => node.id === link.from && node.nextMode === 'retry')),
   );
   const up = Math.min(...all.map((rect) => rect.y)) - loops.length * ROW_GAP;
   for (const rect of all) rect.y -= up;
@@ -123,19 +121,50 @@ export function layoutFlow(scenes: SizedScene[], nodes: GameNode[]): Layout & { 
   };
 }
 
-// @trace SPEC-GAME-014
+// @trace SPEC-GAME-017 SPEC-GAME-018
+/** 次の選択まで同じ問いが戻り先になる。複数の問いが同じヒントを使うこともある。 */
+function retrySources(nodes: GameNode[]) {
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const sources = new Map<string, Set<string>>();
+  for (const question of nodes) {
+    const seen = new Set<string>();
+    for (const choice of question.choices) {
+      let node = byId.get(choice.to);
+      while (node && !seen.has(node.id) && !node.choices.length) {
+        seen.add(node.id);
+        if (node.kind === 'alert' || node.kind === 'warn' || node.nextMode === 'retry') {
+          const questions = sources.get(node.id) ?? new Set<string>();
+          questions.add(question.id);
+          sources.set(node.id, questions);
+        }
+        if (node.nextMode === 'retry' || (node.kind === 'alert' && !node.nextMode) || !node.next)
+          break;
+        node = byId.get(node.next);
+      }
+    }
+  }
+  return sources;
+}
+
+// @trace SPEC-GAME-014 SPEC-GAME-016 SPEC-GAME-018
 function linksOf(nodes: GameNode[]): Link[] {
+  const sources = retrySources(nodes);
   const order = new Map(nodes.map(({ id }, i) => [id, i]));
   const isBack = (from: string, to: string) => (order.get(to) ?? 0) <= (order.get(from) ?? 0);
   return nodes.flatMap((node): Link[] => {
     const from = node.id;
     if (node.choices.length > 0)
       return node.choices.map(({ label, to }) => ({ from, to, label, back: isBack(from, to) }));
-    if (node.kind === 'alert') {
-      const askers = nodes.filter(({ choices }) => choices.some(({ to }) => to === from));
-      if (askers.length > 0) return askers.map(({ id }) => ({ from, to: id, back: true }));
-    }
-    return node.next ? [{ from, to: node.next, back: isBack(from, node.next) }] : [];
+    const retries = [...(sources.get(from) ?? [])].map((to) => ({
+      from,
+      to,
+      back: true,
+      retry: true,
+    }));
+    if (retries.length && (node.nextMode === 'retry' || (node.kind === 'alert' && !node.nextMode)))
+      return retries;
+    if (node.next) return [{ from, to: node.next, back: isBack(from, node.next) }, ...retries];
+    return retries;
   });
 }
 
