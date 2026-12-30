@@ -228,6 +228,15 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 - The overview (O) becomes a map of the way taken. An ending not seen yet shows only `?`.
 - Indent the lines below a link to add an explanation or code to the choice.
 
+**Check the flow before sharing**
+
+Click **Check flow** in the game toolbar in your browser or VS Code. The list shows headings and source line numbers.
+
+- **Warning** — A scene is unreachable from the start, or a loop has no way to finish even after retrying. This includes an appendix after an ending if no path leads to it.
+- **Note** — Pressing → repeatedly loops through scenes such as Failure → Hint → Failure, but **Choose again** offers an exit. To return to the question from the hint, put `<!-- next: @retry -->` before the hint heading.
+
+The check excludes ←, direct jumps from the map and replay after an ending. Close the list to resume where you were. Normal mode and exported HTML omit the button.
+
 A question whose choices all lead to the same scene, and a failure with nothing but its heading, are pointed out in the scene. Filling them in also fills gaps in the explanation. If the same scene is what you mean, write `<!-- same -->` before the list, and it is not pointed out.
 
 If the choices stay ordinary links, check these two things:

@@ -15,6 +15,7 @@ import './app.css';
 import { askInclude } from './ask.ts';
 import { download, exportHtml } from './export.ts';
 import { type FileSet, fromDrop, fromInput, markdownPaths } from './files.ts';
+import { setFlowCheck } from './flow-check.ts';
 import {
   type ExportResult,
   fetchFile,
@@ -164,6 +165,7 @@ async function show(source: Source, keep = false): Promise<void> {
   }
   old?.destroy();
   stage.replaceChildren(host);
+  setFlowCheck(deck.game, messages);
   current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
   document.title = `${rendered.title} - Stextage`;
   message.textContent = '';
@@ -179,6 +181,7 @@ function close(): void {
   player?.destroy();
   player = undefined;
   current = undefined;
+  setFlowCheck(undefined, messages);
   stage.hidden = true;
   toolbar.hidden = true;
   home.hidden = false;

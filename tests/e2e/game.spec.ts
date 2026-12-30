@@ -387,7 +387,7 @@ test('ST-GAME-16 問いを見ただけでヒントに飛ぶと警告し、通常
   }
 });
 
-// @verifies SPEC-GAME-016 SPEC-GAME-017
+// @verifies SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-021
 test('ST-GAME-17 書き出した HTML でも失敗からヒントを経て再挑戦できる', async ({
   page,
   context,
@@ -403,8 +403,53 @@ test('ST-GAME-17 書き出した HTML でも失敗からヒントを経て再挑
   const exported = await context.newPage();
   await exported.goto(pathToFileURL(path).href);
   await expect(viewport(exported)).toBeVisible();
+  await expect(exported.locator('#check-flow, #flow-results')).toHaveCount(0);
   await press(exported, 'ArrowRight', '2', '1', 'ArrowRight');
   await at(exported, 4);
   await press(exported, 'ArrowRight');
   await at(exported, 2);
+});
+
+// @verifies SPEC-GAME-019 SPEC-GAME-020 SPEC-GAME-021
+test('ST-GAME-18 フローを確認しても進行は変わらず、通常モードでは結果を出さない', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const example = await readFile(new URL('../retry.md', import.meta.url), 'utf8');
+  await page.goto('/?lang=ja');
+  await page.locator('#file-input').setInputFiles({
+    name: 'flow.md',
+    mimeType: 'text/markdown',
+    buffer: Buffer.from(example.replace('@retry', '#失敗')),
+  });
+  await press(page, 'ArrowRight', '2', '1', 'ArrowRight');
+  await at(page, 4);
+  const button = page.getByRole('button', { name: 'フローを確認' });
+  await button.click();
+  const result = page.getByRole('dialog', { name: 'フローの検証結果' });
+  await expect(result).toContainText('警告 1 件 ・ 参考情報 1 件');
+  await expect(result.locator('li')).toHaveCount(2);
+  await expect(result.locator('li').first()).toContainText('27 行目 まとめ');
+  await expect(result.locator('li').last()).toContainText(
+    '15 行目 失敗 → 20 行目 ヒント → 15 行目 失敗',
+  );
+  await press(page, 'ArrowRight', 'Escape');
+  await expect(result).toHaveCount(0);
+  await at(page, 4);
+  await press(page, 'ArrowLeft');
+  await at(page, 3);
+  await page.locator('.page[data-current] .retry').click();
+  await at(page, 2);
+  await page.locator('.presentation-mode').click();
+  await expect(button).toBeHidden();
+  await page.locator('.presentation-mode').click();
+  await expect(button).toBeVisible();
+  await page.locator('#close').click();
+  await open(page, example.replace('## まとめ', ''));
+  await page.locator('#check-flow').click();
+  await expect(page.getByRole('dialog')).toContainText(
+    /すべての場面に到達|All scenes are reachable/,
+  );
+  await page.getByRole('dialog').getByRole('button').click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 });
