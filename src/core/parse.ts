@@ -44,7 +44,7 @@ export interface Deck {
   brokenChoices: ReadonlyMap<Token, BrokenChoice[]>;
 }
 
-// @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006 SPEC-GAME-014
+// @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006 SPEC-GAME-017 SPEC-GAME-014
 export function parseDeck(source: string): Deck {
   const text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const { title, lang, body } = splitFrontMatter(text);
@@ -78,7 +78,7 @@ export function parseDeck(source: string): Deck {
     if (hasMark(token, 'box')) boxNext = true;
     if (hasMark(token, 'same')) sameNext = true;
     if (isComment(token)) {
-      nextTarget = /<!--\s*next:\s*#([^\r\n]*?)\s*-->/i.exec(token.raw)?.[1] ?? nextTarget;
+      nextTarget = /<!--\s*next:\s*(#[^\r\n]*?|@retry)\s*-->/i.exec(token.raw)?.[1] ?? nextTarget;
     }
     kindNext = kindOf(token) ?? kindNext;
     if (['space', 'def', 'footnoteText'].includes(token.type) || isComment(token)) continue;

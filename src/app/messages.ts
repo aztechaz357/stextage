@@ -48,7 +48,8 @@ const english = {
   nextWarning: {
     missing: 'The heading in next was not found. Check the link.',
     self: 'The next destination is this scene. Choose a different scene.',
-    conflict: 'Choices, failures and endings take priority over next.',
+    conflict: 'Choices and endings take priority over next.',
+    noHistory: 'No question has been answered yet. @retry will use the default action.',
   },
   reasonMissing: 'This failure has no reason. Write below the heading why it does not work',
   smaller: 'Smaller text',
@@ -102,7 +103,8 @@ const japanese: Messages = {
   nextWarning: {
     missing: 'next の行き先が見つかりません。見出しへのリンクを確認してください。',
     self: 'next の行き先がこの場面です。別の場面を指定してください。',
-    conflict: 'next よりも選択肢、失敗、結末の動きが優先されます。',
+    conflict: 'next よりも選択肢、結末の動きが優先されます。',
+    noHistory: 'まだ選択した問いがないため、@retry は通常の進み方に従います。',
   },
   reasonMissing: '失敗の理由がありません。なぜうまくいかないのかを、見出しの下に書いてください',
   smaller: '文字を小さく',

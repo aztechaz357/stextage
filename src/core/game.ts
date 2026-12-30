@@ -15,6 +15,8 @@ export interface GameNode {
   choices: { label: string; to: string }[];
   /** 選択肢がないときに、次に進む箱 */
   next?: string;
+  /** @retry のときは、戻る履歴がない場合に限り next を使う。 */
+  nextMode?: 'fixed' | 'retry';
 }
 
 /** 行き先の見出しがない選択肢。name は、リンクの # の後ろ */
@@ -29,6 +31,7 @@ type NextWarning = 'conflict' | 'missing' | 'self';
 
 export interface Game {
   nodes: GameNode[];
+  nodeByScene: ReadonlyMap<Scene, GameNode>;
   nextWarnings: ReadonlyMap<Scene, NextWarning>;
   /** 選択肢の一覧と、項目ごとの行き先の場面 */
   choices: ReadonlyMap<Token, string[]>;
@@ -38,7 +41,7 @@ export interface Game {
   unexplained: ReadonlySet<Scene>;
 }
 
-// @trace SPEC-GAME-001 SPEC-GAME-003 SPEC-GAME-014 SPEC-GAME-015
+// @trace SPEC-GAME-001 SPEC-GAME-003 SPEC-GAME-014 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017
 /**
  * 選んで進む発表として読む。目次のリンクと間違えないよう、
  * `<!-- scene: … -->` の印がある文書だけを対象にする
@@ -89,25 +92,35 @@ export function readGame(
   const nodes = drafts.map(({ node }) => node);
   const nextWarnings = new Map<Scene, NextWarning>();
   for (const [i, { node, scene }] of drafts.entries()) {
-    const name = scene.nextTarget;
-    if (name !== undefined) {
-      const target = targets.get(decode(name).toLowerCase());
-      const to = target && nodeOf.get(target);
-      if (node.choices.length || node.kind === 'alert' || node.kind === 'ending')
-        nextWarnings.set(scene, 'conflict');
-      else if (!name || !to) nextWarnings.set(scene, 'missing');
+    const target = scene.nextTarget;
+    if (node.choices.length || node.kind === 'ending') {
+      if (target !== undefined) nextWarnings.set(scene, 'conflict');
+      continue;
+    }
+    if (target?.toLowerCase() === '@retry') node.nextMode = 'retry';
+    else if (target !== undefined) {
+      const name = decode(target.slice(1)).toLowerCase();
+      const id = targets.get(name);
+      const to = id && nodeOf.get(id);
+      if (!name || !to) nextWarnings.set(scene, 'missing');
       else if (to === node.id) nextWarnings.set(scene, 'self');
       else {
         node.next = to;
+        node.nextMode = 'fixed';
         continue;
       }
     }
-    if (node.choices.length > 0 || node.kind === 'ending') continue;
     // ほかの選択肢の結果には、選ばずに入らせない
     const next = nodes.slice(i + 1).find(({ id, kind }) => kind !== 'alert' && !chosen.has(id));
     if (next) node.next = next.id;
   }
-  return { nodes, choices, nextWarnings, ...findHoles([...ids.keys()], choices, meantSame) };
+  return {
+    nodes,
+    nodeByScene: new Map(drafts.map(({ scene, node }) => [scene, node])),
+    choices,
+    nextWarnings,
+    ...findHoles([...ids.keys()], choices, meantSame),
+  };
 }
 
 // @trace SPEC-GAME-011

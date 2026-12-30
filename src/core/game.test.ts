@@ -170,6 +170,24 @@ describe('UT-FLOW フローチャートの配置', () => {
     expect(loop?.middle.y).toBeLessThan(Math.min(...flow.frames.map((frame) => frame.rect.y)));
   });
 
+  // @verifies SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-018
+  it('失敗からヒントへ進む道と、失敗とヒントから問いへ戻る道を分ける', () => {
+    const source = text
+      .replace('## 落ちた！', '<!-- next: #まとめ -->\n## 落ちた！')
+      .replace('## まとめ', '<!-- next: @retry -->\n## まとめ');
+    const game = parseDeck(source).game;
+    expect(game?.nextWarnings.size).toBe(0);
+    expect(game?.nodes[2]).toMatchObject({ kind: 'alert', next: '5' });
+    const { flow } = place(source);
+    expect(
+      flow.routes.filter((r) => ['2', '5'].includes(r.from)).map((r) => [r.from, r.to, !!r.retry]),
+    ).toEqual([
+      ['2', '5', false],
+      ['2', '1', true],
+      ['5', '1', true],
+    ]);
+  });
+
   const centerY = ({ y, h }: Rect) => y + h / 2;
 
   it('進む道を左から右へ真っすぐに、失敗の場面をその上下に置く', () => {
@@ -266,7 +284,8 @@ describe('UT-NEXT 次の場面の指定', () => {
     const source = `${text}\n<!-- scene: ending -->\n## 終了\n`;
     for (const [heading, target, reason] of [
       ['問い', 'まとめ', 'conflict'],
-      ['落ちた！', 'まとめ', 'conflict'],
+      ['落ちた！', '不明', 'missing'],
+      ['落ちた！', '落ちた', 'self'],
       ['終了', '問い', 'conflict'],
       ['GOAL!', '不明', 'missing'],
       ['GOAL!', 'goal', 'self'],

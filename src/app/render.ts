@@ -53,7 +53,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017
 /** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
   scene: Scene,
@@ -64,8 +64,10 @@ function withGameParts(
   const { kind, unknownKind } = scene;
   const button = (name: string, text: string) =>
     `<button type="button" class="${name}">${text}</button>`;
+  const mode = game?.nodeByScene.get(scene)?.nextMode;
+  const proceed = kind === 'warn' || (kind === 'alert' && mode);
   const buttons =
-    (kind === 'warn' ? button('proceed', messages.proceed) : '') +
+    (proceed ? button('proceed', messages.proceed) : '') +
     (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
     (kind === 'ending' ? button('retry', messages.anotherWay) : '');
   // 名前は英数字だけなので、そのまま HTML に入れてよい
@@ -77,8 +79,15 @@ function withGameParts(
     .filter(Boolean)
     .map((message) => `<div class="notice game-notice">${message}</div>`)
     .join('');
+  const retryNotice =
+    mode === 'retry'
+      ? `<div class="notice game-notice retry-notice">${messages.nextWarning.noHistory}</div>`
+      : '';
   return pages.map((page, i) => {
-    const noticed = i === 0 && warning ? page.replace(/<\/h[1-6]>/, (end) => end + warning) : page;
+    const noticed =
+      i === 0 && (warning || retryNotice)
+        ? page.replace(/<\/h[1-6]>/, (end) => end + warning + retryNotice)
+        : page;
     return buttons && i === pages.length - 1
       ? `${noticed}<div class="moves">${buttons}</div>`
       : noticed;

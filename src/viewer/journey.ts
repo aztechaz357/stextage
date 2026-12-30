@@ -8,14 +8,14 @@ const COLORS = ['#ffc400', '#e5342b', '#1e6fe0', '#157f3d', '#ff7ab6'];
 export interface Journey {
   nodeOf(scene: string): GameNode | undefined;
   /** 箱から箱へ進んだ */
-  travel(from: string, to: string): void;
+  travel(from: string, to: string, retry: boolean): void;
   /** 着いた箱を、見たことにする。演出は、着くたびに出す */
   arrive(scene: string): void;
   /** 箱を離れる */
   leave(): void;
 }
 
-// @trace SPEC-GAME-005 SPEC-GAME-007
+// @trace SPEC-GAME-005 SPEC-GAME-007 SPEC-GAME-018
 export function createJourney(
   viewport: HTMLElement,
   world: HTMLElement,
@@ -37,7 +37,7 @@ export function createJourney(
   lines.classList.add('routes');
   const drawn = routes.map((route) => {
     const group = document.createElementNS(SVG, 'g');
-    group.toggleAttribute('data-back', route.back);
+    group.toggleAttribute('data-back', !!route.retry);
     const path = document.createElementNS(SVG, 'path');
     path.setAttribute('d', route.path);
     const tip = document.createElementNS(SVG, 'path');
@@ -60,11 +60,11 @@ export function createJourney(
   let arrived: string | undefined;
   return {
     nodeOf,
-    travel(from, to) {
+    travel(from, to, retry) {
       // 着ききる前に次を選んでも、通った場面として残す
       for (const el of parts(from)) el.setAttribute('data-seen', '');
       for (const { route, group, label } of drawn) {
-        if (route.from !== from || route.to !== to) continue;
+        if (route.from !== from || route.to !== to || !!route.retry !== retry) continue;
         group.setAttribute('data-taken', '');
         label?.setAttribute('data-taken', '');
         // 通った道を、通っていない道の上に重ねる

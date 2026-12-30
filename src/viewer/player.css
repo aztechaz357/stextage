@@ -417,6 +417,11 @@
   padding: 0;
   background: none;
 }
+/* 直接開いたときの警告も収まるよう、計測中は高さを確保する。 */
+.viewport[data-mode]:not([data-no-question]) .retry-notice,
+.viewport[data-mode] .page:not([data-current]) .retry-notice {
+  display: none;
+}
 .page .notice {
   padding: 8px 16px;
   border-radius: 8px;

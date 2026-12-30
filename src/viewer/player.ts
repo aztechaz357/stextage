@@ -170,7 +170,9 @@ async function mountPlayer(
     deck.game &&
     createJourney(viewport, world, deck.game, flow.routes, ownersOf(sized, deck.game));
   /** 選んで進む発表で、前に見ていた場面。← で戻る */
-  const past: number[] = [];
+  // 地図から問いを開いただけでは、@retry の戻り先にしない。
+  const past: { stop: number; chosen: boolean }[] = [];
+  const lastChoice = () => past.findLast((entry) => entry.chosen)?.stop;
   /** キーで選びかけている選択肢 */
   let picked: number | undefined;
 
@@ -318,6 +320,7 @@ async function mountPlayer(
     viewport.dataset.mode = overview ? 'overview' : 'scene';
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
+    viewport.toggleAttribute('data-no-question', !!journey && lastChoice() === undefined);
     viewport.dataset.spotlight = spotlight ?? '';
     shade();
     box.show(boxNow());
@@ -457,11 +460,11 @@ async function mountPlayer(
   }
 
   // @trace SPEC-MOVE-003
-  function go(next: number, nextStep = 0, returning = false): void {
+  function go(next: number, nextStep = 0, action: 'move' | 'choice' | 'back' = 'move'): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
     if (clamped === index && !overview && !free) return;
     if (clamped !== index) {
-      if (!returning) past.push(index);
+      if (action !== 'back') past.push({ stop: index, chosen: action === 'choice' });
       picked = undefined;
       if (nodeAt(clamped) !== nodeAt(index)) journey?.leave();
       step = nextStep;
@@ -495,44 +498,60 @@ async function mountPlayer(
   }
 
   /** 場面へ進み、通った道を地図に残す */
-  function travel(scene: string | undefined): void {
-    const stop = layout.stops.findIndex(({ id }) => id === scene);
+  function travel(stop: number, action: 'move' | 'choice' | 'retry' = 'move'): void {
     if (stop < 0) return;
     const [from, to] = [nodeAt(index), nodeAt(stop)];
-    if (from && to) journey?.travel(from.id, to.id);
+    if (from && to) journey?.travel(from.id, to.id, action === 'retry');
     // 押したボタンにフォーカスを残すと、次の Enter でもう一度押される
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    go(stop);
+    go(stop, 0, action === 'choice' ? 'choice' : 'move');
   }
 
   // @trace SPEC-GAME-002
   function choose(choice: HTMLElement | undefined): boolean {
     if (!choice || overview) return false;
-    travel(choice.dataset.choice);
+    travel(
+      layout.stops.findIndex(({ id }) => id === choice.dataset.choice),
+      'choice',
+    );
     return true;
   }
 
   /** 失敗の場面から戻る問い。直前に選んだ問いを優先する */
-  function askerOf(id: string): string | undefined {
+  function askerOf(id: string): number {
     const asks = (stop: number) =>
       choicesOf(stop).some((el) => journey?.nodeOf(el.dataset.choice ?? '')?.id === id);
-    const stop = past.findLast(asks) ?? layout.stops.findIndex((_, i) => asks(i));
-    return layout.stops[stop]?.id;
+    return (
+      past.findLast((entry) => asks(entry.stop))?.stop ?? layout.stops.findIndex((_, i) => asks(i))
+    );
   }
 
   /** 選択肢から直接は来ない結末から、選び直す問い。最後に選んだ問いか、前に書いてある問い */
-  function questionBefore(): string | undefined {
+  function questionBefore(): number {
     const asks = (stop: number) => choicesOf(stop).length > 0;
-    const stop = past.findLast(asks) ?? layout.stops.findLastIndex((_, i) => i < index && asks(i));
-    return layout.stops[stop]?.id;
+    return (
+      past.findLast((entry) => asks(entry.stop))?.stop ??
+      layout.stops.findLastIndex((_, i) => i < index && asks(i))
+    );
   }
 
-  /** 選択肢のない場面の次。失敗なら問いへ戻る */
-  function following(): string | undefined {
+  // @trace SPEC-GAME-016 SPEC-GAME-017
+  /** ノートの予告と実際の移動で、同じ履歴を参照する。 */
+  function following(): { stop: number; retry: boolean } | undefined {
     const node = nodeAt(index);
-    const after = layout.stops[index + 1];
-    if (after && nodeAt(index + 1) === node) return after.id;
-    return (node?.kind === 'alert' ? askerOf(node.id) : undefined) ?? node?.next;
+    if (!node) return;
+    if (layout.stops[index + 1] && nodeAt(index + 1) === node)
+      return { stop: index + 1, retry: false };
+    if (node.nextMode === 'retry') {
+      const stop = lastChoice();
+      if (stop !== undefined) return { stop, retry: true };
+    }
+    if (node.kind === 'alert' && node.nextMode !== 'fixed') {
+      const stop = askerOf(node.id);
+      if (stop >= 0) return { stop, retry: true };
+    }
+    const stop = layout.stops.findIndex(({ id }) => id === node.next);
+    return stop >= 0 ? { stop, retry: false } : undefined;
   }
 
   function nextTitle(): string | undefined {
@@ -540,7 +559,7 @@ async function mountPlayer(
     if (choices.length > 0)
       return choices.map((el) => el.querySelector('button')?.textContent ?? '').join(' / ');
     const scene = following();
-    return detailOf(layout.stops.findIndex(({ id }) => id === scene))?.title;
+    return scene && detailOf(scene.stop)?.title;
   }
 
   // @trace SPEC-GAME-002 SPEC-GAME-003 SPEC-GAME-004
@@ -561,7 +580,7 @@ async function mountPlayer(
       pick(picked > 0 ? picked - 1 : undefined);
     } else if (direction < 0) {
       const before = past.pop();
-      if (before !== undefined) go(before, 0, true);
+      if (before !== undefined) go(before.stop, 0, 'back');
     } else if (choices.length > 0) {
       pick(picked === undefined ? 0 : (picked + 1) % choices.length);
     } else if (layout.stops[index + 1] && nodeAt(index + 1) === nodeAt(index)) {
@@ -574,7 +593,7 @@ async function mountPlayer(
   /** 次の場面へ進む。なければ、通った道の地図を見せる */
   function leaveScene(): void {
     const scene = following();
-    if (scene !== undefined) travel(scene);
+    if (scene) travel(scene.stop, scene.retry ? 'retry' : 'move');
     else toggleOverview();
   }
 
@@ -816,7 +835,11 @@ async function mountPlayer(
       if (clicked.closest('button.retry')) {
         const { scene } = clicked.closest<HTMLElement>('.page')?.dataset ?? {};
         const node = journey?.nodeOf(scene ?? '');
-        travel(node && (askerOf(node.id) ?? questionBefore()));
+        if (node) {
+          const asker = askerOf(node.id);
+          const chosen = node.kind === 'alert' && node.nextMode ? lastChoice() : undefined;
+          travel(chosen ?? (asker >= 0 ? asker : questionBefore()), 'retry');
+        }
         return;
       }
       if (clicked.closest('button.proceed')) {

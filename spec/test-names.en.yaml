@@ -327,3 +327,8 @@
 "指定した解説だけを経て合流し、実際に通った道を戻る": "Visits only the chosen explanation, rejoins and retraces the path"
 "行き先の指定を誤った場面で知らせ、元の順で進む": "Warns at the source of a bad destination and follows the default order"
 "指定した解説から振り返りへ進める": "Continues from the specified explanation to the review"
+"失敗からヒントへ進む道と、失敗とヒントから問いへ戻る道を分ける": "Distinguishes forward navigation to a hint from retries at a failure or hint"
+"共通のヒントから選んだ問いに戻り、左キーでは失敗に戻る": "Retries the question answered from a shared hint while Left goes back to the failure"
+"問いを見ただけでヒントに飛ぶと警告し、通常の順で進む": "Warns and follows the default order when jumping to a hint without answering"
+"書き出した HTML でも失敗からヒントを経て再挑戦できる": "Retries via a hint after a failure in exported HTML"
+"失敗からヒントへ進み、最後に選んだ問いへ戻る": "Continues to a hint and returns to the last question answered"

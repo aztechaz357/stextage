@@ -331,3 +331,80 @@ test('ST-GAME-14 行き先の指定を誤った場面で知らせ、元の順で
   await press(page, 'ArrowRight');
   await at(page, 4);
 });
+
+// @verifies SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-018
+test('ST-GAME-15 共通のヒントから選んだ問いに戻り、左キーでは失敗に戻る', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await readFile(new URL('../retry.md', import.meta.url), 'utf8'));
+  await press(page, 'ArrowRight', '1');
+  await at(page, 3);
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'alert');
+  await expect(page.locator('.routes [data-back]')).toHaveCount(4);
+  await page.locator('.page[data-current] .proceed').click();
+  await at(page, 4);
+  await expect(page.locator('.retry-notice')).toBeHidden();
+  await expect(page.locator('.routes [data-back][data-taken]')).toHaveCount(0);
+  await press(page, 'ArrowLeft');
+  await at(page, 3);
+  await press(page, 'ArrowRight', 'ArrowRight');
+  await at(page, 1);
+  await expect(page.locator('.routes [data-back][data-taken]')).toHaveCount(1);
+  await press(page, '2', '1', 'ArrowRight');
+  await at(page, 4);
+  await press(page, 'ArrowLeft');
+  await at(page, 3);
+  await press(page, 'ArrowLeft', 'ArrowLeft', 'ArrowLeft');
+  await at(page, 4);
+  await press(page, 'ArrowRight');
+  await at(page, 1);
+  await press(page, '2', '1', 'ArrowRight', 'ArrowRight');
+  await at(page, 2);
+  await expect(page.locator('.routes [data-back][data-taken]')).toHaveCount(2);
+  await press(page, '1');
+  await page.locator('.page[data-current] .retry').click();
+  await at(page, 2);
+  await expect(page.locator('.routes [data-back][data-taken]')).toHaveCount(3);
+  await press(page, '2');
+  await at(page, 5);
+  await expect(viewport(page)).toHaveAttribute('data-kind', 'ending');
+});
+
+// @verifies SPEC-GAME-017
+test('ST-GAME-16 問いを見ただけでヒントに飛ぶと警告し、通常の順で進む', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await readFile(new URL('../retry.md', import.meta.url), 'utf8'));
+  await press(page, 'ArrowRight', 'o');
+  await page.locator('.page', { hasText: '一番遅い工程' }).click();
+  await at(page, 4);
+  await expect(page.locator('.page[data-current] .notice')).toContainText('@retry');
+  await press(page, 'ArrowRight');
+  await at(page, 6);
+  await page.locator('.presentation-mode').click();
+  await expect(page.locator('.moves,.game-notice')).toHaveCount(0);
+  for (let stop = 1; stop <= 6; stop++) {
+    await press(page, 'ArrowRight');
+    await at(page, stop);
+  }
+});
+
+// @verifies SPEC-GAME-016 SPEC-GAME-017
+test('ST-GAME-17 書き出した HTML でも失敗からヒントを経て再挑戦できる', async ({
+  page,
+  context,
+}, info) => {
+  await open(page, await readFile(new URL('../retry.md', import.meta.url), 'utf8'));
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('retry.html');
+  await download.saveAs(path);
+  const exported = await context.newPage();
+  await exported.goto(pathToFileURL(path).href);
+  await expect(viewport(exported)).toBeVisible();
+  await press(exported, 'ArrowRight', '2', '1', 'ArrowRight');
+  await at(exported, 4);
+  await press(exported, 'ArrowRight');
+  await at(exported, 2);
+});

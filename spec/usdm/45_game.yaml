@@ -25,8 +25,8 @@ requirements:
           ja: "選択肢のクリックか、その番号のキーで、行き先の場面へ移る。→ は選択肢を順に目立たせ、Enter かスペースで決める"
       - id: SPEC-GAME-003
         text:
-          en: "From a failure scene, → or a button returns to the question. A scene with a cost has buttons to go on and to choose again, and → goes on. By default, from other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none"
-          ja: "失敗の場面では、→ かボタンで問いに戻る。代償の場面には、進むボタンと選び直すボタンを出し、→ では進む。選択肢のないほかの場面では、行き先の指定がなければ、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する"
+          en: "By default, → or a button returns from a failure to the question. A scene with a cost has buttons to go on and to choose again, and → goes on. By default, from other scenes without choices, → moves to the next scene that is not the result of a choice, and to the overview if there is none"
+          ja: "失敗の場面では、行き先の指定がなければ → かボタンで問いに戻る。代償の場面には、進むボタンと選び直すボタンを出し、→ では進む。選択肢のないほかの場面では、行き先の指定がなければ、→ で、選択肢の結果ではない次の場面へ進み、なければ全体を表示する"
       - id: SPEC-GAME-004
         text:
           en: "← returns to the scene seen just before, not the one written before"
@@ -65,8 +65,16 @@ requirements:
           ja: "ゲームモードでは、選択肢のない通常・クリア・代償の場面で、見出し直前の <!-- next: #行き先 --> に従って進む。複数場面のループも地図に反映し、戻るときは通った道をたどる。通常モードでは原稿順に進む。"
       - id: SPEC-GAME-015
         text:
-          en: "Show a warning at the source and keep the default behavior if next points to a missing heading or the same scene, or appears on a scene with choices, a failure or an ending."
-          ja: "行き先がないか同じ場面を指すとき、または選択肢のある場面・失敗・結末で next を指定したときは、その場面で知らせ、従来の進み方を保つ。"
+          en: "Show a warning at the source and keep the default behavior if next points to a missing heading or the same scene, or appears on a scene with choices or an ending."
+          ja: "行き先がないか同じ場面を指すとき、または選択肢のある場面・結末で next を指定したときは、その場面で知らせ、従来の進み方を保つ。"
+      - id: SPEC-GAME-016
+        text:
+          en: "On a failure without choices, a valid next keeps the failure effects and shows both buttons used for a cost. The forward button and → follow next. Choose again returns to the last question answered."
+          ja: "選択肢のない失敗に有効な next があれば、失敗の演出を保ち、代償と同じ二つのボタンを出す。進むボタンと → は指定先へ、選び直すボタンは最後に選択した問いへ進む。"
+      - id: SPEC-GAME-017
+        text:
+          en: "Where next is allowed, <!-- next: @retry --> returns to the last question answered on the current path. With no answer yet, show a warning and use the default action. ← retraces the actual path."
+          ja: "next が使える場面で <!-- next: @retry --> を指定すると、通った道で最後に選択した問いに戻る。選択履歴がなければその場面で知らせ、標準動作に従う。← は直前に見た場面に戻る。"
   - id: REQ-GAME-02
     text:
       en: "The whole story can be seen as a map"
@@ -84,3 +92,7 @@ requirements:
         text:
           en: "Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text"
           ja: "通った矢印を目立たせ、まだ見ていない場面を薄くする。まだ見ていない結末は、題名も中身も見せず、? だけを出す"
+      - id: SPEC-GAME-018
+        text:
+          en: "Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken."
+          ja: "通常の進行を実線、選び直しと @retry を破線で描く。共通のヒントから戻れる各問いへの道を示し、実際に通った道を目立たせる。"
