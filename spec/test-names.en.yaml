@@ -342,3 +342,6 @@
 "共通の失敗へ別の問いを経て進んだとき、直前にその失敗を選べた問いに戻る": "Returns from a shared failure to the last question that offered it even after an intervening question"
 "同じ循環に違う向きから入っても一度だけ知らせる": "Reports the same cycle only once for different entry points"
 "履歴がない再挑戦は標準の進行に従い、リンク切れを重ねて報告しない": "Uses default navigation without retry history and avoids duplicate broken link notices"
+"未閲覧の結末を作成者の地図で読んでも発表の地図では隠す": "Keeps unseen endings hidden during playback after reading them on the author map"
+"共通のヒントの戻り先を問いごとに示し、再生の履歴を保つ": "Shows returns from a shared hint by question and preserves playback history"
+"地図で選んだ場面の見出しへ原稿へ移動ボタンで移る": "Jumps to the selected scene heading with Go to source"

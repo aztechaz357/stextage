@@ -17,6 +17,7 @@ interface State {
   question: GameNode | undefined;
   askers: Map<string, GameNode>;
   forward: State | undefined;
+  retry?: State;
   exits: Set<State>;
   incoming: Set<State>;
 }
@@ -93,7 +94,7 @@ function reachable(nodes: GameNode[]) {
       const earlier =
         question ?? nodes.slice(0, nodes.indexOf(node)).findLast((q) => q.choices.length);
       const back = (failure && node.nextMode && question) || asker || earlier;
-      if (back) connect(back);
+      if (back) state.retry = connect(back);
     }
   }
   return [...states.values()];
@@ -101,6 +102,11 @@ function reachable(nodes: GameNode[]) {
 
 // @trace SPEC-GAME-019 SPEC-GAME-020
 export function checkFlow(game: Game): FlowFinding[] {
+  return inspectFlow(game).findings;
+}
+
+// @trace SPEC-GAME-022 SPEC-GAME-023
+export function inspectFlow(game: Game) {
   const places = new Map(
     [...game.nodeByScene].map(([scene, node]) => [
       node.id,
@@ -153,5 +159,5 @@ export function checkFlow(game: Game): FlowFinding[] {
     done.add(s);
   }
   for (const s of states) explore(s);
-  return findings;
+  return { findings, states };
 }

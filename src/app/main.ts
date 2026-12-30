@@ -165,7 +165,7 @@ async function show(source: Source, keep = false): Promise<void> {
   }
   old?.destroy();
   stage.replaceChildren(host);
-  setFlowCheck(deck.game, messages);
+  setFlowCheck(deck.game, messages, rendered);
   current = { deck: rendered, name: path.replace(/^.*\//, '').replace(/\.\w+$/, '') };
   document.title = `${rendered.title} - Stextage`;
   message.textContent = '';

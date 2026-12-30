@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 3 | 21 | Implemented |
+| [GAME Presentations you play](#game) | 3 | 24 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -277,6 +277,9 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-019](specification.md#spec-game-019) | Warn about scenes unreachable from the start, including supplements after endings. Follow choices, default and explicit next actions and retries with their actual question history. Exclude Back, map jumps and replay after an ending. |  |
 | Specification | [SPEC-GAME-020](specification.md#spec-game-020) | Show the cycle path. Warn if no choice or retry can lead to a finish. Report a loop driven by repeated → as a note if retry offers an exit. Omit ordinary retries and choice loops with exits. |  |
 | Specification | [SPEC-GAME-021](specification.md#spec-game-021) | Check flow in browser and VS Code game mode lists current findings by heading and source line on request without changing playback or repeating broken link notices. Omit the check from normal mode and exported HTML. |  |
+| Specification | [SPEC-GAME-022](specification.md#spec-game-022) | In Check flow, show all scenes, including unseen endings. Show the selected scene's content and distinguish choices, default steps, fixed next, Choose again and @retry. Explain returns from shared hints by question. |  |
+| Specification | [SPEC-GAME-023](specification.md#spec-game-023) | Show the reason for each finding in words and highlight its scenes and route when selected. Keep the player's position, history, traversed paths and hidden endings unchanged. |  |
+| Specification | [SPEC-GAME-024](specification.md#spec-game-024) | Only in VS Code, Go to source moves the cursor to the heading of the scene selected on the author map. |  |
 
 <a id="point"></a>
 

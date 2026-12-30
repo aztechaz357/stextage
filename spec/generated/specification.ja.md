@@ -120,6 +120,9 @@
 | <a id="spec-game-019"></a>**[SPEC-GAME-019](traceability-matrix.ja.md#spec-game-019)** | 先頭から到達できない場面は結末後の補足も含めて警告する。選択肢、標準の進行、next、選び直しを問いの履歴に従ってたどる。←、地図からの直接移動、結末からの再プレイは含めない。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
 | <a id="spec-game-020"></a>**[SPEC-GAME-020](traceability-matrix.ja.md#spec-game-020)** | 循環の経路を示し、選び直しても終了できない場合は警告する。→ だけでは循環しても選び直しで抜けられる場合は参考情報とする。出口のある選択肢や再挑戦による繰り返しは報告しない。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-021"></a>**[SPEC-GAME-021](traceability-matrix.ja.md#spec-game-021)** | ブラウザと VS Code のゲームモードで「フローを確認」を押したとき、現在の原稿の検証結果を見出しと行番号付きで一覧表示する。再生を変えず、リンク切れの通知を重ねない。通常モードと書き出した HTML には出さない。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-game-022"></a>**[SPEC-GAME-022](traceability-matrix.ja.md#spec-game-022)** | フローを確認すると未閲覧の結末を含む全場面が地図に並ぶ。選んだ場面の本文を表示し、選択肢、順送り、固定の next、選び直し、@retry を区別する。共通のヒントからの戻り先を問い別に示す。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-game-023"></a>**[SPEC-GAME-023](traceability-matrix.ja.md#spec-game-023)** | 検証結果の理由を言葉で示し、選ぶと該当する場面と経路を強調する。再生位置、履歴、通った道、未閲覧の結末の状態を変えない。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-game-024"></a>**[SPEC-GAME-024](traceability-matrix.ja.md#spec-game-024)** | VS Code だけで、作成者用の地図で選んだ場面の見出しに「原稿へ移動」で移る。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 

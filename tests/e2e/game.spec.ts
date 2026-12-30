@@ -433,6 +433,12 @@ test('ST-GAME-18 フローを確認しても進行は変わらず、通常モー
   await expect(result.locator('li').last()).toContainText(
     '15 行目 失敗 → 20 行目 ヒント → 15 行目 失敗',
   );
+  await result.locator('li button').last().click();
+  await expect(result.locator('.flow-canvas button.related')).toHaveCount(2);
+  await expect(result.locator('.flow-canvas path.related')).toHaveCount(2);
+  await expect(result.locator('article')).toContainText('別の方法を考えよう。');
+  await result.locator('li button').first().click();
+  await expect(result.locator('.flow-canvas button.related')).toHaveText(/まとめ/);
   await press(page, 'ArrowRight', 'Escape');
   await expect(result).toHaveCount(0);
   await at(page, 4);
@@ -450,6 +456,58 @@ test('ST-GAME-18 フローを確認しても進行は変わらず、通常モー
   await expect(page.getByRole('dialog')).toContainText(
     /すべての場面に到達|All scenes are reachable/,
   );
-  await page.getByRole('dialog').getByRole('button').click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /閉じる|Close/ })
+    .click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+// @verifies SPEC-GAME-022 SPEC-GAME-023
+test('ST-GAME-19 未閲覧の結末を作成者の地図で読んでも発表の地図では隠す', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(
+    page,
+    text
+      .replace('scene: alert', 'scene: ending')
+      .replace('scene: clear', 'scene: ending')
+      .replace('## まとめ', '右の本文'),
+  );
+  await page.locator('#check-flow').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('.flow-canvas button').filter({ hasText: '結末' })).toHaveCount(2);
+  await dialog.locator('.flow-canvas button').filter({ hasText: '着いた！' }).click();
+  await expect(dialog.locator('article')).toContainText('右の本文');
+  await expect(dialog.getByRole('button', { name: '原稿へ移動' })).toHaveCount(0);
+  await press(page, 'Escape', 'o');
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  for (const title of ['落ちた！', '着いた！'])
+    await expect(page.locator('h2', { hasText: title })).toBeHidden();
+});
+
+// @verifies SPEC-GAME-022 SPEC-GAME-023
+test('ST-GAME-20 共通のヒントの戻り先を問いごとに示し、再生の履歴を保つ', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await readFile(new URL('../retry.md', import.meta.url), 'utf8'));
+  await press(page, 'ArrowRight', '2', '1', 'ArrowRight');
+  await at(page, 4);
+  const taken = page.locator('.route-label[data-taken]');
+  await expect(taken).toHaveText(['次の問い', 'もう一度']);
+  await page.locator('#check-flow').click();
+  const dialog = page.getByRole('dialog');
+  for (const label of ['順送り', 'やり直す', 'next', '選び直す', '@retry'])
+    await expect(
+      dialog.locator('.flow-canvas > span').filter({ hasText: label }).first(),
+    ).toBeVisible();
+  await dialog.locator('.flow-canvas button').filter({ hasText: 'ヒント' }).click();
+  for (const question of ['問いA', '問いB'])
+    await expect(dialog.locator('article')).toContainText(
+      `@retry · 「${question}」から来た場合 → ${question}`,
+    );
+  await press(page, 'Escape');
+  await expect(taken).toHaveText(['次の問い', 'もう一度']);
+  await press(page, 'ArrowRight');
+  await at(page, 2);
+  await press(page, 'ArrowLeft');
+  await at(page, 4);
 });

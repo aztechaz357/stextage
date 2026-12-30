@@ -163,47 +163,195 @@ body.idle #toolbar:not(:hover, :focus-within) {
 body:not(:has(.viewport[data-game])) #check-flow {
   display: none;
 }
-#flow-results {
-  width: min(36rem, calc(100% - 32px));
+#flow-results[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(34%, 360px);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(94vw, 1360px);
+  height: 90vh;
   max-width: none;
-  max-height: 85vh;
+  max-height: none;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
   background: white;
+  color: #17262b;
   font:
-    16px / 1.5 system-ui,
+    15px / 1.5 system-ui,
     sans-serif;
   overflow-wrap: anywhere;
 }
-#flow-results h2 {
-  margin: 0 0 8px;
-  font-size: 1.25em;
+#flow-results::backdrop {
+  background: #112d35a8;
+}
+#flow-results header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #cadbd9;
+}
+#flow-results header h2 {
+  margin: 0;
+  font-size: 18px;
   color: #12454a;
+  outline: none;
+  flex-shrink: 0;
 }
-#flow-results ul {
-  padding: 0;
-  list-style: none;
-}
-#flow-results li {
-  margin: 10px 0;
-  padding: 10px 14px;
-  background: #fff3df;
-  border-left: 4px solid #a34c08;
-  border-radius: 4px;
-}
-#flow-results li[data-kind="forward"] {
-  background: #e8f5f5;
-  border-color: #00766a;
-}
-#flow-results strong {
-  display: block;
-  margin-bottom: 4px;
-  color: #17262b;
-}
-#flow-results button {
-  display: block;
+.flow-close {
   margin-left: auto;
+  flex-shrink: 0;
+  padding: 6px 14px;
+}
+#flow-results section {
+  overflow: auto;
+  background: radial-gradient(#d5e1df 1px, transparent 1px) 0 0 / 18px 18px #f4f8f7;
+}
+.flow-canvas {
+  position: relative;
+  margin: auto;
+}
+.flow-card {
+  position: absolute;
+  padding: 5px 10px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px #1233;
+}
+.flow-canvas small {
+  color: #486568;
+}
+.flow-canvas b,
+.flow-canvas > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-#flow-results li span span {
-  display: inline-block;
+.flow-card[aria-pressed="true"] {
+  background: #12454a;
+  color: white;
+}
+.flow-card.related {
+  outline: 3px solid #c87216;
+}
+.flow-card[aria-pressed="true"] small {
+  color: #d5f3ed;
+}
+.flow-canvas svg > path {
+  fill: none;
+  stroke: #617986;
+  stroke-width: 1.8;
+}
+.flow-canvas svg > path.related {
+  stroke: #a14a08;
+  stroke-width: 2.5;
+}
+.flow-canvas > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 82px;
+  border: 1px solid #cadbd9;
+  background: white;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 1px 4px;
+  color: #354c54;
+}
+.flow-canvas > span.related {
+  background: #fff3df;
+  color: #893900;
+  border-color: #a14a08;
+}
+#flow-results aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid #cadbd9;
+}
+#flow-results aside > ul {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  max-height: 40%;
+  overflow: auto;
+  border-bottom: 1px solid #cadbd9;
+}
+#flow-results article > button,
+#flow-results aside > ul button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  margin: 4px 0;
+  font-size: 14px;
+}
+#flow-results aside > ul button {
+  background: #fff3df;
+  color: #6d370a;
+  border: 1px solid transparent;
+  border-left: 4px solid #a34c08;
+}
+#flow-results :where(aside > ul) strong {
+  display: block;
+}
+#flow-results li[data-kind="forward"] button {
+  background: #e8f5f5;
+  color: #12454a;
+  border-left-color: #00766a;
+}
+#flow-results aside > ul button:is(:hover, [aria-pressed="true"]) {
+  border-color: currentColor;
+}
+#flow-results article {
+  padding: 16px;
+  overflow: auto;
+}
+#flow-results article > strong {
+  color: #426166;
+  font-size: 14px;
+}
+#flow-results article table {
+  overflow-wrap: normal;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#flow-results article :is(td, th) {
+  padding: 4px;
+  border-bottom: 1px solid #cadbd9;
+}
+#flow-results article > div {
+  margin: 12px 0;
+  overflow: auto;
+}
+#flow-results article :is(img, svg) {
   max-width: 100%;
+  height: auto;
+}
+#flow-results article :is(h1, h2, h3) {
+  margin: 0;
+  font-size: 19px;
+  color: #17262b;
+}
+@media (max-width: 760px) {
+  #flow-results[open] {
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(0, 3fr) minmax(0, 2fr);
+  }
+  #flow-results header {
+    padding: 8px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  #flow-results header h2 {
+    font-size: 15px;
+  }
+  #flow-results aside {
+    border-top: 1px solid #cadbd9;
+  }
+  #flow-results aside > ul,
+  #flow-results article {
+    padding: 6px 12px;
+  }
 }
