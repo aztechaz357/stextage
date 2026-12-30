@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 2 | 18 | Implemented |
+| [GAME Presentations you play](#game) | 3 | 21 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -267,6 +267,16 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-006](specification.md#spec-game-006) | Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost and endings above and below it, and failures farther out. Arrows with the words of the choices connect them |  |
 | Specification | [SPEC-GAME-007](specification.md#spec-game-007) | Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text |  |
 | Specification | [SPEC-GAME-018](specification.md#spec-game-018) | Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken. |  |
+
+### REQ-GAME-03 Authors can check the paths through a game before sharing it
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-03** | **Authors can check the paths through a game before sharing it** | ✅ Implemented |
+| Reason |  | Even when every link works, some scenes may be unreachable or a player may get stuck |  |
+| Specification | [SPEC-GAME-019](specification.md#spec-game-019) | Warn about scenes unreachable from the start, including supplements after endings. Follow choices, default and explicit next actions and retries with their actual question history. Exclude Back, map jumps and replay after an ending. |  |
+| Specification | [SPEC-GAME-020](specification.md#spec-game-020) | Show the cycle path. Warn if no choice or retry can lead to a finish. Report a loop driven by repeated → as a note if retry offers an exit. Omit ordinary retries and choice loops with exits. |  |
+| Specification | [SPEC-GAME-021](specification.md#spec-game-021) | Check flow in browser and VS Code game mode lists current findings by heading and source line on request without changing playback or repeating broken link notices. Omit the check from normal mode and exported HTML. |  |
 
 <a id="point"></a>
 

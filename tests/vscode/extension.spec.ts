@@ -509,3 +509,20 @@ test('ST-VSCODE-14 失敗からヒントへ進み、最後に選んだ問いへ�
   await window.keyboard.press('ArrowRight');
   await expect(view).toHaveAttribute('data-stop', '2');
 });
+
+// @verifies SPEC-GAME-019 SPEC-GAME-021
+test('ST-VSCODE-15 フローの検証結果が原稿の編集に追従する', async ({ window, folder }) => {
+  await cp(join(root, 'tests/retry.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  await talk.getByRole('button', { name: 'Check flow' }).click();
+  const result = talk.getByRole('dialog', { name: 'Flow check' });
+  await expect(result).toContainText('Line 27 まとめ');
+  await window.locator('.monaco-editor .view-lines').first().click();
+  await window.keyboard.press('Control+End');
+  await window.keyboard.press('ArrowUp');
+  await window.keyboard.press('End');
+  await window.keyboard.type('X');
+  await expect(result).toContainText('まとめX');
+  await result.getByRole('button', { name: 'Close' }).click();
+  await expect(result).toHaveCount(0);
+});

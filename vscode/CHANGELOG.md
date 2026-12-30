@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.23.0
+
+- In game mode, **Check flow** lists unreachable scenes and loops with headings and line numbers. The list updates as you edit.
+
 ## 0.22.0
 
 - Game mode now follows a valid `next` on an `alert` scene. Earlier versions showed a warning and ignored it. Remove `next` from existing failure scenes to keep the default return to the question.

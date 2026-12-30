@@ -159,3 +159,51 @@ body.idle #toolbar:not(:hover, :focus-within) {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+body:not(:has(.viewport[data-game])) #check-flow {
+  display: none;
+}
+#flow-results {
+  width: min(36rem, calc(100% - 32px));
+  max-width: none;
+  max-height: 85vh;
+  background: white;
+  font:
+    16px / 1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+#flow-results h2 {
+  margin: 0 0 8px;
+  font-size: 1.25em;
+  color: #12454a;
+}
+#flow-results ul {
+  padding: 0;
+  list-style: none;
+}
+#flow-results li {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: #fff3df;
+  border-left: 4px solid #a34c08;
+  border-radius: 4px;
+}
+#flow-results li[data-kind="forward"] {
+  background: #e8f5f5;
+  border-color: #00766a;
+}
+#flow-results strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #17262b;
+}
+#flow-results button {
+  display: block;
+  margin-left: auto;
+}
+
+#flow-results li span span {
+  display: inline-block;
+  max-width: 100%;
+}

@@ -2,6 +2,7 @@ import indexHtml from '../../index.html?raw';
 import '../app/app.css';
 import { askInclude } from '../app/ask.ts';
 import { exportHtml } from '../app/export.ts';
+import { setFlowCheck } from '../app/flow-check.ts';
 import { messagesFor, pickLanguage, translatePage } from '../app/messages.ts';
 import { renderDeck } from '../app/render.ts';
 import { onClick, setPressed, wakeToolbar } from '../app/toolbar.ts';
@@ -141,6 +142,7 @@ async function show({ path, text, language, line }: Source): Promise<void> {
     stage?.remove();
     player = started;
     stage = next;
+    setFlowCheck(parsed.game, messages);
     if (line !== undefined) player.goToLine(line);
     deck = rendered;
     message.textContent = '';

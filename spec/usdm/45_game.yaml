@@ -96,3 +96,24 @@ requirements:
         text:
           en: "Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken."
           ja: "通常の進行を実線、選び直しと @retry を破線で描く。共通のヒントから戻れる各問いへの道を示し、実際に通った道を目立たせる。"
+  - id: REQ-GAME-03
+    text:
+      en: "Authors can check the paths through a game before sharing it"
+      ja: "書き手が配布前にゲームの経路を確認できること"
+    reason:
+      en: "Even when every link works, some scenes may be unreachable or a player may get stuck"
+      ja: "リンク先がすべて存在しても、読めない場面や、最後まで進めない経路ができるため"
+    status: implemented
+    specs:
+      - id: SPEC-GAME-019
+        text:
+          en: "Warn about scenes unreachable from the start, including supplements after endings. Follow choices, default and explicit next actions and retries with their actual question history. Exclude Back, map jumps and replay after an ending."
+          ja: "先頭から到達できない場面は結末後の補足も含めて警告する。選択肢、標準の進行、next、選び直しを問いの履歴に従ってたどる。←、地図からの直接移動、結末からの再プレイは含めない。"
+      - id: SPEC-GAME-020
+        text:
+          en: "Show the cycle path. Warn if no choice or retry can lead to a finish. Report a loop driven by repeated → as a note if retry offers an exit. Omit ordinary retries and choice loops with exits."
+          ja: "循環の経路を示し、選び直しても終了できない場合は警告する。→ だけでは循環しても選び直しで抜けられる場合は参考情報とする。出口のある選択肢や再挑戦による繰り返しは報告しない。"
+      - id: SPEC-GAME-021
+        text:
+          en: "Check flow in browser and VS Code game mode lists current findings by heading and source line on request without changing playback or repeating broken link notices. Omit the check from normal mode and exported HTML."
+          ja: "ブラウザと VS Code のゲームモードで「フローを確認」を押したとき、現在の原稿の検証結果を見出しと行番号付きで一覧表示する。再生を変えず、リンク切れの通知を重ねない。通常モードと書き出した HTML には出さない。"
