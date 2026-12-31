@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.27.0
+
+- Use `<!-- next-if: Customer satisfaction >= 70 #busy-shop -->` before a scene heading to set its next scene using current values. The map and Check flow show the conditional routes and the default route.
+
 ## 0.26.0
 
 - Declare game values such as a budget with `<!-- state: Budget=100000 -->` and change them on arrival with `<!-- effect: Budget-=48000 -->` before a scene heading. Current values stay visible during play and are restored when you go back or retry.

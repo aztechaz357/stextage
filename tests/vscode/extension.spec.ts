@@ -620,3 +620,22 @@ test('ST-VSCODE-18 ゲームの現在値を表示し、選び直すと選択前�
   await expect(view).toHaveAttribute('data-stop', '1');
   await expect(state).toHaveText(/Budget.*100,000.*Customer satisfaction.*50/s);
 });
+
+// @verifies SPEC-GAME-034
+test('ST-VSCODE-19 現在値に応じた結末を予告し、ノートの次へボタンでその結末に進む', async ({
+  app,
+  window,
+  folder,
+}) => {
+  await cp(join(root, 'examples/game-next-if.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const current = talk.locator('.page[data-current] h2');
+  for (const key of ['ArrowRight', '4', 'ArrowRight']) await window.keyboard.press(key);
+  await expect(current).toHaveText('Closing review');
+
+  const [popup] = await Promise.all([app.waitForEvent('window'), window.keyboard.press('p')]);
+  const notes = popup.frameLocator('iframe.webview.ready').frameLocator('#active-frame');
+  await expect(notes.locator('#next-title')).toHaveText('Booming shop');
+  await notes.getByRole('button', { name: 'Next' }).click();
+  await expect(current).toHaveText('Booming shop');
+});

@@ -1,5 +1,6 @@
 import type { Route } from '../core/flow.ts';
 import type { GameNode } from '../core/game.ts';
+import { conditionText } from '../core/game-state.ts';
 import type { Size } from '../core/layout.ts';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -11,7 +12,7 @@ export interface Journey {
   /** 同じ順番の道を並べ直す。通った印は残す */
   place(routes: Route[]): void;
   /** 箱から箱へ進んだ */
-  travel(from: string, to: string, retry: boolean): void;
+  travel(from: string, to: string, retry: boolean, condition?: number, fallback?: boolean): void;
   /** 着いた箱を、見たことにする。演出は、着くたびに出す */
   arrive(scene: string): void;
   /** 箱を離れる */
@@ -27,8 +28,18 @@ function routeLabel(text: string): HTMLElement {
 
 // @trace SPEC-GAME-026
 /** フォントに応じて折り返すので、表示と同じ面で測る */
-export function measureRouteLabels(world: HTMLElement, nodes: GameNode[]): Map<string, Size> {
-  const text = new Set(nodes.flatMap(({ choices }) => choices.map(({ label }) => label)));
+export function measureRouteLabels(
+  world: HTMLElement,
+  nodes: GameNode[],
+  defaultLabel?: string,
+): Map<string, Size> {
+  const text = new Set(
+    nodes.flatMap(({ choices, conditionalNext }) => [
+      ...choices.map(({ label }) => label),
+      ...(conditionalNext?.map(conditionText) ?? []),
+    ]),
+  );
+  if (defaultLabel && nodes.some((node) => node.conditionalNext?.length)) text.add(defaultLabel);
   text.delete('');
   const labels = [...text].map((label) => [label, routeLabel(label)] as const);
   world.append(...labels.map(([, el]) => el));
@@ -39,7 +50,7 @@ export function measureRouteLabels(world: HTMLElement, nodes: GameNode[]): Map<s
   return sizes;
 }
 
-// @trace SPEC-GAME-005 SPEC-GAME-007 SPEC-GAME-018
+// @trace SPEC-GAME-005 SPEC-GAME-007 SPEC-GAME-018 SPEC-GAME-035
 export function createJourney(
   viewport: HTMLElement,
   world: HTMLElement,
@@ -62,6 +73,8 @@ export function createJourney(
   const drawn = routes.map((route) => {
     const group = document.createElementNS(SVG, 'g');
     group.toggleAttribute('data-back', !!route.retry);
+    group.toggleAttribute('data-default', !!route.fallback);
+    if (route.condition !== undefined) group.dataset.condition = String(route.condition);
     const path = document.createElementNS(SVG, 'path');
     const tip = document.createElementNS(SVG, 'path');
     tip.classList.add('tip');
@@ -90,11 +103,21 @@ export function createJourney(
   return {
     nodeOf,
     place,
-    travel(from, to, retry) {
+    travel(from, to, retry, condition, fallback) {
       // 着ききる前に次を選んでも、通った場面として残す
       for (const el of parts(from)) el.setAttribute('data-seen', '');
-      for (const { route, group, label } of drawn) {
-        if (route.from !== from || route.to !== to || !!route.retry !== retry) continue;
+      const matching = drawn.filter(
+        ({ route }) =>
+          route.from === from &&
+          route.to === to &&
+          !!route.retry === retry &&
+          route.condition === condition,
+      );
+      const taken = matching.filter(({ route }) => !!route.fallback === !!fallback);
+      // 標準の進行と選び直しが同じ問いへ戻る場合は、矢印を共有する。
+      for (const { group, label } of taken.length || !retry || fallback !== undefined
+        ? taken
+        : matching) {
         group.setAttribute('data-taken', '');
         label?.setAttribute('data-taken', '');
         // 通った道を、通っていない道の上に重ねる

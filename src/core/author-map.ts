@@ -3,11 +3,19 @@ import { columnsOf, type Link, linksOf } from './flow.ts';
 import type { Game, GameNode } from './game.ts';
 
 interface Branch extends Link {
-  mode: 'choice' | 'fixed' | 'sequential' | 'retry' | 'again' | 'fallback';
+  mode:
+    | 'choice'
+    | 'fixed'
+    | 'sequential'
+    | 'retry'
+    | 'again'
+    | 'fallback'
+    | 'conditional'
+    | 'default';
   via?: string;
 }
 
-// @trace SPEC-GAME-022 SPEC-GAME-023
+// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-035
 export function authorMap(game: Game) {
   const { findings, states } = inspectFlow(game);
   const links = linksOf(game.nodes);
@@ -19,8 +27,13 @@ export function authorMap(game: Game) {
     const step = node.nextMode === 'fixed' ? 'fixed' : 'sequential';
     const again = node.nextMode === 'retry' ? 'retry' : 'again';
     // 未到達の場面には検証時の履歴がないため、原稿で指定された道を使う。
-    for (const link of links.filter((l) => l.from === from)) {
-      if (link.label !== undefined) branches.push({ ...link, mode: 'choice' });
+    const outgoing = links.filter((link) => link.from === from);
+    for (const link of outgoing) {
+      if (link.condition !== undefined)
+        branches.push({ ...link, mode: 'conditional', ...(link.retry && { via: link.to }) });
+      else if (link.fallback)
+        branches.push({ ...link, mode: 'default', ...(link.retry && { via: link.to }) });
+      else if (link.label !== undefined) branches.push({ ...link, mode: 'choice' });
       else if (!visited.has(from) || (link.retry && !visited.has(link.to))) {
         if (link.retry) branches.push({ ...link, mode: again, via: link.to });
         else branches.push({ ...link, mode: node.nextMode === 'retry' ? 'fallback' : step });
@@ -41,13 +54,17 @@ export function authorMap(game: Game) {
       });
     }
     for (const { question, forward, retry } of states.filter((s) => s.node === node)) {
-      if (forward) {
+      if (forward && !node.conditionalNext?.length) {
         if (node.nextMode === 'retry')
           add(forward.node, question ? 'retry' : 'fallback', question?.id);
         else if (forward !== retry || node.nextMode === 'fixed' || node.kind !== 'alert')
           add(forward.node, step);
       }
-      if (retry) add(retry.node, 'again', question?.id);
+      if (
+        retry &&
+        !outgoing.some((link) => link.fallback && link.retry && link.to === retry.node.id)
+      )
+        add(retry.node, 'again', question?.id);
     }
   }
   return { findings, ...position(columnsOf(game.nodes, links), branches) };

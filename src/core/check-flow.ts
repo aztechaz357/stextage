@@ -17,12 +17,13 @@ interface State {
   question: GameNode | undefined;
   askers: Map<string, GameNode>;
   forward: State | undefined;
+  conditional: Set<State>;
   retry?: State;
   exits: Set<State>;
   incoming: Set<State>;
 }
 
-// @trace SPEC-GAME-019 SPEC-GAME-020
+// @trace SPEC-GAME-019 SPEC-GAME-020 SPEC-GAME-036
 /** 地図上の破線をすべて使うと、共通のヒントから未訪問の問いに移れてしまう。 */
 function reachable(nodes: GameNode[]) {
   const byId = new Map(nodes.map((node) => [node.id, node]));
@@ -38,7 +39,10 @@ function reachable(nodes: GameNode[]) {
     }
   }
   const initial = new Map<string, GameNode>();
-  for (const { next } of nodes) {
+  for (const next of nodes.flatMap(({ next, conditionalNext }) => [
+    next,
+    ...(conditionalNext?.map(({ to }) => to) ?? []),
+  ])) {
     if (!next) continue;
     const result = byId.get(next);
     const candidates = sources.get(next);
@@ -56,7 +60,15 @@ function reachable(nodes: GameNode[]) {
     const key = [node.id, question?.id, ...Array.from(askers.values(), (q) => q.id)].join('/');
     let state = states.get(key);
     if (!state) {
-      state = { node, question, askers, forward: undefined, exits: new Set(), incoming: new Set() };
+      state = {
+        node,
+        question,
+        askers,
+        forward: undefined,
+        conditional: new Set(),
+        exits: new Set(),
+        incoming: new Set(),
+      };
       states.set(key, state);
     }
     return state;
@@ -90,6 +102,11 @@ function reachable(nodes: GameNode[]) {
       (failure && node.nextMode !== 'fixed' && asker) ||
       (node.next && byId.get(node.next));
     if (target) state.forward = connect(target);
+    // 条件の成立範囲を計算せず、原稿に書かれた候補をすべて調べる。
+    for (const { to } of node.conditionalNext ?? []) {
+      const candidate = to === '@retry' ? question : byId.get(to);
+      if (candidate) state.conditional.add(connect(candidate));
+    }
     if (failure || node.kind === 'warn') {
       const earlier =
         question ?? nodes.slice(0, nodes.indexOf(node)).findLast((q) => q.choices.length);
@@ -105,7 +122,7 @@ export function checkFlow(game: Game): FlowFinding[] {
   return inspectFlow(game).findings;
 }
 
-// @trace SPEC-GAME-022 SPEC-GAME-023
+// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-036
 export function inspectFlow(game: Game) {
   const places = new Map(
     [...game.nodeByScene].map(([scene, node]) => [
@@ -151,7 +168,7 @@ export function inspectFlow(game: Game) {
     stack.set(s, stack.size);
     // 出口がある場合は、選択や選び直しを挟まず → だけで回る経路に絞る。
     if (finish.has(s)) {
-      if (s.forward && finish.has(s.forward)) explore(s.forward);
+      for (const next of [s.forward, ...s.conditional]) if (next && finish.has(next)) explore(next);
     } else {
       for (const next of s.exits) explore(next);
     }

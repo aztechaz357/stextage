@@ -1,5 +1,11 @@
 import type { Token, Tokens } from 'marked';
-import type { GameStateValue, StateWarning } from './game-state.ts';
+import {
+  applyStateDirectives,
+  type ConditionalNext,
+  type ConditionWarning,
+  type GameStateValue,
+  type StateWarning,
+} from './game-state.ts';
 import type { Scene } from './parse.ts';
 
 /** 選んだ結果の場面の種類。alert は失敗、warn は代償のある前進、clear はクリア、ending は話の終わり */
@@ -22,6 +28,7 @@ export interface GameNode {
   next?: string;
   /** @retry のときは、戻る履歴がない場合に限り next を使う。 */
   nextMode?: 'fixed' | 'retry';
+  conditionalNext?: ConditionalNext[];
   initialState?: GameStateValue[];
   effects?: GameStateValue[];
 }
@@ -42,6 +49,7 @@ export interface Game {
   nodeByScene: ReadonlyMap<Scene, GameNode>;
   nextWarnings: ReadonlyMap<Scene, NextWarning>;
   stateWarnings: Map<Scene, StateWarning[]>;
+  conditionWarnings: Map<Scene, ConditionWarning[]>;
   /** 選択肢の一覧と、項目ごとの行き先の場面 */
   choices: ReadonlyMap<Token, string[]>;
   /** どれを選んでも同じ場面へ進む一覧。わざとそうしたものは除く */
@@ -60,6 +68,8 @@ export function readGame(
   /** 前に `<!-- same -->` と書いてある一覧 */
   meantSame: ReadonlySet<Token>,
   layout: GameLayout = DEFAULT_GAME_LAYOUT,
+  declarations: string[] = [],
+  effectsByScene: ReadonlyMap<Scene, string[]> = new Map(),
 ): Game | undefined {
   const { ids, targets } = numberScenes(scenes);
   if (![...ids.keys()].some((scene) => scene.kind)) return;
@@ -101,6 +111,10 @@ export function readGame(
   }
   const nodes = drafts.map(({ node }) => node);
   const nextWarnings = new Map<Scene, NextWarning>();
+  const destination = (target: string) => {
+    const id = targets.get(decode(target.slice(1)).toLowerCase());
+    return id && nodeOf.get(id);
+  };
   for (const [i, { node, scene }] of drafts.entries()) {
     const target = scene.nextTarget;
     if (node.choices.length || node.kind === 'ending') {
@@ -109,10 +123,8 @@ export function readGame(
     }
     if (target?.toLowerCase() === '@retry') node.nextMode = 'retry';
     else if (target !== undefined) {
-      const name = decode(target.slice(1)).toLowerCase();
-      const id = targets.get(name);
-      const to = id && nodeOf.get(id);
-      if (!name || !to) nextWarnings.set(scene, 'missing');
+      const to = destination(target);
+      if (target === '#' || !to) nextWarnings.set(scene, 'missing');
       else if (to === node.id) nextWarnings.set(scene, 'self');
       else {
         node.next = to;
@@ -124,15 +136,18 @@ export function readGame(
     const next = nodes.slice(i + 1).find(({ id, kind }) => kind !== 'alert' && !chosen.has(id));
     if (next) node.next = next.id;
   }
-  return {
+  const game: Game = {
     layout,
     nodes,
     nodeByScene: new Map(drafts.map(({ scene, node }) => [scene, node])),
     choices,
     nextWarnings,
+    conditionWarnings: new Map(),
     stateWarnings: new Map(),
     ...findHoles([...ids.keys()], choices, meantSame),
   };
+  applyStateDirectives(game, declarations, effectsByScene, destination);
+  return game;
 }
 
 // @trace SPEC-GAME-011

@@ -6,6 +6,41 @@ export interface GameStateValue {
   value: number;
 }
 
+const COMPARISONS = {
+  '<': (a: number, b: number) => a < b,
+  '<=': (a: number, b: number) => a <= b,
+  '==': (a: number, b: number) => a === b,
+  '!=': (a: number, b: number) => a !== b,
+  '>=': (a: number, b: number) => a >= b,
+  '>': (a: number, b: number) => a > b,
+};
+
+export interface ConditionalNext extends GameStateValue {
+  operator: keyof typeof COMPARISONS;
+  to: string;
+}
+
+export interface ConditionWarning {
+  item: string;
+  reason: 'invalid' | 'undeclared' | 'missing' | 'self' | 'conflict';
+}
+
+export const conditionText = ({ name, operator, value }: ConditionalNext) =>
+  [name, operator, value].join(' ');
+
+// @trace SPEC-GAME-034
+export function matchingCondition(
+  conditions: readonly ConditionalNext[] | undefined,
+  values: ReadonlyMap<string, number>,
+): number {
+  return (
+    conditions?.findIndex(({ name, operator, value }) => {
+      const current = values.get(name);
+      return current !== undefined && COMPARISONS[operator](current, value);
+    }) ?? -1
+  );
+}
+
 export interface StateWarning {
   directive: 'state' | 'effect';
   item: string;
@@ -17,6 +52,7 @@ export function applyStateDirectives(
   game: Game,
   declarations: string[],
   effectsByScene: ReadonlyMap<Scene, string[]>,
+  destination: (target: string) => string | undefined,
 ): void {
   const [first] = game.nodeByScene;
   if (!first) return;
@@ -30,6 +66,36 @@ export function applyStateDirectives(
     if (!node) continue;
     const effects = readValues(directives, scene, game.stateWarnings, declared);
     if (effects.length) node.effects = effects;
+  }
+  applyConditionalNext(game, declared, destination);
+}
+
+// @trace SPEC-GAME-033
+function applyConditionalNext(
+  game: Game,
+  declared: ReadonlySet<string>,
+  destination: (target: string) => string | undefined,
+): void {
+  const syntax = /^([^=<>]+?)\s*(<=|==|!=|>=|<|>)\s*([+-]?\d+)\s+(#[^\r\n]+|@retry)$/i;
+  for (const [scene, node] of game.nodeByScene) {
+    const conditions: ConditionalNext[] = [];
+    const warnings: ConditionWarning[] = [];
+    for (const item of scene.nextConditions ?? []) {
+      const [, rawName, rawOperator, amount, target] = syntax.exec(item) ?? [];
+      const name = rawName?.trim();
+      const operator = rawOperator as ConditionalNext['operator'];
+      const value = Number(amount);
+      const to = target?.toLowerCase() === '@retry' ? '@retry' : target && destination(target);
+      if (node.choices.length || node.kind === 'ending')
+        warnings.push({ item, reason: 'conflict' });
+      else if (!name || !Number.isSafeInteger(value)) warnings.push({ item, reason: 'invalid' });
+      else if (!declared.has(name)) warnings.push({ item, reason: 'undeclared' });
+      else if (!to) warnings.push({ item, reason: 'missing' });
+      else if (to === node.id) warnings.push({ item, reason: 'self' });
+      else conditions.push({ name, operator, value, to });
+    }
+    if (conditions.length) node.conditionalNext = conditions;
+    if (warnings.length) game.conditionWarnings.set(scene, warnings);
   }
 }
 

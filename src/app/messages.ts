@@ -83,6 +83,18 @@ const english = {
       duplicate: `Duplicate entry "${item}" in ${directive}. The first valid entry takes priority.`,
       undeclared: `Undeclared name in effect entry "${item}". Add its initial value to state.`,
     })[reason],
+  defaultRoute: 'Default',
+  conditionWarning: (
+    reason: 'invalid' | 'undeclared' | 'missing' | 'self' | 'conflict',
+    item: string,
+  ) =>
+    ({
+      invalid: `Invalid next-if condition “${item}”. Use a comparison operator and a safe integer.`,
+      undeclared: `Undeclared state name in next-if condition “${item}”.`,
+      missing: `The heading in next-if condition “${item}” was not found.`,
+      self: `The destination in next-if condition “${item}” is this scene.`,
+      conflict: `Choices and endings take priority over next-if condition “${item}”.`,
+    })[reason],
   nextWarning: {
     missing: 'The heading in next was not found. Check the link.',
     self: 'The next destination is this scene. Choose a different scene.',
@@ -174,6 +186,18 @@ const japanese: Messages = {
       invalid: `${directive} の「${item}」は無効です。この指定で使える演算子と整数を書いてください。`,
       duplicate: `${directive} の「${item}」は重複しています。最初の有効な項目を使います。`,
       undeclared: `effect の「${item}」には未宣言の名前があります。初期値を state に書いてください。`,
+    })[reason],
+  defaultRoute: '既定',
+  conditionWarning: (
+    reason: 'invalid' | 'undeclared' | 'missing' | 'self' | 'conflict',
+    item: string,
+  ) =>
+    ({
+      invalid: `next-if の条件「${item}」が不正です。比較演算子と安全な整数を使ってください。`,
+      undeclared: `next-if の条件「${item}」に未宣言の名前があります。`,
+      missing: `next-if の条件「${item}」の行き先が見つかりません。`,
+      self: `next-if の条件「${item}」の行き先がこの場面です。`,
+      conflict: `next-if の条件「${item}」よりも選択肢、結末の動きが優先されます。`,
     })[reason],
   nextWarning: {
     missing: 'next の行き先が見つかりません。見出しへのリンクを確認してください。',

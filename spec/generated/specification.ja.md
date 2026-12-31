@@ -131,6 +131,10 @@
 | <a id="spec-game-030"></a>**[SPEC-GAME-030](traceability-matrix.ja.md#spec-game-030)** | 書き方や数値が不正な項目、名前の重複、未宣言の値への変更は警告して無視し、有効な項目はそのまま使う。 | [REQ-GAME-04](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-031"></a>**[SPEC-GAME-031](traceability-matrix.ja.md#spec-game-031)** | 再生で場面に入るたびに一度だけ増減する。← は直前の値に、選び直す操作と @retry は選択直前の値に戻す。同じ場面のページ送り、地図からの直接移動、配置変更、再描画では値を変えない。 | [REQ-GAME-04](requirements-spec.ja.md#game) | 機能 | UT 1、ST 4 | ✅ 実装済 |
 | <a id="spec-game-032"></a>**[SPEC-GAME-032](traceability-matrix.ja.md#spec-game-032)** | ブラウザ、書き出した HTML、VS Code の再生中に、宣言順で現在値を常に表示する。通常モードと初期値の指定がない原稿では表示しない。 | [REQ-GAME-04](requirements-spec.ja.md#game) | 機能 | ST 4 | ✅ 実装済 |
+| <a id="spec-game-033"></a>**[SPEC-GAME-033](traceability-matrix.ja.md#spec-game-033)** | 見出し直前の next-if コメントを原稿順で読み取る。state で宣言した値を <、<=、==、!=、>=、> のいずれかで符号付きの安全な整数と比較し、見出しリンクまたは @retry を行き先にできる。不正な条件、未宣言の名前、存在しない行き先、自分自身への指定、選択肢のある場面や結末での指定は行ごとに警告して無視する。通常モードでは原稿順に進む。 | [REQ-GAME-05](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-034"></a>**[SPEC-GAME-034](traceability-matrix.ja.md#spec-game-034)** | 現在の場面の effect の適用後、行き先の effect の適用前の値を使い、原稿順で最初に合う条件に従う。どの条件にも合わなければ next、それがなければ標準動作に従う。条件に合った @retry に選択履歴がなければ警告して next があればその指定に、なければ標準動作に従う。発表者ノートの予告は「次へ」の移動先と一致し、同じ場面のページ送りを優先する。戻る操作や選び直しの後は復元された値で改めて判定する。 | [REQ-GAME-05](requirements-spec.ja.md#game) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-game-035"></a>**[SPEC-GAME-035](traceability-matrix.ja.md#spec-game-035)** | 地図のすべての配置で各条件の道と既定の道を区別する。プレイヤー用の地図では実際に通った道だけを強調する。 | [REQ-GAME-05](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-036"></a>**[SPEC-GAME-036](traceability-matrix.ja.md#spec-game-036)** | フローの確認では数値を列挙せず、条件による行き先と既定の行き先の候補を、問いの履歴に従ってすべてたどる。 | [REQ-GAME-05](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 

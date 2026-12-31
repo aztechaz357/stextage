@@ -81,6 +81,8 @@ flowchart TD
 
 `core/game-state.ts` records initial values on the first game node and changes on individual nodes. When play advances, `viewer/player.ts` uses `viewer/game-values.ts` to compute the next values and keeps the previous values in the navigation history. Back restores the last entry. Retry restores the entry from just before the choice. Exported HTML starts from the initial values.
 
+The core resolves conditional destinations when reading the game. The viewer uses the same decision for the forward button and navigation, using the current scene’s values. The core also exposes all conditional and default routes to map layout and flow validation. Flow validation explores scene and question history without enumerating numerical values.
+
 ### 4.3 Arrangement
 
 1. Put `#` in the center and the `##` scenes on an ellipse around it. Widen the ellipse while anything overlaps.

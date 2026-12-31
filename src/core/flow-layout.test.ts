@@ -200,3 +200,36 @@ describe('UT-ROUTE 選んで進む発表の地図の衝突回避', () => {
     }
   });
 });
+
+// @verifies SPEC-GAME-035
+describe('UT-NEXTMAP 条件付きの候補と既定経路の地図', () => {
+  it('どの配置でも同じ行き先への条件付き経路と既定経路を分ける', () => {
+    const { game, scenes } = parseDeck(`<!-- state: 得点=70 -->
+## 問い
+
+- [進む](#判定)
+
+<!-- scene: warn -->
+<!-- next-if: 得点 >= 70 #成功 -->
+<!-- next-if: 得点 == 70 @retry -->
+<!-- next: #成功 -->
+## 判定
+
+<!-- scene: ending -->
+## 成功`);
+    if (!game) throw Error('ゲームモードの原稿が必要です');
+    for (const style of styles) {
+      const { routes } = layoutFlow(sized(scenes, []), game.nodes, style, new Map(), '既定');
+      const paths = routes.filter(({ from }) => from === '1');
+      expect(
+        paths.map(({ to, condition, fallback, label }) => [to, condition, fallback, label]),
+      ).toEqual([
+        ['2', 0, undefined, '得点 >= 70'],
+        ['0', 1, undefined, '得点 == 70'],
+        ['2', undefined, true, '既定'],
+        ['0', undefined, undefined, undefined],
+      ]);
+      expect(new Set(paths.map(({ path }) => path)).size).toBe(paths.length);
+    }
+  });
+});

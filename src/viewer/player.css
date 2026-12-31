@@ -422,6 +422,10 @@
 .viewport[data-mode] .page:not([data-current]) .retry-notice {
   display: none;
 }
+/* 失敗の場面では、条件で進めるときだけ進むボタンを見せる。 */
+.viewport[data-mode]:not([data-conditional-proceed]) button[data-conditional-proceed] {
+  display: none;
+}
 .page .notice {
   padding: 8px 16px;
   border-radius: 8px;

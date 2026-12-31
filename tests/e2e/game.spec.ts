@@ -871,3 +871,110 @@ test('ST-GAME-27 書き出した HTML でも現在値を表示し、選び直せ
   await at(exported, 1);
   await expect(state).toHaveText(/100,000.*50/s);
 });
+
+async function conditionalExample(lang: 'ja' | 'en') {
+  return readFile(
+    new URL(`../../examples/game-next-if${lang === 'ja' ? '.ja' : ''}.md`, import.meta.url),
+    'utf8',
+  );
+}
+
+// @verifies SPEC-GAME-034 SPEC-GAME-035
+test('ST-GAME-28 予告と同じ結末へ進み、どの地図の配置でも通った条件の道だけを強調する', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await conditionalExample('ja'), 'ja');
+  const [notes] = await Promise.all([page.waitForEvent('popup'), press(page, 'p')]);
+  const current = page.locator('.page[data-current] h2');
+  const preview = notes.locator('#next-title');
+
+  await press(page, 'ArrowRight', '4', 'ArrowRight');
+  await expect(current).toHaveText('閉店時の評価');
+  await expect(preview).toHaveText('大繁盛');
+  await notes.getByRole('button', { name: '次へ' }).click();
+  await expect(current).toHaveText('大繁盛');
+  await press(page, 'o');
+
+  const layout = page.getByRole('combobox', { name: '地図の配置' });
+  const conditions = page.locator('.routes g[data-condition]');
+  const fallback = page.locator('.routes g[data-default]');
+  for (const value of ['river', 'linear', 'snake', 'branch']) {
+    await layout.selectOption(value);
+    await expect(conditions).toHaveCount(2);
+    await expect(fallback).toHaveCount(1);
+    await expect(conditions.locator('path[d]:not(.tip)')).toHaveCount(2);
+    await expect(fallback.locator('path[d]').first()).toHaveAttribute('d', /\S/);
+    await expect(page.locator('.routes g[data-condition][data-taken]')).toHaveAttribute(
+      'data-condition',
+      '0',
+    );
+    await expect(fallback).not.toHaveAttribute('data-taken');
+  }
+  await press(page, 'o', 'ArrowLeft');
+  await expect(current).toHaveText('閉店時の評価');
+  await expect(preview).toHaveText('大繁盛');
+  await press(page, 'ArrowLeft', 'ArrowLeft', '2', 'ArrowRight');
+  await expect(current).toHaveText('閉店時の評価');
+  await expect(preview).toHaveText('繁盛店');
+  await press(page, 'ArrowRight');
+  await expect(current).toHaveText('繁盛店');
+});
+
+// @verifies SPEC-GAME-034
+test('ST-GAME-29 書き出した HTML でも条件と既定で進み、通常モードでは原稿順に進む', async ({
+  page,
+  context,
+}, info) => {
+  await open(page, await conditionalExample('en'), 'en');
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('game-next-if.html');
+  await download.saveAs(path);
+
+  const exported = await context.newPage();
+  await exported.emulateMedia({ reducedMotion: 'reduce' });
+  await exported.goto(pathToFileURL(path).href);
+  await expect(viewport(exported)).toHaveAttribute('data-game');
+  const current = exported.locator('.page[data-current] h2');
+  await press(exported, 'ArrowRight', '1', 'ArrowRight', 'ArrowRight');
+  await expect(current).toHaveText('Struggling shop');
+  await press(exported, 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', '2', 'ArrowRight', 'ArrowRight');
+  await expect(current).toHaveText('Busy shop');
+
+  await exported.getByRole('button', { name: 'Switch to normal mode' }).click();
+  for (let stop = 1; stop <= 7; stop++) {
+    await press(exported, 'ArrowRight');
+    await at(exported, stop);
+  }
+  await expect(current).toHaveText('Booming shop');
+});
+
+// @verifies SPEC-GAME-033 SPEC-GAME-036
+test('ST-GAME-30 誤った条件をその場面で知らせ、フローは有効な条件と既定の行き先を調べる', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const example = await conditionalExample('en');
+  const source = example.replace(
+    '<!-- next-if: Customer satisfaction >= 90',
+    '<!-- next-if: Untracked == 1 #struggling-shop -->\n<!-- next-if: Customer satisfaction >= 90',
+  );
+  await open(page, source, 'en');
+  await press(page, 'ArrowRight', '1', 'ArrowRight');
+  const notice = page.locator('.page[data-current] .game-notice');
+  await expect(notice).toContainText('Untracked');
+  await page.getByRole('button', { name: 'Check flow' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Flow check' });
+  await dialog.locator('.flow-canvas button').filter({ hasText: 'Closing review' }).click();
+  await expect(dialog.locator('li[data-kind=unreachable]')).toHaveCount(0);
+  const details = dialog.locator('article');
+  for (const value of ['Booming shop', 'Busy shop', 'Struggling shop']) {
+    await expect(details).toContainText(value);
+  }
+  await press(page, 'Escape', 'ArrowRight');
+  await expect(page.locator('.page[data-current] h2')).toHaveText('Struggling shop');
+});

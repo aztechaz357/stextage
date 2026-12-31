@@ -1,6 +1,7 @@
 import { type FlowPlacement, placeFlow } from './flow-layout.ts';
 import { type PreferredRoute, routeFlow, routeLabelSize } from './flow-routes.ts';
 import type { GameLayout, GameNode } from './game.ts';
+import { conditionText } from './game-state.ts';
 import {
   type Layout,
   merge,
@@ -35,6 +36,8 @@ export interface Link {
   back: boolean;
   /** 原稿順にかかわらず、問いへの再挑戦だけを破線にする */
   retry?: boolean;
+  condition?: number;
+  fallback?: boolean;
 }
 
 // @trace SPEC-GAME-006
@@ -44,6 +47,7 @@ export function layoutFlow(
   nodes: GameNode[],
   style: GameLayout = 'linear',
   labelSizes: ReadonlyMap<string, Size> = new Map(),
+  defaultLabel?: string,
 ): Layout & { routes: Route[] } {
   const byId = new Map<string, SizedScene>();
   const visit = (scene: SizedScene): void => {
@@ -56,7 +60,9 @@ export function layoutFlow(
     return scene ? [node.title ? { ...scene, children: [] } : scene] : [];
   });
 
-  const links = linksOf(nodes);
+  const links = linksOf(nodes).map((link) =>
+    link.fallback && defaultLabel ? { ...link, label: defaultLabel } : link,
+  );
   const columns = columnsOf(nodes, links);
   const blocks = new Map(sized.map((scene) => [scene.id, nest(scene, scene === sized[0] ? 0 : 1)]));
   const labelSize = (label: string) => routeLabelSize(label, labelSizes);
@@ -146,7 +152,9 @@ function loopsOf(nodes: GameNode[], links: Link[]): Link[] {
   return links.filter(
     (link) =>
       link.back &&
-      (!link.retry || nodes.some((node) => node.id === link.from && node.nextMode === 'retry')),
+      (!link.retry ||
+        link.condition !== undefined ||
+        nodes.some((node) => node.id === link.from && node.nextMode === 'retry')),
   );
 }
 
@@ -172,25 +180,30 @@ function retrySources(nodes: GameNode[]) {
   const sources = new Map<string, Set<string>>();
   for (const question of nodes) {
     const seen = new Set<string>();
-    for (const choice of question.choices) {
-      let node = byId.get(choice.to);
-      while (node && !seen.has(node.id) && !node.choices.length) {
-        seen.add(node.id);
-        if (node.kind === 'alert' || node.kind === 'warn' || node.nextMode === 'retry') {
-          const questions = sources.get(node.id) ?? new Set<string>();
-          questions.add(question.id);
-          sources.set(node.id, questions);
-        }
-        if (node.nextMode === 'retry' || (node.kind === 'alert' && !node.nextMode) || !node.next)
-          break;
-        node = byId.get(node.next);
+    const pending = question.choices.map(({ to }) => to);
+    for (const id of pending) {
+      const node = byId.get(id);
+      if (!node || seen.has(id) || node.choices.length) continue;
+      seen.add(id);
+      if (
+        node.kind === 'alert' ||
+        node.kind === 'warn' ||
+        node.nextMode === 'retry' ||
+        node.conditionalNext?.some(({ to }) => to === '@retry')
+      ) {
+        const questions = sources.get(id) ?? new Set<string>();
+        questions.add(question.id);
+        sources.set(id, questions);
       }
+      for (const { to } of node.conditionalNext ?? []) if (to !== '@retry') pending.push(to);
+      if (node.next && node.nextMode !== 'retry' && (node.kind !== 'alert' || node.nextMode))
+        pending.push(node.next);
     }
   }
   return sources;
 }
 
-// @trace SPEC-GAME-014 SPEC-GAME-016 SPEC-GAME-018
+// @trace SPEC-GAME-014 SPEC-GAME-016 SPEC-GAME-018 SPEC-GAME-035
 export function linksOf(nodes: GameNode[]): Link[] {
   const sources = retrySources(nodes);
   const order = new Map(nodes.map(({ id }, i) => [id, i]));
@@ -205,6 +218,35 @@ export function linksOf(nodes: GameNode[]): Link[] {
       back: true,
       retry: true,
     }));
+    const conditions =
+      node.conditionalNext?.flatMap((entry, condition): Link[] => {
+        const label = conditionText(entry);
+        if (entry.to === '@retry') return retries.map((link) => ({ ...link, condition, label }));
+        return [{ from, to: entry.to, condition, label, back: isBack(from, entry.to) }];
+      }) ?? [];
+    if (node.conditionalNext?.length) {
+      const fallback = node.next
+        ? [{ from, to: node.next, back: isBack(from, node.next), fallback: true }]
+        : [];
+      const standardRetry = node.nextMode === 'retry' || (node.kind === 'alert' && !node.nextMode);
+      const standardTargets = standardRetry
+        ? retries.filter(
+            ({ to }) =>
+              node.nextMode === 'retry' ||
+              nodes.some((q) => q.id === to && q.choices.some((c) => c.to === from)),
+          )
+        : [];
+      const manual =
+        node.kind === 'alert' || node.kind === 'warn'
+          ? retries.filter((link) => !standardTargets.includes(link))
+          : [];
+      return [
+        ...conditions,
+        ...fallback,
+        ...standardTargets.map((link) => ({ ...link, fallback: true })),
+        ...manual,
+      ];
+    }
     if (retries.length && (node.nextMode === 'retry' || (node.kind === 'alert' && !node.nextMode)))
       return retries;
     if (node.next) return [{ from, to: node.next, back: isBack(from, node.next) }, ...retries];
