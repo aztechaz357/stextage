@@ -9,7 +9,7 @@ import {
 } from '../core/camera.ts';
 import type { Lines } from '../core/diagram-lines.ts';
 import { layoutFlow } from '../core/flow.ts';
-import type { GameNode } from '../core/game.ts';
+import { DEFAULT_GAME_LAYOUT, GAME_LAYOUTS, type GameNode } from '../core/game.ts';
 import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
@@ -18,7 +18,7 @@ import { BOX, createBox } from './box.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { figureAt, figureRect, viewOfFigure } from './figure.ts';
-import { createJourney } from './journey.ts';
+import { createJourney, measureRouteLabels } from './journey.ts';
 import { createLaser } from './laser.ts';
 import { linesOf } from './lines.ts';
 import { createPen, type PenState } from './pen.ts';
@@ -162,13 +162,20 @@ async function mountPlayer(
   /** ノートは聞く人の画面に入れないよう、要素とは別に持つ */
   const details = new Map<HTMLElement, Detail>();
   const sized = await buildPages(deck.scenes, world, pageElements, details, normal);
-  const flow = normal ? undefined : deck.game && layoutFlow(sized, deck.game);
-  const layout: Layout = flow ?? layoutDeck(sized);
-  drawWorld(world, layout, sized, pageElements, flow !== undefined);
+  const game = normal ? undefined : deck.game;
+  let gameLayout = deck.gameLayout ?? DEFAULT_GAME_LAYOUT;
+  const labelSizes = game && measureRouteLabels(world, game);
+  const flow = game && layoutFlow(sized, game, gameLayout, labelSizes);
+  let layout: Layout = flow ?? layoutDeck(sized);
+  const placeWorld = drawWorld(world, layout, sized, pageElements, flow !== undefined);
   const journey =
-    flow &&
-    deck.game &&
-    createJourney(viewport, world, deck.game, flow.routes, ownersOf(sized, deck.game));
+    game && flow && createJourney(viewport, world, game, flow.routes, ownersOf(sized, game));
+  const layoutMenu = journey && deck.gameLayoutLabels && createLayoutMenu(deck.gameLayoutLabels);
+  if (layoutMenu) {
+    layoutMenu.value = gameLayout;
+    layoutMenu.addEventListener('change', changeGameLayout);
+    host.append(layoutMenu);
+  }
   /** 選んで進む発表で、前に見ていた場面。← で戻る */
   // 地図から問いを開いただけでは、@retry の戻り先にしない。
   const past: { stop: number; chosen: boolean }[] = [];
@@ -180,14 +187,16 @@ async function mountPlayer(
   const card = createReferenceCard(viewport, deck.references);
   const laser = createLaser(viewport, (on) => onMode?.('laser', on));
   const size = () => ({ w: viewport.clientWidth, h: viewport.clientHeight });
-  const pen = createPen(
-    viewport,
-    world,
+  const inkPages = () =>
     layout.stops.map(({ id, page, rect }, stop) => ({
       title: detailOf(stop)?.title ?? '',
       rect,
       scale: layout.pages.find((p) => p.id === id && p.page === page)?.scale ?? 1,
-    })),
+    }));
+  const pen = createPen(
+    viewport,
+    world,
+    inkPages(),
     (event) => {
       const { k, x, y } = cameraTransform(view, size());
       return { x: (event.clientX - x) / k, y: (event.clientY - y) / k, k };
@@ -318,6 +327,7 @@ async function mountPlayer(
     if (overview || free) journey?.leave();
     showPicked();
     viewport.dataset.mode = overview ? 'overview' : 'scene';
+    if (layoutMenu) layoutMenu.hidden = !overview;
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
     viewport.toggleAttribute('data-no-question', !!journey && lastChoice() === undefined);
@@ -652,6 +662,21 @@ async function mountPlayer(
     moveCamera();
   }
 
+  // @trace SPEC-GAME-028
+  function changeGameLayout(): void {
+    if (!overview || !game || !journey || !layoutMenu) return;
+    const next = GAME_LAYOUTS.find((name) => name === layoutMenu.value);
+    if (!next || next === gameLayout) return;
+    layoutMenu.blur();
+    gameLayout = next;
+    const flow = layoutFlow(sized, game, gameLayout, labelSizes);
+    layout = flow;
+    placeWorld(flow);
+    journey.place(flow.routes);
+    pen.place(inkPages());
+    moveCamera();
+  }
+
   // @trace SPEC-POINT-022
   /** ペンとレーザーポインターは、同時には使わない */
   function toggleLaser(): void {
@@ -925,9 +950,25 @@ async function mountPlayer(
       cancelAnimationFrame(animation);
       resize.disconnect();
       removeEventListener('keydown', onKey);
+      layoutMenu?.remove();
       viewport.remove();
     },
   };
+}
+
+function createLayoutMenu({ label, options }: NonNullable<RenderedDeck['gameLayoutLabels']>) {
+  const menu = element('select', 'game-layout');
+  menu.setAttribute('aria-label', label);
+  menu.hidden = true;
+  // 矢印キーは、発表を進める代わりにメニューの操作に使う
+  menu.addEventListener('keydown', (event) => event.stopPropagation());
+  for (const name of GAME_LAYOUTS) {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = options[name];
+    menu.append(option);
+  }
+  return menu;
 }
 
 /** 場面と、それを入れている箱。箱の中の小さな場面も含む */
@@ -1067,7 +1108,7 @@ function drawWorld(
   pageElements: Map<string, HTMLElement[]>,
   /** 選んで進む発表の矢印は、ここでは描かない */
   game: boolean,
-): void {
+): (next: Layout) => void {
   const frameById = new Map(layout.frames.map((f) => [f.id, f]));
   const hubs = scenes.filter((scene) => scene.children.length > 0);
   const hubIds = new Set(hubs.map((hub) => hub.id));
@@ -1075,24 +1116,22 @@ function drawWorld(
     el.style.transform = `translate(${rect.x}px, ${rect.y}px) scale(${scale})`;
   };
 
-  const frames = layout.frames.map(({ id, depth, rect, scale }) => {
-    const frame = element('div', 'frame');
-    frame.dataset.scene = id;
-    frame.dataset.depth = String(depth % 4);
-    frame.classList.toggle('hub', hubIds.has(id));
-    frame.style.width = `${rect.w / scale}px`;
-    frame.style.height = `${rect.h / scale}px`;
-    place(frame, rect, scale);
-    return frame;
-  });
+  const frames = new Map(
+    layout.frames.map(({ id, depth }) => {
+      const frame = element('div', 'frame');
+      frame.dataset.scene = id;
+      frame.dataset.depth = String(depth % 4);
+      frame.classList.toggle('hub', hubIds.has(id));
+      return [id, frame];
+    }),
+  );
 
-  for (const { id, page, rect, scale } of layout.pages) {
+  for (const { id, page } of layout.pages) {
     const el = pageElements.get(id)?.[page];
     if (!el) continue;
     el.dataset.scene = id;
     el.dataset.page = String(page);
     el.classList.toggle('on-hub', hubIds.has(id));
-    place(el, rect, scale);
   }
 
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -1113,7 +1152,23 @@ function drawWorld(
     }
   }
   // 線、枠、文字の順に重ねる
-  world.prepend(svg, ...frames);
+  world.prepend(svg, ...frames.values());
+  placeWorld(layout);
+  return placeWorld;
+
+  function placeWorld(next: Layout): void {
+    for (const { id, rect, scale } of next.frames) {
+      const frame = frames.get(id);
+      if (!frame) continue;
+      frame.style.width = `${rect.w / scale}px`;
+      frame.style.height = `${rect.h / scale}px`;
+      place(frame, rect, scale);
+    }
+    for (const { id, page, rect, scale } of next.pages) {
+      const el = pageElements.get(id)?.[page];
+      if (el) place(el, rect, scale);
+    }
+  }
 }
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string) {

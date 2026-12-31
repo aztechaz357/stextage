@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.25.0
+
+- The game map opens in the River layout by default. Use **Map layout** on the overview (O) to switch among River, Linear, Snake and Branch while keeping your progress. Set an initial layout with a comment such as `<!-- game-layout: linear -->` in the Markdown.
+
 ## 0.24.0
 
 - Check flow now maps all paths and unseen endings. Select a finding to highlight its route and use Go to source to jump to a scene heading.

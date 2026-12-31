@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 157 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 145 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 164 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 150 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -36,6 +36,7 @@
 | <a id="ut-footnote"></a>UT-FOOTNOTE | **脚注を結び付ける**<br>・出てくる順に数え、中身は面の上に置かない<br>・何行も続く中身と、1 語だけの中身を読む<br>・すぐ下の区切り線・見出し・一覧は、中身に含めない<br>・脚注の中の脚注も、続けて数える<br>・中身のない脚注とコードの中は、書いた文字のまま残す<br>・見出しの脚注は、題名に入れない | [SPEC-CONTENT-010](traceability-matrix.ja.md#spec-content-010)<br>[SPEC-CONTENT-013](traceability-matrix.ja.md#spec-content-013) | [references.test.ts](../../src/core/references.test.ts) |
 | <a id="ut-free"></a>UT-FREE | **自由な移動とズーム**<br>・… 倍にしても、マウスの下の場所は動かない<br>・引ける限界でも全体が見え、寄れる限界でも、いちばん小さな場面より近くまで寄れる<br>・ドラッグした分だけ、中身がマウスに付いて動く<br>・どれだけ動かしても、内容を見失わない | [SPEC-MOVE-007](traceability-matrix.ja.md#spec-move-007)<br>[SPEC-MOVE-008](traceability-matrix.ja.md#spec-move-008)<br>[SPEC-MOVE-010](traceability-matrix.ja.md#spec-move-010) | [camera.test.ts](../../src/core/camera.test.ts) |
 | <a id="ut-game"></a>UT-GAME | **選んで進む発表の読み取り**<br>・選択肢の行き先と、結果の種類を読む。同じ名前の見出しも見分ける<br>・次に進む場面から、選択肢の結果を除く<br>・印か選択肢のどちらかがなければ、ふつうの発表にする<br>・代償の場面からは、先へ進める<br>・結末の場面で話を終え、後ろの場面へは進まない<br>・見出しへのリンクでない項目がある一覧は、選択肢にしない | [SPEC-GAME-001](traceability-matrix.ja.md#spec-game-001)<br>[SPEC-GAME-003](traceability-matrix.ja.md#spec-game-003) | [game.test.ts](../../src/core/game.test.ts) |
+| <a id="ut-gamelayout"></a>UT-GAMELAYOUT | **選んで進む発表の地図の初期配置**<br>・冒頭の指定で初期配置を選べる<br>・指定がないか値を知らないときは川の流れになる<br>・本文や引用の中の指定は使わない<br>・配置指定だけでは選んで進む発表にならない | [SPEC-GAME-027](traceability-matrix.ja.md#spec-game-027) | [game-layout.test.ts](../../src/core/game-layout.test.ts) |
 | <a id="ut-holes"></a>UT-HOLES | **話の穴**<br>・見出しだけの失敗を挙げ、ノートだけのものも含める<br>・すべての選択肢が同じ場面へ進む一覧を挙げる。選択肢が 1 つなら挙げない | [SPEC-GAME-011](traceability-matrix.ja.md#spec-game-011) | [game.test.ts](../../src/core/game.test.ts) |
 | <a id="ut-image"></a>UT-IMAGE | **拡張機能が読んでよい画像を決める**<br>・フォルダの中の画像を、フォルダからのパスと種類にする<br>・フォルダの外は読まない: …<br>・画像でないものは読まない: … | [SPEC-PLACE-003](traceability-matrix.ja.md#spec-place-003) | [images.test.ts](../../src/core/images.test.ts) |
 | <a id="ut-ink"></a>UT-INK | **ペンの線**<br>・筆圧が強いほど太くし、マウスでは選んだ太さにする<br>・消しゴムは、点の間の線に触れても当たる<br>・場面が増えても、題名が変わっても、書いた場面に付いていく | [SPEC-POINT-023](traceability-matrix.ja.md#spec-point-023)<br>[SPEC-POINT-025](traceability-matrix.ja.md#spec-point-025)<br>[SPEC-POINT-026](traceability-matrix.ja.md#spec-point-026) | [ink.test.ts](../../src/core/ink.test.ts) |
@@ -56,12 +57,14 @@
 | <a id="ut-path"></a>UT-PATH | **手元の画像の場所**<br>・… から見た … は …<br>・… は手元のファイルではない | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **直した後も、いまの場面にとどまる**<br>・前に場面が増えても減っても、同じ題名の場面を選ぶ<br>・同じ題名がいくつもあれば、いちばん近い場面を選ぶ<br>・題名を直したときは、同じ順番の場面を選び、最後を越えない | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-release"></a>UT-RELEASE | **公開してよい版か**<br>・タグ・版の番号・英日の変更履歴がそろえば、英語の変更点を返す<br>・タグと版の番号が違えば断る<br>・片方の変更履歴にその版がないか、中身が空なら断る | [SPEC-ARCH-007](traceability-matrix.ja.md#spec-arch-007) | [release.test.ts](../../tests/trace/release.test.ts) |
+| <a id="ut-route"></a>UT-ROUTE | **選んで進む発表の地図の衝突回避**<br>・高さと幅が異なる場面や共有するヒントを結び、ほかの場面と文字を避ける | [SPEC-GAME-026](traceability-matrix.ja.md#spec-game-026) | [flow-layout.test.ts](../../src/core/flow-layout.test.ts) |
 | <a id="ut-saved"></a>UT-SAVED | **書いたものの保存**<br>・保存した形から、同じ線と文字に戻る<br>・形の違うものは、受け取らない（…） | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [saved.test.ts](../../src/core/saved.test.ts) |
 | <a id="ut-stop"></a>UT-STOP | **カーソルのある行の場面を選ぶ**<br>・… 行目なら … 番目<br>・最初の場面より前の行なら、最初の場面を選ぶ | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-testlink"></a>UT-TESTLINK | **テストの番号のリンク**<br>・マトリクスから、同じ言語のテスト仕様書の行へ移れる<br>・1 つの番号を分け合うテストでは、移る先を 1 つだけにする | [SPEC-ARCH-005](traceability-matrix.ja.md#spec-arch-005) | [documents.test.ts](../../tests/trace/documents.test.ts) |
 | <a id="ut-text"></a>UT-TEXT | **画面の文の英語と日本語**<br>・index.html の文は、すべて日本語があり、使っていない日本語もない | [SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003) | [messages.test.ts](../../src/app/messages.test.ts) |
 | <a id="ut-trace"></a>UT-TRACE | **要求・仕様・テストのつながりの検査**<br>・そろっていれば、何も言わない<br>・…を見つける<br>・ブラウザのテストの番号が重なっていれば見つける<br>・まだ作っていない仕様には、実装もテストも求めない<br>・制約には、実装の印を求めない<br>・印を、すぐ後ろの宣言と結び付ける | [SPEC-ARCH-002](traceability-matrix.ja.md#spec-arch-002) | [trace.test.ts](../../tests/trace/trace.test.ts) |
 | <a id="ut-words"></a>UT-WORDS | **文書の英語と日本語**<br>・組になった文から、片方の言語を選ぶ<br>・…を見つける<br>・そろっていれば、何も言わない<br>・テストの名前を英語にし、訳のないものと、使わない訳を見つける<br>・値の入る場所の記号を、名前から除く<br>・英語版と日本語版で、見出し・表・箇条書き・図の並びが違う場所を見つける<br>・切り替えの「日本語」は、英語版に残っていてよい | [SPEC-LANG-005](traceability-matrix.ja.md#spec-lang-005) | [languages.test.ts](../../tests/trace/languages.test.ts) |
+| <a id="ut-wrap"></a>UT-WRAP | **選んで進む発表の地図の配置**<br>・長い原稿を川の流れで並べると横一列より大きく映る<br>・日英の短い見本では、折り返さずに次の問いへ進む | [SPEC-GAME-025](traceability-matrix.ja.md#spec-game-025) | [flow-layout.test.ts](../../src/core/flow-layout.test.ts) |
 
 ## システムテスト（ST）
 
@@ -124,6 +127,10 @@
 | <a id="st-game-18"></a>ST-GAME-18 | フローを確認しても進行は変わらず、通常モードでは結果を出さない | [SPEC-GAME-019](traceability-matrix.ja.md#spec-game-019)<br>[SPEC-GAME-020](traceability-matrix.ja.md#spec-game-020)<br>[SPEC-GAME-021](traceability-matrix.ja.md#spec-game-021) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-19"></a>ST-GAME-19 | 未閲覧の結末を作成者の地図で読んでも発表の地図では隠す | [SPEC-GAME-022](traceability-matrix.ja.md#spec-game-022)<br>[SPEC-GAME-023](traceability-matrix.ja.md#spec-game-023) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-20"></a>ST-GAME-20 | 共通のヒントの戻り先を問いごとに示し、再生の履歴を保つ | [SPEC-GAME-022](traceability-matrix.ja.md#spec-game-022)<br>[SPEC-GAME-023](traceability-matrix.ja.md#spec-game-023) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-21"></a>ST-GAME-21 | 冒頭の指定で地図を開き、ゲームの地図だけに配置メニューを出す | [SPEC-GAME-027](traceability-matrix.ja.md#spec-game-027)<br>[SPEC-GAME-028](traceability-matrix.ja.md#spec-game-028) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-22"></a>ST-GAME-22 | 共通のヒントで配置を切り替えても、地図と再生の履歴を保つ | [SPEC-GAME-025](traceability-matrix.ja.md#spec-game-025)<br>[SPEC-GAME-028](traceability-matrix.ja.md#spec-game-028) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-23"></a>ST-GAME-23 | 5 問を川の流れで大きく表示し、窓を変えても場面の並びを保つ | [SPEC-GAME-025](traceability-matrix.ja.md#spec-game-025) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-24"></a>ST-GAME-24 | 書き出した HTML は原稿の初期配置で開き、地図で配置を切り替えられる | [SPEC-GAME-027](traceability-matrix.ja.md#spec-game-027)<br>[SPEC-GAME-028](traceability-matrix.ja.md#spec-game-028) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | 書き出した HTML を開くと、操作の案内を少しの間だけ出す | [SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | 画面・見本・知らせを、すべて英語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | 日本語のブラウザでは、画面も見本も日本語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
@@ -212,6 +219,7 @@
 | <a id="st-vscode-14"></a>ST-VSCODE-14 | 失敗からヒントへ進み、最後に選んだ問いへ戻る | [SPEC-GAME-016](traceability-matrix.ja.md#spec-game-016)<br>[SPEC-GAME-017](traceability-matrix.ja.md#spec-game-017) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-15"></a>ST-VSCODE-15 | フローの検証結果が原稿の編集に追従する | [SPEC-GAME-019](traceability-matrix.ja.md#spec-game-019)<br>[SPEC-GAME-021](traceability-matrix.ja.md#spec-game-021) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-16"></a>ST-VSCODE-16 | 地図で選んだ場面の見出しへ原稿へ移動ボタンで移る | [SPEC-GAME-022](traceability-matrix.ja.md#spec-game-022)<br>[SPEC-GAME-023](traceability-matrix.ja.md#spec-game-023)<br>[SPEC-GAME-024](traceability-matrix.ja.md#spec-game-024) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-17"></a>ST-VSCODE-17 | 原稿の初期配置で地図を開き、切り替えても同じ場面に戻る | [SPEC-GAME-027](traceability-matrix.ja.md#spec-game-027)<br>[SPEC-GAME-028](traceability-matrix.ja.md#spec-game-028) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 

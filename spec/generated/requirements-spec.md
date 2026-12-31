@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 3 | 24 | Implemented |
+| [GAME Presentations you play](#game) | 3 | 28 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -264,9 +264,13 @@ Moves on by choosing, and shows what each choice leads to.
 |---|---|---|---|
 | **Requirement** | **REQ-GAME-02** | **The whole story can be seen as a map** | ✅ Implemented |
 | Reason |  | To look back on the way taken, and to let people in a hurry go straight to any scene |  |
-| Specification | [SPEC-GAME-006](specification.md#spec-game-006) | Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost and endings above and below it, and failures farther out. Arrows with the words of the choices connect them |  |
+| Specification | [SPEC-GAME-006](specification.md#spec-game-006) | Connect scenes with arrows labeled with the words of the choices. Linear places the scenes from left to right without overlaps, with the way forward in the middle, results with a cost and endings above and below it, and failures farther out. |  |
 | Specification | [SPEC-GAME-007](specification.md#spec-game-007) | Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text |  |
 | Specification | [SPEC-GAME-018](specification.md#spec-game-018) | Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken. |  |
+| Specification | [SPEC-GAME-025](specification.md#spec-game-025) | Arrange the game map automatically from scene connections. River curves the main path and places other outcomes on both sides. Linear proceeds from left to right. Snake keeps each question and its outcomes in a row and reverses direction on the next row. Branch puts outcomes to the sides of the question and the next question below. Use 16:9 as the reference for the whole map and avoid unnecessary turns in short games. Resizing the window refits the camera without rearranging scenes. |  |
+| Specification | [SPEC-GAME-026](specification.md#spec-game-026) | Use measured scene and choice label sizes. Keep questions near their dedicated outcomes and place shared scenes only once. Avoid overlapping scenes and route labels, and keep arrows and arrowheads clear of unrelated scenes and choice labels. Keep the order and destinations of choices. |  |
+| Specification | [SPEC-GAME-027](specification.md#spec-game-027) | The opening Markdown comment <!-- game-layout: river --> sets the initial game map layout in the browser, VS Code and exported HTML. Accept river, linear, snake and branch. Missing or invalid values use river. The comment alone does not enable game mode. |  |
+| Specification | [SPEC-GAME-028](specification.md#spec-game-028) | Only the game overview shows the Map layout menu and its current choice in the browser, VS Code and exported HTML. Switching refits the overview and preserves the current scene, visited scenes, taken paths, choice and navigation history, retry targets and hidden endings. The change applies to playback and leaves the Markdown source untouched. Exported HTML uses the source layout as its initial value. |  |
 
 ### REQ-GAME-03 Authors can check the paths through a game before sharing it
 

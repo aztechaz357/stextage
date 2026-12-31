@@ -60,6 +60,10 @@ const english = {
   },
   toNormal: 'Switch to normal mode',
   toGame: 'Switch to game mode',
+  gameLayout: {
+    label: 'Map layout',
+    options: { river: 'River', linear: 'Linear', snake: 'Snake', branch: 'Branch' },
+  },
   retry: 'Choose again',
   proceed: 'Go on with this',
   anotherWay: 'Try another way',
@@ -142,6 +146,10 @@ const japanese: Messages = {
   },
   toNormal: '通常モードに切り替える',
   toGame: 'ゲームモードに切り替える',
+  gameLayout: {
+    label: '地図の配置',
+    options: { river: '川の流れ', linear: '横一列', snake: '蛇行', branch: '枝分かれ' },
+  },
   retry: '選び直す',
   proceed: 'このまま進む',
   anotherWay: '別の道を試す',

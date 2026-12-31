@@ -40,6 +40,8 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
     scenes: await Promise.all(deck.scenes.map(renderScene)),
     ...(deck.game && {
       game: deck.game.nodes,
+      gameLayout: deck.game.layout,
+      gameLayoutLabels: context.messages.gameLayout,
       modeLabels: { toNormal: context.messages.toNormal, toGame: context.messages.toGame },
     }),
     references: Object.fromEntries(

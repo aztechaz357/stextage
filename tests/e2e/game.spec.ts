@@ -511,3 +511,168 @@ test('ST-GAME-20 共通のヒントの戻り先を問いごとに示し、再生
   await press(page, 'ArrowLeft');
   await at(page, 4);
 });
+
+const mapLayouts = [
+  ['', 'river'],
+  ['river', 'river'],
+  ['linear', 'linear'],
+  ['snake', 'snake'],
+  ['branch', 'branch'],
+  ['unknown', 'river'],
+] as const;
+
+const sourceWithLayout = (value: string) =>
+  value ? `<!-- game-layout: ${value} -->\n\n${text}` : text;
+
+// @verifies SPEC-GAME-027 SPEC-GAME-028
+test('ST-GAME-21 冒頭の指定で地図を開き、ゲームの地図だけに配置メニューを出す', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const layout = page.getByRole('combobox', { name: '地図の配置' });
+  for (const [value, expected] of mapLayouts) {
+    await open(page, sourceWithLayout(value));
+    await expect(viewport(page)).toHaveAttribute('data-game');
+    await expect(layout).toBeHidden();
+    await press(page, 'o');
+    await expect(layout).toHaveValue(expected);
+    await expect(layout.locator('option')).toHaveText(['川の流れ', '横一列', '蛇行', '枝分かれ']);
+  }
+
+  await open(page, `<!-- game-layout: branch -->\n\n${text.replace(/<!-- scene.*-->\n/g, '')}`);
+  await expect(viewport(page)).not.toHaveAttribute('data-game');
+  await press(page, 'o');
+  await expect(layout).toBeHidden();
+  await expect(page.locator('.page li a')).toHaveCount(2);
+});
+
+// @verifies SPEC-GAME-025 SPEC-GAME-028
+test('ST-GAME-22 共通のヒントで配置を切り替えても、地図と再生の履歴を保つ', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await readFile(new URL('../retry.md', import.meta.url), 'utf8'));
+  await press(page, 'ArrowRight', '2', '1', 'ArrowRight');
+  await at(page, 4);
+  await press(page, 'o');
+
+  const layout = page.getByRole('combobox', { name: '地図の配置' });
+  const seen = page.locator('.page[data-seen]');
+  const taken = page.locator('.route-label[data-taken]');
+  const paths = page.locator('.routes g[data-taken]');
+  const ending = page.locator('.page[data-kind="ending"] h2');
+  await expect(layout).toHaveValue('river');
+  await expect(ending).toBeHidden();
+  await expect(seen).toHaveCount(5);
+  await expect(taken).toHaveText(['次の問い', 'もう一度']);
+  const takenCount = await paths.count();
+  expect(takenCount).toBeGreaterThanOrEqual(2);
+
+  const world = page.locator('.world');
+  const scenePositions = () =>
+    world
+      .locator('.page')
+      .evaluateAll((scenes) => scenes.map((scene) => (scene as HTMLElement).style.transform));
+  const river = await scenePositions();
+  const placements = new Set([JSON.stringify(river)]);
+  for (const next of ['linear', 'snake', 'branch', 'river']) {
+    await layout.selectOption(next);
+    await expect(layout).toHaveValue(next);
+    await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+    await at(page, 4);
+    await expect(ending).toBeHidden();
+    await expect(seen).toHaveCount(5);
+    await expect(taken).toHaveText(['次の問い', 'もう一度']);
+    await expect(paths).toHaveCount(takenCount);
+    if (next === 'river') {
+      await expect.poll(scenePositions).toEqual(river);
+    } else {
+      await expect
+        .poll(async () => placements.has(JSON.stringify(await scenePositions())))
+        .toBe(false);
+      placements.add(JSON.stringify(await scenePositions()));
+    }
+  }
+
+  await press(page, 'o');
+  await at(page, 4);
+  await expect(layout).toBeHidden();
+  await press(page, 'ArrowRight');
+  await at(page, 2);
+  await press(page, 'ArrowLeft');
+  await at(page, 4);
+  await press(page, 'ArrowLeft');
+  await at(page, 3);
+});
+
+// @verifies SPEC-GAME-025
+test('ST-GAME-23 5 問を川の流れで大きく表示し、窓を変えても場面の並びを保つ', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await open(page, await readFile(new URL('../five-questions.md', import.meta.url), 'utf8'));
+  await press(page, 'o');
+
+  const layout = page.getByRole('combobox', { name: '地図の配置' });
+  const world = page.locator('.world');
+  const firstQuestion = world.locator('.page', {
+    has: page.getByRole('heading', { name: '問い1', exact: true }),
+  });
+  const width = () => firstQuestion.evaluate((scene) => scene.getBoundingClientRect().width);
+  const positions = () =>
+    world
+      .locator('.page')
+      .evaluateAll((scenes) => scenes.map((scene) => (scene as HTMLElement).style.transform));
+
+  await expect(layout).toHaveValue('river');
+  const riverWidth = await width();
+  const riverPositions = await positions();
+  await layout.selectOption('linear');
+  await expect.poll(width).toBeLessThan(riverWidth);
+  await layout.selectOption('river');
+  await expect.poll(positions).toEqual(riverPositions);
+  const camera = await world.evaluate((element) => element.style.transform);
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect.poll(() => world.evaluate((element) => element.style.transform)).not.toBe(camera);
+  await expect.poll(positions).toEqual(riverPositions);
+
+  await press(page, 'o', 'o');
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  await expect(layout).toHaveValue('river');
+  await expect.poll(positions).toEqual(riverPositions);
+});
+
+// @verifies SPEC-GAME-027 SPEC-GAME-028
+test('ST-GAME-24 書き出した HTML は原稿の初期配置で開き、地図で配置を切り替えられる', async ({
+  page,
+  context,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const layout = page.getByRole('combobox', { name: '地図の配置' });
+  for (const [value, expected] of mapLayouts) {
+    const next = expected === 'linear' ? 'branch' : 'linear';
+    await open(page, sourceWithLayout(value));
+    await press(page, 'o');
+    await layout.selectOption(next);
+    await expect(layout).toHaveValue(next);
+
+    await page.mouse.move(600, 5);
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#export').click(),
+    ]);
+    const path = info.outputPath(`game-layout-${value || 'default'}.html`);
+    await download.saveAs(path);
+    const exported = await context.newPage();
+    await exported.emulateMedia({ reducedMotion: 'reduce' });
+    await exported.goto(pathToFileURL(path).href);
+    const exportedLayout = exported.getByRole('combobox', { name: '地図の配置' });
+    await expect(viewport(exported)).toBeVisible();
+    await expect(exportedLayout).toBeHidden();
+    await press(exported, 'o');
+    await expect(exportedLayout).toHaveValue(expected);
+    await exportedLayout.selectOption(next);
+    await expect(exportedLayout).toHaveValue(next);
+    await expect(viewport(exported)).toHaveAttribute('data-mode', 'overview');
+    await press(exported, 'o', 'ArrowRight', '2');
+    await at(exported, 3);
+    await exported.close();
+  }
+});

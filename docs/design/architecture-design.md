@@ -87,6 +87,10 @@ flowchart TD
 
 Page heights are measured by actually drawing the page, because they depend on fonts and text widths and cannot be calculated.
 
+In game mode, the viewer measures scene and choice labels in the DOM and passes their sizes to `layoutFlow` in `core`. The core uses the connections between scenes to calculate River, Linear, Snake and Branch from those measurements, with 16:9 as the reference for fitting the overall map. Resizing the window refits the camera to the same scene positions.
+
+The Markdown opening comment supplies the initial layout through `RenderedDeck`, including in exported HTML. The shared viewer control updates the layout and camera during playback while preserving game progress.
+
 ### 4.4 Camera and free movement
 
 - The camera is three numbers: the center and the width of what it shows. Moving between scenes, dragging and zooming only change these three.

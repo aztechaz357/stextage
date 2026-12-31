@@ -1,4 +1,4 @@
-import type { GameNode } from '../core/game.ts';
+import type { GameLayout, GameNode } from '../core/game.ts';
 
 /** 画面に出せる形にした発表。HTML は無害化済みで、画像も埋め込んである */
 export interface RenderedScene {
@@ -20,6 +20,8 @@ export interface RenderedDeck {
   scenes: RenderedScene[];
   /** 選んで進む発表なら、場面のつながり */
   game?: GameNode[];
+  gameLayout?: GameLayout;
+  gameLayoutLabels?: { label: string; options: Record<GameLayout, string> };
   modeLabels?: { toNormal: string; toGame: string };
   /** ゲーム対応の原稿を通常モードで開く */
   normal?: boolean | undefined;

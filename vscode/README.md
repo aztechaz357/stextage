@@ -171,6 +171,19 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 - The overview (O) becomes a map of the way taken. An ending not seen yet shows only `?`.
 - Indent the lines below a link to add an explanation or code to the choice.
 
+**Choose a map layout**
+
+Press O in game mode and use **Map layout** to rearrange the overview. Press O again to resume from the same scene. Your path and choices carry over when you switch layouts.
+
+| Layout | Markdown value | Arrangement |
+| --- | --- | --- |
+| River (default) | `river` | The main path curves gently, with other outcomes on either side |
+| Linear | `linear` | The main path runs left to right, as in earlier versions |
+| Snake | `snake` | Each question and its outcomes stay on the same row. The next row runs in the opposite direction |
+| Branch | `branch` | Outcomes spread to either side of the question. The next question appears below |
+
+To set the initial layout, put a comment such as `<!-- game-layout: linear -->` at the start of the Markdown, after front matter if present. A missing or unrecognized value opens in River. The setting applies to game mode in the browser, VS Code and exported HTML. Choosing a layout during playback applies to the current presentation. Exported HTML reads its initial map layout from the Markdown setting.
+
 **Check the flow before sharing**
 
 Click **Check flow** in the game toolbar in your browser or VS Code. The author map shows every path, including unseen endings. Select a finding to highlight its scenes and the path of a loop.
