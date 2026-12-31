@@ -687,3 +687,187 @@ test('ST-GAME-24 書き出した HTML は原稿の初期配置で開き、地図
     await exported.close();
   }
 });
+
+const gameState = (page: Page) => page.locator('.game-state');
+
+async function stateExample(lang: 'ja' | 'en') {
+  return readFile(
+    new URL(`../../examples/game-state${lang === 'ja' ? '.ja' : ''}.md`, import.meta.url),
+    'utf8',
+  );
+}
+
+// @verifies SPEC-GAME-029 SPEC-GAME-031 SPEC-GAME-032
+test('ST-GAME-25 日英の見本で現在値を表示し、戻る・選び直す・モード切り替えで復元する', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const state = gameState(page);
+
+  for (const [lang, initial, hired, retained, retry, proceed] of [
+    [
+      'ja',
+      /予算.*100,000.*顧客満足度.*50/s,
+      /予算.*52,000.*顧客満足度.*70/s,
+      /予算.*100,000.*顧客満足度.*40/s,
+      '選び直す',
+      'このまま進む',
+    ],
+    [
+      'en',
+      /Budget.*100,000.*Customer satisfaction.*50/s,
+      /Budget.*52,000.*Customer satisfaction.*70/s,
+      /Budget.*100,000.*Customer satisfaction.*40/s,
+      'Choose again',
+      'Go on with this',
+    ],
+  ] as const) {
+    await open(page, await stateExample(lang), lang);
+    await expect(page.locator('.page')).toHaveCount(5);
+    await expect(page.locator('.page:not([data-page="0"])')).toHaveCount(0);
+    await expect(state).toBeVisible();
+    await expect(state).toHaveText(initial);
+
+    await press(page, 'ArrowRight', '1');
+    await at(page, 2);
+    await expect(state).toHaveText(hired);
+    await press(page, 'ArrowLeft');
+    await at(page, 1);
+    await expect(state).toHaveText(initial);
+
+    await press(page, '1');
+    await page.getByRole('button', { name: retry }).click();
+    await at(page, 1);
+    await expect(state).toHaveText(initial);
+    await press(page, 'ArrowLeft');
+    await at(page, 2);
+    await expect(state).toHaveText(hired);
+    await page.getByRole('button', { name: proceed }).click();
+    await at(page, 4);
+    await expect(state).toHaveText(hired);
+    await press(page, 'ArrowLeft');
+    await at(page, 2);
+    await page.getByRole('button', { name: retry }).click();
+    await press(page, '2');
+    await at(page, 3);
+    await expect(state).toHaveText(retained);
+
+    const mode = page.locator('.presentation-mode');
+    await mode.click();
+    await expect(viewport(page)).not.toHaveAttribute('data-game');
+    await expect(state).toBeHidden();
+    await press(page, 'ArrowRight', 'ArrowRight');
+    await expect(state).toBeHidden();
+    await mode.click();
+    await at(page, 0);
+    await expect(state).toHaveText(initial);
+  }
+});
+
+// @verifies SPEC-GAME-030 SPEC-GAME-031 SPEC-GAME-032
+test('ST-GAME-26 場面への到着で値を更新し、ページ送りと地図では値を保つ', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(
+    page,
+    `<!-- state: Budget=100000, Invalid=1.5 -->
+<!-- effect: Budget+=1000 -->
+# Shop
+
+<!-- effect: Budget-=10000 -->
+## Question
+
+- [Hire](#hire)
+
+<!-- next: #hint -->
+<!-- effect: Budget-=40000 -->
+## Hire
+
+${Array.from({ length: 24 }, (_, i) => `- Staff task ${i + 1}`).join('\n')}
+
+<!-- next: @retry -->
+<!-- effect: Budget+=3000, Undeclared+=1 -->
+## Hint
+
+<!-- scene: ending -->
+<!-- effect: Budget-=50000 -->
+## End
+`,
+    'en',
+  );
+
+  const state = gameState(page);
+  const current = page.locator('.page[data-current]');
+  await expect(current.locator('.game-notice')).toContainText('Invalid=1.5');
+  await expect(state).toHaveText(/101,000/);
+  await press(page, 'ArrowRight');
+  await at(page, 1);
+  await expect(state).toHaveText(/91,000/);
+
+  await press(page, '1');
+  await expect(current.getByRole('heading', { name: 'Hire' })).toBeVisible();
+  await expect(state).toHaveText(/51,000/);
+  const scene = await current.getAttribute('data-scene');
+  const pages = await page.locator(`.page[data-scene="${scene}"]`).count();
+  expect(pages).toBeGreaterThan(1);
+  for (let index = 1; index < pages; index++) {
+    await press(page, 'ArrowRight');
+    await expect(current).toHaveAttribute('data-page', String(index));
+    await expect(state).toHaveText(/51,000/);
+  }
+
+  await press(page, 'ArrowRight');
+  await expect(current.getByRole('heading', { name: 'Hint' })).toBeVisible();
+  await expect(current.locator('.game-notice:not(.retry-notice)')).toContainText('Undeclared+=1');
+  await expect(state).toHaveText(/54,000/);
+  await press(page, 'ArrowRight');
+  await expect(current.getByRole('heading', { name: 'Question' })).toBeVisible();
+  await expect(state).toHaveText(/91,000/);
+  await press(page, 'ArrowLeft');
+  await expect(current.getByRole('heading', { name: 'Hint' })).toBeVisible();
+  await expect(state).toHaveText(/54,000/);
+
+  await press(page, 'o');
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  await expect(state).toBeVisible();
+  await expect(state).toHaveText(/54,000/);
+  await page.getByRole('combobox', { name: 'Map layout' }).selectOption('linear');
+  await expect(state).toHaveText(/54,000/);
+  await press(page, 'o', 'o');
+  await page
+    .locator('.page')
+    .filter({ has: page.getByRole('heading', { name: 'Question', exact: true }) })
+    .click();
+  await expect(current.getByRole('heading', { name: 'Question', exact: true })).toBeVisible();
+  await expect(state).toHaveText(/54,000/);
+});
+
+// @verifies SPEC-GAME-031 SPEC-GAME-032
+test('ST-GAME-27 書き出した HTML でも現在値を表示し、選び直せる', async ({
+  page,
+  context,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await stateExample('ja'), 'ja');
+  await press(page, 'ArrowRight', '1');
+  await expect(gameState(page)).toHaveText(/52,000.*70/s);
+
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('game-state.html');
+  await download.saveAs(path);
+  const exported = await context.newPage();
+  await exported.emulateMedia({ reducedMotion: 'reduce' });
+  await exported.goto(pathToFileURL(path).href);
+  const state = gameState(exported);
+  await expect(state).toBeVisible();
+  await expect(state).toHaveText(/100,000.*50/s);
+  await press(exported, 'ArrowRight', '1');
+  await at(exported, 2);
+  await expect(state).toHaveText(/52,000.*70/s);
+  await exported.getByRole('button', { name: '選び直す' }).click();
+  await at(exported, 1);
+  await expect(state).toHaveText(/100,000.*50/s);
+});

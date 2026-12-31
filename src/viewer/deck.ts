@@ -22,6 +22,7 @@ export interface RenderedDeck {
   game?: GameNode[];
   gameLayout?: GameLayout;
   gameLayoutLabels?: { label: string; options: Record<GameLayout, string> };
+  gameStateLabel?: string;
   modeLabels?: { toNormal: string; toGame: string };
   /** ゲーム対応の原稿を通常モードで開く */
   normal?: boolean | undefined;

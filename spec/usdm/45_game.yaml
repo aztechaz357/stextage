@@ -145,3 +145,28 @@ requirements:
         text:
           en: "Only in VS Code, Go to source moves the cursor to the heading of the scene selected on the author map."
           ja: "VS Code だけで、作成者用の地図で選んだ場面の見出しに「原稿へ移動」で移る。"
+  - id: REQ-GAME-04
+    text:
+      en: "Authors can show how choices affect numbers such as a budget or a score"
+      ja: "選択によって予算や得点などの数値がどう変わるかを原稿で指定して見せられること"
+    reason:
+      en: "Trying different choices from the same starting point lets players compare their consequences"
+      ja: "同じ条件で選び直し、判断の結果を比べられるようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-GAME-029
+        text:
+          en: "In game mode, read named integer initial values from <!-- state: Budget=100000, Satisfaction=50 --> at the start and signed changes from <!-- effect: Budget-=48000, Satisfaction+=20 --> before a scene heading. Allow scene and next alongside effect."
+          ja: "ゲームモードでは、冒頭の <!-- state: 予算=100000, 顧客満足度=50 --> で名前と整数の初期値を、見出し直前の <!-- effect: 予算-=48000, 顧客満足度+=20 --> で増減を指定できる。scene や next と併用できる。"
+      - id: SPEC-GAME-030
+        text:
+          en: "Warn about invalid entries, duplicate names and changes to undeclared values. Ignore those entries and keep the valid ones."
+          ja: "書き方や数値が不正な項目、名前の重複、未宣言の値への変更は警告して無視し、有効な項目はそのまま使う。"
+      - id: SPEC-GAME-031
+        text:
+          en: "Apply changes once on entry through play. Back restores the previous values. Retry and @retry restore the values just before the choice. Page turns within a scene, map jumps, layout changes and redraws leave values unchanged."
+          ja: "再生で場面に入るたびに一度だけ増減する。← は直前の値に、選び直す操作と @retry は選択直前の値に戻す。同じ場面のページ送り、地図からの直接移動、配置変更、再描画では値を変えない。"
+      - id: SPEC-GAME-032
+        text:
+          en: "Keep current values visible in declaration order during play in the browser, exported HTML and VS Code. Hide them in normal mode and for documents without declared values."
+          ja: "ブラウザ、書き出した HTML、VS Code の再生中に、宣言順で現在値を常に表示する。通常モードと初期値の指定がない原稿では表示しない。"

@@ -18,6 +18,7 @@ import { BOX, createBox } from './box.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { figureAt, figureRect, viewOfFigure } from './figure.ts';
+import { applyEffects, type GameValues } from './game-values.ts';
 import { createJourney, measureRouteLabels } from './journey.ts';
 import { createLaser } from './laser.ts';
 import { linesOf } from './lines.ts';
@@ -65,8 +66,16 @@ export interface PlayerState extends Place {
   step: number;
   laser: boolean;
   pen: PenState;
+  /** 同じ進行経路のまま発表を作り直すときだけ引き継ぐ */
+  gameProgress?: { key: string; values: GameValues; past: readonly GameVisit[] };
   /** いまのページの、元の文書での最初の行 */
   line: number;
+}
+
+interface GameVisit {
+  stop: number;
+  chosen: boolean;
+  values: GameValues;
 }
 
 export interface Player {
@@ -154,15 +163,21 @@ async function mountPlayer(
   const world = element('div', 'world');
   const counter = element('output', 'counter');
   viewport.append(world, counter);
+  const game = normal ? undefined : deck.game;
+  const initial = game?.[0]?.initialState;
+  const panel = initial?.length
+    ? createGameState(initial, deck.gameStateLabel, deck.lang)
+    : undefined;
+  const stage = panel ? element('div', 'game-stage') : viewport;
+  if (panel) stage.append(viewport, panel.root);
   // 大きさを測って並べ終わるまでは、見せない
-  viewport.style.visibility = 'hidden';
-  host.append(viewport);
+  stage.style.visibility = 'hidden';
+  host.append(stage);
 
   const pageElements = new Map<string, HTMLElement[]>();
   /** ノートは聞く人の画面に入れないよう、要素とは別に持つ */
   const details = new Map<HTMLElement, Detail>();
   const sized = await buildPages(deck.scenes, world, pageElements, details, normal);
-  const game = normal ? undefined : deck.game;
   let gameLayout = deck.gameLayout ?? DEFAULT_GAME_LAYOUT;
   const labelSizes = game && measureRouteLabels(world, game);
   const flow = game && layoutFlow(sized, game, gameLayout, labelSizes);
@@ -170,6 +185,10 @@ async function mountPlayer(
   const placeWorld = drawWorld(world, layout, sized, pageElements, flow !== undefined);
   const journey =
     game && flow && createJourney(viewport, world, game, flow.routes, ownersOf(sized, game));
+  const nodeAt = (stop: number) => journey?.nodeOf(layout.stops[stop]?.id ?? '');
+  const progressKey =
+    panel && JSON.stringify([game, layout.stops.map(({ id, page }) => [id, page])]);
+  let values: GameValues = new Map(initial?.map(({ name, value }) => [name, value]));
   const layoutMenu = journey && deck.gameLayoutLabels && createLayoutMenu(deck.gameLayoutLabels);
   if (layoutMenu) {
     layoutMenu.value = gameLayout;
@@ -178,7 +197,7 @@ async function mountPlayer(
   }
   /** 選んで進む発表で、前に見ていた場面。← で戻る */
   // 地図から問いを開いただけでは、@retry の戻り先にしない。
-  const past: { stop: number; chosen: boolean }[] = [];
+  let past: GameVisit[] = [];
   const lastChoice = () => past.findLast((entry) => entry.chosen)?.stop;
   /** キーで選びかけている選択肢 */
   let picked: number | undefined;
@@ -221,6 +240,7 @@ async function mountPlayer(
   /** 図表に寄ったときに映す範囲。画面の大きさで変わる */
   let figureView = (): View | undefined => undefined;
   resume(previous?.());
+  panel?.show(values);
   let animation = 0;
   let view = fitRect(target(), size());
   /** 動いている途中なら、その行き先 */
@@ -228,6 +248,13 @@ async function mountPlayer(
 
   // @trace SPEC-PLACE-002
   function resume(state: PlayerState | undefined): void {
+    const progress = state?.gameProgress;
+    if (progress && progress.key === progressKey) {
+      values = progress.values;
+      past = [...progress.past];
+    } else {
+      values = applyEffects(values, nodeAt(0)?.effects);
+    }
     if (!state) {
       if (deck.ink) pen.open(parseInk(deck.ink));
       return;
@@ -339,6 +366,7 @@ async function mountPlayer(
     onMode?.('spotlight', spotlight === 'text');
     onMode?.('diagram-spotlight', spotlight === 'diagram');
     counter.textContent = `${index + 1} / ${layout.stops.length}`;
+    panel?.show(values);
     const stop = layout.stops[index];
     for (const [id, pages] of pageElements)
       for (const [i, page] of pages.entries()) {
@@ -469,14 +497,28 @@ async function mountPlayer(
     show(goal);
   }
 
-  // @trace SPEC-MOVE-003
-  function go(next: number, nextStep = 0, action: 'move' | 'choice' | 'back' = 'move'): void {
+  // @trace SPEC-MOVE-003 SPEC-GAME-031
+  function go(
+    next: number,
+    nextStep = 0,
+    action: 'direct' | 'move' | 'choice' | 'retry' | 'back' = 'direct',
+  ): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
-    if (clamped === index && !overview && !free) return;
+    const retry =
+      action === 'retry' && past.findLast((entry) => entry.chosen && entry.stop === clamped);
+    if (clamped === index && !overview && !free && !retry && action !== 'back') return;
+    if (action !== 'back' && (clamped !== index || retry)) {
+      past.push({ stop: index, chosen: action === 'choice', values });
+    }
+    if (retry) values = retry.values;
     if (clamped !== index) {
-      if (action !== 'back') past.push({ stop: index, chosen: action === 'choice' });
       picked = undefined;
-      if (nodeAt(clamped) !== nodeAt(index)) journey?.leave();
+      const destination = nodeAt(clamped);
+      if (destination !== nodeAt(index)) {
+        journey?.leave();
+        if (action === 'move' || action === 'choice')
+          values = applyEffects(values, destination?.effects);
+      }
       step = nextStep;
       arrow = undefined;
     }
@@ -484,8 +526,6 @@ async function mountPlayer(
     overview = false;
     moveCamera();
   }
-
-  const nodeAt = (stop: number) => journey?.nodeOf(layout.stops[stop]?.id ?? '');
 
   /** 着いた場面の演出を出す */
   function arrive(): void {
@@ -514,7 +554,7 @@ async function mountPlayer(
     if (from && to) journey?.travel(from.id, to.id, action === 'retry');
     // 押したボタンにフォーカスを残すと、次の Enter でもう一度押される
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    go(stop, 0, action === 'choice' ? 'choice' : 'move');
+    go(stop, 0, action);
   }
 
   // @trace SPEC-GAME-002
@@ -590,7 +630,10 @@ async function mountPlayer(
       pick(picked > 0 ? picked - 1 : undefined);
     } else if (direction < 0) {
       const before = past.pop();
-      if (before !== undefined) go(before.stop, 0, 'back');
+      if (before !== undefined) {
+        values = before.values;
+        go(before.stop, 0, 'back');
+      }
     } else if (choices.length > 0) {
       pick(picked === undefined ? 0 : (picked + 1) % choices.length);
     } else if (layout.stops[index + 1] && nodeAt(index + 1) === nodeAt(index)) {
@@ -918,7 +961,7 @@ async function mountPlayer(
   // 文書を直すたびに、同じ囲みを描き直して見せない
   box.finish();
   show(view);
-  viewport.style.visibility = '';
+  stage.style.visibility = '';
   arrive();
 
   return {
@@ -931,6 +974,7 @@ async function mountPlayer(
       step,
       laser: laser.isOn(),
       pen: pen.state(),
+      ...(progressKey && { gameProgress: { key: progressKey, values, past: [...past] } }),
       line: detailOf(index)?.line ?? 0,
     }),
     goToLine: (line) =>
@@ -951,7 +995,41 @@ async function mountPlayer(
       resize.disconnect();
       removeEventListener('keydown', onKey);
       layoutMenu?.remove();
-      viewport.remove();
+      stage.remove();
+    },
+  };
+}
+
+// @trace SPEC-GAME-032
+function createGameState(initial: readonly { name: string }[], label?: string, lang?: string) {
+  const root = element('div', 'game-state');
+  root.setAttribute('role', 'status');
+  if (lang) root.lang = lang;
+  if (label) {
+    const title = element('div', 'game-state-title');
+    title.textContent = label;
+    root.append(title);
+  }
+  const list = document.createElement('dl');
+  list.addEventListener('keydown', (event) => event.stopPropagation());
+  const entries = initial.map(({ name }) => {
+    const row = document.createElement('div');
+    const term = document.createElement('dt');
+    const value = document.createElement('dd');
+    term.textContent = name;
+    row.append(term, value);
+    list.append(row);
+    return { name, value };
+  });
+  root.append(list);
+  const format = new Intl.NumberFormat('en-US');
+  return {
+    root,
+    show(values: GameValues): void {
+      for (const { name, value } of entries) {
+        const text = format.format(values.get(name) ?? 0);
+        if (value.textContent !== text) value.textContent = text;
+      }
     },
   };
 }

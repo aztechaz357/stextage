@@ -727,6 +727,61 @@
 .viewport[data-game] .counter {
   display: none;
 }
+.game-stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-bottom: 58px;
+  background: #dfe6e4;
+}
+.game-stage > .viewport {
+  position: relative;
+  inset: auto;
+}
+.game-stage .guide {
+  position: absolute;
+  bottom: 12px;
+}
+.game-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding: 8px 16px;
+  border-top: 1px solid #9aafad;
+  background: #f5f8f7;
+  color: #17262b;
+  font:
+    0.875rem / 1.4 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.game-state-title {
+  font-weight: 700;
+}
+.game-state dl {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-width: 0;
+  max-height: 25dvh;
+  margin: 0;
+  overflow: auto;
+}
+.game-state dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+}
+.game-state dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .confetti {
   position: absolute;
   inset: 0;

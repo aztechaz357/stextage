@@ -1,4 +1,5 @@
 import type { BrokenChoice } from '../core/game.ts';
+import type { StateWarning } from '../core/game-state.ts';
 export type Language = 'en' | 'ja';
 
 const isLanguage = (value: string | null): value is Language => value === 'en' || value === 'ja';
@@ -75,6 +76,13 @@ const english = {
       .join(', ')}`,
   choicesSame:
     'Every choice leads to the same scene. Write a different result for each, or <!-- same --> before the list if you mean it',
+  gameState: 'Current values',
+  stateWarning: ({ directive, item, reason }: StateWarning) =>
+    ({
+      invalid: `Invalid entry "${item}" in ${directive}. Use an integer and the operator for this directive.`,
+      duplicate: `Duplicate entry "${item}" in ${directive}. The first valid entry takes priority.`,
+      undeclared: `Undeclared name in effect entry "${item}". Add its initial value to state.`,
+    })[reason],
   nextWarning: {
     missing: 'The heading in next was not found. Check the link.',
     self: 'The next destination is this scene. Choose a different scene.',
@@ -160,6 +168,13 @@ const japanese: Messages = {
       .join('、')}`,
   choicesSame:
     'どれを選んでも、同じ場面へ進みます。選んだ結果の違いを書いてください。わざとなら、一覧の前に <!-- same --> と書くと、この知らせは消えます',
+  gameState: '現在値',
+  stateWarning: ({ directive, item, reason }) =>
+    ({
+      invalid: `${directive} の「${item}」は無効です。この指定で使える演算子と整数を書いてください。`,
+      duplicate: `${directive} の「${item}」は重複しています。最初の有効な項目を使います。`,
+      undeclared: `effect の「${item}」には未宣言の名前があります。初期値を state に書いてください。`,
+    })[reason],
   nextWarning: {
     missing: 'next の行き先が見つかりません。見出しへのリンクを確認してください。',
     self: 'next の行き先がこの場面です。別の場面を指定してください。',
