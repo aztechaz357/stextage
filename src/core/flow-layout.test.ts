@@ -24,30 +24,33 @@ const zoom = ({ w, h }: Rect) => Math.min(1280 / w, 720 / h);
 // @verifies SPEC-GAME-025
 describe('UT-WRAP 選んで進む発表の地図の配置', () => {
   it('長い原稿を川の流れで並べると横一列より大きく映る', () => {
-    const { scenes, game } = parseDeck(source('../../tests/five-questions.md'));
-    const sizes = sized(
-      scenes,
-      [83, 171, 206, 124, 171, 206, 124, 171, 206, 124, 171, 206, 124, 171, 206, 206],
-    );
-    const nodes = game?.nodes ?? [];
-    const maps = styles.map((style) => layoutFlow(sizes, nodes, style));
-    const [linear, river, snake, branch] = maps as [
-      (typeof maps)[number],
-      (typeof maps)[number],
-      (typeof maps)[number],
-      (typeof maps)[number],
-    ];
-    expect(zoom(river.bounds)).toBeGreaterThan(zoom(linear.bounds));
-    expect(zoom(snake.bounds)).toBeGreaterThan(zoom(linear.bounds));
-    const xs = nodes
-      .filter(({ choices }) => choices.length)
-      .map(({ id }) => branch.frames.find((item) => item.id === id)?.rect.x);
-    expect(new Set(xs).size).toBe(1);
-    expect(new Set(maps.map((map) => JSON.stringify(map.frames))).size).toBe(4);
-    for (const map of maps)
-      expect(map.routes.map(({ from, to, retry }) => [from, to, retry])).toEqual(
-        linksOf(nodes).map(({ from, to, retry }) => [from, to, retry]),
+    for (const name of ['five-questions.ja.md', 'five-questions.md']) {
+      const { scenes, game } = parseDeck(source(`../../examples/${name}`));
+      const sizes = sized(
+        scenes,
+        [83, 171, 206, 124, 171, 206, 124, 171, 206, 124, 171, 206, 124, 171, 206, 206],
       );
+      const nodes = game?.nodes ?? [];
+      const questions = nodes.filter(({ choices }) => choices.length);
+      expect(questions).toHaveLength(5);
+      expect(questions.map(({ choices }) => choices.length)).toEqual([2, 2, 2, 2, 2]);
+      const maps = styles.map((style) => layoutFlow(sizes, nodes, style));
+      const [linear, river, snake, branch] = maps as [
+        (typeof maps)[number],
+        (typeof maps)[number],
+        (typeof maps)[number],
+        (typeof maps)[number],
+      ];
+      expect(zoom(river.bounds)).toBeGreaterThan(zoom(linear.bounds));
+      expect(zoom(snake.bounds)).toBeGreaterThan(zoom(linear.bounds));
+      const xs = questions.map(({ id }) => branch.frames.find((item) => item.id === id)?.rect.x);
+      expect(new Set(xs).size).toBe(1);
+      expect(new Set(maps.map((map) => JSON.stringify(map.frames))).size).toBe(4);
+      for (const map of maps)
+        expect(map.routes.map(({ from, to, retry }) => [from, to, retry])).toEqual(
+          linksOf(nodes).map(({ from, to, retry }) => [from, to, retry]),
+        );
+    }
   });
 
   it('日英の短い見本では、折り返さずに次の問いへ進む', () => {

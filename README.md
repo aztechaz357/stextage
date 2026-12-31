@@ -241,6 +241,8 @@ Press O in game mode and use **Map layout** to rearrange the overview. Press O a
 
 To set the initial layout, put a comment such as `<!-- game-layout: linear -->` at the start of the Markdown, after front matter if present. A missing or unrecognized value opens in River. The setting applies to game mode in the browser, VS Code and exported HTML. Choosing a layout during playback applies to the current presentation. Exported HTML reads its initial map layout from the Markdown setting.
 
+Download [Five-question practice](examples/five-questions.md) and open it in Stextage to compare layouts on a longer map. Press → at the title, then use 1 to try a failure or 2 to succeed. Press → from the result to continue. Press O to open the map and compare the layouts.
+
 **Check the flow before sharing**
 
 Click **Check flow** in the game toolbar in your browser or VS Code. The author map shows every path, including unseen endings. Select a finding to highlight its scenes and the path of a loop.

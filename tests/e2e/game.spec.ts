@@ -26,8 +26,8 @@ const text = `# 題名
 ## まとめ
 `;
 
-async function open(page: Page, source = text): Promise<void> {
-  await page.goto('/');
+async function open(page: Page, source = text, lang?: 'ja' | 'en'): Promise<void> {
+  await page.goto(lang ? `/?lang=${lang}` : '/');
   await page
     .locator('#file-input')
     .setInputFiles({ name: 'a.md', mimeType: 'text/markdown', buffer: Buffer.from(source) });
@@ -606,37 +606,48 @@ test('ST-GAME-22 共通のヒントで配置を切り替えても、地図と再
 // @verifies SPEC-GAME-025
 test('ST-GAME-23 5 問を川の流れで大きく表示し、窓を変えても場面の並びを保つ', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await open(page, await readFile(new URL('../five-questions.md', import.meta.url), 'utf8'));
-  await press(page, 'o');
+  for (const [lang, file, menu, heading] of [
+    ['ja', 'five-questions.ja.md', '地図の配置', '問い1'],
+    ['en', 'five-questions.md', 'Map layout', 'Question 1'],
+  ] as const) {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await open(
+      page,
+      await readFile(new URL(`../../examples/${file}`, import.meta.url), 'utf8'),
+      lang,
+    );
+    await press(page, 'o');
 
-  const layout = page.getByRole('combobox', { name: '地図の配置' });
-  const world = page.locator('.world');
-  const firstQuestion = world.locator('.page', {
-    has: page.getByRole('heading', { name: '問い1', exact: true }),
-  });
-  const width = () => firstQuestion.evaluate((scene) => scene.getBoundingClientRect().width);
-  const positions = () =>
-    world
-      .locator('.page')
-      .evaluateAll((scenes) => scenes.map((scene) => (scene as HTMLElement).style.transform));
+    const layout = page.getByRole('combobox', { name: menu });
+    const world = page.locator('.world');
+    await expect(world.locator('.page')).toHaveCount(16);
+    await expect(world.locator('.page:not([data-page="0"])')).toHaveCount(0);
+    const firstQuestion = world.locator('.page', {
+      has: page.getByRole('heading', { name: heading, exact: true }),
+    });
+    const width = () => firstQuestion.evaluate((scene) => scene.getBoundingClientRect().width);
+    const positions = () =>
+      world
+        .locator('.page')
+        .evaluateAll((scenes) => scenes.map((scene) => (scene as HTMLElement).style.transform));
 
-  await expect(layout).toHaveValue('river');
-  const riverWidth = await width();
-  const riverPositions = await positions();
-  await layout.selectOption('linear');
-  await expect.poll(width).toBeLessThan(riverWidth);
-  await layout.selectOption('river');
-  await expect.poll(positions).toEqual(riverPositions);
-  const camera = await world.evaluate((element) => element.style.transform);
-  await page.setViewportSize({ width: 900, height: 900 });
-  await expect.poll(() => world.evaluate((element) => element.style.transform)).not.toBe(camera);
-  await expect.poll(positions).toEqual(riverPositions);
+    await expect(layout).toHaveValue('river');
+    const riverWidth = await width();
+    const riverPositions = await positions();
+    await layout.selectOption('linear');
+    await expect.poll(width).toBeLessThan(riverWidth);
+    await layout.selectOption('river');
+    await expect.poll(positions).toEqual(riverPositions);
+    const camera = await world.evaluate((element) => element.style.transform);
+    await page.setViewportSize({ width: 900, height: 900 });
+    await expect.poll(() => world.evaluate((element) => element.style.transform)).not.toBe(camera);
+    await expect.poll(positions).toEqual(riverPositions);
 
-  await press(page, 'o', 'o');
-  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
-  await expect(layout).toHaveValue('river');
-  await expect.poll(positions).toEqual(riverPositions);
+    await press(page, 'o', 'o');
+    await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+    await expect(layout).toHaveValue('river');
+    await expect.poll(positions).toEqual(riverPositions);
+  }
 });
 
 // @verifies SPEC-GAME-027 SPEC-GAME-028
