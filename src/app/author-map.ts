@@ -10,7 +10,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   return el;
 }
 
-// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-024
+// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-024 SPEC-GAME-035
 export function showMap(
   dialog: HTMLDialogElement,
   game: Game,
@@ -73,6 +73,8 @@ export function showMap(
     sequential: labels.sequential,
     choice: labels.choice,
     fallback: labels.fallback,
+    default: messages.defaultRoute,
+    conditional: 'next-if',
   };
   const numbers = new Map<string, number>();
   const edges = paths.map((path) => {
@@ -82,9 +84,10 @@ export function showMap(
     if (path.retry) line.setAttribute('stroke-dasharray', '6 4');
     svg.append(line);
     const number = (numbers.get(path.from) ?? 0) + 1;
-    if (path.label !== undefined) numbers.set(path.from, number);
-    const short = path.label === undefined ? captions[path.mode] : `${number}. ${path.label}`;
-    const text = path.label === undefined ? short : `${labels.choice} ${short}`;
+    if (path.mode === 'choice') numbers.set(path.from, number);
+    const short =
+      path.mode === 'choice' ? `${number}. ${path.label}` : (path.label ?? captions[path.mode]);
+    const text = path.mode === 'choice' ? `${labels.choice} ${short}` : short;
     const badge = element('span', short);
     badge.title = `${text} → ${name(path.to)}`;
     badge.style.left = `${path.x}px`;

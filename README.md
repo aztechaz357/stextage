@@ -253,6 +253,31 @@ Game mode keeps current values visible. A choice or forward step applies the cha
 
 Switch to normal mode and back to game mode to start over. Exported HTML also starts from the initial values.
 
+**Choose the next scene using current values**
+
+Put `next-if` immediately before the heading of a scene without choices.
+
+```markdown
+<!-- next-if: Customer satisfaction >= 90 #booming-shop -->
+<!-- next-if: Customer satisfaction >= 70 #busy-shop -->
+<!-- next: #struggling-shop -->
+## Closing review
+```
+
+Compare a value declared with `state` to a signed safe integer using `<`, `<=`, `==`, `!=`, `>=` or `>`.
+The first matching condition from top to bottom sets the destination. If none match, follow `next` if present or use the default action.
+
+The check uses current values after the scene’s own `effect`. The destination’s `effect` runs on arrival.
+Presenter notes preview the destination you will reach with Next. Any remaining pages in the current scene come first.
+When you go back or choose again and then advance, the conditions use the values at that point.
+
+A condition can also lead to `@retry`. Without a previous choice, a warning appears and the player follows `next` if present or uses the default action.
+An invalid condition, undeclared name, missing heading or link to the same scene triggers a warning and skips that line.
+Conditions on scenes with choices or on endings also trigger a warning and are ignored. Normal mode follows source order.
+
+In the [sandwich shop with conditional routes](examples/game-next-if.md), choices 1, 2, 3 and 4 give customer satisfaction scores of 69, 70, 71 and 90.
+Advance from Closing review to see Struggling shop at 69, Busy shop at 70 or 71, and Booming shop at 90.
+
 **Choose a map layout**
 
 Press O in game mode and use **Map layout** to rearrange the overview. Press O again to resume from the same scene. Your path and choices carry over when you switch layouts.
@@ -272,7 +297,7 @@ Download [Five-question practice](examples/five-questions.md) and open it in Ste
 
 Click **Check flow** in the game toolbar in your browser or VS Code. The author map shows every path, including unseen endings. Select a finding to highlight its scenes and the path of a loop.
 
-Arrows show numbered choices, default steps (Continue) and fixed `next` targets. Dashed arrows show Choose again and `@retry`. Select a scene to read its content and destinations. For a shared hint, check where each question sends you back. In VS Code, **Go to source** takes you to the selected heading.
+Arrows distinguish numbered choices, default steps (Continue), fixed `next` targets and conditional `next-if` routes. All map layouts show each condition and the default route. During play, only the routes taken are highlighted. Check flow follows all conditional and default destinations without enumerating numerical values. Dashed arrows show Choose again and `@retry`. Select a scene to read its content and destinations. For a shared hint, check where each question sends you back. In VS Code, **Go to source** takes you to the selected heading.
 
 - **Warning** — A scene is unreachable from the start, or a loop has no way to finish even after retrying. This includes an appendix after an ending if no path leads to it.
 - **Note** — Pressing → repeatedly loops through scenes such as Failure → Hint → Failure, but **Choose again** offers an exit. To return to the question from the hint, put `<!-- next: @retry -->` before the hint heading.

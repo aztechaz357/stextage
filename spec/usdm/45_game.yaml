@@ -170,3 +170,28 @@ requirements:
         text:
           en: "Keep current values visible in declaration order during play in the browser, exported HTML and VS Code. Hide them in normal mode and for documents without declared values."
           ja: "ブラウザ、書き出した HTML、VS Code の再生中に、宣言順で現在値を常に表示する。通常モードと初期値の指定がない原稿では表示しない。"
+  - id: REQ-GAME-05
+    text:
+      en: "Authors can choose the next scene based on current values"
+      ja: "書き手が現在値に応じて次の場面を決められること"
+    reason:
+      en: "To let several choices build toward a shared evaluation with different outcomes"
+      ja: "複数の選択の結果を同じ場面で評価し、異なる結末へ進めるため"
+    status: implemented
+    specs:
+      - id: SPEC-GAME-033
+        text:
+          en: "Read consecutive next-if comments immediately before a scene heading in source order. Compare a name declared by state to a signed safe integer with <, <=, ==, !=, >= or >, and accept a heading link or @retry as the target. Warn and skip each invalid condition, undeclared name, missing or self destination, or condition on a scene with choices or an ending. Normal mode continues in source order."
+          ja: "見出し直前の next-if コメントを原稿順で読み取る。state で宣言した値を <、<=、==、!=、>=、> のいずれかで符号付きの安全な整数と比較し、見出しリンクまたは @retry を行き先にできる。不正な条件、未宣言の名前、存在しない行き先、自分自身への指定、選択肢のある場面や結末での指定は行ごとに警告して無視する。通常モードでは原稿順に進む。"
+      - id: SPEC-GAME-034
+        text:
+          en: "Match the first condition in source order against the live values after the current scene effect and before the destination effect. If none match, follow next or the existing default action. For a matched @retry without answer history, warn and follow next if present or the default action otherwise. The presenter notes preview matches forward navigation, and page turns take priority. Evaluate again using restored values after Back or Choose again."
+          ja: "現在の場面の effect の適用後、行き先の effect の適用前の値を使い、原稿順で最初に合う条件に従う。どの条件にも合わなければ next、それがなければ標準動作に従う。条件に合った @retry に選択履歴がなければ警告して next があればその指定に、なければ標準動作に従う。発表者ノートの予告は「次へ」の移動先と一致し、同じ場面のページ送りを優先する。戻る操作や選び直しの後は復元された値で改めて判定する。"
+      - id: SPEC-GAME-035
+        text:
+          en: "All four game map layouts distinguish each conditional route from the default route. In the player map, highlight only routes actually taken."
+          ja: "地図のすべての配置で各条件の道と既定の道を区別する。プレイヤー用の地図では実際に通った道だけを強調する。"
+      - id: SPEC-GAME-036
+        text:
+          en: "Check flow explores all structural conditional and default destinations with their question histories without enumerating state values."
+          ja: "フローの確認では数値を列挙せず、条件による行き先と既定の行き先の候補を、問いの履歴に従ってすべてたどる。"

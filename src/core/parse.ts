@@ -11,7 +11,6 @@ import {
   SCENE_KINDS,
   type SceneKind,
 } from './game.ts';
-import { applyStateDirectives } from './game-state.ts';
 import { markdown } from './markdown.ts';
 import { linkReferences, type Reference } from './references.ts';
 
@@ -26,6 +25,7 @@ export interface Scene {
   /** `<!-- scene: … -->` で付けた、選んだ結果の種類 */
   kind?: SceneKind;
   nextTarget?: string;
+  nextConditions?: string[];
   /** `<!-- scene: … -->` に書いてあった、知らない種類の名前 */
   unknownKind?: string;
   children: Scene[];
@@ -48,7 +48,7 @@ export interface Deck {
   brokenChoices: ReadonlyMap<Token, BrokenChoice[]>;
 }
 
-// @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006 SPEC-GAME-017 SPEC-GAME-014
+// @trace SPEC-SCENE-001 SPEC-SCENE-002 SPEC-SCENE-003 SPEC-SCENE-006 SPEC-LANG-006 SPEC-GAME-017 SPEC-GAME-014 SPEC-GAME-033
 export function parseDeck(source: string): Deck {
   const text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const { title, lang, body } = splitFrontMatter(text);
@@ -69,6 +69,7 @@ export function parseDeck(source: string): Deck {
   const meantSame = new Set<Token>();
   let sameNext = false;
   let nextTarget: string | undefined;
+  let nextConditions: string[] = [];
   /** 次の見出しの場面の種類 */
   let kindNext: string | undefined;
   const declarations: string[] = [];
@@ -89,6 +90,8 @@ export function parseDeck(source: string): Deck {
     if (isComment(token)) {
       nextTarget = /<!--\s*next:\s*(#[^\r\n]*?|@retry)\s*-->/i.exec(token.raw)?.[1] ?? nextTarget;
       for (const [comment] of token.raw.matchAll(/<!--[\s\S]*?-->/g)) {
+        const condition = /^<!--\s*next-if:([\s\S]*)-->$/i.exec(comment);
+        if (condition) nextConditions.push(condition[1]?.trim() ?? '');
         const match = /^<!--\s*(state|effect):([^\n]*)-->$/.exec(comment);
         if (match?.[1] === 'state' && atStart) declarations.push(match[2] ?? '');
         if (match?.[1] === 'effect') effects.push(match[2] ?? '');
@@ -97,7 +100,10 @@ export function parseDeck(source: string): Deck {
     }
     if (token.type === 'space') continue;
     atStart = false;
-    if (token.type !== 'heading') effects = [];
+    if (token.type !== 'heading') {
+      effects = [];
+      nextConditions = [];
+    }
     if (['def', 'footnoteText'].includes(token.type)) continue;
     if (token.type !== 'heading') nextTarget = undefined;
     const boxed = boxNext;
@@ -114,11 +120,13 @@ export function parseDeck(source: string): Deck {
         lines: [line],
         ...kindField(kindNext),
         ...(nextTarget !== undefined && { nextTarget }),
+        ...(nextConditions.length > 0 && { nextConditions }),
         children: [],
       };
       if (effects.length) effectsByScene.set(current, effects);
       effects = [];
       nextTarget = undefined;
+      nextConditions = [];
       kindNext = undefined;
       early = '';
       (path.at(-1)?.scene.children ?? scenes).push(current);
@@ -141,8 +149,7 @@ export function parseDeck(source: string): Deck {
   }
   dropEmptyPages(scenes);
   const references = linkReferences(tokens, scenes);
-  const game = readGame(scenes, meantSame, initialGameLayout(tokens));
-  if (game) applyStateDirectives(game, declarations, effectsByScene);
+  const game = readGame(scenes, meantSame, initialGameLayout(tokens), declarations, effectsByScene);
   const brokenChoices = findBrokenChoices(scenes);
   // ふつうの発表では、書いた人だけのメモかもしれないので、知らせない
   if (!game && !hasChoices(scenes) && brokenChoices.size === 0) dropUnknownKinds(scenes);

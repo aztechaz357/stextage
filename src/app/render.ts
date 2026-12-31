@@ -42,6 +42,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
       game: deck.game.nodes,
       gameLayout: deck.game.layout,
       gameLayoutLabels: context.messages.gameLayout,
+      defaultRouteLabel: context.messages.defaultRoute,
       ...(deck.game.nodes[0]?.initialState && { gameStateLabel: context.messages.gameState }),
       modeLabels: { toNormal: context.messages.toNormal, toGame: context.messages.toGame },
     }),
@@ -56,7 +57,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030 SPEC-GAME-033 SPEC-GAME-034
 /** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
   scene: Scene,
@@ -65,12 +66,13 @@ function withGameParts(
   game: Deck['game'],
 ): string[] {
   const { kind, unknownKind } = scene;
-  const button = (name: string, text: string) =>
-    `<button type="button" class="${name}">${text}</button>`;
-  const mode = game?.nodeByScene.get(scene)?.nextMode;
-  const proceed = kind === 'warn' || (kind === 'alert' && mode);
+  const button = (name: string, text: string, conditional = false) =>
+    `<button type="button" class="${name}"${conditional ? ' data-conditional-proceed' : ''}>${text}</button>`;
+  const node = game?.nodeByScene.get(scene);
+  const mode = node?.nextMode;
+  const proceed = kind === 'warn' || (kind === 'alert' && (mode || node?.conditionalNext?.length));
   const buttons =
-    (proceed ? button('proceed', messages.proceed) : '') +
+    (proceed ? button('proceed', messages.proceed, kind === 'alert' && !mode) : '') +
     (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
     (kind === 'ending' ? button('retry', messages.anotherWay) : '');
   // 名前は英数字だけなので、そのまま HTML に入れてよい
@@ -89,11 +91,18 @@ function withGameParts(
       return element.outerHTML;
     })
     .join('');
+  const conditionNotices = (game?.conditionWarnings.get(scene) ?? [])
+    .map(({ reason, item }) => {
+      const element = notice(document, messages.conditionWarning(reason, item));
+      element.classList.add('game-notice');
+      return element.outerHTML;
+    })
+    .join('');
   const retryNotice =
-    mode === 'retry'
+    mode === 'retry' || node?.conditionalNext?.some(({ to }) => to === '@retry')
       ? `<div class="notice game-notice retry-notice">${messages.nextWarning.noHistory}</div>`
       : '';
-  const notices = warning + stateNotices + retryNotice;
+  const notices = warning + stateNotices + conditionNotices + retryNotice;
   const headingEnd = /<\/h[1-6]>/;
   return pages.map((page, i) => {
     let noticed = page;

@@ -10,6 +10,7 @@ import {
 import type { Lines } from '../core/diagram-lines.ts';
 import { layoutFlow } from '../core/flow.ts';
 import { DEFAULT_GAME_LAYOUT, GAME_LAYOUTS, type GameNode } from '../core/game.ts';
+import { matchingCondition } from '../core/game-state.ts';
 import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
@@ -179,8 +180,9 @@ async function mountPlayer(
   const details = new Map<HTMLElement, Detail>();
   const sized = await buildPages(deck.scenes, world, pageElements, details, normal);
   let gameLayout = deck.gameLayout ?? DEFAULT_GAME_LAYOUT;
-  const labelSizes = game && measureRouteLabels(world, game);
-  const flow = game && layoutFlow(sized, game, gameLayout, labelSizes);
+  const defaultRouteLabel = deck.defaultRouteLabel;
+  const labelSizes = game && measureRouteLabels(world, game, defaultRouteLabel);
+  const flow = game && layoutFlow(sized, game, gameLayout, labelSizes, defaultRouteLabel);
   let layout: Layout = flow ?? layoutDeck(sized);
   const placeWorld = drawWorld(world, layout, sized, pageElements, flow !== undefined);
   const journey =
@@ -357,7 +359,13 @@ async function mountPlayer(
     if (layoutMenu) layoutMenu.hidden = !overview;
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
-    viewport.toggleAttribute('data-no-question', !!journey && lastChoice() === undefined);
+    const node = nodeAt(index);
+    const condition = matchingCondition(node?.conditionalNext, values);
+    const destination = node?.conditionalNext?.[condition]?.to;
+    const hasHistory = lastChoice() !== undefined;
+    const retry = destination === '@retry' || (!destination && node?.nextMode === 'retry');
+    viewport.toggleAttribute('data-no-question', !!journey && retry && !hasHistory);
+    viewport.toggleAttribute('data-conditional-proceed', !!destination && (!retry || hasHistory));
     viewport.dataset.spotlight = spotlight ?? '';
     shade();
     box.show(boxNow());
@@ -548,10 +556,15 @@ async function mountPlayer(
   }
 
   /** 場面へ進み、通った道を地図に残す */
-  function travel(stop: number, action: 'move' | 'choice' | 'retry' = 'move'): void {
+  function travel(
+    stop: number,
+    action: 'move' | 'choice' | 'retry' = 'move',
+    condition?: number,
+    fallback?: boolean,
+  ): void {
     if (stop < 0) return;
     const [from, to] = [nodeAt(index), nodeAt(stop)];
-    if (from && to) journey?.travel(from.id, to.id, action === 'retry');
+    if (from && to) journey?.travel(from.id, to.id, action === 'retry', condition, fallback);
     // 押したボタンにフォーカスを残すと、次の Enter でもう一度押される
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     go(stop, 0, action);
@@ -585,23 +598,35 @@ async function mountPlayer(
     );
   }
 
-  // @trace SPEC-GAME-016 SPEC-GAME-017
+  // @trace SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-034
   /** ノートの予告と実際の移動で、同じ履歴を参照する。 */
-  function following(): { stop: number; retry: boolean } | undefined {
+  function following():
+    | { stop: number; retry: boolean; condition?: number; fallback?: boolean }
+    | undefined {
     const node = nodeAt(index);
     if (!node) return;
     if (layout.stops[index + 1] && nodeAt(index + 1) === node)
       return { stop: index + 1, retry: false };
+    const condition = matchingCondition(node.conditionalNext, values);
+    const target = node.conditionalNext?.[condition]?.to;
+    if (target === '@retry') {
+      const stop = lastChoice();
+      if (stop !== undefined) return { stop, retry: true, condition };
+    } else if (target !== undefined) {
+      const stop = layout.stops.findIndex(({ id }) => id === target);
+      if (stop >= 0) return { stop, retry: false, condition };
+    }
+    const fallback = !!node.conditionalNext?.length;
     if (node.nextMode === 'retry') {
       const stop = lastChoice();
-      if (stop !== undefined) return { stop, retry: true };
+      if (stop !== undefined) return { stop, retry: true, fallback };
     }
     if (node.kind === 'alert' && node.nextMode !== 'fixed') {
       const stop = askerOf(node.id);
-      if (stop >= 0) return { stop, retry: true };
+      if (stop >= 0) return { stop, retry: true, fallback };
     }
     const stop = layout.stops.findIndex(({ id }) => id === node.next);
-    return stop >= 0 ? { stop, retry: false } : undefined;
+    return stop >= 0 ? { stop, retry: false, fallback } : undefined;
   }
 
   function nextTitle(): string | undefined {
@@ -646,7 +671,7 @@ async function mountPlayer(
   /** 次の場面へ進む。なければ、通った道の地図を見せる */
   function leaveScene(): void {
     const scene = following();
-    if (scene) travel(scene.stop, scene.retry ? 'retry' : 'move');
+    if (scene) travel(scene.stop, scene.retry ? 'retry' : 'move', scene.condition, scene.fallback);
     else toggleOverview();
   }
 
@@ -712,7 +737,7 @@ async function mountPlayer(
     if (!next || next === gameLayout) return;
     layoutMenu.blur();
     gameLayout = next;
-    const flow = layoutFlow(sized, game, gameLayout, labelSizes);
+    const flow = layoutFlow(sized, game, gameLayout, labelSizes, defaultRouteLabel);
     layout = flow;
     placeWorld(flow);
     journey.place(flow.routes);

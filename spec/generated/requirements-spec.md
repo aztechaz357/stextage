@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 4 | 32 | Implemented |
+| [GAME Presentations you play](#game) | 5 | 36 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -295,6 +295,17 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-030](specification.md#spec-game-030) | Warn about invalid entries, duplicate names and changes to undeclared values. Ignore those entries and keep the valid ones. |  |
 | Specification | [SPEC-GAME-031](specification.md#spec-game-031) | Apply changes once on entry through play. Back restores the previous values. Retry and @retry restore the values just before the choice. Page turns within a scene, map jumps, layout changes and redraws leave values unchanged. |  |
 | Specification | [SPEC-GAME-032](specification.md#spec-game-032) | Keep current values visible in declaration order during play in the browser, exported HTML and VS Code. Hide them in normal mode and for documents without declared values. |  |
+
+### REQ-GAME-05 Authors can choose the next scene based on current values
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-05** | **Authors can choose the next scene based on current values** | ✅ Implemented |
+| Reason |  | To let several choices build toward a shared evaluation with different outcomes |  |
+| Specification | [SPEC-GAME-033](specification.md#spec-game-033) | Read consecutive next-if comments immediately before a scene heading in source order. Compare a name declared by state to a signed safe integer with <, <=, ==, !=, >= or >, and accept a heading link or @retry as the target. Warn and skip each invalid condition, undeclared name, missing or self destination, or condition on a scene with choices or an ending. Normal mode continues in source order. |  |
+| Specification | [SPEC-GAME-034](specification.md#spec-game-034) | Match the first condition in source order against the live values after the current scene effect and before the destination effect. If none match, follow next or the existing default action. For a matched @retry without answer history, warn and follow next if present or the default action otherwise. The presenter notes preview matches forward navigation, and page turns take priority. Evaluate again using restored values after Back or Choose again. |  |
+| Specification | [SPEC-GAME-035](specification.md#spec-game-035) | All four game map layouts distinguish each conditional route from the default route. In the player map, highlight only routes actually taken. |  |
+| Specification | [SPEC-GAME-036](specification.md#spec-game-036) | Check flow explores all structural conditional and default destinations with their question histories without enumerating state values. |  |
 
 <a id="point"></a>
 
