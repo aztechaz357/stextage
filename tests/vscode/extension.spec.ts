@@ -599,3 +599,24 @@ test('ST-VSCODE-17 原稿の初期配置で地図を開き、切り替えても�
     await closePreview(fileName);
   }
 });
+
+// @verifies SPEC-GAME-031 SPEC-GAME-032
+test('ST-VSCODE-18 ゲームの現在値を表示し、選び直すと選択前の値に戻る', async ({
+  window,
+  folder,
+}) => {
+  await cp(join(root, 'examples/game-state.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+  const state = talk.locator('.game-state');
+  await expect(state).toBeVisible();
+  await expect(state).toHaveText(/Budget.*100,000.*Customer satisfaction.*50/s);
+  await window.keyboard.press('ArrowRight');
+  await expect(view).toHaveAttribute('data-stop', '1');
+  await window.keyboard.press('1');
+  await expect(view).toHaveAttribute('data-stop', '2');
+  await expect(state).toHaveText(/Budget.*52,000.*Customer satisfaction.*70/s);
+  await talk.getByRole('button', { name: 'Choose again' }).click();
+  await expect(view).toHaveAttribute('data-stop', '1');
+  await expect(state).toHaveText(/Budget.*100,000.*Customer satisfaction.*50/s);
+});

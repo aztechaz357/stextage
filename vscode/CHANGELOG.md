@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.26.0
+
+- Declare game values such as a budget with `<!-- state: Budget=100000 -->` and change them on arrival with `<!-- effect: Budget-=48000 -->` before a scene heading. Current values stay visible during play and are restored when you go back or retry.
+
 ## 0.25.0
 
 - The game map opens in the River layout by default. Use **Map layout** on the overview (O) to switch among River, Linear, Snake and Branch while keeping your progress. Set an initial layout with a comment such as `<!-- game-layout: linear -->` in the Markdown.

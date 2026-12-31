@@ -127,6 +127,10 @@
 | <a id="spec-game-022"></a>**[SPEC-GAME-022](traceability-matrix.ja.md#spec-game-022)** | フローを確認すると未閲覧の結末を含む全場面が地図に並ぶ。選んだ場面の本文を表示し、選択肢、順送り、固定の next、選び直し、@retry を区別する。共通のヒントからの戻り先を問い別に示す。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-game-023"></a>**[SPEC-GAME-023](traceability-matrix.ja.md#spec-game-023)** | 検証結果の理由を言葉で示し、選ぶと該当する場面と経路を強調する。再生位置、履歴、通った道、未閲覧の結末の状態を変えない。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
 | <a id="spec-game-024"></a>**[SPEC-GAME-024](traceability-matrix.ja.md#spec-game-024)** | VS Code だけで、作成者用の地図で選んだ場面の見出しに「原稿へ移動」で移る。 | [REQ-GAME-03](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-game-029"></a>**[SPEC-GAME-029](traceability-matrix.ja.md#spec-game-029)** | ゲームモードでは、冒頭の <!-- state: 予算=100000, 顧客満足度=50 --> で名前と整数の初期値を、見出し直前の <!-- effect: 予算-=48000, 顧客満足度+=20 --> で増減を指定できる。scene や next と併用できる。 | [REQ-GAME-04](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-030"></a>**[SPEC-GAME-030](traceability-matrix.ja.md#spec-game-030)** | 書き方や数値が不正な項目、名前の重複、未宣言の値への変更は警告して無視し、有効な項目はそのまま使う。 | [REQ-GAME-04](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-031"></a>**[SPEC-GAME-031](traceability-matrix.ja.md#spec-game-031)** | 再生で場面に入るたびに一度だけ増減する。← は直前の値に、選び直す操作と @retry は選択直前の値に戻す。同じ場面のページ送り、地図からの直接移動、配置変更、再描画では値を変えない。 | [REQ-GAME-04](requirements-spec.ja.md#game) | 機能 | UT 1、ST 4 | ✅ 実装済 |
+| <a id="spec-game-032"></a>**[SPEC-GAME-032](traceability-matrix.ja.md#spec-game-032)** | ブラウザ、書き出した HTML、VS Code の再生中に、宣言順で現在値を常に表示する。通常モードと初期値の指定がない原稿では表示しない。 | [REQ-GAME-04](requirements-spec.ja.md#game) | 機能 | ST 4 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 

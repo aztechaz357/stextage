@@ -79,6 +79,8 @@ flowchart TD
 
 `core/author-map.ts` arranges scenes and arrows using the source and histories from flow validation. `app/author-map.ts` shows findings and content independently of playback. Only VS Code supplies a callback to jump to the heading line.
 
+`core/game-state.ts` records initial values on the first game node and changes on individual nodes. When play advances, `viewer/player.ts` uses `viewer/game-values.ts` to compute the next values and keeps the previous values in the navigation history. Back restores the last entry. Retry restores the entry from just before the choice. Exported HTML starts from the initial values.
+
 ### 4.3 Arrangement
 
 1. Put `#` in the center and the `##` scenes on an ellipse around it. Widen the ellipse while anything overlaps.

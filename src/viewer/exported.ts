@@ -17,7 +17,7 @@ function showGuide(): void {
     guide.textContent = japanese
       ? '→ / ←: 次へ / 前へ　O: 全体　S: 強調　D: 図の強調　L: レーザー　W: ペン　T: 文字　F: 全画面'
       : '→ / ←: next / previous · O: overview · S: spotlight · D: diagram spotlight · L: laser · W: pen · T: text · F: full screen';
-  document.body.append(guide);
+  (document.querySelector('.game-stage > .viewport') ?? document.body).append(guide);
   guide.animate({ opacity: [1, 1, 0], offset: [0, 0.9, 1] }, GUIDE_MS).onfinish = () =>
     guide.remove();
 }

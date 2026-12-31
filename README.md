@@ -228,6 +228,31 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 - The overview (O) becomes a map of the way taken. An ending not seen yet shows only `?`.
 - Indent the lines below a link to add an explanation or code to the choice.
 
+**Show how a choice affects a budget or score**
+
+Open the [sandwich shop example](examples/game-state.md) and press → to reach the question. Press 1 to hire a worker. The budget drops from 100,000 to 52,000 and customer satisfaction rises from 50 to 70. Choose again to restore the starting values, then press 2. The budget stays at 100,000 and satisfaction falls to 40.
+
+Use `state` at the start of the document (after any front matter) to give each value a name and an integer starting amount.
+
+```markdown
+<!-- state: Budget=100000, Customer satisfaction=50 -->
+# Sandwich shop
+```
+
+Put `effect` immediately before the heading of the scene that changes the values. Use `+=` to add and `-=` to subtract. Separate entries with commas.
+
+```markdown
+<!-- scene: warn -->
+<!-- effect: Budget-=48000, Customer satisfaction+=20 -->
+## Hire
+
+The queue got shorter, but payroll costs went up.
+```
+
+Game mode keeps current values visible. A choice or forward step applies the changes once each time you enter the scene. Turning a page within a scene or jumping directly from the map leaves the values unchanged. Press ← to restore the previous scene and its values. Choosing again or following `@retry` restores the values just before the choice. Duplicate entries, undeclared names and invalid numbers trigger a warning and are ignored.
+
+Switch to normal mode and back to game mode to start over. Exported HTML also starts from the initial values.
+
 **Choose a map layout**
 
 Press O in game mode and use **Map layout** to rearrange the overview. Press O again to resume from the same scene. Your path and choices carry over when you switch layouts.

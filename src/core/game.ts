@@ -1,4 +1,5 @@
 import type { Token, Tokens } from 'marked';
+import type { GameStateValue, StateWarning } from './game-state.ts';
 import type { Scene } from './parse.ts';
 
 /** 選んだ結果の場面の種類。alert は失敗、warn は代償のある前進、clear はクリア、ending は話の終わり */
@@ -21,6 +22,8 @@ export interface GameNode {
   next?: string;
   /** @retry のときは、戻る履歴がない場合に限り next を使う。 */
   nextMode?: 'fixed' | 'retry';
+  initialState?: GameStateValue[];
+  effects?: GameStateValue[];
 }
 
 /** 行き先の見出しがない選択肢。name は、リンクの # の後ろ */
@@ -38,6 +41,7 @@ export interface Game {
   nodes: GameNode[];
   nodeByScene: ReadonlyMap<Scene, GameNode>;
   nextWarnings: ReadonlyMap<Scene, NextWarning>;
+  stateWarnings: Map<Scene, StateWarning[]>;
   /** 選択肢の一覧と、項目ごとの行き先の場面 */
   choices: ReadonlyMap<Token, string[]>;
   /** どれを選んでも同じ場面へ進む一覧。わざとそうしたものは除く */
@@ -126,6 +130,7 @@ export function readGame(
     nodeByScene: new Map(drafts.map(({ scene, node }) => [scene, node])),
     choices,
     nextWarnings,
+    stateWarnings: new Map(),
     ...findHoles([...ids.keys()], choices, meantSame),
   };
 }

@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 3 | 28 | Implemented |
+| [GAME Presentations you play](#game) | 4 | 32 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -284,6 +284,17 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-022](specification.md#spec-game-022) | In Check flow, show all scenes, including unseen endings. Show the selected scene's content and distinguish choices, default steps, fixed next, Choose again and @retry. Explain returns from shared hints by question. |  |
 | Specification | [SPEC-GAME-023](specification.md#spec-game-023) | Show the reason for each finding in words and highlight its scenes and route when selected. Keep the player's position, history, traversed paths and hidden endings unchanged. |  |
 | Specification | [SPEC-GAME-024](specification.md#spec-game-024) | Only in VS Code, Go to source moves the cursor to the heading of the scene selected on the author map. |  |
+
+### REQ-GAME-04 Authors can show how choices affect numbers such as a budget or a score
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-04** | **Authors can show how choices affect numbers such as a budget or a score** | ✅ Implemented |
+| Reason |  | Trying different choices from the same starting point lets players compare their consequences |  |
+| Specification | [SPEC-GAME-029](specification.md#spec-game-029) | In game mode, read named integer initial values from <!-- state: Budget=100000, Satisfaction=50 --> at the start and signed changes from <!-- effect: Budget-=48000, Satisfaction+=20 --> before a scene heading. Allow scene and next alongside effect. |  |
+| Specification | [SPEC-GAME-030](specification.md#spec-game-030) | Warn about invalid entries, duplicate names and changes to undeclared values. Ignore those entries and keep the valid ones. |  |
+| Specification | [SPEC-GAME-031](specification.md#spec-game-031) | Apply changes once on entry through play. Back restores the previous values. Retry and @retry restore the values just before the choice. Page turns within a scene, map jumps, layout changes and redraws leave values unchanged. |  |
+| Specification | [SPEC-GAME-032](specification.md#spec-game-032) | Keep current values visible in declaration order during play in the browser, exported HTML and VS Code. Hide them in normal mode and for documents without declared values. |  |
 
 <a id="point"></a>
 

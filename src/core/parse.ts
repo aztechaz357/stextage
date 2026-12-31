@@ -11,6 +11,7 @@ import {
   SCENE_KINDS,
   type SceneKind,
 } from './game.ts';
+import { applyStateDirectives } from './game-state.ts';
 import { markdown } from './markdown.ts';
 import { linkReferences, type Reference } from './references.ts';
 
@@ -70,6 +71,10 @@ export function parseDeck(source: string): Deck {
   let nextTarget: string | undefined;
   /** 次の見出しの場面の種類 */
   let kindNext: string | undefined;
+  const declarations: string[] = [];
+  const effectsByScene = new Map<Scene, string[]>();
+  let effects: string[] = [];
+  let atStart = true;
   const tokens = markdown.lexer(body);
   for (const token of tokens) {
     const line = next;
@@ -80,11 +85,20 @@ export function parseDeck(source: string): Deck {
     else early = joinNotes(early, note);
     if (hasMark(token, 'box')) boxNext = true;
     if (hasMark(token, 'same')) sameNext = true;
+    kindNext = kindOf(token) ?? kindNext;
     if (isComment(token)) {
       nextTarget = /<!--\s*next:\s*(#[^\r\n]*?|@retry)\s*-->/i.exec(token.raw)?.[1] ?? nextTarget;
+      for (const [comment] of token.raw.matchAll(/<!--[\s\S]*?-->/g)) {
+        const match = /^<!--\s*(state|effect):([^\n]*)-->$/.exec(comment);
+        if (match?.[1] === 'state' && atStart) declarations.push(match[2] ?? '');
+        if (match?.[1] === 'effect') effects.push(match[2] ?? '');
+      }
+      continue;
     }
-    kindNext = kindOf(token) ?? kindNext;
-    if (['space', 'def', 'footnoteText'].includes(token.type) || isComment(token)) continue;
+    if (token.type === 'space') continue;
+    atStart = false;
+    if (token.type !== 'heading') effects = [];
+    if (['def', 'footnoteText'].includes(token.type)) continue;
     if (token.type !== 'heading') nextTarget = undefined;
     const boxed = boxNext;
     boxNext = false;
@@ -102,6 +116,8 @@ export function parseDeck(source: string): Deck {
         ...(nextTarget !== undefined && { nextTarget }),
         children: [],
       };
+      if (effects.length) effectsByScene.set(current, effects);
+      effects = [];
       nextTarget = undefined;
       kindNext = undefined;
       early = '';
@@ -126,6 +142,7 @@ export function parseDeck(source: string): Deck {
   dropEmptyPages(scenes);
   const references = linkReferences(tokens, scenes);
   const game = readGame(scenes, meantSame, initialGameLayout(tokens));
+  if (game) applyStateDirectives(game, declarations, effectsByScene);
   const brokenChoices = findBrokenChoices(scenes);
   // ふつうの発表では、書いた人だけのメモかもしれないので、知らせない
   if (!game && !hasChoices(scenes) && brokenChoices.size === 0) dropUnknownKinds(scenes);
