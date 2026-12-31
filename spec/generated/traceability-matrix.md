@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 154 | 154 |
-| Implemented specifications → code (constraints excluded) | 153 | 153 |
-| Tests → specifications | 187 | 187 |
+| Implemented specifications → tests | 158 | 158 |
+| Implemented specifications → code (constraints excluded) | 157 | 157 |
+| Tests → specifications | 195 | 195 |
 | Planned requirements | 0 | — |
 
 ## 2. Requirement → specification → code → test
@@ -110,9 +110,13 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-015"></a>**[SPEC-GAME-015](specification.md#spec-game-015)** Show a warning at the source and keep the default behavior if next points to a missing heading or the same scene, or appears on a scene with choices or an ending. | [withGameParts](../../src/app/render.ts)<br>[readGame](../../src/core/game.ts) | [ST-GAME-14](test-spec.md#st-game-14)<br>[UT-NEXT](test-spec.md#ut-next) | ✅ |
 | [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-016"></a>**[SPEC-GAME-016](specification.md#spec-game-016)** On a failure without choices, a valid next keeps the failure effects and shows both buttons used for a cost. The forward button and → follow next. Choose again returns to the last question answered. | [withGameParts](../../src/app/render.ts)<br>[linksOf](../../src/core/flow.ts)<br>[readGame](../../src/core/game.ts)<br>[following](../../src/viewer/player.ts) | [ST-GAME-15](test-spec.md#st-game-15)<br>[ST-GAME-17](test-spec.md#st-game-17)<br>[ST-VSCODE-14](test-spec.md#st-vscode-14) | ✅ |
 | [REQ-GAME-01](requirements-spec.md#game) | <a id="spec-game-017"></a>**[SPEC-GAME-017](specification.md#spec-game-017)** Where next is allowed, <!-- next: @retry --> returns to the last question answered on the current path. With no answer yet, show a warning and use the default action. ← retraces the actual path. | [withGameParts](../../src/app/render.ts)<br>[retrySources](../../src/core/flow.ts)<br>[readGame](../../src/core/game.ts)<br>[parseDeck](../../src/core/parse.ts)<br>[following](../../src/viewer/player.ts) | [ST-GAME-15](test-spec.md#st-game-15)<br>[ST-GAME-16](test-spec.md#st-game-16)<br>[ST-GAME-17](test-spec.md#st-game-17)<br>[ST-VSCODE-14](test-spec.md#st-vscode-14) | ✅ |
-| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-006"></a>**[SPEC-GAME-006](specification.md#spec-game-006)** Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost and endings above and below it, and failures farther out. Arrows with the words of the choices connect them | [layoutFlow](../../src/core/flow.ts) | [ST-GAME-04](test-spec.md#st-game-04)<br>[UT-FLOW](test-spec.md#ut-flow) | ✅ |
+| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-006"></a>**[SPEC-GAME-006](specification.md#spec-game-006)** Connect scenes with arrows labeled with the words of the choices. Linear places the scenes from left to right without overlaps, with the way forward in the middle, results with a cost and endings above and below it, and failures farther out. | [layoutFlow](../../src/core/flow.ts) | [ST-GAME-04](test-spec.md#st-game-04)<br>[UT-FLOW](test-spec.md#ut-flow) | ✅ |
 | [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-007"></a>**[SPEC-GAME-007](specification.md#spec-game-007)** Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text | [createJourney](../../src/viewer/journey.ts) | [ST-GAME-04](test-spec.md#st-game-04)<br>[ST-GAME-08](test-spec.md#st-game-08) | ✅ |
 | [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-018"></a>**[SPEC-GAME-018](specification.md#spec-game-018)** Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken. | [retrySources](../../src/core/flow.ts)<br>[linksOf](../../src/core/flow.ts)<br>[createJourney](../../src/viewer/journey.ts) | [ST-GAME-15](test-spec.md#st-game-15) | ✅ |
+| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-025"></a>**[SPEC-GAME-025](specification.md#spec-game-025)** Arrange the game map automatically from scene connections. River curves the main path and places other outcomes on both sides. Linear proceeds from left to right. Snake keeps each question and its outcomes in a row and reverses direction on the next row. Branch puts outcomes to the sides of the question and the next question below. Use 16:9 as the reference for the whole map and avoid unnecessary turns in short games. Resizing the window refits the camera without rearranging scenes. | [placeFlow](../../src/core/flow-layout.ts) | [ST-GAME-22](test-spec.md#st-game-22)<br>[ST-GAME-23](test-spec.md#st-game-23)<br>[UT-WRAP](test-spec.md#ut-wrap) | ✅ |
+| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-026"></a>**[SPEC-GAME-026](specification.md#spec-game-026)** Use measured scene and choice label sizes. Keep questions near their dedicated outcomes and place shared scenes only once. Avoid overlapping scenes and route labels, and keep arrows and arrowheads clear of unrelated scenes and choice labels. Keep the order and destinations of choices. | [routeFlow](../../src/core/flow-routes.ts)<br>[measureRouteLabels](../../src/viewer/journey.ts) | [UT-ROUTE](test-spec.md#ut-route) | ✅ |
+| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-027"></a>**[SPEC-GAME-027](specification.md#spec-game-027)** The opening Markdown comment <!-- game-layout: river --> sets the initial game map layout in the browser, VS Code and exported HTML. Accept river, linear, snake and branch. Missing or invalid values use river. The comment alone does not enable game mode. | [initialGameLayout](../../src/core/parse.ts) | [ST-GAME-21](test-spec.md#st-game-21)<br>[ST-GAME-24](test-spec.md#st-game-24)<br>[ST-VSCODE-17](test-spec.md#st-vscode-17)<br>[UT-GAMELAYOUT](test-spec.md#ut-gamelayout) | ✅ |
+| [REQ-GAME-02](requirements-spec.md#game) | <a id="spec-game-028"></a>**[SPEC-GAME-028](specification.md#spec-game-028)** Only the game overview shows the Map layout menu and its current choice in the browser, VS Code and exported HTML. Switching refits the overview and preserves the current scene, visited scenes, taken paths, choice and navigation history, retry targets and hidden endings. The change applies to playback and leaves the Markdown source untouched. Exported HTML uses the source layout as its initial value. | [changeGameLayout](../../src/viewer/player.ts) | [ST-GAME-21](test-spec.md#st-game-21)<br>[ST-GAME-22](test-spec.md#st-game-22)<br>[ST-GAME-24](test-spec.md#st-game-24)<br>[ST-VSCODE-17](test-spec.md#st-vscode-17) | ✅ |
 | [REQ-GAME-03](requirements-spec.md#game) | <a id="spec-game-019"></a>**[SPEC-GAME-019](specification.md#spec-game-019)** Warn about scenes unreachable from the start, including supplements after endings. Follow choices, default and explicit next actions and retries with their actual question history. Exclude Back, map jumps and replay after an ending. | [reachable](../../src/core/check-flow.ts)<br>[checkFlow](../../src/core/check-flow.ts) | [ST-GAME-18](test-spec.md#st-game-18)<br>[ST-VSCODE-15](test-spec.md#st-vscode-15)<br>[UT-FLOWCHECK](test-spec.md#ut-flowcheck) | ✅ |
 | [REQ-GAME-03](requirements-spec.md#game) | <a id="spec-game-020"></a>**[SPEC-GAME-020](specification.md#spec-game-020)** Show the cycle path. Warn if no choice or retry can lead to a finish. Report a loop driven by repeated → as a note if retry offers an exit. Omit ordinary retries and choice loops with exits. | [reachable](../../src/core/check-flow.ts)<br>[checkFlow](../../src/core/check-flow.ts) | [ST-GAME-18](test-spec.md#st-game-18)<br>[UT-FLOWCHECK](test-spec.md#ut-flowcheck) | ✅ |
 | [REQ-GAME-03](requirements-spec.md#game) | <a id="spec-game-021"></a>**[SPEC-GAME-021](specification.md#spec-game-021)** Check flow in browser and VS Code game mode lists current findings by heading and source line on request without changing playback or repeating broken link notices. Omit the check from normal mode and exported HTML. | [setFlowCheck](../../src/app/flow-check.ts) | [ST-GAME-17](test-spec.md#st-game-17)<br>[ST-GAME-18](test-spec.md#st-game-18)<br>[ST-VSCODE-15](test-spec.md#st-vscode-15) | ✅ |
@@ -316,32 +320,36 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 <!-- matrix -->
 
-| Specification | [src/app/author-map.ts](../../src/app/author-map.ts) | [flow-check.ts](../../src/app/flow-check.ts) | [render.ts](../../src/app/render.ts) | [src/core/author-map.ts](../../src/core/author-map.ts) | [check-flow.ts](../../src/core/check-flow.ts) | [flow.ts](../../src/core/flow.ts) | [game.ts](../../src/core/game.ts) | [parse.ts](../../src/core/parse.ts) | [journey.ts](../../src/viewer/journey.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [SPEC-GAME-001](#spec-game-001) |  |  |  |  |  |  | ● |  |  |  | 1 | 2 |  |
-| [SPEC-GAME-002](#spec-game-002) |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
-| [SPEC-GAME-003](#spec-game-003) |  |  | ● |  |  |  | ● |  |  | ● | 1 | 3 |  |
-| [SPEC-GAME-004](#spec-game-004) |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
-| [SPEC-GAME-005](#spec-game-005) |  |  |  |  |  |  |  |  | ● |  |  | 3 |  |
-| [SPEC-GAME-008](#spec-game-008) |  |  | ● |  |  |  |  | ● |  |  | 1 | 1 |  |
-| [SPEC-GAME-009](#spec-game-009) |  |  | ● |  |  |  |  |  |  |  |  | 1 |  |
-| [SPEC-GAME-010](#spec-game-010) |  |  |  |  |  |  | ● |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-011](#spec-game-011) |  |  | ● |  |  |  | ● | ● |  |  | 1 | 1 |  |
-| [SPEC-GAME-012](#spec-game-012) |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
-| [SPEC-GAME-013](#spec-game-013) |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
-| [SPEC-GAME-014](#spec-game-014) |  |  |  |  |  | ● | ● | ● |  |  |  | 2 |  |
-| [SPEC-GAME-015](#spec-game-015) |  |  | ● |  |  |  | ● |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-016](#spec-game-016) |  |  | ● |  |  | ● | ● |  |  | ● |  | 3 |  |
-| [SPEC-GAME-017](#spec-game-017) |  |  | ● |  |  | ● | ● | ● |  | ● |  | 4 |  |
-| [SPEC-GAME-006](#spec-game-006) |  |  |  |  |  | ● |  |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-007](#spec-game-007) |  |  |  |  |  |  |  |  | ● |  |  | 2 |  |
-| [SPEC-GAME-018](#spec-game-018) |  |  |  |  |  | ● |  |  | ● |  |  | 1 |  |
-| [SPEC-GAME-019](#spec-game-019) |  |  |  |  | ● |  |  |  |  |  | 1 | 2 |  |
-| [SPEC-GAME-020](#spec-game-020) |  |  |  |  | ● |  |  |  |  |  | 1 | 1 |  |
-| [SPEC-GAME-021](#spec-game-021) |  | ● |  |  |  |  |  |  |  |  |  | 3 |  |
-| [SPEC-GAME-022](#spec-game-022) | ● |  |  | ● | ● |  |  |  |  |  |  | 3 |  |
-| [SPEC-GAME-023](#spec-game-023) | ● |  |  | ● | ● |  |  |  |  |  |  | 3 |  |
-| [SPEC-GAME-024](#spec-game-024) | ● |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| Specification | [src/app/author-map.ts](../../src/app/author-map.ts) | [flow-check.ts](../../src/app/flow-check.ts) | [render.ts](../../src/app/render.ts) | [src/core/author-map.ts](../../src/core/author-map.ts) | [check-flow.ts](../../src/core/check-flow.ts) | [flow-layout.ts](../../src/core/flow-layout.ts) | [flow-routes.ts](../../src/core/flow-routes.ts) | [flow.ts](../../src/core/flow.ts) | [game.ts](../../src/core/game.ts) | [parse.ts](../../src/core/parse.ts) | [journey.ts](../../src/viewer/journey.ts) | [player.ts](../../src/viewer/player.ts) | UT | ST | SA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [SPEC-GAME-001](#spec-game-001) |  |  |  |  |  |  |  |  | ● |  |  |  | 1 | 2 |  |
+| [SPEC-GAME-002](#spec-game-002) |  |  |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
+| [SPEC-GAME-003](#spec-game-003) |  |  | ● |  |  |  |  |  | ● |  |  | ● | 1 | 3 |  |
+| [SPEC-GAME-004](#spec-game-004) |  |  |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
+| [SPEC-GAME-005](#spec-game-005) |  |  |  |  |  |  |  |  |  |  | ● |  |  | 3 |  |
+| [SPEC-GAME-008](#spec-game-008) |  |  | ● |  |  |  |  |  |  | ● |  |  | 1 | 1 |  |
+| [SPEC-GAME-009](#spec-game-009) |  |  | ● |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| [SPEC-GAME-010](#spec-game-010) |  |  |  |  |  |  |  |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-011](#spec-game-011) |  |  | ● |  |  |  |  |  | ● | ● |  |  | 1 | 1 |  |
+| [SPEC-GAME-012](#spec-game-012) |  |  |  |  |  |  |  |  |  |  |  | ● |  | 2 |  |
+| [SPEC-GAME-013](#spec-game-013) |  |  |  |  |  |  |  |  |  |  |  | ● |  | 1 |  |
+| [SPEC-GAME-014](#spec-game-014) |  |  |  |  |  |  |  | ● | ● | ● |  |  |  | 2 |  |
+| [SPEC-GAME-015](#spec-game-015) |  |  | ● |  |  |  |  |  | ● |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-016](#spec-game-016) |  |  | ● |  |  |  |  | ● | ● |  |  | ● |  | 3 |  |
+| [SPEC-GAME-017](#spec-game-017) |  |  | ● |  |  |  |  | ● | ● | ● |  | ● |  | 4 |  |
+| [SPEC-GAME-006](#spec-game-006) |  |  |  |  |  |  |  | ● |  |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-007](#spec-game-007) |  |  |  |  |  |  |  |  |  |  | ● |  |  | 2 |  |
+| [SPEC-GAME-018](#spec-game-018) |  |  |  |  |  |  |  | ● |  |  | ● |  |  | 1 |  |
+| [SPEC-GAME-025](#spec-game-025) |  |  |  |  |  | ● |  |  |  |  |  |  | 1 | 2 |  |
+| [SPEC-GAME-026](#spec-game-026) |  |  |  |  |  |  | ● |  |  |  | ● |  | 1 |  |  |
+| [SPEC-GAME-027](#spec-game-027) |  |  |  |  |  |  |  |  |  | ● |  |  | 1 | 3 |  |
+| [SPEC-GAME-028](#spec-game-028) |  |  |  |  |  |  |  |  |  |  |  | ● |  | 4 |  |
+| [SPEC-GAME-019](#spec-game-019) |  |  |  |  | ● |  |  |  |  |  |  |  | 1 | 2 |  |
+| [SPEC-GAME-020](#spec-game-020) |  |  |  |  | ● |  |  |  |  |  |  |  | 1 | 1 |  |
+| [SPEC-GAME-021](#spec-game-021) |  | ● |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| [SPEC-GAME-022](#spec-game-022) | ● |  |  | ● | ● |  |  |  |  |  |  |  |  | 3 |  |
+| [SPEC-GAME-023](#spec-game-023) | ● |  |  | ● | ● |  |  |  |  |  |  |  |  | 3 |  |
+| [SPEC-GAME-024](#spec-game-024) | ● |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 
 ### POINT — Pointing and emphasis
 
@@ -495,6 +503,8 @@ Look up which specifications a file affects before changing it.
 | [src/core/camera.ts](../../src/core/camera.ts) | [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-010](#spec-move-010) |
 | [src/core/check-flow.ts](../../src/core/check-flow.ts) | [SPEC-GAME-019](#spec-game-019), [SPEC-GAME-020](#spec-game-020), [SPEC-GAME-022](#spec-game-022), [SPEC-GAME-023](#spec-game-023) |
 | [src/core/diagram-lines.ts](../../src/core/diagram-lines.ts) | [SPEC-PLACE-018](#spec-place-018) |
+| [src/core/flow-layout.ts](../../src/core/flow-layout.ts) | [SPEC-GAME-025](#spec-game-025) |
+| [src/core/flow-routes.ts](../../src/core/flow-routes.ts) | [SPEC-GAME-026](#spec-game-026) |
 | [src/core/flow.ts](../../src/core/flow.ts) | [SPEC-GAME-006](#spec-game-006), [SPEC-GAME-014](#spec-game-014), [SPEC-GAME-016](#spec-game-016), [SPEC-GAME-017](#spec-game-017), [SPEC-GAME-018](#spec-game-018) |
 | [src/core/game.ts](../../src/core/game.ts) | [SPEC-GAME-001](#spec-game-001), [SPEC-GAME-003](#spec-game-003), [SPEC-GAME-010](#spec-game-010), [SPEC-GAME-011](#spec-game-011), [SPEC-GAME-014](#spec-game-014), [SPEC-GAME-015](#spec-game-015), [SPEC-GAME-016](#spec-game-016), [SPEC-GAME-017](#spec-game-017) |
 | [src/core/images.ts](../../src/core/images.ts) | [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-012](#spec-place-012) |
@@ -502,7 +512,7 @@ Look up which specifications a file affects before changing it.
 | [src/core/layout.ts](../../src/core/layout.ts) | [SPEC-SCENE-007](#spec-scene-007), [SPEC-SCENE-008](#spec-scene-008), [SPEC-SCENE-009](#spec-scene-009), [SPEC-SCENE-010](#spec-scene-010) |
 | [src/core/markdown.ts](../../src/core/markdown.ts) | [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-007](#spec-content-007), [SPEC-CONTENT-010](#spec-content-010), [SPEC-CONTENT-011](#spec-content-011), [SPEC-CONTENT-013](#spec-content-013) |
 | [src/core/paginate.ts](../../src/core/paginate.ts) | [SPEC-SCENE-004](#spec-scene-004) |
-| [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-GAME-008](#spec-game-008), [SPEC-GAME-011](#spec-game-011), [SPEC-GAME-014](#spec-game-014), [SPEC-GAME-017](#spec-game-017), [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-POINT-034](#spec-point-034), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
+| [src/core/parse.ts](../../src/core/parse.ts) | [SPEC-GAME-008](#spec-game-008), [SPEC-GAME-011](#spec-game-011), [SPEC-GAME-014](#spec-game-014), [SPEC-GAME-017](#spec-game-017), [SPEC-GAME-027](#spec-game-027), [SPEC-LANG-006](#spec-lang-006), [SPEC-POINT-009](#spec-point-009), [SPEC-POINT-034](#spec-point-034), [SPEC-SCENE-001](#spec-scene-001), [SPEC-SCENE-002](#spec-scene-002), [SPEC-SCENE-003](#spec-scene-003), [SPEC-SCENE-005](#spec-scene-005), [SPEC-SCENE-006](#spec-scene-006) |
 | [src/core/paths.ts](../../src/core/paths.ts) | [SPEC-CONTENT-002](#spec-content-002), [SPEC-POINT-030](#spec-point-030) |
 | [src/core/place.ts](../../src/core/place.ts) | [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-007](#spec-place-007) |
 | [src/core/references.ts](../../src/core/references.ts) | [SPEC-CONTENT-010](#spec-content-010), [SPEC-CONTENT-011](#spec-content-011), [SPEC-CONTENT-013](#spec-content-013) |
@@ -511,12 +521,12 @@ Look up which specifications a file affects before changing it.
 | [src/viewer/diagram.ts](../../src/viewer/diagram.ts) | [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-016](#spec-point-016), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-018](#spec-point-018), [SPEC-POINT-019](#spec-point-019), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-021](#spec-point-021) |
 | [src/viewer/exported.ts](../../src/viewer/exported.ts) | [SPEC-EXPORT-004](#spec-export-004) |
 | [src/viewer/figure.ts](../../src/viewer/figure.ts) | [SPEC-CONTENT-014](#spec-content-014) |
-| [src/viewer/journey.ts](../../src/viewer/journey.ts) | [SPEC-GAME-005](#spec-game-005), [SPEC-GAME-007](#spec-game-007), [SPEC-GAME-018](#spec-game-018) |
+| [src/viewer/journey.ts](../../src/viewer/journey.ts) | [SPEC-GAME-005](#spec-game-005), [SPEC-GAME-007](#spec-game-007), [SPEC-GAME-018](#spec-game-018), [SPEC-GAME-026](#spec-game-026) |
 | [src/viewer/laser.ts](../../src/viewer/laser.ts) | [SPEC-POINT-001](#spec-point-001), [SPEC-POINT-002](#spec-point-002), [SPEC-POINT-003](#spec-point-003), [SPEC-POINT-004](#spec-point-004) |
 | [src/viewer/lines.ts](../../src/viewer/lines.ts) | [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-018](#spec-place-018) |
 | [src/viewer/memo.ts](../../src/viewer/memo.ts) | [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029) |
 | [src/viewer/pen.ts](../../src/viewer/pen.ts) | [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-024](#spec-point-024), [SPEC-POINT-025](#spec-point-025), [SPEC-POINT-026](#spec-point-026), [SPEC-POINT-027](#spec-point-027), [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-029](#spec-point-029), [SPEC-POINT-030](#spec-point-030) |
-| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-CONTENT-009](#spec-content-009), [SPEC-CONTENT-014](#spec-content-014), [SPEC-CONTENT-015](#spec-content-015), [SPEC-GAME-002](#spec-game-002), [SPEC-GAME-003](#spec-game-003), [SPEC-GAME-004](#spec-game-004), [SPEC-GAME-012](#spec-game-012), [SPEC-GAME-013](#spec-game-013), [SPEC-GAME-016](#spec-game-016), [SPEC-GAME-017](#spec-game-017), [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-018](#spec-place-018), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-035](#spec-point-035), [SPEC-POINT-037](#spec-point-037), [SPEC-POINT-038](#spec-point-038) |
+| [src/viewer/player.ts](../../src/viewer/player.ts) | [SPEC-CONTENT-009](#spec-content-009), [SPEC-CONTENT-014](#spec-content-014), [SPEC-CONTENT-015](#spec-content-015), [SPEC-GAME-002](#spec-game-002), [SPEC-GAME-003](#spec-game-003), [SPEC-GAME-004](#spec-game-004), [SPEC-GAME-012](#spec-game-012), [SPEC-GAME-013](#spec-game-013), [SPEC-GAME-016](#spec-game-016), [SPEC-GAME-017](#spec-game-017), [SPEC-GAME-028](#spec-game-028), [SPEC-MOVE-001](#spec-move-001), [SPEC-MOVE-002](#spec-move-002), [SPEC-MOVE-003](#spec-move-003), [SPEC-MOVE-004](#spec-move-004), [SPEC-MOVE-005](#spec-move-005), [SPEC-MOVE-006](#spec-move-006), [SPEC-MOVE-007](#spec-move-007), [SPEC-MOVE-008](#spec-move-008), [SPEC-MOVE-009](#spec-move-009), [SPEC-MOVE-011](#spec-move-011), [SPEC-MOVE-012](#spec-move-012), [SPEC-MOVE-015](#spec-move-015), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-018](#spec-place-018), [SPEC-POINT-005](#spec-point-005), [SPEC-POINT-006](#spec-point-006), [SPEC-POINT-007](#spec-point-007), [SPEC-POINT-008](#spec-point-008), [SPEC-POINT-014](#spec-point-014), [SPEC-POINT-015](#spec-point-015), [SPEC-POINT-017](#spec-point-017), [SPEC-POINT-020](#spec-point-020), [SPEC-POINT-022](#spec-point-022), [SPEC-POINT-028](#spec-point-028), [SPEC-POINT-035](#spec-point-035), [SPEC-POINT-037](#spec-point-037), [SPEC-POINT-038](#spec-point-038) |
 | [src/viewer/reference.ts](../../src/viewer/reference.ts) | [SPEC-CONTENT-012](#spec-content-012) |
 | [src/viewer/split.ts](../../src/viewer/split.ts) | [SPEC-SCENE-004](#spec-scene-004), [SPEC-SCENE-011](#spec-scene-011), [SPEC-SCENE-012](#spec-scene-012), [SPEC-SCENE-013](#spec-scene-013), [SPEC-SCENE-014](#spec-scene-014) |
 | [src/vscode/extension.ts](../../src/vscode/extension.ts) | [SPEC-PLACE-001](#spec-place-001), [SPEC-PLACE-002](#spec-place-002), [SPEC-PLACE-003](#spec-place-003), [SPEC-PLACE-004](#spec-place-004), [SPEC-PLACE-005](#spec-place-005), [SPEC-PLACE-006](#spec-place-006), [SPEC-PLACE-007](#spec-place-007), [SPEC-PLACE-008](#spec-place-008), [SPEC-PLACE-009](#spec-place-009), [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-019](#spec-place-019), [SPEC-PLACE-020](#spec-place-020), [SPEC-POINT-030](#spec-point-030), [SPEC-POINT-031](#spec-point-031), [SPEC-POINT-032](#spec-point-032) |

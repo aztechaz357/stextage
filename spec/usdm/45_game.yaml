@@ -86,8 +86,8 @@ requirements:
     specs:
       - id: SPEC-GAME-006
         text:
-          en: "Places the scenes from left to right like a flowchart, without overlaps: the way forward in the middle, results with a cost and endings above and below it, and failures farther out. Arrows with the words of the choices connect them"
-          ja: "場面をフローチャートのように、重ならないよう左から右へ並べる。進む道を真ん中に、代償の場面と結末をその上下に、失敗の場面をさらに外に置き、選択肢の言葉を付けた矢印で結ぶ"
+          en: "Connect scenes with arrows labeled with the words of the choices. Linear places the scenes from left to right without overlaps, with the way forward in the middle, results with a cost and endings above and below it, and failures farther out."
+          ja: "選択肢の言葉を付けた矢印で場面を結ぶ。横一列では、場面が重ならないよう、進む道を真ん中に左から右へ並べ、代償の場面と結末をその上下、失敗の場面をさらに外に置く。"
       - id: SPEC-GAME-007
         text:
           en: "Highlights the arrows taken, and fades the scenes not seen yet. An ending not seen yet shows only ?, not its title or text"
@@ -96,6 +96,22 @@ requirements:
         text:
           en: "Draw forward paths as solid lines and retries as dashed lines. Show the possible return paths from a shared hint and highlight the one taken."
           ja: "通常の進行を実線、選び直しと @retry を破線で描く。共通のヒントから戻れる各問いへの道を示し、実際に通った道を目立たせる。"
+      - id: SPEC-GAME-025
+        text:
+          en: "Arrange the game map automatically from scene connections. River curves the main path and places other outcomes on both sides. Linear proceeds from left to right. Snake keeps each question and its outcomes in a row and reverses direction on the next row. Branch puts outcomes to the sides of the question and the next question below. Use 16:9 as the reference for the whole map and avoid unnecessary turns in short games. Resizing the window refits the camera without rearranging scenes."
+          ja: "場面のつながりからゲームの地図を自動で並べる。川の流れは本筋を緩やかな曲線でつなぎ、別の結果を両側に置く。横一列は左から右へ進む。蛇行は問いとその結果を同じ段に置き、次の段は逆向きに進む。枝分かれは問いの左右に結果を置き、続く問いを下に置く。全体表示は 16:9 を基準とし、短い話では無理に折り返さない。窓の大きさが変わったときは配置を保ってカメラを合わせ直す。"
+      - id: SPEC-GAME-026
+        text:
+          en: "Use measured scene and choice label sizes. Keep questions near their dedicated outcomes and place shared scenes only once. Avoid overlapping scenes and route labels, and keep arrows and arrowheads clear of unrelated scenes and choice labels. Keep the order and destinations of choices."
+          ja: "場面と選択肢ラベルの実寸を使う。問いと専用の結果を近くに置き、共有する場面は一度だけ置く。場面とラベルの重なりを避け、矢印と矢印の先端が別の場面や選択肢ラベルを横切らないようにする。選択肢の順序と行き先を保つ。"
+      - id: SPEC-GAME-027
+        text:
+          en: "The opening Markdown comment <!-- game-layout: river --> sets the initial game map layout in the browser, VS Code and exported HTML. Accept river, linear, snake and branch. Missing or invalid values use river. The comment alone does not enable game mode."
+          ja: "原稿の冒頭コメント <!-- game-layout: river --> で、ブラウザ、VS Code、書き出した HTML のゲーム地図の初期配置を指定する。river、linear、snake、branch を受け付け、省略または無効な値では river を使う。このコメントだけではゲームモードに切り替わらない。"
+      - id: SPEC-GAME-028
+        text:
+          en: "Only the game overview shows the Map layout menu and its current choice in the browser, VS Code and exported HTML. Switching refits the overview and preserves the current scene, visited scenes, taken paths, choice and navigation history, retry targets and hidden endings. The change applies to playback and leaves the Markdown source untouched. Exported HTML uses the source layout as its initial value."
+          ja: "ブラウザ、VS Code、書き出した HTML では、ゲームモードの全体表示だけに「地図の配置」と現在の配置を表示する。切り替えると新しい配置で全体を表示し、現在地、訪問済みの場面、通った道、選択と移動の履歴、選び直しの戻り先、未閲覧の結末の状態を保つ。画面での切り替えは再生中に適用し、原稿は書き換えない。書き出した HTML の初期配置は原稿の指定に従う。"
   - id: REQ-GAME-03
     text:
       en: "Authors can check the paths through a game before sharing it"

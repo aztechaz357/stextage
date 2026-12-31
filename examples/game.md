@@ -1,7 +1,7 @@
 ---
 title: Beat the queue!
 ---
-
+<!-- game-layout: river -->
 # Beat the queue!
 
 A sandwich shop by the station. Every lunchtime a long queue forms, and people give up and leave. From today, you run the shop.

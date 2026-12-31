@@ -80,6 +80,7 @@ export interface Pen {
   undo(): void;
   state(): PenState;
   resume(state: PenState): void;
+  place(pages: InkPage[]): void;
   /** 保存してあったものを出す */
   open(marks: Mark[]): void;
 }
@@ -546,6 +547,14 @@ export function createPen(
       render();
       update();
       if (on) onToggle(on);
+    },
+    place(next) {
+      finish(true);
+      commit();
+      pages = next;
+      for (const element of drawn.values()) element.remove();
+      drawn.clear();
+      render();
     },
     open(marks) {
       const titles = pages.map(({ title }) => title);

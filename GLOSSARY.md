@@ -10,6 +10,7 @@ The terms used in the documents of this repository. When you use a new term, add
 |---|---|
 | Normal mode | Shows every scene in source order |
 | Game mode | Follows the path determined by the choices you make |
+| Map layout | How scenes are arranged on the game overview. Choose River, Linear, Snake or Branch |
 | Author map | A map of all paths and flow findings, including endings the player has yet to see |
 | Flow check | Following choices and next actions to find unreachable scenes and loops |
 | `@retry` | A `next` destination that returns to the last question you answered |

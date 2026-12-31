@@ -1,5 +1,6 @@
 import type { Route } from '../core/flow.ts';
 import type { GameNode } from '../core/game.ts';
+import type { Size } from '../core/layout.ts';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const COLORS = ['#ffc400', '#e5342b', '#1e6fe0', '#157f3d', '#ff7ab6'];
@@ -7,12 +8,35 @@ const COLORS = ['#ffc400', '#e5342b', '#1e6fe0', '#157f3d', '#ff7ab6'];
 /** 選んで進む発表で、通った道を覚え、地図に出す */
 export interface Journey {
   nodeOf(scene: string): GameNode | undefined;
+  /** 同じ順番の道を並べ直す。通った印は残す */
+  place(routes: Route[]): void;
   /** 箱から箱へ進んだ */
   travel(from: string, to: string, retry: boolean): void;
   /** 着いた箱を、見たことにする。演出は、着くたびに出す */
   arrive(scene: string): void;
   /** 箱を離れる */
   leave(): void;
+}
+
+function routeLabel(text: string): HTMLElement {
+  const label = document.createElement('div');
+  label.className = 'route-label';
+  label.textContent = text;
+  return label;
+}
+
+// @trace SPEC-GAME-026
+/** フォントに応じて折り返すので、表示と同じ面で測る */
+export function measureRouteLabels(world: HTMLElement, nodes: GameNode[]): Map<string, Size> {
+  const text = new Set(nodes.flatMap(({ choices }) => choices.map(({ label }) => label)));
+  text.delete('');
+  const labels = [...text].map((label) => [label, routeLabel(label)] as const);
+  world.append(...labels.map(([, el]) => el));
+  const sizes = new Map(
+    labels.map(([label, el]) => [label, { w: el.offsetWidth, h: el.offsetHeight }]),
+  );
+  for (const [, el] of labels) el.remove();
+  return sizes;
 }
 
 // @trace SPEC-GAME-005 SPEC-GAME-007 SPEC-GAME-018
@@ -39,27 +63,33 @@ export function createJourney(
     const group = document.createElementNS(SVG, 'g');
     group.toggleAttribute('data-back', !!route.retry);
     const path = document.createElementNS(SVG, 'path');
-    path.setAttribute('d', route.path);
     const tip = document.createElementNS(SVG, 'path');
     tip.classList.add('tip');
     tip.setAttribute('d', 'M 0 0 L -44 -26 L -44 26 Z');
-    const { x, y, angle } = route.tip;
-    tip.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
     group.append(path, tip);
     lines.append(group);
-    const label = route.label ? document.createElement('div') : undefined;
-    if (label) {
-      label.className = 'route-label';
-      label.textContent = route.label ?? '';
-      label.style.transform = `translate(${route.middle.x}px, ${route.middle.y}px) translate(-50%, -50%)`;
-    }
-    return { route, group, label };
+    const label = route.label ? routeLabel(route.label) : undefined;
+    return { route, group, path, tip, label };
   });
   world.prepend(lines, ...drawn.flatMap(({ label }) => label ?? []));
+  place(routes);
+
+  function place(routes: Route[]): void {
+    for (const [i, { path, tip, label }] of drawn.entries()) {
+      const route = routes[i];
+      if (!route) continue;
+      path.setAttribute('d', route.path);
+      const { x, y, angle } = route.tip;
+      tip.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
+      if (label)
+        label.style.transform = `translate(${route.middle.x}px, ${route.middle.y}px) translate(-50%, -50%)`;
+    }
+  }
 
   let arrived: string | undefined;
   return {
     nodeOf,
+    place,
     travel(from, to, retry) {
       // 着ききる前に次を選んでも、通った場面として残す
       for (const el of parts(from)) el.setAttribute('data-seen', '');

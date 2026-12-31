@@ -542,3 +542,60 @@ test('ST-VSCODE-16 地図で選んだ場面の見出しへ原稿へ移動ボタ�
   await result.getByRole('button', { name: 'Go to source' }).click();
   await expect(currentLine(window)).toHaveText('27');
 });
+
+// @verifies SPEC-GAME-027 SPEC-GAME-028
+test('ST-VSCODE-17 原稿の初期配置で地図を開き、切り替えても同じ場面に戻る', async ({
+  window,
+  folder,
+}) => {
+  const file = join(folder, 'files/workspace/docs/talk.md');
+  const game = await readFile(join(root, 'examples/game.md'), 'utf8');
+  const source = game.replace('<!-- game-layout: river -->', '<!-- game-layout: branch -->');
+  await writeFile(file, source);
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+  const layout = talk.getByRole('combobox', { name: 'Map layout' });
+
+  await expect(view).toHaveAttribute('data-game');
+  await expect(layout).toBeHidden();
+  await window.keyboard.press('ArrowRight');
+  await expect(view).toHaveAttribute('data-stop', '1');
+  await window.keyboard.press('o');
+  await expect(layout).toHaveValue('branch');
+  await expect(layout.locator('option')).toHaveText(['River', 'Linear', 'Snake', 'Branch']);
+  for (const next of ['linear', 'snake', 'river', 'branch']) {
+    await layout.selectOption(next);
+    await expect(layout).toHaveValue(next);
+    await expect(view).toHaveAttribute('data-mode', 'overview');
+  }
+  await window.keyboard.press('o');
+  await expect(view).toHaveAttribute('data-mode', 'scene');
+  await expect(view).toHaveAttribute('data-stop', '1');
+  await expect(layout).toBeHidden();
+  expect(await readFile(file, 'utf8')).toBe(source);
+
+  const closePreview = async (fileName: string) => {
+    const tab = window.getByRole('tab', { name: `Stextage: ${fileName}` });
+    await tab.getByRole('button').click();
+    await expect(tab).toHaveCount(0);
+  };
+  await closePreview('talk.md');
+  for (const [value, expected] of [
+    ['linear', 'linear'],
+    ['snake', 'snake'],
+    ['river', 'river'],
+    ['unknown', 'river'],
+    ['', 'river'],
+  ] as const) {
+    const fileName = `layout-${value || 'default'}.md`;
+    const directive = value ? `<!-- game-layout: ${value} -->` : '';
+    const document = game.replace('<!-- game-layout: river -->', directive);
+    await writeFile(join(folder, 'files/workspace/docs', fileName), document);
+    await window.getByRole('treeitem', { name: fileName, exact: true }).dblclick();
+    await expect(window.getByRole('tab', { name: fileName, exact: true })).toBeVisible();
+    const reopened = await openTalk(window);
+    await window.keyboard.press('o');
+    await expect(reopened.getByRole('combobox', { name: 'Map layout' })).toHaveValue(expected);
+    await closePreview(fileName);
+  }
+});

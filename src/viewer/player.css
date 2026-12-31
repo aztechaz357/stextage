@@ -509,6 +509,7 @@
   box-sizing: border-box;
   width: max-content;
   max-width: 600px;
+  overflow-wrap: anywhere;
   text-wrap: balance;
   padding: 10px 28px;
   border: 5px solid #a9bbb7;
@@ -762,6 +763,33 @@
 .presentation-mode:focus-visible {
   outline: 3px solid #00766a;
   outline-offset: 2px;
+}
+
+.game-layout {
+  position: fixed;
+  z-index: 1;
+  right: 16px;
+  bottom: 12px;
+  max-width: calc(50% - 16px);
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #9aafad;
+  border-radius: 12px;
+  background: #fff;
+  color: #23434a;
+  font:
+    600 13px / 1.4 system-ui,
+    sans-serif;
+}
+.game-layout:hover {
+  background: #e5f7f2;
+}
+.game-layout:focus-visible {
+  outline: 3px solid #00766a;
+  outline-offset: 2px;
+}
+.viewport[data-game][data-mode="overview"] .pen-tools {
+  bottom: 58px;
 }
 
 /* 選択肢と短い補足を続けて読めるようにする */

@@ -5,6 +5,10 @@ import type { Scene } from './parse.ts';
 export const SCENE_KINDS = ['alert', 'warn', 'clear', 'ending'] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 
+export const GAME_LAYOUTS = ['river', 'linear', 'snake', 'branch'] as const;
+export type GameLayout = (typeof GAME_LAYOUTS)[number];
+export const DEFAULT_GAME_LAYOUT: GameLayout = 'river';
+
 /** フローチャートに並べる 1 つの箱。id は、場面を書いた順に数えた番号 */
 export interface GameNode {
   id: string;
@@ -30,6 +34,7 @@ export interface BrokenChoice {
 type NextWarning = 'conflict' | 'missing' | 'self';
 
 export interface Game {
+  layout: GameLayout;
   nodes: GameNode[];
   nodeByScene: ReadonlyMap<Scene, GameNode>;
   nextWarnings: ReadonlyMap<Scene, NextWarning>;
@@ -50,6 +55,7 @@ export function readGame(
   scenes: Scene[],
   /** 前に `<!-- same -->` と書いてある一覧 */
   meantSame: ReadonlySet<Token>,
+  layout: GameLayout = DEFAULT_GAME_LAYOUT,
 ): Game | undefined {
   const { ids, targets } = numberScenes(scenes);
   if (![...ids.keys()].some((scene) => scene.kind)) return;
@@ -115,6 +121,7 @@ export function readGame(
     if (next) node.next = next.id;
   }
   return {
+    layout,
     nodes,
     nodeByScene: new Map(drafts.map(({ scene, node }) => [scene, node])),
     choices,

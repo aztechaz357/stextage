@@ -1,8 +1,11 @@
 import type { Token, Tokens } from 'marked';
 import {
   type BrokenChoice,
+  DEFAULT_GAME_LAYOUT,
   findBrokenChoices,
+  GAME_LAYOUTS,
   type Game,
+  type GameLayout,
   hasChoices,
   readGame,
   SCENE_KINDS,
@@ -122,7 +125,7 @@ export function parseDeck(source: string): Deck {
   }
   dropEmptyPages(scenes);
   const references = linkReferences(tokens, scenes);
-  const game = readGame(scenes, meantSame);
+  const game = readGame(scenes, meantSame, initialGameLayout(tokens));
   const brokenChoices = findBrokenChoices(scenes);
   // ふつうの発表では、書いた人だけのメモかもしれないので、知らせない
   if (!game && !hasChoices(scenes) && brokenChoices.size === 0) dropUnknownKinds(scenes);
@@ -169,6 +172,20 @@ function splitFrontMatter(text: string): FrontMatter {
 
 const isComment = (token: Token) =>
   token.type === 'html' && token.raw.replace(/<!--[\s\S]*?-->/g, '').trim() === '';
+
+// @trace SPEC-GAME-027
+function initialGameLayout(tokens: Token[]): GameLayout {
+  for (const token of tokens) {
+    if (token.type === 'space') continue;
+    if (!isComment(token)) break;
+    for (const [comment] of token.raw.matchAll(/<!--[\s\S]*?-->/g)) {
+      const value = /^<!--\s*game-layout:\s*([\s\S]*?)\s*-->$/i.exec(comment)?.[1];
+      if (value !== undefined)
+        return GAME_LAYOUTS.find((layout) => layout === value) ?? DEFAULT_GAME_LAYOUT;
+    }
+  }
+  return DEFAULT_GAME_LAYOUT;
+}
 
 // @trace SPEC-POINT-034 SPEC-GAME-011
 /** `<!-- box -->` のような印で始まるか。前にほかのコメントがあってもよい */
