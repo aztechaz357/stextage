@@ -71,9 +71,9 @@ function hits(a: Point, b: Point, box: Rect): boolean {
   return true;
 }
 
-function crosses(points: Point[], box: Rect): boolean {
-  // 曲線を折れ線にしたときの誤差と、通過済みの線の太さを含めて確かめる。
-  const padded = inflate(box, STROKE + 2);
+/** 始点と行き先以外では、曲線の近似誤差と線の太さも含めて確かめる。 */
+function crosses(points: Point[], box: Rect, padding = STROKE + 2): boolean {
+  const padded = inflate(box, padding);
   return points.some((point, i) => i > 0 && hits(points[i - 1] as Point, point, padded));
 }
 
@@ -315,7 +315,11 @@ export function routeFlow(
     const obstacles = [...frames.filter((box) => box !== from && box !== to), ...labels];
     const size = link.label ? routeLabelSize(link.label, sizes) : undefined;
     const tryPath = (shape: Drawing | undefined, middle?: Point): boolean => {
-      if (!shape || obstacles.some((box) => crosses(shape.points, box) || overlap(shape.head, box)))
+      if (
+        !shape ||
+        [from, to].some((box) => crosses(shape.points, box, 0)) ||
+        obstacles.some((box) => crosses(shape.points, box) || overlap(shape.head, box))
+      )
         return false;
       const anchor =
         middle ?? (size ? labelOf(size, shape.points, shape.head) : labelAnchors(shape.points)[0]);
@@ -356,16 +360,7 @@ export function routeFlow(
           a.dx === b.dx && a.dy === b.dy
             ? Math.max(105, link.retry ? Math.min(gap * 0.42, 280) : gap * 0.5)
             : Math.max(64, Math.min(gap * 0.48, 340));
-        const shape = drawing(cubic(a, b, reach), b);
-        // 大きく逆戻りする曲線は、始点や行き先自身に潜り込むことがある。
-        const inner = shape.points.slice(1, -1);
-        if (
-          [from, to].some((box) =>
-            inner.some((p, i) => i > 0 && hits(inner[i - 1] as Point, p, box)),
-          )
-        )
-          return false;
-        return tryPath(shape);
+        return tryPath(drawing(cubic(a, b, reach), b));
       });
     if (direct) continue;
     if (pairs.some(([a, b]) => tryPath(around(from, to, a, b, obstacles)))) continue;

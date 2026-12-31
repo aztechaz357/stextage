@@ -140,6 +140,7 @@ describe('UT-ROUTE 選んで進む発表の地図の衝突回避', () => {
         title: false,
         choices: [
           { label: back, to: 'one' },
+          { label: long, to: 'fail' },
           { label: onward, to: 'ending' },
         ],
       },
@@ -162,6 +163,11 @@ describe('UT-ROUTE 選んで進む発表の地図の衝突回避', () => {
       }
       for (const route of map.routes) {
         const points = pointsOf(route);
+        const endpoints = map.frames.filter(({ id }) => id === route.from || id === route.to);
+        expect(
+          endpoints.some(({ rect }) => points.some((point) => inside(point, rect, -1))),
+          `${style} ${route.from} → ${route.to}`,
+        ).toBe(false);
         const rad = (route.tip.angle * Math.PI) / 180;
         const wing = [-26, 26].map((y) => ({
           x: route.tip.x - 44 * Math.cos(rad) - y * Math.sin(rad),
