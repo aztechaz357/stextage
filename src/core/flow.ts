@@ -1,7 +1,7 @@
 import { type FlowPlacement, placeFlow } from './flow-layout.ts';
 import { type PreferredRoute, routeFlow, routeLabelSize } from './flow-routes.ts';
 import type { GameLayout, GameNode } from './game.ts';
-import { conditionText } from './game-state.ts';
+import { conditionText, type ValueCondition } from './game-state.ts';
 import {
   type Layout,
   merge,
@@ -32,6 +32,8 @@ export interface Link {
   from: string;
   to: string;
   label?: string;
+  /** 選択肢に付いた条件 */
+  choiceCondition?: ValueCondition;
   /** 配置上、前の箱へ戻るか */
   back: boolean;
   /** 原稿順にかかわらず、問いへの再挑戦だけを破線にする */
@@ -211,7 +213,13 @@ export function linksOf(nodes: GameNode[]): Link[] {
   return nodes.flatMap((node): Link[] => {
     const from = node.id;
     if (node.choices.length > 0)
-      return node.choices.map(({ label, to }) => ({ from, to, label, back: isBack(from, to) }));
+      return node.choices.map(({ label, to, condition }) => ({
+        from,
+        to,
+        label,
+        ...(condition && { choiceCondition: condition }),
+        back: isBack(from, to),
+      }));
     const retries = [...(sources.get(from) ?? [])].map((to) => ({
       from,
       to,

@@ -135,6 +135,10 @@
 | <a id="spec-game-034"></a>**[SPEC-GAME-034](traceability-matrix.ja.md#spec-game-034)** | 現在の場面の effect の適用後、行き先の effect の適用前の値を使い、原稿順で最初に合う条件に従う。どの条件にも合わなければ next、それがなければ標準動作に従う。条件に合った @retry に選択履歴がなければ警告して next があればその指定に、なければ標準動作に従う。発表者ノートの予告は「次へ」の移動先と一致し、同じ場面のページ送りを優先する。戻る操作や選び直しの後は復元された値で改めて判定する。 | [REQ-GAME-05](requirements-spec.ja.md#game) | 機能 | UT 1、ST 3 | ✅ 実装済 |
 | <a id="spec-game-035"></a>**[SPEC-GAME-035](traceability-matrix.ja.md#spec-game-035)** | 地図のすべての配置で各条件の道と既定の道を区別する。プレイヤー用の地図では実際に通った道だけを強調する。 | [REQ-GAME-05](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-036"></a>**[SPEC-GAME-036](traceability-matrix.ja.md#spec-game-036)** | フローの確認では数値を列挙せず、条件による行き先と既定の行き先の候補を、問いの履歴に従ってすべてたどる。 | [REQ-GAME-05](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-037"></a>**[SPEC-GAME-037](traceability-matrix.ja.md#spec-game-037)** | 選択肢の項目に添えた <!-- if: ... --> を、next-if と同じ比較演算子（<、<=、==、!=、>=、>）と符号付きの安全な整数で state の宣言名と比較する条件として読み取る。不正な条件、未宣言の名前、同じ選択肢での重複した条件は警告して無視し、その選択肢は選べるままにする。通常モードと条件のない原稿は従来の動作を保つ。 | [REQ-GAME-06](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-038"></a>**[SPEC-GAME-038](traceability-matrix.ja.md#spec-game-038)** | ブラウザ、書き出した HTML、VS Code のゲームモードで現在値から選択肢の可否を判定し、戻るや選び直しで値が戻ったときも更新する。選べない項目は元の番号のまま残し、色だけに頼らず条件と選択不可を伝え、クリック、タップ、番号キー、矢印と決定キーのどれでも履歴や数値を変えず選ばせない。矢印キーで選びかけるときは選べない項目を飛ばす。 | [REQ-GAME-06](requirements-spec.ja.md#game) | 機能 | UT 1、ST 3 | ✅ 実装済 |
+| <a id="spec-game-039"></a>**[SPEC-GAME-039](traceability-matrix.ja.md#spec-game-039)** | 現在の場面で選べる選択肢が一つもないときは案内を表示し、履歴があれば前の場面へ戻るボタンと、全体地図を開くボタンを出し、発表者ノートの予告に選べない項目を含めない。地図から直接移動したときは現在値を変えず、その値で可否を判定する。 | [REQ-GAME-06](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-game-040"></a>**[SPEC-GAME-040](traceability-matrix.ja.md#spec-game-040)** | フローの確認では数値を列挙せず条件付きの選択肢も構造上の遷移先としてすべてたどり、作成者用の地図と場面の詳細に選択肢の条件を併記する。 | [REQ-GAME-06](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 

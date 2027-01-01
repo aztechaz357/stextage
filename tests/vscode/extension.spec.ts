@@ -639,3 +639,29 @@ test('ST-VSCODE-19 現在値に応じた結末を予告し、ノートの次へ�
   await notes.getByRole('button', { name: 'Next' }).click();
   await expect(current).toHaveText('Booming shop');
 });
+
+// @verifies SPEC-GAME-038
+test('ST-VSCODE-20 現在値に応じて選択肢の可否が切り替わり、戻ると判定も更新する', async ({
+  window,
+  folder,
+}) => {
+  await cp(join(root, 'examples/game-choice-if.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+  const first = talk.locator('.page[data-current] [data-choice]').first();
+
+  for (const key of ['ArrowRight', '1', 'ArrowRight']) await window.keyboard.press(key);
+  await expect(view).toHaveAttribute('data-stop', '4');
+  await expect(first).toHaveAttribute('data-disabled', '');
+  await window.keyboard.press('1');
+  await expect(view).toHaveAttribute('data-stop', '4');
+
+  await window.keyboard.press('ArrowLeft');
+  await talk.getByRole('button', { name: 'Choose again' }).click();
+  for (const key of ['2', 'ArrowRight']) await window.keyboard.press(key);
+  await expect(view).toHaveAttribute('data-stop', '4');
+  await expect(first).not.toHaveAttribute('data-disabled');
+  await window.keyboard.press('1');
+  await expect(view).toHaveAttribute('data-stop', '5');
+  await expect(talk.locator('.page[data-current] h2')).toHaveText('Hire');
+});

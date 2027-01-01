@@ -1,5 +1,6 @@
 import { authorMap } from '../core/author-map.ts';
 import type { Game } from '../core/game.ts';
+import { formattedConditionText } from '../core/game-state.ts';
 import type { RenderedDeck, RenderedScene } from '../viewer/deck.ts';
 import type { Messages } from './messages.ts';
 
@@ -10,7 +11,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   return el;
 }
 
-// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-024 SPEC-GAME-035
+// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-024 SPEC-GAME-035 SPEC-GAME-040
 export function showMap(
   dialog: HTMLDialogElement,
   game: Game,
@@ -85,8 +86,13 @@ export function showMap(
     svg.append(line);
     const number = (numbers.get(path.from) ?? 0) + 1;
     if (path.mode === 'choice') numbers.set(path.from, number);
+    const condition = path.choiceCondition
+      ? ` (${formattedConditionText(path.choiceCondition)})`
+      : '';
     const short =
-      path.mode === 'choice' ? `${number}. ${path.label}` : (path.label ?? captions[path.mode]);
+      path.mode === 'choice'
+        ? `${number}. ${path.label}${condition}`
+        : (path.label ?? captions[path.mode]);
     const text = path.mode === 'choice' ? `${labels.choice} ${short}` : short;
     const badge = element('span', short);
     badge.title = `${text} → ${name(path.to)}`;
@@ -190,7 +196,8 @@ function content(scene: RenderedScene, children: boolean) {
   const body = element('div');
   body.addEventListener('click', (event) => event.preventDefault());
   body.innerHTML = scene.pages.join('');
-  for (const el of body.querySelectorAll('.moves,.notice')) el.remove();
+  for (const el of body.querySelectorAll('.moves,.notice,.choice-blocked,.choice-condition'))
+    el.remove();
   for (const el of body.querySelectorAll('[id]')) el.removeAttribute('id');
   for (const el of body.querySelectorAll('a,button,input')) el.setAttribute('tabindex', '-1');
   if (children) for (const child of scene.children) body.append(content(child, true));

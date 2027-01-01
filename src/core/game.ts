@@ -1,10 +1,13 @@
 import type { Token, Tokens } from 'marked';
 import {
   applyStateDirectives,
+  type ChoiceConditionWarning,
   type ConditionalNext,
   type ConditionWarning,
   type GameStateValue,
+  type RawChoiceCondition,
   type StateWarning,
+  type ValueCondition,
 } from './game-state.ts';
 import type { Scene } from './parse.ts';
 
@@ -16,6 +19,20 @@ export const GAME_LAYOUTS = ['river', 'linear', 'snake', 'branch'] as const;
 export type GameLayout = (typeof GAME_LAYOUTS)[number];
 export const DEFAULT_GAME_LAYOUT: GameLayout = 'river';
 
+export interface Choice {
+  label: string;
+  to: string;
+  condition?: ValueCondition;
+}
+
+export interface ChoiceRenderItem {
+  /** 遷移先の場面 ID（子見出しの場合は子の ID） */
+  to: string;
+  /** GameNode.choices 内の添字 */
+  index: number;
+  choice: Choice;
+}
+
 /** フローチャートに並べる 1 つの箱。id は、場面を書いた順に数えた番号 */
 export interface GameNode {
   id: string;
@@ -23,7 +40,7 @@ export interface GameNode {
   /** `#` の題名か。下の見出しは中に入れず、続きの箱にする */
   title: boolean;
   /** to は、行き先の箱 */
-  choices: { label: string; to: string }[];
+  choices: Choice[];
   /** 選択肢がないときに、次に進む箱 */
   next?: string;
   /** @retry のときは、戻る履歴がない場合に限り next を使う。 */
@@ -50,8 +67,9 @@ export interface Game {
   nextWarnings: ReadonlyMap<Scene, NextWarning>;
   stateWarnings: Map<Scene, StateWarning[]>;
   conditionWarnings: Map<Scene, ConditionWarning[]>;
+  choiceConditionWarnings: Map<Token, ChoiceConditionWarning[]>;
   /** 選択肢の一覧と、項目ごとの行き先の場面 */
-  choices: ReadonlyMap<Token, string[]>;
+  choices: ReadonlyMap<Token, ChoiceRenderItem[]>;
   /** どれを選んでも同じ場面へ進む一覧。わざとそうしたものは除く */
   sameWay: ReadonlySet<Token>;
   /** 見出しだけで、理由の書かれていない失敗の場面 */
@@ -74,22 +92,22 @@ export function readGame(
   const { ids, targets } = numberScenes(scenes);
   if (![...ids.keys()].some((scene) => scene.kind)) return;
 
-  const choices = new Map<Token, string[]>();
+  const choices = new Map<Token, ChoiceRenderItem[]>();
   const nodeOf = new Map<string, string>();
-  const drafts: { scene: Scene; node: GameNode; links: { label: string; to: string }[] }[] = [];
+  const drafts: {
+    scene: Scene;
+    node: GameNode;
+    links: { token: Token; label: string; to: string; conditions: string[] }[];
+  }[] = [];
   const add = (scene: Scene, title: boolean): void => {
     const id = ids.get(scene) ?? '';
-    const links: { label: string; to: string }[] = [];
+    const links: { token: Token; label: string; to: string; conditions: string[] }[] = [];
     const read = (part: Scene): void => {
       nodeOf.set(ids.get(part) ?? '', id);
       for (const token of part.pages.flat()) {
         const found = choicesIn(token, targets);
         if (!found) continue;
-        choices.set(
-          token,
-          found.map(({ to }) => to),
-        );
-        links.push(...found);
+        for (const item of found) links.push({ token, ...item });
       }
       if (!title) part.children.forEach(read);
     };
@@ -102,11 +120,21 @@ export function readGame(
     if (title) for (const child of scene.children) add(child, false);
   };
   for (const scene of scenes) add(scene, (scene.pages[0]?.[0] as Tokens.Heading)?.depth === 1);
-  if (choices.size === 0) return;
+  if (!drafts.some(({ links }) => links.length > 0)) return;
 
   const chosen = new Set<string | undefined>();
+  const rawChoiceConditions: RawChoiceCondition[] = [];
   for (const { node, links } of drafts) {
-    node.choices = links.map(({ label, to }) => ({ label, to: nodeOf.get(to) ?? to }));
+    const byToken = new Map<Token, ChoiceRenderItem[]>();
+    node.choices = links.map(({ token, label, to, conditions }, index) => {
+      const choice: Choice = { label, to: nodeOf.get(to) ?? to };
+      const list = byToken.get(token) ?? [];
+      list.push({ to, index, choice });
+      byToken.set(token, list);
+      if (conditions.length) rawChoiceConditions.push({ token, choice, conditions });
+      return choice;
+    });
+    for (const [token, items] of byToken) choices.set(token, items);
     for (const { to } of node.choices) chosen.add(to);
   }
   const nodes = drafts.map(({ node }) => node);
@@ -143,10 +171,11 @@ export function readGame(
     choices,
     nextWarnings,
     conditionWarnings: new Map(),
+    choiceConditionWarnings: new Map(),
     stateWarnings: new Map(),
     ...findHoles([...ids.keys()], choices, meantSame),
   };
-  applyStateDirectives(game, declarations, effectsByScene, destination);
+  applyStateDirectives(game, declarations, effectsByScene, destination, rawChoiceConditions);
   return game;
 }
 
@@ -154,11 +183,12 @@ export function readGame(
 /** 選んだ結果から学べることがない所を探す */
 function findHoles(
   scenes: Scene[],
-  choices: ReadonlyMap<Token, string[]>,
+  choices: ReadonlyMap<Token, ChoiceRenderItem[]>,
   meantSame: ReadonlySet<Token>,
 ): Pick<Game, 'sameWay' | 'unexplained'> {
   const same = [...choices].filter(
-    ([token, to]) => to.length > 1 && new Set(to).size === 1 && !meantSame.has(token),
+    ([token, items]) =>
+      items.length > 1 && new Set(items.map(({ to }) => to)).size === 1 && !meantSame.has(token),
   );
   const silent = ({ kind, pages, children }: Scene) =>
     kind === 'alert' && children.length === 0 && !pages.flat().some(hasContent);
@@ -223,24 +253,49 @@ export function findBrokenChoices(scenes: Scene[]): Map<Token, BrokenChoice[]> {
 function choicesIn(
   token: Token,
   targets: ReadonlyMap<string, string>,
-): { label: string; to: string }[] | undefined {
-  const found = linksIn(token)?.map(({ label, name }) => {
+): { label: string; to: string; conditions: string[] }[] | undefined {
+  const found = linksIn(token)?.map(({ label, name, conditions }) => {
     const to = targets.get(name.toLowerCase());
-    return to === undefined ? undefined : { label, to };
+    return to === undefined ? undefined : { label, to, conditions };
   });
   return found?.every((choice) => choice !== undefined) ? found : undefined;
 }
 
+// @trace SPEC-GAME-037
 /** すべての項目が # へのリンクで始まる一覧の、リンク。行き先があるかは問わない */
-function linksIn(token: Token): { label: string; name: string }[] | undefined {
+function linksIn(
+  token: Token,
+): { label: string; name: string; conditions: string[] }[] | undefined {
   if (token.type !== 'list') return;
   const found = (token as Tokens.List).items.map((item) => {
     const [first] = item.tokens;
     const link = first && 'tokens' in first ? first.tokens?.[0] : undefined;
     if (link?.type !== 'link' || !link.href.startsWith('#')) return undefined;
-    return { label: String(link.text), name: decode(link.href.slice(1)) };
+    return {
+      label: String(link.text),
+      name: decode(link.href.slice(1)),
+      conditions: choiceConditionsIn(item),
+    };
   });
   return found.every((link) => link !== undefined) ? found : undefined;
+}
+
+/** 選択肢の項目に添えられた `<!-- if: ... -->` を順に集める。引用やコードブロック内は読まない */
+function choiceConditionsIn(item: Tokens.ListItem): string[] {
+  const conditions: string[] = [];
+  const collect = (raw: string) => {
+    for (const [comment] of raw.matchAll(/<!--[\s\S]*?-->/g)) {
+      const match = /^<!--\s*if:([\s\S]*)-->$/i.exec(comment);
+      if (match) conditions.push(match[1]?.trim() ?? '');
+    }
+  };
+  for (const token of item.tokens) {
+    if (token.type === 'html') collect(token.raw);
+    else if ((token.type === 'text' || token.type === 'paragraph') && 'tokens' in token) {
+      for (const child of token.tokens ?? []) if (child.type === 'html') collect(child.raw);
+    }
+  }
+  return conditions;
 }
 
 /** GitHub と同じ決まりの、見出しへのリンクの名前 */

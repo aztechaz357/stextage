@@ -15,6 +15,7 @@ The terms used in the documents of this repository. When you use a new term, add
 | Author map | A map of all paths and flow findings, including endings the player has yet to see |
 | Flow check | Following choices and next actions to find unreachable scenes and loops |
 | `next-if` | Sets the next scene when a condition on a declared current value matches |
+| `if` | Enables a choice only when a condition on a declared current value matches |
 | `@retry` | A destination for `next` or `next-if` that returns to the last question you answered |
 | Markdown | A way to write documents where marks such as `#` and `-` show headings and lists |
 | Canvas | The one big plane on which all scenes are arranged |

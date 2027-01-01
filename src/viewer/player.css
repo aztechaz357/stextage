@@ -426,6 +426,16 @@
 .viewport[data-mode]:not([data-conditional-proceed]) button[data-conditional-proceed] {
   display: none;
 }
+.choice-blocked {
+  display: grid;
+  gap: 14px;
+}
+/* 全項目が選べないときの案内とボタンも、計測中は高さを確保する。 */
+.viewport[data-mode]:not([data-no-choices]) .choice-blocked,
+.viewport[data-mode] .page:not([data-current]) .choice-blocked,
+.viewport[data-mode]:not([data-has-back]) .choice-blocked .back {
+  display: none;
+}
 .page .notice {
   padding: 8px 16px;
   border-radius: 8px;
@@ -652,16 +662,24 @@
     box-shadow 0.15s,
     background-color 0.15s;
 }
-.page .choices > li:is(:hover, :focus-within, [data-picked]) {
+.page .choices > li:not([data-disabled]):is(:hover, :focus-within, [data-picked]) {
   background: #ffe45c;
   box-shadow: 11px 11px 0 #17262b;
   translate: -4px -4px;
 }
-.page .choices > li[data-tried] {
+.page .choices > li[data-tried]:not([data-disabled]) {
   border-style: dashed;
 }
-.page .choices > li[data-tried]:not(:hover, :focus-within, [data-picked]) {
+.page .choices > li[data-tried]:not([data-disabled], :hover, :focus-within, [data-picked]) {
   background: #e3e8e7;
+}
+.page .choices > li[data-disabled] {
+  border-style: dotted;
+  border-color: #6b7d82;
+  background: #eef2f1;
+  box-shadow: none;
+  color: #4b5d63;
+  cursor: not-allowed;
 }
 .choices button {
   padding: 0;
@@ -674,6 +692,9 @@
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
+}
+.choices button:disabled {
+  cursor: not-allowed;
 }
 .choices button:focus-visible {
   outline: 4px solid #1e6fe0;
@@ -689,6 +710,41 @@
   text-align: center;
   content: counter(choice);
 }
+.choices li[data-disabled] button::before {
+  background: #d3dddb;
+  color: #3c5057;
+  text-decoration: line-through;
+}
+.choice-condition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 10px;
+  border: 2px solid #9aafad;
+  border-radius: 8px;
+  background: #f5f8f7;
+  color: #243b42;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.choices li[data-disabled] .choice-condition {
+  border-color: #a34c08;
+  background: #fbe9d7;
+  color: #6d370a;
+}
+.choice-locked,
+.choice-open {
+  font-weight: 700;
+}
+/* 計測時は長い「選択不可」表示で高さを確保し、再生時は状態に合わせて切り替える。 */
+.choice-open,
+.viewport[data-mode] .choices li:not([data-disabled]) .choice-locked {
+  display: none;
+}
+.viewport[data-mode] .choices li:not([data-disabled]) .choice-open {
+  display: inline;
+}
 .page .choices > li > * + * {
   margin: 10px 0 0;
 }
@@ -701,7 +757,7 @@
   flex-wrap: wrap;
   gap: 20px;
 }
-.page :is(.retry, .proceed) {
+.page :is(.retry, .proceed, .back, .open-map) {
   padding: 10px 28px;
   border: 0;
   border-radius: 99px;
@@ -711,20 +767,20 @@
   font-weight: 700;
   cursor: pointer;
 }
-.page .proceed {
+.page :is(.proceed, .open-map) {
   background: #17262b;
   color: #fff;
 }
 .page .proceed::after {
   content: " →";
 }
-.page .proceed:hover {
+.page :is(.proceed, .open-map):hover {
   background: #12454a;
 }
-.page .retry::before {
+.page :is(.retry, .back)::before {
   content: "← ";
 }
-.page .retry:hover {
+.page :is(.retry, .back):hover {
   background: #ffb387;
 }
 /* 通った道の地図を見せるので、順番の数字は出さない */

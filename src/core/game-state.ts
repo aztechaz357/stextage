@@ -1,4 +1,5 @@
-import type { Game } from './game.ts';
+import type { Token } from 'marked';
+import type { Choice, Game } from './game.ts';
 import type { Scene } from './parse.ts';
 
 export interface GameStateValue {
@@ -15,8 +16,13 @@ const COMPARISONS = {
   '>': (a: number, b: number) => a > b,
 };
 
-export interface ConditionalNext extends GameStateValue {
-  operator: keyof typeof COMPARISONS;
+export type ComparisonOperator = keyof typeof COMPARISONS;
+
+export interface ValueCondition extends GameStateValue {
+  operator: ComparisonOperator;
+}
+
+export interface ConditionalNext extends ValueCondition {
   to: string;
 }
 
@@ -25,20 +31,44 @@ export interface ConditionWarning {
   reason: 'invalid' | 'undeclared' | 'missing' | 'self' | 'conflict';
 }
 
-export const conditionText = ({ name, operator, value }: ConditionalNext) =>
+export interface ChoiceConditionWarning {
+  item: string;
+  reason: 'invalid' | 'undeclared' | 'duplicate';
+}
+
+const VALUE_FORMAT = new Intl.NumberFormat('en-US');
+
+export const conditionText = ({ name, operator, value }: ValueCondition) =>
   [name, operator, value].join(' ');
+
+export const formattedConditionText = ({ name, operator, value }: ValueCondition) =>
+  [name, operator, VALUE_FORMAT.format(value)].join(' ');
+
+const COMPARISON_SYNTAX = /^([^=<>]+?)\s*(<=|==|!=|>=|<|>)\s*([+-]?\d+)$/;
+
+function parseComparison(text: string): ValueCondition | undefined {
+  const [, rawName, rawOperator, amount] = COMPARISON_SYNTAX.exec(text) ?? [];
+  const name = rawName?.trim();
+  const value = Number(amount);
+  if (!name || !Number.isSafeInteger(value)) return;
+  return { name, operator: rawOperator as ComparisonOperator, value: value || 0 };
+}
+
+// @trace SPEC-GAME-038
+export function matchesCondition(
+  condition: ValueCondition,
+  values: ReadonlyMap<string, number>,
+): boolean {
+  const current = values.get(condition.name);
+  return current !== undefined && COMPARISONS[condition.operator](current, condition.value);
+}
 
 // @trace SPEC-GAME-034
 export function matchingCondition(
   conditions: readonly ConditionalNext[] | undefined,
   values: ReadonlyMap<string, number>,
 ): number {
-  return (
-    conditions?.findIndex(({ name, operator, value }) => {
-      const current = values.get(name);
-      return current !== undefined && COMPARISONS[operator](current, value);
-    }) ?? -1
-  );
+  return conditions?.findIndex((condition) => matchesCondition(condition, values)) ?? -1;
 }
 
 export interface StateWarning {
@@ -47,12 +77,19 @@ export interface StateWarning {
   reason: 'invalid' | 'duplicate' | 'undeclared';
 }
 
+export interface RawChoiceCondition {
+  token: Token;
+  choice: Choice;
+  conditions: string[];
+}
+
 // @trace SPEC-GAME-029 SPEC-GAME-030
 export function applyStateDirectives(
   game: Game,
   declarations: string[],
   effectsByScene: ReadonlyMap<Scene, string[]>,
   destination: (target: string) => string | undefined,
+  rawChoiceConditions: readonly RawChoiceCondition[] = [],
 ): void {
   const [first] = game.nodeByScene;
   if (!first) return;
@@ -68,6 +105,27 @@ export function applyStateDirectives(
     if (effects.length) node.effects = effects;
   }
   applyConditionalNext(game, declared, destination);
+  applyChoiceConditions(game, declared, rawChoiceConditions);
+}
+
+// @trace SPEC-GAME-037
+function applyChoiceConditions(
+  game: Game,
+  declared: ReadonlySet<string>,
+  rawChoiceConditions: readonly RawChoiceCondition[],
+): void {
+  for (const { token, choice, conditions } of rawChoiceConditions) {
+    if (!conditions.length) continue;
+    const warnings = game.choiceConditionWarnings.get(token) ?? [];
+    for (const item of conditions) {
+      const parsed = parseComparison(item);
+      if (!parsed) warnings.push({ item, reason: 'invalid' });
+      else if (!declared.has(parsed.name)) warnings.push({ item, reason: 'undeclared' });
+      else if (choice.condition) warnings.push({ item, reason: 'duplicate' });
+      else choice.condition = parsed;
+    }
+    if (warnings.length) game.choiceConditionWarnings.set(token, warnings);
+  }
 }
 
 // @trace SPEC-GAME-033
@@ -76,23 +134,21 @@ function applyConditionalNext(
   declared: ReadonlySet<string>,
   destination: (target: string) => string | undefined,
 ): void {
-  const syntax = /^([^=<>]+?)\s*(<=|==|!=|>=|<|>)\s*([+-]?\d+)\s+(#[^\r\n]+|@retry)$/i;
+  const syntax = /^([\s\S]+?)\s+(#[^\r\n]+|@retry)$/i;
   for (const [scene, node] of game.nodeByScene) {
     const conditions: ConditionalNext[] = [];
     const warnings: ConditionWarning[] = [];
     for (const item of scene.nextConditions ?? []) {
-      const [, rawName, rawOperator, amount, target] = syntax.exec(item) ?? [];
-      const name = rawName?.trim();
-      const operator = rawOperator as ConditionalNext['operator'];
-      const value = Number(amount);
+      const [, expression, target] = syntax.exec(item) ?? [];
+      const parsed = expression ? parseComparison(expression.trim()) : undefined;
       const to = target?.toLowerCase() === '@retry' ? '@retry' : target && destination(target);
       if (node.choices.length || node.kind === 'ending')
         warnings.push({ item, reason: 'conflict' });
-      else if (!name || !Number.isSafeInteger(value)) warnings.push({ item, reason: 'invalid' });
-      else if (!declared.has(name)) warnings.push({ item, reason: 'undeclared' });
+      else if (!parsed) warnings.push({ item, reason: 'invalid' });
+      else if (!declared.has(parsed.name)) warnings.push({ item, reason: 'undeclared' });
       else if (!to) warnings.push({ item, reason: 'missing' });
       else if (to === node.id) warnings.push({ item, reason: 'self' });
-      else conditions.push({ name, operator, value, to });
+      else conditions.push({ ...parsed, to });
     }
     if (conditions.length) node.conditionalNext = conditions;
     if (warnings.length) game.conditionWarnings.set(scene, warnings);

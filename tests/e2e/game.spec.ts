@@ -978,3 +978,208 @@ test('ST-GAME-30 誤った条件をその場面で知らせ、フローは有効
   await press(page, 'Escape', 'ArrowRight');
   await expect(page.locator('.page[data-current] h2')).toHaveText('Struggling shop');
 });
+
+async function choiceConditionExample(lang: 'ja' | 'en') {
+  return readFile(
+    new URL(`../../examples/game-choice-if${lang === 'ja' ? '.ja' : ''}.md`, import.meta.url),
+    'utf8',
+  );
+}
+
+// @verifies SPEC-GAME-038
+test('ST-GAME-31 日英の見本で現在値に応じて選択肢の可否が切り替わり、無効な操作を防いで復元する', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [lang, hireHeading, lockedLabel, retry, rule] of [
+    ['ja', '採用', '選択不可', '選び直す', '予算 >= 48,000'],
+    ['en', 'Hire', 'Unavailable', 'Choose again', 'Budget >= 48,000'],
+  ] as const) {
+    await open(page, await choiceConditionExample(lang), lang);
+    await expect(page.locator('.page')).toHaveCount(8);
+    await expect(page.locator('.page:not([data-page="0"])')).toHaveCount(0);
+
+    await press(page, 'ArrowRight', '1', 'ArrowRight');
+    await at(page, 4);
+    await expect(gameState(page)).toHaveText(/47,999/);
+    const choices = page.locator('.page[data-current] [data-choice]');
+    const first = choices.nth(0);
+    const second = choices.nth(1);
+    await expect(first).toHaveAttribute('data-disabled', '');
+    await expect(first).toHaveAttribute('aria-disabled', 'true');
+    await expect(first.locator('button')).toBeDisabled();
+    await expect(first.locator('.choice-locked')).toBeVisible();
+    await expect(first.locator('.choice-locked')).toContainText(lockedLabel);
+    await expect(first.locator('.choice-rule')).toHaveText(rule);
+    await expect(second).not.toHaveAttribute('data-disabled');
+    await expect(second.locator('button')).toBeEnabled();
+
+    // クリック、タップ相当のイベント、番号キーでは無効な選択が成立しない
+    await first.click({ position: { x: 4, y: 4 } });
+    await at(page, 4);
+    await expect(gameState(page)).toHaveText(/47,999/);
+    await first.dispatchEvent('click');
+    await at(page, 4);
+    await expect(gameState(page)).toHaveText(/47,999/);
+    await press(page, '1');
+    await at(page, 4);
+    await expect(gameState(page)).toHaveText(/47,999/);
+
+    // 矢印キーは無効な 1 番を飛ばして 2 番を選びかける
+    await press(page, 'ArrowRight');
+    await expect(first).not.toHaveAttribute('data-picked');
+    await expect(second).toHaveAttribute('data-picked', '');
+    await press(page, 'ArrowLeft');
+    await expect(second).not.toHaveAttribute('data-picked');
+
+    // ← と選び直しで予算 48,000 に戻し、別ルートから入ると 1 番が選べる
+    await press(page, 'ArrowLeft');
+    await at(page, 2);
+    await page.getByRole('button', { name: retry }).click();
+    await at(page, 1);
+    await expect(gameState(page)).toHaveText(/48,000/);
+    await press(page, '2', 'ArrowRight');
+    await at(page, 4);
+    await expect(first).not.toHaveAttribute('data-disabled');
+    await expect(first.locator('button')).toBeEnabled();
+    await expect(first.locator('.choice-locked')).toBeHidden();
+    await expect(first.locator('.choice-open')).toBeVisible();
+    await press(page, 'ArrowRight');
+    await expect(first).toHaveAttribute('data-picked', '');
+    await press(page, 'Enter');
+    await at(page, 5);
+    await expect(page.locator('.page[data-current] h2')).toHaveText(hireHeading);
+    await expect(gameState(page).locator('dd').first()).toHaveText('0');
+  }
+});
+
+// @verifies SPEC-GAME-038 SPEC-GAME-039
+test('ST-GAME-32 書き出した HTML と全項目不可時の案内・地図直接移動・ノート予告が正しく動く', async ({
+  page,
+  context,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await choiceConditionExample('en'), 'en');
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('game-choice-if.html');
+  await download.saveAs(path);
+
+  const exported = await context.newPage();
+  await exported.emulateMedia({ reducedMotion: 'reduce' });
+  await exported.goto(pathToFileURL(path).href);
+  await press(exported, 'ArrowRight', '1', 'ArrowRight');
+  await at(exported, 4);
+  await expect(exported.locator('.page[data-current] [data-choice]').first()).toHaveAttribute(
+    'data-disabled',
+    '',
+  );
+  await press(exported, '1');
+  await at(exported, 4);
+  await press(exported, 'ArrowLeft', 'ArrowLeft', '2', 'ArrowRight', '1');
+  await at(exported, 5);
+  await exported.getByRole('button', { name: 'Switch to normal mode' }).click();
+  await expect(exported.locator('.choice-condition')).toHaveCount(0);
+  for (let stop = 1; stop <= 4; stop++) {
+    await press(exported, 'ArrowRight');
+    await at(exported, stop);
+  }
+  await exported.close();
+
+  // 全項目が選べない場面の案内・戻る/地図ボタン・ノート予告・地図からの直接移動
+  const deadlock = `<!-- state: 予算=10000 -->
+# 店舗
+
+## 入口
+
+- [準備へ](#問い)
+
+## 問い
+
+- [採用する](#採用) <!-- if: 予算 >= 48000 -->
+- [改装する](#改装) <!-- if: 予算 >= 20000 -->
+
+<!-- scene: ending -->
+## 採用
+
+<!-- scene: ending -->
+## 改装
+`;
+  await open(page, deadlock, 'ja');
+  const [notes] = await Promise.all([page.waitForEvent('popup'), press(page, 'p')]);
+  const preview = notes.locator('#next-title');
+
+  await press(page, 'ArrowRight', '1');
+  await at(page, 2);
+  await expect(viewport(page)).toHaveAttribute('data-no-choices', '');
+  const blocked = page.locator('.page[data-current] .choice-blocked');
+  await expect(blocked).toBeVisible();
+  await expect(blocked).toContainText('現在の値では選べる選択肢がありません');
+  await expect(preview).not.toContainText('採用する');
+  await expect(preview).not.toContainText('改装する');
+
+  // キー操作では進まない
+  await press(page, '1', '2', 'ArrowRight', 'Enter', 'Space');
+  await at(page, 2);
+  await expect(gameState(page)).toHaveText(/10,000/);
+
+  // 前の場面へ戻るボタンで戻れる
+  await blocked.getByRole('button', { name: '前の場面へ戻る' }).click();
+  await at(page, 1);
+
+  // 地図から直接移動しても現在値は変わらず、地図を開くボタンで戻れる
+  await press(page, 'o');
+  await page
+    .locator('.page')
+    .filter({ has: page.getByRole('heading', { name: '問い', exact: true }) })
+    .click();
+  await at(page, 2);
+  await expect(gameState(page)).toHaveText(/10,000/);
+  await expect(blocked).toBeVisible();
+  await blocked.getByRole('button', { name: '地図を開く' }).click();
+  await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+  await notes.close();
+});
+
+// @verifies SPEC-GAME-037 SPEC-GAME-040
+test('ST-GAME-33 誤った選択肢条件を知らせつつ選べるままにし、フロー確認で条件付きの経路を示す', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const example = await choiceConditionExample('en');
+  const source = example.replace(
+    '- [Keep the current staff](#keep-the-current-staff)',
+    '- [Keep the current staff](#keep-the-current-staff) <!-- if: Missing >= 1 --> <!-- if: Budget = 100 -->',
+  );
+  await open(page, source, 'en');
+  await press(page, 'ArrowRight', '1', 'ArrowRight');
+  await at(page, 4);
+
+  const notices = page.locator('.page[data-current] .game-notice:not(.choice-blocked)');
+  await expect(notices).toHaveCount(2);
+  await expect(notices.nth(0)).toContainText('Missing >= 1');
+  await expect(notices.nth(1)).toContainText('Budget = 100');
+
+  // 誤った条件の選択肢は選べるまま
+  await expect(page.locator('.page[data-current] [data-choice]').nth(1)).not.toHaveAttribute(
+    'data-disabled',
+  );
+
+  // フロー確認で条件付き選択肢の先も到達可能としてたどり、作成者マップと詳細に条件を示す
+  await page.getByRole('button', { name: 'Check flow' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Flow check' });
+  await expect(dialog.locator('li[data-kind=unreachable]')).toHaveCount(0);
+  await dialog
+    .locator('.flow-canvas button')
+    .filter({ hasText: 'How will you handle the lunch rush?' })
+    .click();
+  await expect(dialog.locator('article')).toContainText('Budget >= 48,000');
+  await expect(dialog.locator('.flow-canvas > span', { hasText: 'Budget >= 48,000' })).toHaveCount(
+    1,
+  );
+  await press(page, 'Escape', '2');
+  await at(page, 6);
+});

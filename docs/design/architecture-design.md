@@ -83,6 +83,8 @@ flowchart TD
 
 The core resolves conditional destinations when reading the game. The viewer uses the same decision for the forward button and navigation, using the current scene’s values. The core also exposes all conditional and default routes to map layout and flow validation. Flow validation explores scene and question history without enumerating numerical values.
 
+The core reads choice conditions (`<!-- if: ... -->`) with the same comparison syntax and stores them on each choice in `GameNode`. The viewer updates choice availability and empty-choice notices from current values while blocking click, tap and keyboard selection of unavailable items. The author map displays choice conditions alongside choices.
+
 ### 4.3 Arrangement
 
 1. Put `#` in the center and the `##` scenes on an ellipse around it. Widen the ellipse while anything overlaps.

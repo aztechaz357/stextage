@@ -1,5 +1,5 @@
 import type { BrokenChoice } from '../core/game.ts';
-import type { StateWarning } from '../core/game-state.ts';
+import type { ChoiceConditionWarning, StateWarning } from '../core/game-state.ts';
 export type Language = 'en' | 'ja';
 
 const isLanguage = (value: string | null): value is Language => value === 'en' || value === 'ja';
@@ -68,6 +68,11 @@ const english = {
   retry: 'Choose again',
   proceed: 'Go on with this',
   anotherWay: 'Try another way',
+  choiceLocked: 'Unavailable',
+  choiceCondition: 'Requires',
+  noAvailableChoices: 'No choices are available with the current values. Go back or open the map.',
+  backToPrevious: 'Go back',
+  openMap: 'Open map',
   sceneUnknown: (name: string, known: string) =>
     `There is no scene kind "${name}". Use one of these: ${known}`,
   choicesBroken: (choices: BrokenChoice[]) =>
@@ -94,6 +99,12 @@ const english = {
       missing: `The heading in next-if condition “${item}” was not found.`,
       self: `The destination in next-if condition “${item}” is this scene.`,
       conflict: `Choices and endings take priority over next-if condition “${item}”.`,
+    })[reason],
+  choiceConditionWarning: (reason: ChoiceConditionWarning['reason'], item: string) =>
+    ({
+      invalid: `Invalid choice condition “${item}”. Use a comparison operator and a safe integer.`,
+      undeclared: `Undeclared state name in choice condition “${item}”.`,
+      duplicate: `Duplicate choice condition “${item}”. The first valid condition takes priority.`,
     })[reason],
   nextWarning: {
     missing: 'The heading in next was not found. Check the link.',
@@ -173,6 +184,12 @@ const japanese: Messages = {
   retry: '選び直す',
   proceed: 'このまま進む',
   anotherWay: '別の道を試す',
+  choiceLocked: '選択不可',
+  choiceCondition: '条件',
+  noAvailableChoices:
+    '現在の値では選べる選択肢がありません。前の場面に戻るか、地図から移動してください。',
+  backToPrevious: '前の場面へ戻る',
+  openMap: '地図を開く',
   sceneUnknown: (name, known) => `場面の種類「${name}」はありません。使える種類: ${known}`,
   choicesBroken: (choices) =>
     `リンク先の見出しがないので、選択肢になりません: ${choices
@@ -198,6 +215,12 @@ const japanese: Messages = {
       missing: `next-if の条件「${item}」の行き先が見つかりません。`,
       self: `next-if の条件「${item}」の行き先がこの場面です。`,
       conflict: `next-if の条件「${item}」よりも選択肢、結末の動きが優先されます。`,
+    })[reason],
+  choiceConditionWarning: (reason, item) =>
+    ({
+      invalid: `選択肢の条件「${item}」が不正です。比較演算子と安全な整数を使ってください。`,
+      undeclared: `選択肢の条件「${item}」に未宣言の名前があります。`,
+      duplicate: `選択肢の条件「${item}」が重複しています。最初の有効な条件を使います。`,
     })[reason],
   nextWarning: {
     missing: 'next の行き先が見つかりません。見出しへのリンクを確認してください。',

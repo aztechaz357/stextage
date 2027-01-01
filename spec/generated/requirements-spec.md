@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 5 | 36 | Implemented |
+| [GAME Presentations you play](#game) | 6 | 40 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -306,6 +306,17 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-034](specification.md#spec-game-034) | Match the first condition in source order against the live values after the current scene effect and before the destination effect. If none match, follow next or the existing default action. For a matched @retry without answer history, warn and follow next if present or the default action otherwise. The presenter notes preview matches forward navigation, and page turns take priority. Evaluate again using restored values after Back or Choose again. |  |
 | Specification | [SPEC-GAME-035](specification.md#spec-game-035) | All four game map layouts distinguish each conditional route from the default route. In the player map, highlight only routes actually taken. |  |
 | Specification | [SPEC-GAME-036](specification.md#spec-game-036) | Check flow explores all structural conditional and default destinations with their question histories without enumerating state values. |  |
+
+### REQ-GAME-06 Authors can enable or disable choices based on current values
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-06** | **Authors can enable or disable choices based on current values** | ✅ Implemented |
+| Reason |  | To show which actions are feasible given the current budget or score |  |
+| Specification | [SPEC-GAME-037](specification.md#spec-game-037) | Read <!-- if: ... --> attached to a choice item using the same comparison operators (<, <=, ==, !=, >=, >) and signed safe integer syntax as next-if against a name declared by state. Warn and ignore invalid conditions, undeclared names or duplicate conditions on the same choice item while keeping the choice available. Normal mode and documents without choice conditions keep their existing behavior. |  |
+| Specification | [SPEC-GAME-038](specification.md#spec-game-038) | Evaluate choice conditions against the live values in game mode in the browser, exported HTML and VS Code, and update them after Back or Choose again. Keep unavailable choices in place with their original numbers, show the condition and locked state without relying on color alone, and block clicks, taps, number keys and arrow-plus-confirm navigation without changing history or values. Skip unavailable choices when cycling with arrow keys. |  |
+| Specification | [SPEC-GAME-039](specification.md#spec-game-039) | When no choice in the current scene is available, show a notice with buttons to go back when history exists and to open the overview map, and omit unavailable choices from the speaker notes preview. Jumping directly from the overview map keeps current values unchanged and evaluates choice availability with those values. |  |
+| Specification | [SPEC-GAME-040](specification.md#spec-game-040) | In Check flow, follow all structural choice destinations without enumerating state values, and show choice conditions on the author map and scene details. |  |
 
 <a id="point"></a>
 

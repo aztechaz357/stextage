@@ -2,7 +2,8 @@ import DOMPurify from 'dompurify';
 import hljs from 'highlight.js/lib/common';
 import type { Token, Tokens } from 'marked';
 import { findInDiagram } from '../core/diagram-lines.ts';
-import { SCENE_KINDS } from '../core/game.ts';
+import { type ChoiceRenderItem, SCENE_KINDS } from '../core/game.ts';
+import { formattedConditionText } from '../core/game-state.ts';
 import { markdown } from '../core/markdown.ts';
 import { countLines, type Deck, type Scene } from '../core/parse.ts';
 import { resolveLocalPath } from '../core/paths.ts';
@@ -57,7 +58,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030 SPEC-GAME-033 SPEC-GAME-034
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030 SPEC-GAME-033 SPEC-GAME-034 SPEC-GAME-039
 /** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
   scene: Scene,
@@ -75,6 +76,10 @@ function withGameParts(
     (proceed ? button('proceed', messages.proceed, kind === 'alert' && !mode) : '') +
     (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
     (kind === 'ending' ? button('retry', messages.anotherWay) : '');
+  const allConditional = !!node?.choices.length && node.choices.every((choice) => choice.condition);
+  const blocked = allConditional
+    ? `<div class="choice-blocked game-notice"><div class="notice">${messages.noAvailableChoices}</div><div class="moves">${button('back', messages.backToPrevious)}${button('open-map', messages.openMap)}</div></div>`
+    : '';
   // 名前は英数字だけなので、そのまま HTML に入れてよい
   const text = unknownKind
     ? messages.sceneUnknown(unknownKind, SCENE_KINDS.join(', '))
@@ -110,34 +115,43 @@ function withGameParts(
       noticed = headingEnd.test(page)
         ? page.replace(headingEnd, (end) => end + notices)
         : notices + page;
-    return buttons && i === pages.length - 1
-      ? `${noticed}<div class="moves">${buttons}</div>`
-      : noticed;
+    if (i === pages.length - 1) {
+      if (buttons) noticed = `${noticed}<div class="moves">${buttons}</div>`;
+      if (blocked) noticed = `${noticed}${blocked}`;
+    }
+    return noticed;
   });
 }
 
-// @trace SPEC-CONTENT-004 SPEC-CONTENT-005
+// @trace SPEC-CONTENT-004 SPEC-CONTENT-005 SPEC-GAME-037 SPEC-GAME-038
 async function renderPage(
   tokens: Token[],
   context: Context,
   marks?: Pick<Deck, 'lines' | 'boxes' | 'game' | 'brokenChoices'>,
 ): Promise<string> {
   /** 一覧ごとの知らせ。文を印に載せると、--> などを含むときに無害化で消えるので、番号だけを載せる */
-  const warnings = new Map<Token, string>();
+  const warnings = new Map<Token, string[]>();
+  const choiceGroups: ChoiceRenderItem[][] = [];
+  const choiceIndex = new Map<Token, number>();
   for (const token of tokens) {
+    const items = marks?.game?.choices.get(token);
+    if (items) {
+      choiceIndex.set(token, choiceGroups.length);
+      choiceGroups.push(items);
+    }
+    const messages: string[] = [];
     const broken = marks?.brokenChoices.get(token);
-    const warning = broken
-      ? context.messages.choicesBroken(broken)
-      : marks?.game?.sameWay.has(token)
-        ? context.messages.choicesSame
-        : undefined;
-    if (warning) warnings.set(token, warning);
+    if (broken) messages.push(context.messages.choicesBroken(broken));
+    else if (marks?.game?.sameWay.has(token)) messages.push(context.messages.choicesSame);
+    for (const { reason, item } of marks?.game?.choiceConditionWarnings.get(token) ?? [])
+      messages.push(context.messages.choiceConditionWarning(reason, item));
+    if (messages.length) warnings.set(token, messages);
   }
   const markOf = (token: Token) =>
     blockMark(
       context.markLines ? linesFor(token, marks?.lines.get(token)) : '',
       marks?.boxes.has(token) ?? false,
-      marks?.game?.choices.get(token),
+      choiceIndex.get(token) ?? -1,
       [...warnings.keys()].indexOf(token),
     );
   const source = tokens.some(markOf)
@@ -150,7 +164,7 @@ async function renderPage(
   // 画面とは別の文書で組み立て、途中で画像を読みに行かせない
   const { body } = new DOMParser().parseFromString(html, 'text/html');
   wrapText(body);
-  attachMarks(body, [...warnings.values()]);
+  attachMarks(body, choiceGroups, [...warnings.values()], context.messages);
   for (const link of body.querySelectorAll('a')) {
     link.target = '_blank';
     link.rel = 'noopener';
@@ -196,18 +210,18 @@ const WARNING = 'data-warning';
  * ブロックの直前に置く、行と囲みと選択肢の印。どちらもなければ、空の文字列。
  * label なら、HTML で書いた SVG の途中に入っても、SVG を終わらせない
  */
-function blockMark(
-  lines: string,
-  box: boolean,
-  choices: string[] | undefined,
-  warning: number,
-): string {
-  if (!lines && !box && !choices && warning < 0) return '';
-  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}${choices ? ` data-choices="${choices.join(' ')}"` : ''}${warning < 0 ? '' : ` ${WARNING}="${warning}"`}></label>`;
+function blockMark(lines: string, box: boolean, choices: number, warning: number): string {
+  if (!lines && !box && choices < 0 && warning < 0) return '';
+  return `<label${lines && ` ${LINES}="${lines}"`}${box ? ` ${BOX}=""` : ''}${choices < 0 ? '' : ` data-choices="${choices}"`}${warning < 0 ? '' : ` ${WARNING}="${warning}"`}></label>`;
 }
 
 /** 印を外し、次の要素に行と囲みを付ける。一覧なら、行は項目に付ける */
-function attachMarks(body: HTMLElement, warnings: string[]): void {
+function attachMarks(
+  body: HTMLElement,
+  choiceGroups: ChoiceRenderItem[][],
+  warnings: string[][],
+  messages: Messages,
+): void {
   for (const mark of body.querySelectorAll(
     `label:is([${LINES}], [${BOX}], [data-choices], [${WARNING}])`,
   )) {
@@ -215,10 +229,12 @@ function attachMarks(body: HTMLElement, warnings: string[]): void {
     const block = mark.nextElementSibling;
     mark.remove();
     if (!block) continue;
-    const choices = mark.getAttribute('data-choices');
-    if (choices) markChoices(block, choices.split(' '));
-    const warning = warnings[Number(mark.getAttribute(WARNING) ?? -1)];
-    if (warning) {
+    const choiceGroup = mark.getAttribute('data-choices');
+    if (choiceGroup !== null) {
+      const group = choiceGroups[Number(choiceGroup)];
+      if (group) markChoices(block, group, messages);
+    }
+    for (const warning of warnings[Number(mark.getAttribute(WARNING) ?? -1)] ?? []) {
       const message = notice(body.ownerDocument, warning);
       message.classList.add('game-notice');
       block.before(message);
@@ -233,16 +249,34 @@ function attachMarks(body: HTMLElement, warnings: string[]): void {
 }
 
 /** 一覧の項目を、押して選ぶカードにする */
-function markChoices(list: Element, targets: string[]): void {
+function markChoices(list: Element, items: ChoiceRenderItem[], messages: Messages): void {
   list.classList.add('choices');
   for (const [i, item] of [...list.children].entries()) {
-    item.setAttribute('data-choice', targets[i] ?? '');
+    const entry = items[i];
+    item.setAttribute('data-choice', entry?.to ?? '');
+    if (entry) item.setAttribute('data-choice-index', String(entry.index));
     const link = item.querySelector('a');
-    if (!link) continue;
-    const button = list.ownerDocument.createElement('button');
-    button.type = 'button';
-    button.append(...link.childNodes);
-    link.replaceWith(button);
+    if (link) {
+      const button = list.ownerDocument.createElement('button');
+      button.type = 'button';
+      button.append(...link.childNodes);
+      link.replaceWith(button);
+    }
+    if (entry?.choice.condition) {
+      const badge = list.ownerDocument.createElement('div');
+      badge.className = 'choice-condition';
+      const locked = list.ownerDocument.createElement('span');
+      locked.className = 'choice-locked';
+      locked.textContent = `✕ ${messages.choiceLocked}`;
+      const open = list.ownerDocument.createElement('span');
+      open.className = 'choice-open';
+      open.textContent = `✓ ${messages.choiceCondition}`;
+      const rule = list.ownerDocument.createElement('span');
+      rule.className = 'choice-rule';
+      rule.textContent = formattedConditionText(entry.choice.condition);
+      badge.append(locked, open, rule);
+      item.append(badge);
+    }
   }
 }
 

@@ -23,7 +23,7 @@ interface State {
   incoming: Set<State>;
 }
 
-// @trace SPEC-GAME-019 SPEC-GAME-020 SPEC-GAME-036
+// @trace SPEC-GAME-019 SPEC-GAME-020 SPEC-GAME-036 SPEC-GAME-040
 /** 地図上の破線をすべて使うと、共通のヒントから未訪問の問いに移れてしまう。 */
 function reachable(nodes: GameNode[]) {
   const byId = new Map(nodes.map((node) => [node.id, node]));
@@ -122,7 +122,7 @@ export function checkFlow(game: Game): FlowFinding[] {
   return inspectFlow(game).findings;
 }
 
-// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-036
+// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-036 SPEC-GAME-040
 export function inspectFlow(game: Game) {
   const places = new Map(
     [...game.nodeByScene].map(([scene, node]) => [
