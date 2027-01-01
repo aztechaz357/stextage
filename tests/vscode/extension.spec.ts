@@ -665,3 +665,29 @@ test('ST-VSCODE-20 現在値に応じて選択肢の可否が切り替わり、�
   await expect(view).toHaveAttribute('data-stop', '5');
   await expect(talk.locator('.page[data-current] h2')).toHaveText('Hire');
 });
+
+// @verifies SPEC-GAME-044
+test('ST-VSCODE-21 終了時の振り返りで最終経路と数値変化を確認できる', async ({
+  window,
+  folder,
+}) => {
+  await cp(join(root, 'examples/game-state.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+
+  await window.keyboard.press('ArrowRight');
+  await window.keyboard.press('1');
+  await expect(view).toHaveAttribute('data-stop', '2');
+  await talk.getByRole('button', { name: 'Choose again' }).click();
+  await window.keyboard.press('2');
+  await expect(view).toHaveAttribute('data-stop', '3');
+
+  await talk.locator('.page[data-current]').getByRole('button', { name: 'Review path' }).click();
+  const dialog = talk.getByRole('dialog', { name: 'Play review' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.game-review-values')).toHaveText(
+    /Budget.*100,000.*100,000.*±0.*Customer satisfaction.*50.*40.*-10/s,
+  );
+  await expect(dialog.locator('.game-review-final')).toContainText('Keep the current staff');
+  await expect(dialog.locator('.game-review-retried')).toContainText('Hire a part-time worker');
+});

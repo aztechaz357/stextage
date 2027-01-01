@@ -220,3 +220,28 @@ requirements:
         text:
           en: "In Check flow, follow all structural choice destinations without enumerating state values, and show choice conditions on the author map and scene details."
           ja: "フローの確認では数値を列挙せず条件付きの選択肢も構造上の遷移先としてすべてたどり、作成者用の地図と場面の詳細に選択肢の条件を併記する。"
+  - id: REQ-GAME-07
+    text:
+      en: "Players can review their chosen path and how current values changed when finishing a game"
+      ja: "ゲームの終了時に、選んだ道と数値の変化を振り返れること"
+    reason:
+      en: "To let players explain in their own words which decisions led to the outcome"
+      ja: "どの判断が結末につながったかを、プレイ後に自分の言葉で説明できるようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-GAME-041
+        text:
+          en: "Build a review summary from the playback log showing the reached ending, the final sequence of choices that led to it, any retried or undone paths in a separate section, and per-step changes with initial and final values. Exclude undone choices from final totals without double counting, distinguish Back, Choose again, @retry and direct map jumps, and omit map browsing from answers and retry counts."
+          ja: "再生履歴から、到達した結末、結末につながった最終経路の選択順、やり直した経路（別枠）、および初期値・最終値と選択ごとの増減をまとめる。取り消した選択の増減は最終値に二重計上せず、←、選び直し、@retry、地図からの直接移動を区別し、地図の閲覧と直接移動を回答や再挑戦として数えない。"
+      - id: SPEC-GAME-042
+        text:
+          en: "Keep advancing from an ending to the overview map unchanged, and open the review dialog from a button on a terminal scene or on the overview map after reaching a finish. Opening or closing the review dialog leaves playback position, history, current values and unseen endings unchanged, and never reveals unvisited endings."
+          ja: "結末から → で全体地図へ移る従来の動作を保ち、終端の場面と終了後に開いた全体地図のボタンから振り返りダイアログを開ける。振り返りの開閉で再生位置、履歴、現在値、未訪問の結末の状態を変えず、未訪問の結末を明かさない。"
+      - id: SPEC-GAME-043
+        text:
+          en: "In games without declared values, omit the value summary and change badges while still showing the reached ending, final choices and retried paths. Hide review controls in normal mode and reset review history when restarting via mode switch."
+          ja: "数値の宣言がないゲームでは数値欄を出さず、到達した結末、最終経路、やり直した経路を表示する。通常モードでは振り返りの操作を出さず、モード切り替えで最初からやり直したときは履歴を初期化する。"
+      - id: SPEC-GAME-044
+        text:
+          en: "Provide the same review dialog and results in game mode in the browser, exported HTML and VS Code."
+          ja: "ブラウザ、書き出した HTML、VS Code のゲームモードで同じ振り返り画面と結果を提供する。"

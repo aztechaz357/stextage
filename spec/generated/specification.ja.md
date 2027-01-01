@@ -139,6 +139,10 @@
 | <a id="spec-game-038"></a>**[SPEC-GAME-038](traceability-matrix.ja.md#spec-game-038)** | ブラウザ、書き出した HTML、VS Code のゲームモードで現在値から選択肢の可否を判定し、戻るや選び直しで値が戻ったときも更新する。選べない項目は元の番号のまま残し、色だけに頼らず条件と選択不可を伝え、クリック、タップ、番号キー、矢印と決定キーのどれでも履歴や数値を変えず選ばせない。矢印キーで選びかけるときは選べない項目を飛ばす。 | [REQ-GAME-06](requirements-spec.ja.md#game) | 機能 | UT 1、ST 3 | ✅ 実装済 |
 | <a id="spec-game-039"></a>**[SPEC-GAME-039](traceability-matrix.ja.md#spec-game-039)** | 現在の場面で選べる選択肢が一つもないときは案内を表示し、履歴があれば前の場面へ戻るボタンと、全体地図を開くボタンを出し、発表者ノートの予告に選べない項目を含めない。地図から直接移動したときは現在値を変えず、その値で可否を判定する。 | [REQ-GAME-06](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-game-040"></a>**[SPEC-GAME-040](traceability-matrix.ja.md#spec-game-040)** | フローの確認では数値を列挙せず条件付きの選択肢も構造上の遷移先としてすべてたどり、作成者用の地図と場面の詳細に選択肢の条件を併記する。 | [REQ-GAME-06](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-041"></a>**[SPEC-GAME-041](traceability-matrix.ja.md#spec-game-041)** | 再生履歴から、到達した結末、結末につながった最終経路の選択順、やり直した経路（別枠）、および初期値・最終値と選択ごとの増減をまとめる。取り消した選択の増減は最終値に二重計上せず、←、選び直し、@retry、地図からの直接移動を区別し、地図の閲覧と直接移動を回答や再挑戦として数えない。 | [REQ-GAME-07](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-game-042"></a>**[SPEC-GAME-042](traceability-matrix.ja.md#spec-game-042)** | 結末から → で全体地図へ移る従来の動作を保ち、終端の場面と終了後に開いた全体地図のボタンから振り返りダイアログを開ける。振り返りの開閉で再生位置、履歴、現在値、未訪問の結末の状態を変えず、未訪問の結末を明かさない。 | [REQ-GAME-07](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-game-043"></a>**[SPEC-GAME-043](traceability-matrix.ja.md#spec-game-043)** | 数値の宣言がないゲームでは数値欄を出さず、到達した結末、最終経路、やり直した経路を表示する。通常モードでは振り返りの操作を出さず、モード切り替えで最初からやり直したときは履歴を初期化する。 | [REQ-GAME-07](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
+| <a id="spec-game-044"></a>**[SPEC-GAME-044](traceability-matrix.ja.md#spec-game-044)** | ブラウザ、書き出した HTML、VS Code のゲームモードで同じ振り返り画面と結果を提供する。 | [REQ-GAME-07](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 

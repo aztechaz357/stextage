@@ -1,4 +1,34 @@
-import type { GameLayout, GameNode } from '../core/game.ts';
+import type { GameLayout, GameNode, SceneKind } from '../core/game.ts';
+
+export interface GameReviewLabels {
+  open: string;
+  title: string;
+  close: string;
+  ending: string;
+  values: string;
+  valueName: string;
+  initial: string;
+  final: string;
+  change: string;
+  opening: string;
+  finalPath: string;
+  retriedPath: string;
+  noChoices: string;
+  undone: string;
+  directJump: string;
+  stats: {
+    answers: string;
+    retries: string;
+    backs: string;
+    directs: string;
+  };
+  reasons: {
+    retry: string;
+    'at-retry': string;
+    back: string;
+  };
+  kinds: Record<SceneKind | 'normal', string>;
+}
 
 /** 画面に出せる形にした発表。HTML は無害化済みで、画像も埋め込んである */
 export interface RenderedScene {
@@ -24,6 +54,7 @@ export interface RenderedDeck {
   gameLayoutLabels?: { label: string; options: Record<GameLayout, string> };
   defaultRouteLabel?: string;
   gameStateLabel?: string;
+  reviewLabels?: GameReviewLabels;
   modeLabels?: { toNormal: string; toGame: string };
   /** ゲーム対応の原稿を通常モードで開く */
   normal?: boolean | undefined;

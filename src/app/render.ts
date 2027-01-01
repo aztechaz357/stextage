@@ -3,6 +3,7 @@ import hljs from 'highlight.js/lib/common';
 import type { Token, Tokens } from 'marked';
 import { findInDiagram } from '../core/diagram-lines.ts';
 import { type ChoiceRenderItem, SCENE_KINDS } from '../core/game.ts';
+import { isTerminalNode } from '../core/game-review.ts';
 import { formattedConditionText } from '../core/game-state.ts';
 import { markdown } from '../core/markdown.ts';
 import { countLines, type Deck, type Scene } from '../core/parse.ts';
@@ -45,6 +46,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
       gameLayoutLabels: context.messages.gameLayout,
       defaultRouteLabel: context.messages.defaultRoute,
       ...(deck.game.nodes[0]?.initialState && { gameStateLabel: context.messages.gameState }),
+      reviewLabels: context.messages.gameReview,
       modeLabels: { toNormal: context.messages.toNormal, toGame: context.messages.toGame },
     }),
     references: Object.fromEntries(
@@ -58,7 +60,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030 SPEC-GAME-033 SPEC-GAME-034 SPEC-GAME-039
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030 SPEC-GAME-033 SPEC-GAME-034 SPEC-GAME-039 SPEC-GAME-042
 /** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
   scene: Scene,
@@ -72,10 +74,12 @@ function withGameParts(
   const node = game?.nodeByScene.get(scene);
   const mode = node?.nextMode;
   const proceed = kind === 'warn' || (kind === 'alert' && (mode || node?.conditionalNext?.length));
+  const review = isTerminalNode(node);
   const buttons =
     (proceed ? button('proceed', messages.proceed, kind === 'alert' && !mode) : '') +
     (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
-    (kind === 'ending' ? button('retry', messages.anotherWay) : '');
+    (kind === 'ending' ? button('retry', messages.anotherWay) : '') +
+    (review ? button('review', messages.gameReview.open) : '');
   const allConditional = !!node?.choices.length && node.choices.every((choice) => choice.condition);
   const blocked = allConditional
     ? `<div class="choice-blocked game-notice"><div class="notice">${messages.noAvailableChoices}</div><div class="moves">${button('back', messages.backToPrevious)}${button('open-map', messages.openMap)}</div></div>`

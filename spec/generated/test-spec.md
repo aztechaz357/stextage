@@ -12,8 +12,8 @@ Every test. Each name gives the condition and the expected result; the steps are
 
 | ID prefix | Level | What it checks | Tests |
 |---|---|---|---|
-| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 178 |
-| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 162 |
+| `UT-` | Component tests | Calculations that do not use the screen. Run with Vitest | 181 |
+| `ST-` | System tests | Use in the real Chrome. Run with Playwright | 166 |
 | `SA-` | Static checks | Direction of layer dependencies, and constants in the specifications. Examines the code without running it | 3 |
 
 A test repeated with different values counts as one.
@@ -64,6 +64,7 @@ A test repeated with different values counts as one.
 | <a id="ut-path"></a>UT-PATH | **Places of local images**<br>• From …, … is …<br>• … is not a local file | [SPEC-CONTENT-002](traceability-matrix.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **Staying on the current scene after an edit**<br>• Chooses the scene with the same title when scenes before it are added or removed<br>• Chooses the nearest scene if several have the same title<br>• Chooses the scene at the same position when the title changes, without passing the end | [SPEC-PLACE-002](traceability-matrix.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-release"></a>UT-RELEASE | **Whether a version may be published**<br>• Returns the changes in English when the tag, the version and both changelogs agree<br>• Refuses a tag that does not match the version<br>• Refuses when either changelog lacks the version or has nothing under it | [SPEC-ARCH-007](traceability-matrix.md#spec-arch-007) | [release.test.ts](../../tests/trace/release.test.ts) |
+| <a id="ut-review"></a>UT-REVIEW | **Summarizing the play review at the end of a game**<br>• Separates a retried hire attempt from keeping the current staff without double counting undone changes<br>• Distinguishes Back, @retry and direct map jumps without counting direct jumps as answers or retries<br>• Omits value rows for games without values and marks only terminal scenes for review | [SPEC-GAME-041](traceability-matrix.md#spec-game-041)<br>[SPEC-GAME-042](traceability-matrix.md#spec-game-042)<br>[SPEC-GAME-043](traceability-matrix.md#spec-game-043) | [game-review.test.ts](../../src/core/game-review.test.ts) |
 | <a id="ut-route"></a>UT-ROUTE | **Collision avoidance on the game map**<br>• Connects scenes of different sizes and shared hints while avoiding other scenes and labels | [SPEC-GAME-026](traceability-matrix.md#spec-game-026) | [flow-layout.test.ts](../../src/core/flow-layout.test.ts) |
 | <a id="ut-saved"></a>UT-SAVED | **Saving what was written**<br>• Lines and texts come back the same from the saved form<br>• Rejects data in another form (…) | [SPEC-POINT-030](traceability-matrix.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.md#spec-point-031) | [saved.test.ts](../../src/core/saved.test.ts) |
 | <a id="ut-stop"></a>UT-STOP | **Choosing the scene at the line of the cursor**<br>• Line … gives scene …<br>• Chooses the first scene for a line before it | [SPEC-PLACE-007](traceability-matrix.md#spec-place-007) | [place.test.ts](../../src/core/place.test.ts) |
@@ -147,6 +148,9 @@ A test repeated with different values counts as one.
 | <a id="st-game-31"></a>ST-GAME-31 | Updates choice availability from current values in both examples, blocks invalid actions and restores after going back | [SPEC-GAME-038](traceability-matrix.md#spec-game-038) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-32"></a>ST-GAME-32 | Works in exported HTML and handles empty availability notices, map jumps and notes previews | [SPEC-GAME-038](traceability-matrix.md#spec-game-038)<br>[SPEC-GAME-039](traceability-matrix.md#spec-game-039) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-33"></a>ST-GAME-33 | Warns about invalid choice conditions while keeping choices available and shows conditions in Check flow | [SPEC-GAME-037](traceability-matrix.md#spec-game-037)<br>[SPEC-GAME-040](traceability-matrix.md#spec-game-040) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-34"></a>ST-GAME-34 | Lets players review the final path and value changes from both the ending and overview map in both examples | [SPEC-GAME-041](traceability-matrix.md#spec-game-041)<br>[SPEC-GAME-042](traceability-matrix.md#spec-game-042) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-35"></a>ST-GAME-35 | Distinguishes Back, @retry, map browsing and direct jumps, and works with games without values and normal mode | [SPEC-GAME-041](traceability-matrix.md#spec-game-041)<br>[SPEC-GAME-042](traceability-matrix.md#spec-game-042)<br>[SPEC-GAME-043](traceability-matrix.md#spec-game-043) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-36"></a>ST-GAME-36 | Shows the same play review results in exported HTML | [SPEC-GAME-044](traceability-matrix.md#spec-game-044) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | Opening the exported HTML shows a guide to the controls for a short time | [SPEC-EXPORT-004](traceability-matrix.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | Shows the page, the demo and the messages all in English | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | Shows the page and the demo in Japanese in a Japanese browser | [SPEC-LANG-001](traceability-matrix.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
@@ -239,6 +243,7 @@ A test repeated with different values counts as one.
 | <a id="st-vscode-18"></a>ST-VSCODE-18 | Shows current game values and restores the values before a choice on retry | [SPEC-GAME-031](traceability-matrix.md#spec-game-031)<br>[SPEC-GAME-032](traceability-matrix.md#spec-game-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-19"></a>ST-VSCODE-19 | Previews the outcome for the current value and reaches it with the Next button in presenter notes | [SPEC-GAME-034](traceability-matrix.md#spec-game-034) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-20"></a>ST-VSCODE-20 | Updates choice availability from current values and refreshes after going back | [SPEC-GAME-038](traceability-matrix.md#spec-game-038) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-21"></a>ST-VSCODE-21 | Shows the final path and value changes in the end-of-game review | [SPEC-GAME-044](traceability-matrix.md#spec-game-044) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## Static checks (SA)
 

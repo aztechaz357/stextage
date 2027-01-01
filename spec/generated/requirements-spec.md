@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 6 | 40 | Implemented |
+| [GAME Presentations you play](#game) | 7 | 44 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -317,6 +317,17 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-038](specification.md#spec-game-038) | Evaluate choice conditions against the live values in game mode in the browser, exported HTML and VS Code, and update them after Back or Choose again. Keep unavailable choices in place with their original numbers, show the condition and locked state without relying on color alone, and block clicks, taps, number keys and arrow-plus-confirm navigation without changing history or values. Skip unavailable choices when cycling with arrow keys. |  |
 | Specification | [SPEC-GAME-039](specification.md#spec-game-039) | When no choice in the current scene is available, show a notice with buttons to go back when history exists and to open the overview map, and omit unavailable choices from the speaker notes preview. Jumping directly from the overview map keeps current values unchanged and evaluates choice availability with those values. |  |
 | Specification | [SPEC-GAME-040](specification.md#spec-game-040) | In Check flow, follow all structural choice destinations without enumerating state values, and show choice conditions on the author map and scene details. |  |
+
+### REQ-GAME-07 Players can review their chosen path and how current values changed when finishing a game
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-07** | **Players can review their chosen path and how current values changed when finishing a game** | ✅ Implemented |
+| Reason |  | To let players explain in their own words which decisions led to the outcome |  |
+| Specification | [SPEC-GAME-041](specification.md#spec-game-041) | Build a review summary from the playback log showing the reached ending, the final sequence of choices that led to it, any retried or undone paths in a separate section, and per-step changes with initial and final values. Exclude undone choices from final totals without double counting, distinguish Back, Choose again, @retry and direct map jumps, and omit map browsing from answers and retry counts. |  |
+| Specification | [SPEC-GAME-042](specification.md#spec-game-042) | Keep advancing from an ending to the overview map unchanged, and open the review dialog from a button on a terminal scene or on the overview map after reaching a finish. Opening or closing the review dialog leaves playback position, history, current values and unseen endings unchanged, and never reveals unvisited endings. |  |
+| Specification | [SPEC-GAME-043](specification.md#spec-game-043) | In games without declared values, omit the value summary and change badges while still showing the reached ending, final choices and retried paths. Hide review controls in normal mode and reset review history when restarting via mode switch. |  |
+| Specification | [SPEC-GAME-044](specification.md#spec-game-044) | Provide the same review dialog and results in game mode in the browser, exported HTML and VS Code. |  |
 
 <a id="point"></a>
 
