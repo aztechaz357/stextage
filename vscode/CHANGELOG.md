@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.29.0
+
+- Open **Review path** from a game ending (or final scene) or the overview map after finishing to inspect the reached ending, final path, retried paths and value changes. Undone choices are never double counted and unseen endings stay hidden.
+
 ## 0.28.0
 
 - Attach `<!-- if: Budget >= 48000 -->` to a choice item to enable or disable it from current values. Unavailable choices stay in place with their condition and locked status while blocking selection, and a notice with Go back and Open map buttons appears when no choice is available. Check flow also displays choice conditions.

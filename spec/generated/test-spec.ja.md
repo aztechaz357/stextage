@@ -12,8 +12,8 @@
 
 | ID の頭 | レベル | 確かめること | 件数 |
 |---|---|---|---|
-| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 178 |
-| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 162 |
+| `UT-` | コンポーネントテスト | 画面を使わない計算。Vitest で動かす | 181 |
+| `ST-` | システムテスト | 本物の Chrome での操作。Playwright で動かす | 166 |
 | `SA-` | 静的な検査 | 層の依存の向きと、仕様に書いた定数。動かす前のコードを調べる | 3 |
 
 同じテストを値を変えて繰り返すものは、1 件と数える。
@@ -64,6 +64,7 @@
 | <a id="ut-path"></a>UT-PATH | **手元の画像の場所**<br>・… から見た … は …<br>・… は手元のファイルではない | [SPEC-CONTENT-002](traceability-matrix.ja.md#spec-content-002) | [paths.test.ts](../../src/core/paths.test.ts) |
 | <a id="ut-place"></a>UT-PLACE | **直した後も、いまの場面にとどまる**<br>・前に場面が増えても減っても、同じ題名の場面を選ぶ<br>・同じ題名がいくつもあれば、いちばん近い場面を選ぶ<br>・題名を直したときは、同じ順番の場面を選び、最後を越えない | [SPEC-PLACE-002](traceability-matrix.ja.md#spec-place-002) | [place.test.ts](../../src/core/place.test.ts) |
 | <a id="ut-release"></a>UT-RELEASE | **公開してよい版か**<br>・タグ・版の番号・英日の変更履歴がそろえば、英語の変更点を返す<br>・タグと版の番号が違えば断る<br>・片方の変更履歴にその版がないか、中身が空なら断る | [SPEC-ARCH-007](traceability-matrix.ja.md#spec-arch-007) | [release.test.ts](../../tests/trace/release.test.ts) |
+| <a id="ut-review"></a>UT-REVIEW | **ゲーム終了時の振り返り集計**<br>・採用を試して選び直したあと現状維持で終えると、取り消した増減を二重計上せずに分離する<br>・←・@retry・地図の直接移動を区別し、直接移動を回答や再挑戦として数えない<br>・数値のないゲームでは数値欄を空にし、終端の場面だけを振り返り対象にする | [SPEC-GAME-041](traceability-matrix.ja.md#spec-game-041)<br>[SPEC-GAME-042](traceability-matrix.ja.md#spec-game-042)<br>[SPEC-GAME-043](traceability-matrix.ja.md#spec-game-043) | [game-review.test.ts](../../src/core/game-review.test.ts) |
 | <a id="ut-route"></a>UT-ROUTE | **選んで進む発表の地図の衝突回避**<br>・高さと幅が異なる場面や共有するヒントを結び、ほかの場面と文字を避ける | [SPEC-GAME-026](traceability-matrix.ja.md#spec-game-026) | [flow-layout.test.ts](../../src/core/flow-layout.test.ts) |
 | <a id="ut-saved"></a>UT-SAVED | **書いたものの保存**<br>・保存した形から、同じ線と文字に戻る<br>・形の違うものは、受け取らない（…） | [SPEC-POINT-030](traceability-matrix.ja.md#spec-point-030)<br>[SPEC-POINT-031](traceability-matrix.ja.md#spec-point-031) | [saved.test.ts](../../src/core/saved.test.ts) |
 | <a id="ut-stop"></a>UT-STOP | **カーソルのある行の場面を選ぶ**<br>・… 行目なら … 番目<br>・最初の場面より前の行なら、最初の場面を選ぶ | [SPEC-PLACE-007](traceability-matrix.ja.md#spec-place-007) | [place.test.ts](../../src/core/place.test.ts) |
@@ -147,6 +148,9 @@
 | <a id="st-game-31"></a>ST-GAME-31 | 日英の見本で現在値に応じて選択肢の可否が切り替わり、無効な操作を防いで復元する | [SPEC-GAME-038](traceability-matrix.ja.md#spec-game-038) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-32"></a>ST-GAME-32 | 書き出した HTML と全項目不可時の案内・地図直接移動・ノート予告が正しく動く | [SPEC-GAME-038](traceability-matrix.ja.md#spec-game-038)<br>[SPEC-GAME-039](traceability-matrix.ja.md#spec-game-039) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-game-33"></a>ST-GAME-33 | 誤った選択肢条件を知らせつつ選べるままにし、フロー確認で条件付きの経路を示す | [SPEC-GAME-037](traceability-matrix.ja.md#spec-game-037)<br>[SPEC-GAME-040](traceability-matrix.ja.md#spec-game-040) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-34"></a>ST-GAME-34 | 日英の見本で採用を試して選び直し、終端と全体地図から最終経路と数値変化を振り返れる | [SPEC-GAME-041](traceability-matrix.ja.md#spec-game-041)<br>[SPEC-GAME-042](traceability-matrix.ja.md#spec-game-042) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-35"></a>ST-GAME-35 | ←・@retry・地図閲覧と直接移動を区別し、数値のない見本や通常モードでも正しく動く | [SPEC-GAME-041](traceability-matrix.ja.md#spec-game-041)<br>[SPEC-GAME-042](traceability-matrix.ja.md#spec-game-042)<br>[SPEC-GAME-043](traceability-matrix.ja.md#spec-game-043) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
+| <a id="st-game-36"></a>ST-GAME-36 | 書き出した HTML でも同じ振り返り結果を確認できる | [SPEC-GAME-044](traceability-matrix.ja.md#spec-game-044) | [game.spec.ts](../../tests/e2e/game.spec.ts) |
 | <a id="st-guide-01"></a>ST-GUIDE-01 | 書き出した HTML を開くと、操作の案内を少しの間だけ出す | [SPEC-EXPORT-004](traceability-matrix.ja.md#spec-export-004) | [guide.spec.ts](../../tests/e2e/guide.spec.ts) |
 | <a id="st-lang-01"></a>ST-LANG-01 | 画面・見本・知らせを、すべて英語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
 | <a id="st-lang-02"></a>ST-LANG-02 | 日本語のブラウザでは、画面も見本も日本語で出す | [SPEC-LANG-001](traceability-matrix.ja.md#spec-lang-001)<br>[SPEC-LANG-003](traceability-matrix.ja.md#spec-lang-003)<br>[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005) | [language.spec.ts](../../tests/e2e/language.spec.ts) |
@@ -239,6 +243,7 @@
 | <a id="st-vscode-18"></a>ST-VSCODE-18 | ゲームの現在値を表示し、選び直すと選択前の値に戻る | [SPEC-GAME-031](traceability-matrix.ja.md#spec-game-031)<br>[SPEC-GAME-032](traceability-matrix.ja.md#spec-game-032) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-19"></a>ST-VSCODE-19 | 現在値に応じた結末を予告し、ノートの次へボタンでその結末に進む | [SPEC-GAME-034](traceability-matrix.ja.md#spec-game-034) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 | <a id="st-vscode-20"></a>ST-VSCODE-20 | 現在値に応じて選択肢の可否が切り替わり、戻ると判定も更新する | [SPEC-GAME-038](traceability-matrix.ja.md#spec-game-038) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
+| <a id="st-vscode-21"></a>ST-VSCODE-21 | 終了時の振り返りで最終経路と数値変化を確認できる | [SPEC-GAME-044](traceability-matrix.ja.md#spec-game-044) | [extension.spec.ts](../../tests/vscode/extension.spec.ts) |
 
 ## 静的な検査（SA）
 

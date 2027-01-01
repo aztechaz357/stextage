@@ -85,6 +85,8 @@ The core resolves conditional destinations when reading the game. The viewer use
 
 The core reads choice conditions (`<!-- if: ... -->`) with the same comparison syntax and stores them on each choice in `GameNode`. The viewer updates choice availability and empty-choice notices from current values while blocking click, tap and keyboard selection of unavailable items. The author map displays choice conditions alongside choices.
 
+`core/game-review.ts` summarizes the playback trail and retried attempts into the final path, retried paths, starting and final values and per-choice changes. `viewer/game-review.ts` renders that summary in a modal dialog shared across the browser, exported HTML and VS Code.
+
 ### 4.3 Arrangement
 
 1. Put `#` in the center and the `##` scenes on an ellipse around it. Widen the ellipse while anything overlaps.

@@ -757,7 +757,7 @@
   flex-wrap: wrap;
   gap: 20px;
 }
-.page :is(.retry, .proceed, .back, .open-map) {
+.page :is(.retry, .proceed, .back, .open-map, .review) {
   padding: 10px 28px;
   border: 0;
   border-radius: 99px;
@@ -767,14 +767,14 @@
   font-weight: 700;
   cursor: pointer;
 }
-.page :is(.proceed, .open-map) {
+.page :is(.proceed, .open-map, .review) {
   background: #17262b;
   color: #fff;
 }
 .page .proceed::after {
   content: " →";
 }
-.page :is(.proceed, .open-map):hover {
+.page :is(.proceed, .open-map, .review):hover {
   background: #12454a;
 }
 .page :is(.retry, .back)::before {
@@ -880,12 +880,41 @@
   outline-offset: 2px;
 }
 
-.game-layout {
+.game-overview-controls {
   position: fixed;
   z-index: 1;
   right: 16px;
   bottom: 12px;
-  max-width: calc(50% - 16px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: calc(60% - 16px);
+}
+.game-overview-controls[hidden] {
+  display: none;
+}
+.game-review-open {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid #12454a;
+  border-radius: 99px;
+  background: #12454a;
+  color: #fff;
+  font:
+    600 13px / 1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.game-review-open:hover {
+  background: #1d5d63;
+}
+.game-review-open:focus-visible {
+  outline: 3px solid #00766a;
+  outline-offset: 2px;
+}
+.game-layout {
   min-height: 36px;
   padding: 6px 10px;
   border: 1px solid #9aafad;
@@ -902,6 +931,252 @@
 .game-layout:focus-visible {
   outline: 3px solid #00766a;
   outline-offset: 2px;
+}
+.game-review-dialog {
+  box-sizing: border-box;
+  width: min(92vw, 760px);
+  max-height: 86vh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #17262b;
+  font:
+    15px / 1.55 "Segoe UI",
+    "Hiragino Sans",
+    "Yu Gothic UI",
+    "Noto Sans JP",
+    sans-serif;
+  box-shadow: 0 12px 48px rgb(17 45 53 / 35%);
+  overflow: hidden;
+}
+.game-review-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.game-review-dialog::backdrop {
+  background: rgb(17 45 53 / 62%);
+}
+.game-review-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #cadbd9;
+  background: #f5f8f7;
+}
+.game-review-title {
+  margin: 0;
+  color: #12454a;
+  font-size: 20px;
+  outline: none;
+}
+.game-review-close {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid #12454a;
+  border-radius: 8px;
+  background: #fff;
+  color: #12454a;
+  font: inherit;
+  cursor: pointer;
+}
+.game-review-close:hover {
+  background: #edf4f2;
+}
+.game-review-body {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  overflow: auto;
+}
+.game-review-body section h3 {
+  margin: 0 0 10px;
+  color: #12454a;
+  font-size: 16px;
+}
+.game-review-ending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #edf4f2;
+  color: #17262b;
+  font-size: 17px;
+}
+.game-review-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.game-review-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #cadbd9;
+  border-radius: 99px;
+  background: #fff;
+  color: #243b42;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.game-review-values table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.game-review-values :is(th, td) {
+  padding: 8px 12px;
+  border-bottom: 1px solid #cadbd9;
+  text-align: right;
+}
+.game-review-values tbody th,
+.game-review-values thead th:first-child {
+  text-align: left;
+}
+.game-review-values td[data-sign="plus"] {
+  color: #0e632f;
+  font-weight: 700;
+}
+.game-review-values td[data-sign="minus"] {
+  color: #9e320b;
+  font-weight: 700;
+}
+.game-review-values td[data-sign="zero"] {
+  color: #4b5d63;
+}
+.game-review-opening {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #3c5057;
+  font-size: 13px;
+}
+.game-review-empty,
+.game-review-undone-note {
+  margin: 0;
+  color: #4b5d63;
+  font-size: 14px;
+}
+.game-review-undone-note {
+  margin-bottom: 10px;
+}
+.game-review-list,
+.game-review-retries {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+.game-review-retries {
+  padding: 0;
+  list-style: none;
+}
+.game-review-retry {
+  padding: 12px 14px;
+  border: 1px dashed #9aafad;
+  border-radius: 10px;
+  background: #f7f9f8;
+}
+.game-review-retry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.game-review-step {
+  display: grid;
+  gap: 6px;
+}
+.game-review-step-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.game-review-question {
+  color: #3c5057;
+}
+.game-review-arrow {
+  color: #6b7d82;
+}
+.game-review-scene {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.game-review-kind,
+.game-review-reason {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: #dce6e4;
+  color: #17262b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.game-review-kind[data-kind="ending"] {
+  background: #274690;
+  color: #fff;
+}
+.game-review-kind[data-kind="clear"] {
+  background: #157f3d;
+  color: #fff;
+}
+.game-review-kind[data-kind="warn"] {
+  background: #7a5200;
+  color: #fff;
+}
+.game-review-kind[data-kind="alert"] {
+  background: #c8440a;
+  color: #fff;
+}
+.game-review-reason[data-reason="retry"],
+.game-review-reason[data-reason="at-retry"] {
+  background: #fbe9d7;
+  color: #7a3b0c;
+}
+.game-review-reason[data-reason="back"] {
+  background: #e3e8e7;
+  color: #243b42;
+}
+.game-review-reason[data-reason="direct"] {
+  background: #e4edf8;
+  color: #1e4273;
+}
+.game-review-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.game-review-delta {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #eef2f1;
+  color: #243b42;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.game-review-delta[data-sign="plus"] {
+  background: #e3f3e9;
+  color: #0e632f;
+}
+.game-review-delta[data-sign="minus"] {
+  background: #fbe9e2;
+  color: #9e320b;
+}
+.game-review-direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
 }
 .viewport[data-game][data-mode="overview"] .pen-tools {
   bottom: 58px;

@@ -295,6 +295,15 @@ When no choice in a scene is available, a notice appears with **Go back** (when 
 
 In the [sandwich shop with conditional choices](examples/game-choice-if.md), choosing 1 lowers the budget to 47,999 and locks “Hire a part-time worker”. Go back and choose 2 to keep the budget at 48,000 and unlock it.
 
+**Review your path and value changes at the end**
+
+When you reach an ending (or a final scene with no next destination), a **Review path** button appears. After pressing `→` to open the overview map, the same button also appears at the bottom right.
+
+- Shows the reached ending along with counts for choices, retries (Choose again and `@retry`), steps undone with Back and direct map jumps. Map browsing and direct jumps are not counted as choices or retries.
+- For games with declared values (`state`), shows a table of starting values, final values and total changes, plus per-choice changes. Undone attempts appear separately under **Retried paths** and are never double counted in final values.
+- For games without values, omits the value table and change badges while still showing the ending, final path and retried paths.
+- Opening or closing the review leaves your position, history, current values and unseen endings (`?`) unchanged. Normal mode hides the review controls, and restarting by switching modes resets the history.
+
 **Choose a map layout**
 
 Press O in game mode and use **Map layout** to rearrange the overview. Press O again to resume from the same scene. Your path and choices carry over when you switch layouts.

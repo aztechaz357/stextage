@@ -1,5 +1,6 @@
 import type { BrokenChoice } from '../core/game.ts';
 import type { ChoiceConditionWarning, StateWarning } from '../core/game-state.ts';
+import type { GameReviewLabels } from '../viewer/deck.ts';
 export type Language = 'en' | 'ja';
 
 const isLanguage = (value: string | null): value is Language => value === 'en' || value === 'ja';
@@ -68,6 +69,41 @@ const english = {
   retry: 'Choose again',
   proceed: 'Go on with this',
   anotherWay: 'Try another way',
+  gameReview: {
+    open: 'Review path',
+    title: 'Play review',
+    close: 'Close',
+    ending: 'Reached ending',
+    values: 'Value changes',
+    valueName: 'Value',
+    initial: 'Start',
+    final: 'Final',
+    change: 'Change',
+    opening: 'At the start',
+    finalPath: 'Path to this ending',
+    retriedPath: 'Retried paths',
+    noChoices: 'You reached this scene without answering a choice.',
+    undone: 'Undone (not counted in final values)',
+    directJump: 'Jumped from map',
+    stats: {
+      answers: 'Choices',
+      retries: 'Retries',
+      backs: 'Undone with Back',
+      directs: 'Map jumps',
+    },
+    reasons: {
+      retry: 'Choose again',
+      'at-retry': '@retry',
+      back: 'Back',
+    },
+    kinds: {
+      ending: 'Ending',
+      clear: 'Success',
+      warn: 'Trade-off',
+      alert: 'Failure',
+      normal: 'Scene',
+    },
+  } satisfies GameReviewLabels,
   choiceLocked: 'Unavailable',
   choiceCondition: 'Requires',
   noAvailableChoices: 'No choices are available with the current values. Go back or open the map.',
@@ -184,6 +220,41 @@ const japanese: Messages = {
   retry: '選び直す',
   proceed: 'このまま進む',
   anotherWay: '別の道を試す',
+  gameReview: {
+    open: '振り返る',
+    title: 'プレイの振り返り',
+    close: '閉じる',
+    ending: '到達した結末',
+    values: '数値の変化',
+    valueName: '項目',
+    initial: '初期値',
+    final: '最終値',
+    change: '変化',
+    opening: '開始時の変化',
+    finalPath: '結末につながった道',
+    retriedPath: 'やり直した道',
+    noChoices: '選択肢に答えずにこの場面へ着きました。',
+    undone: '取り消し済み（最終値には含めません）',
+    directJump: '地図から直接移動',
+    stats: {
+      answers: '回答',
+      retries: '再挑戦',
+      backs: '← で取り消し',
+      directs: '地図移動',
+    },
+    reasons: {
+      retry: '選び直し',
+      'at-retry': '@retry',
+      back: '←',
+    },
+    kinds: {
+      ending: '結末',
+      clear: 'クリア',
+      warn: '代償',
+      alert: '失敗',
+      normal: '場面',
+    },
+  },
   choiceLocked: '選択不可',
   choiceCondition: '条件',
   noAvailableChoices:

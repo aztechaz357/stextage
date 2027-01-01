@@ -1183,3 +1183,194 @@ test('ST-GAME-33 誤った選択肢条件を知らせつつ選べるままにし
   await press(page, 'Escape', '2');
   await at(page, 6);
 });
+
+// @verifies SPEC-GAME-041 SPEC-GAME-042
+test('ST-GAME-34 日英の見本で採用を試して選び直し、終端と全体地図から最終経路と数値変化を振り返れる', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [
+    lang,
+    retryLabel,
+    openLabel,
+    dialogTitle,
+    closeLabel,
+    expectedValues,
+    finalChoice,
+    retriedChoice,
+    retriedHeading,
+    statText,
+  ] of [
+    [
+      'ja',
+      '選び直す',
+      '振り返る',
+      'プレイの振り返り',
+      '閉じる',
+      /予算.*100,000.*100,000.*±0.*顧客満足度.*50.*40.*-10/s,
+      '今の人数で続ける',
+      'アルバイトを雇う',
+      'やり直した道',
+      /回答.*1.*再挑戦.*1/s,
+    ],
+    [
+      'en',
+      'Choose again',
+      'Review path',
+      'Play review',
+      'Close',
+      /Budget.*100,000.*100,000.*±0.*Customer satisfaction.*50.*40.*-10/s,
+      'Keep the current staff',
+      'Hire a part-time worker',
+      'Retried paths',
+      /Choices.*1.*Retries.*1/s,
+    ],
+  ] as const) {
+    await open(page, await stateExample(lang), lang);
+    await press(page, 'ArrowRight', '1');
+    await at(page, 2);
+    await page.getByRole('button', { name: retryLabel }).click();
+    await at(page, 1);
+    await press(page, '2');
+    await at(page, 3);
+
+    // 結末場面のボタンから開く
+    await page.locator('.page[data-current]').getByRole('button', { name: openLabel }).click();
+    const dialog = page.getByRole('dialog', { name: dialogTitle });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.game-review-stats')).toHaveText(statText);
+    await expect(dialog.locator('.game-review-values')).toHaveText(expectedValues);
+    await expect(dialog.locator('.game-review-final')).toContainText(finalChoice);
+    await expect(dialog.locator('.game-review-retried')).toContainText(retriedHeading);
+    await expect(dialog.locator('.game-review-retried')).toContainText(retriedChoice);
+    // 未訪問の結末は振り返りにも出さない
+    await expect(dialog).not.toContainText(lang === 'ja' ? '昼の営業終了' : 'Closing after lunch');
+
+    await dialog.getByRole('button', { name: closeLabel }).click();
+    await expect(dialog).toBeHidden();
+    // 開閉しても位置と数値は変わらない
+    await at(page, 3);
+    await expect(gameState(page)).toHaveText(/100,000.*40/s);
+
+    // → で全体地図へ移る従来の動作を保ち、地図のボタンからも開ける
+    await press(page, 'ArrowRight');
+    await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+    const unseenEnding = page.locator('.page[data-kind="ending"]').last();
+    await expect(unseenEnding).not.toHaveAttribute('data-seen');
+    await page.locator('.game-review-open').click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.game-review-values')).toHaveText(expectedValues);
+    await dialog.getByRole('button', { name: closeLabel }).click();
+    await expect(viewport(page)).toHaveAttribute('data-mode', 'overview');
+    await expect(unseenEnding).not.toHaveAttribute('data-seen');
+  }
+});
+
+// @verifies SPEC-GAME-041 SPEC-GAME-042 SPEC-GAME-043
+test('ST-GAME-35 ←・@retry・地図閲覧と直接移動を区別し、数値のない見本や通常モードでも正しく動く', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const hintGame = `## 問い
+
+- [試す](#失敗)
+- [進む](#未訪問の結末)
+
+<!-- scene: alert -->
+<!-- next: #ヒント -->
+## 失敗
+
+理由です。
+
+<!-- next: @retry -->
+## ヒント
+
+確認しましょう。
+
+<!-- scene: ending -->
+## 未訪問の結末
+
+<!-- scene: ending -->
+## 別の結末
+`;
+  await open(page, hintGame, 'ja');
+  await press(page, 'ArrowRight', '1', 'ArrowRight');
+  await at(page, 2);
+  // ヒントから @retry で問いに戻る
+  await press(page, 'ArrowRight');
+  await at(page, 0);
+  // 問いで選び、← で取り消す
+  await press(page, '1', 'ArrowLeft');
+  await at(page, 0);
+  // 地図を開いて閉じるだけなら回答・再挑戦に数えない
+  await press(page, 'o', 'o');
+  await at(page, 0);
+  // 地図から別の結末へ直接移動する（未訪問の結末は見出しが隠れているため枠番号で選ぶ）
+  await press(page, 'o');
+  await page.locator('.page[data-kind="ending"]').last().click();
+  await at(page, 4);
+
+  await page.locator('.page[data-current]').getByRole('button', { name: '振り返る' }).click();
+  const dialog = page.getByRole('dialog', { name: 'プレイの振り返り' });
+  await expect(dialog.locator('.game-review-values')).toHaveCount(0);
+  await expect(dialog.locator('.game-review-stats')).toContainText('回答0');
+  await expect(dialog.locator('.game-review-stats')).toContainText('再挑戦1');
+  await expect(dialog.locator('.game-review-stats')).toContainText('← で取り消し1');
+  await expect(dialog.locator('.game-review-stats')).toContainText('地図移動1');
+  await expect(dialog.locator('.game-review-final')).toContainText('地図から直接移動');
+  await expect(dialog.locator('.game-review-retried')).toContainText('@retry');
+  await expect(dialog.locator('.game-review-retried')).toContainText('←');
+  await expect(dialog).not.toContainText('未訪問の結末');
+  await dialog.getByRole('button', { name: '閉じる' }).click();
+
+  // 通常モードへ切り替えると振り返りボタンが隠れる
+  await page.locator('.presentation-mode').click();
+  await expect(viewport(page)).not.toHaveAttribute('data-game');
+  await expect(page.locator('.game-review-open')).toHaveCount(0);
+  await expect(page.locator('button.review')).toHaveCount(0);
+
+  // 数値のない既存の見本（game.ja.md）でも最後まで進んで振り返れる
+  const gameExample = await readFile(new URL('../../examples/game.ja.md', import.meta.url), 'utf8');
+  await open(page, gameExample, 'ja');
+  await press(page, 'ArrowRight', '3', 'ArrowRight', 'ArrowRight', '2');
+  await expect(page.locator('.page[data-current] h2')).toHaveText('結末: 並ばない店');
+  await page.locator('.page[data-current]').getByRole('button', { name: '振り返る' }).click();
+  await expect(dialog.locator('.game-review-values')).toHaveCount(0);
+  await expect(dialog.locator('.game-review-final')).toContainText('レジの係を 1 人、作る係に回す');
+  await expect(dialog.locator('.game-review-final')).toContainText(
+    'スマホで注文と会計をできるようにする',
+  );
+  await expect(dialog).not.toContainText('結末: 早い者勝ちの店');
+});
+
+// @verifies SPEC-GAME-044
+test('ST-GAME-36 書き出した HTML でも同じ振り返り結果を確認できる', async ({
+  page,
+  context,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await stateExample('ja'), 'ja');
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('game-review.html');
+  await download.saveAs(path);
+
+  const exported = await context.newPage();
+  await exported.emulateMedia({ reducedMotion: 'reduce' });
+  await exported.goto(pathToFileURL(path).href);
+  await press(exported, 'ArrowRight', '1');
+  await exported.getByRole('button', { name: '選び直す' }).click();
+  await press(exported, '2');
+  await at(exported, 3);
+  await exported.locator('.page[data-current]').getByRole('button', { name: '振り返る' }).click();
+  const dialog = exported.getByRole('dialog', { name: 'プレイの振り返り' });
+  await expect(dialog.locator('.game-review-values')).toHaveText(
+    /予算.*100,000.*100,000.*±0.*顧客満足度.*50.*40.*-10/s,
+  );
+  await expect(dialog.locator('.game-review-final')).toContainText('今の人数で続ける');
+  await expect(dialog.locator('.game-review-retried')).toContainText('アルバイトを雇う');
+  await exported.close();
+});

@@ -10,6 +10,15 @@ import {
 import type { Lines } from '../core/diagram-lines.ts';
 import { layoutFlow } from '../core/flow.ts';
 import { DEFAULT_GAME_LAYOUT, GAME_LAYOUTS, type GameNode } from '../core/game.ts';
+import {
+  diffGameValues,
+  isTerminalNode,
+  type RetriedAttempt,
+  type ReviewDelta,
+  type ReviewScene,
+  summarizeGameReview,
+  type TrailStep,
+} from '../core/game-review.ts';
 import { matchesCondition, matchingCondition } from '../core/game-state.ts';
 import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
@@ -19,6 +28,7 @@ import { BOX, createBox } from './box.ts';
 import type { RenderedDeck, RenderedScene, Spotlight } from './deck.ts';
 import { diagramItems, partAt, shadeDiagrams } from './diagram.ts';
 import { figureAt, figureRect, viewOfFigure } from './figure.ts';
+import { openGameReview } from './game-review.ts';
 import { applyEffects, type GameValues } from './game-values.ts';
 import { createJourney, measureRouteLabels } from './journey.ts';
 import { createLaser } from './laser.ts';
@@ -68,7 +78,14 @@ export interface PlayerState extends Place {
   laser: boolean;
   pen: PenState;
   /** 同じ進行経路のまま発表を作り直すときだけ引き継ぐ */
-  gameProgress?: { key: string; values: GameValues; past: readonly GameVisit[] };
+  gameProgress?: {
+    key: string;
+    values: GameValues;
+    past: readonly GameVisit[];
+    trail: readonly TrailStep[];
+    attempts: readonly RetriedAttempt[];
+    openingDeltas: readonly ReviewDelta[];
+  };
   /** いまのページの、元の文書での最初の行 */
   line: number;
 }
@@ -77,6 +94,10 @@ interface GameVisit {
   stop: number;
   chosen: boolean;
   values: GameValues;
+  trail: readonly TrailStep[];
+  attempts: readonly RetriedAttempt[];
+  /** この移動自体が選び直しだったか。← で戻すと試行記録も巻き戻す */
+  fromRetry?: boolean;
 }
 
 export interface Player {
@@ -189,13 +210,36 @@ async function mountPlayer(
     game && flow && createJourney(viewport, world, game, flow.routes, ownersOf(sized, game));
   const nodeAt = (stop: number) => journey?.nodeOf(layout.stops[stop]?.id ?? '');
   const progressKey =
-    panel && JSON.stringify([game, layout.stops.map(({ id, page }) => [id, page])]);
+    journey && JSON.stringify([game, layout.stops.map(({ id, page }) => [id, page])]);
   let values: GameValues = new Map(initial?.map(({ name, value }) => [name, value]));
+  let activeTrail: TrailStep[] = [];
+  let attempts: RetriedAttempt[] = [];
+  let openingDeltas: ReviewDelta[] = [];
+  const overviewControls =
+    journey && (deck.gameLayoutLabels || deck.reviewLabels)
+      ? element('div', 'game-overview-controls')
+      : undefined;
+  const reviewButton =
+    journey && deck.reviewLabels ? element('button', 'game-review-open') : undefined;
+  if (reviewButton && deck.reviewLabels) {
+    reviewButton.type = 'button';
+    reviewButton.textContent = deck.reviewLabels.open;
+    reviewButton.hidden = true;
+    reviewButton.addEventListener('click', () => {
+      reviewButton.blur();
+      openReview();
+    });
+  }
   const layoutMenu = journey && deck.gameLayoutLabels && createLayoutMenu(deck.gameLayoutLabels);
   if (layoutMenu) {
     layoutMenu.value = gameLayout;
     layoutMenu.addEventListener('change', changeGameLayout);
-    host.append(layoutMenu);
+  }
+  if (overviewControls) {
+    overviewControls.hidden = true;
+    if (reviewButton) overviewControls.append(reviewButton);
+    if (layoutMenu) overviewControls.append(layoutMenu);
+    host.append(overviewControls);
   }
   /** 選んで進む発表で、前に見ていた場面。← で戻る */
   // 地図から問いを開いただけでは、@retry の戻り先にしない。
@@ -254,8 +298,13 @@ async function mountPlayer(
     if (progress && progress.key === progressKey) {
       values = progress.values;
       past = [...progress.past];
+      activeTrail = [...progress.trail];
+      attempts = [...progress.attempts];
+      openingDeltas = [...progress.openingDeltas];
     } else {
+      const before = values;
       values = applyEffects(values, nodeAt(0)?.effects);
+      openingDeltas = diffGameValues(initial, before, values);
     }
     if (!state) {
       if (deck.ink) pen.open(parseInk(deck.ink));
@@ -292,6 +341,32 @@ async function mountPlayer(
   function detailOf(stop: number) {
     const page = pageOf(stop);
     return page && details.get(page);
+  }
+
+  function sceneRefOf(stop: number): ReviewScene {
+    const sceneId = layout.stops[stop]?.id ?? '';
+    const node = nodeAt(stop);
+    const firstPage = pageElements.get(sceneId)?.[0];
+    const title = (firstPage && details.get(firstPage)?.title) ?? detailOf(stop)?.title ?? '';
+    return {
+      id: node?.id ?? sceneId,
+      title,
+      ...(node?.kind && { kind: node.kind }),
+    };
+  }
+
+  // @trace SPEC-GAME-042 SPEC-GAME-043 SPEC-GAME-044
+  function openReview(): void {
+    if (!journey || !deck.reviewLabels) return;
+    const summary = summarizeGameReview(
+      sceneRefOf(index),
+      initial,
+      openingDeltas,
+      values,
+      activeTrail,
+      attempts,
+    );
+    openGameReview(host, summary, deck.reviewLabels, deck.lang);
   }
 
   function notify(): void {
@@ -357,7 +432,9 @@ async function mountPlayer(
     updateChoices();
     showPicked();
     viewport.dataset.mode = overview ? 'overview' : 'scene';
+    if (overviewControls) overviewControls.hidden = !overview;
     if (layoutMenu) layoutMenu.hidden = !overview;
+    if (reviewButton) reviewButton.hidden = !overview || !isTerminalNode(nodeAt(index));
     viewport.toggleAttribute('data-free', free);
     viewport.dataset.stop = String(index);
     const node = nodeAt(index);
@@ -512,27 +589,63 @@ async function mountPlayer(
     show(goal);
   }
 
-  // @trace SPEC-MOVE-003 SPEC-GAME-031
+  // @trace SPEC-MOVE-003 SPEC-GAME-031 SPEC-GAME-041
   function go(
     next: number,
     nextStep = 0,
     action: 'direct' | 'move' | 'choice' | 'retry' | 'back' = 'direct',
+    meta?: { choiceLabel?: string; retrySource?: 'retry' | 'at-retry' },
   ): void {
     const clamped = Math.max(0, Math.min(layout.stops.length - 1, next));
     const retry =
       action === 'retry' && past.findLast((entry) => entry.chosen && entry.stop === clamped);
     if (clamped === index && !overview && !free && !retry && action !== 'back') return;
     if (action !== 'back' && (clamped !== index || retry)) {
-      past.push({ stop: index, chosen: action === 'choice', values });
+      past.push({
+        stop: index,
+        chosen: action === 'choice',
+        values,
+        trail: [...activeTrail],
+        attempts: [...attempts],
+        ...(retry && { fromRetry: true }),
+      });
     }
-    if (retry) values = retry.values;
+    const previousIndex = index;
+    const previousNode = nodeAt(index);
+    const fromScene = sceneRefOf(index);
+    if (retry) {
+      const discarded = activeTrail.slice(retry.trail.length);
+      values = retry.values;
+      activeTrail = [...retry.trail];
+      if (discarded.some((entry) => entry.action === 'choice')) {
+        attempts.push({ reason: meta?.retrySource ?? 'retry', steps: discarded });
+      }
+    }
     if (clamped !== index) {
       picked = undefined;
       const destination = nodeAt(clamped);
-      if (destination !== nodeAt(index)) {
+      if (destination !== previousNode) {
         journey?.leave();
+        const beforeValues = values;
         if (action === 'move' || action === 'choice')
           values = applyEffects(values, destination?.effects);
+        if (journey) {
+          const toScene = sceneRefOf(clamped);
+          const deltas = diffGameValues(initial, beforeValues, values);
+          if (action === 'choice') {
+            activeTrail.push({
+              action: 'choice',
+              from: fromScene,
+              choiceLabel: meta?.choiceLabel ?? '',
+              to: toScene,
+              deltas,
+            });
+          } else if (action === 'move') {
+            activeTrail.push({ action: 'move', from: fromScene, to: toScene, deltas });
+          } else if (action === 'direct' && clamped !== previousIndex) {
+            activeTrail.push({ action: 'direct', from: fromScene, to: toScene });
+          }
+        }
       }
       step = nextStep;
       arrow = undefined;
@@ -540,6 +653,21 @@ async function mountPlayer(
     index = clamped;
     overview = false;
     moveCamera();
+  }
+
+  // @trace SPEC-GAME-041
+  function goBack(): void {
+    const before = past.pop();
+    if (before === undefined) return;
+    const discarded = activeTrail.slice(before.trail.length);
+    values = before.values;
+    activeTrail = [...before.trail];
+    if (before.fromRetry) {
+      attempts = [...before.attempts];
+    } else if (discarded.some((entry) => entry.action === 'choice')) {
+      attempts.push({ reason: 'back', steps: discarded });
+    }
+    go(before.stop, 0, 'back');
   }
 
   /** 着いた場面の演出を出す */
@@ -593,21 +721,26 @@ async function mountPlayer(
     action: 'move' | 'choice' | 'retry' = 'move',
     condition?: number,
     fallback?: boolean,
+    meta?: { choiceLabel?: string; retrySource?: 'retry' | 'at-retry' },
   ): void {
     if (stop < 0) return;
     const [from, to] = [nodeAt(index), nodeAt(stop)];
     if (from && to) journey?.travel(from.id, to.id, action === 'retry', condition, fallback);
     // 押したボタンにフォーカスを残すと、次の Enter でもう一度押される
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    go(stop, 0, action);
+    go(stop, 0, action, meta);
   }
 
-  // @trace SPEC-GAME-002 SPEC-GAME-038
+  // @trace SPEC-GAME-002 SPEC-GAME-038 SPEC-GAME-041
   function choose(choice: HTMLElement | undefined): boolean {
     if (!choice || overview || !isChoiceAvailable(choice)) return false;
+    const choiceLabel = choice.querySelector('button')?.textContent?.trim() ?? '';
     travel(
       layout.stops.findIndex(({ id }) => id === choice.dataset.choice),
       'choice',
+      undefined,
+      undefined,
+      { choiceLabel },
     );
     return true;
   }
@@ -630,10 +763,16 @@ async function mountPlayer(
     );
   }
 
-  // @trace SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-034
+  // @trace SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-034 SPEC-GAME-041
   /** ノートの予告と実際の移動で、同じ履歴を参照する。 */
   function following():
-    | { stop: number; retry: boolean; condition?: number; fallback?: boolean }
+    | {
+        stop: number;
+        retry: boolean;
+        retrySource?: 'retry' | 'at-retry';
+        condition?: number;
+        fallback?: boolean;
+      }
     | undefined {
     const node = nodeAt(index);
     if (!node) return;
@@ -643,7 +782,7 @@ async function mountPlayer(
     const target = node.conditionalNext?.[condition]?.to;
     if (target === '@retry') {
       const stop = lastChoice();
-      if (stop !== undefined) return { stop, retry: true, condition };
+      if (stop !== undefined) return { stop, retry: true, retrySource: 'at-retry', condition };
     } else if (target !== undefined) {
       const stop = layout.stops.findIndex(({ id }) => id === target);
       if (stop >= 0) return { stop, retry: false, condition };
@@ -651,11 +790,11 @@ async function mountPlayer(
     const fallback = !!node.conditionalNext?.length;
     if (node.nextMode === 'retry') {
       const stop = lastChoice();
-      if (stop !== undefined) return { stop, retry: true, fallback };
+      if (stop !== undefined) return { stop, retry: true, retrySource: 'at-retry', fallback };
     }
     if (node.kind === 'alert' && node.nextMode !== 'fixed') {
       const stop = askerOf(node.id);
-      if (stop >= 0) return { stop, retry: true, fallback };
+      if (stop >= 0) return { stop, retry: true, retrySource: 'retry', fallback };
     }
     const stop = layout.stops.findIndex(({ id }) => id === node.next);
     return stop >= 0 ? { stop, retry: false, fallback } : undefined;
@@ -692,11 +831,7 @@ async function mountPlayer(
       const pos = available.indexOf(picked);
       pick(pos > 0 ? available[pos - 1] : undefined);
     } else if (direction < 0) {
-      const before = past.pop();
-      if (before !== undefined) {
-        values = before.values;
-        go(before.stop, 0, 'back');
-      }
+      goBack();
     } else if (choices.length > 0) {
       if (available.length === 0) return;
       const pos = picked === undefined ? -1 : available.indexOf(picked);
@@ -711,7 +846,14 @@ async function mountPlayer(
   /** 次の場面へ進む。なければ、通った道の地図を見せる */
   function leaveScene(): void {
     const scene = following();
-    if (scene) travel(scene.stop, scene.retry ? 'retry' : 'move', scene.condition, scene.fallback);
+    if (scene)
+      travel(
+        scene.stop,
+        scene.retry ? 'retry' : 'move',
+        scene.condition,
+        scene.fallback,
+        scene.retrySource ? { retrySource: scene.retrySource } : undefined,
+      );
     else toggleOverview();
   }
 
@@ -815,6 +957,7 @@ async function mountPlayer(
   }
 
   function onKey(event: KeyboardEvent): void {
+    if (host.querySelector('dialog[open]')) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && pen.isOn()) {
       event.preventDefault();
       if (!event.shiftKey && !event.altKey) pen.undo();
@@ -971,8 +1114,15 @@ async function mountPlayer(
         if (node) {
           const asker = askerOf(node.id);
           const chosen = node.kind === 'alert' && node.nextMode ? lastChoice() : undefined;
-          travel(chosen ?? (asker >= 0 ? asker : questionBefore()), 'retry');
+          travel(chosen ?? (asker >= 0 ? asker : questionBefore()), 'retry', undefined, undefined, {
+            retrySource: 'retry',
+          });
         }
+        return;
+      }
+      if (clicked.closest('button.review')) {
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        openReview();
         return;
       }
       if (clicked.closest('button.proceed')) {
@@ -981,11 +1131,7 @@ async function mountPlayer(
       }
       if (clicked.closest('button.back')) {
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-        const before = past.pop();
-        if (before !== undefined) {
-          values = before.values;
-          go(before.stop, 0, 'back');
-        }
+        goBack();
         return;
       }
       if (clicked.closest('button.open-map')) {
@@ -1053,7 +1199,16 @@ async function mountPlayer(
       step,
       laser: laser.isOn(),
       pen: pen.state(),
-      ...(progressKey && { gameProgress: { key: progressKey, values, past: [...past] } }),
+      ...(progressKey && {
+        gameProgress: {
+          key: progressKey,
+          values,
+          past: [...past],
+          trail: [...activeTrail],
+          attempts: [...attempts],
+          openingDeltas: [...openingDeltas],
+        },
+      }),
       line: detailOf(index)?.line ?? 0,
     }),
     goToLine: (line) =>
@@ -1073,7 +1228,8 @@ async function mountPlayer(
       cancelAnimationFrame(animation);
       resize.disconnect();
       removeEventListener('keydown', onKey);
-      layoutMenu?.remove();
+      host.querySelector('.game-review-dialog')?.remove();
+      overviewControls?.remove();
       stage.remove();
     },
   };
