@@ -116,6 +116,7 @@ Write the kind of the scene before the heading of each result.
 | `<!-- scene: alert -->` | Failure | Returns to the question by default |
 | `<!-- scene: warn -->` | Works, at a cost | Moves on like success. A button returns to the question |
 | `<!-- scene: clear -->` | Success | Moves to the next scene that is not the result of a choice |
+| `<!-- scene: event -->` | Event (situation change) | Shows no retry button and advances with Continue or → |
 | `<!-- scene: ending -->` | The end of the story | Shows the map of the way taken. A button returns to the question chosen last |
 
 To bring separate explanations back to a shared review, put the destination just before each explanation's heading.
@@ -247,6 +248,20 @@ When you reach an ending (or a final scene with no next destination), a **Review
 - For games without values, omits the value table and change badges while still showing the ending, final path and retried paths.
 - Opening or closing the review leaves your position, history, current values and unseen endings (`?`) unchanged. Normal mode hides the review controls, and restarting by switching modes resets the history.
 
+**Announce situational changes with event scenes**
+
+Use `<!-- scene: event -->` to distinguish time passing or external changes from the direct result of a choice. Write the before-and-after details in the Markdown body and use `effect` for game value changes.
+
+```markdown
+<!-- scene: event -->
+<!-- effect: Customers+=20 -->
+## A new building opens
+
+One month later, traffic grew from 30 to **50 customers/hour**.
+```
+
+No retry button is shown; readers move on at their own pace with **Continue** or `→` (following `next`, or the next scene that is not a choice result when omitted). Event scenes use a dedicated frame, `◆` symbol and label without relying on color or motion alone, and sit on the main central path in all four map layouts. Example: [examples/game-event.md](https://github.com/aztechaz357/stextage/blob/main/examples/game-event.md)
+
 **Choose a map layout**
 
 Press O in game mode and use **Map layout** to rearrange the overview. Press O again to resume from the same scene. Your path and choices carry over when you switch layouts.
@@ -277,7 +292,7 @@ A question whose choices all lead to the same scene, and a failure with nothing 
 
 If the choices stay ordinary links, check these two things:
 
-- The document has `<!-- scene: alert -->`, `<!-- scene: warn -->`, `<!-- scene: clear -->` or `<!-- scene: ending -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
+- The document has `<!-- scene: alert -->`, `<!-- scene: warn -->`, `<!-- scene: clear -->`, `<!-- scene: event -->` or `<!-- scene: ending -->` somewhere. Without it, lists are not taken as choices, so that a table of contents stays as it is.
 - Every item of the list starts with a link to a heading in the document. **When you change a heading, change its links too.** If even one leads nowhere, the whole list is not taken as choices, and the links that lead nowhere are shown above it.
 
 Example: [examples/game.md](https://github.com/aztechaz357/stextage/blob/main/examples/game.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=game))

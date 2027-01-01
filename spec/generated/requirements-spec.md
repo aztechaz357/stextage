@@ -17,7 +17,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
-| [GAME Presentations you play](#game) | 7 | 44 | Implemented |
+| [GAME Presentations you play](#game) | 8 | 48 | Implemented |
 | [POINT Pointing and emphasis](#point) | 8 | 38 | Implemented |
 | [EXPORT Export](#export) | 1 | 5 | Implemented |
 | [PLACE Other places to use it](#place) | 5 | 20 | Implemented |
@@ -328,6 +328,17 @@ Moves on by choosing, and shows what each choice leads to.
 | Specification | [SPEC-GAME-042](specification.md#spec-game-042) | Keep advancing from an ending to the overview map unchanged, and open the review dialog from a button on a terminal scene or on the overview map after reaching a finish. Opening or closing the review dialog leaves playback position, history, current values and unseen endings unchanged, and never reveals unvisited endings. |  |
 | Specification | [SPEC-GAME-043](specification.md#spec-game-043) | In games without declared values, omit the value summary and change badges while still showing the reached ending, final choices and retried paths. Hide review controls in normal mode and reset review history when restarting via mode switch. |  |
 | Specification | [SPEC-GAME-044](specification.md#spec-game-044) | Provide the same review dialog and results in game mode in the browser, exported HTML and VS Code. |  |
+
+### REQ-GAME-08 Authors can add event scenes that announce situational changes before the next decision
+
+| Type | ID | Content | Status |
+|---|---|---|---|
+| **Requirement** | **REQ-GAME-08** | **Authors can add event scenes that announce situational changes before the next decision** | ✅ Implemented |
+| Reason |  | To distinguish time passing or external changes from the direct consequences of a player's choice |  |
+| Specification | [SPEC-GAME-045](specification.md#spec-game-045) | Recognize <!-- scene: event --> as a scene kind that advances to the next scene that is not a choice result when next is omitted, and supports next, next-if and effect. Treat it as a terminal scene if no following scene exists. Keep normal mode and existing scene kinds unchanged. |  |
+| Specification | [SPEC-GAME-046](specification.md#spec-game-046) | Show a Continue button without a Choose again button on an event scene that has a destination. Let players advance at their own pace with the button or →, and ensure going back and forth with ← does not double apply effect changes. |  |
+| Specification | [SPEC-GAME-047](specification.md#spec-game-047) | Distinguish event scenes without relying on color or motion alone using a dedicated frame, symbol (◆) and label (Event), and skip arrival motion when prefers-reduced-motion is reduce. Provide consistent behavior and bilingual examples in the browser, exported HTML and VS Code. |  |
+| Specification | [SPEC-GAME-048](specification.md#spec-game-048) | Place event scenes on the main central path in all four game map layouts (River, Linear, Snake and Branch) connected by solid arrows before and after. Distinguish them as Event in Check flow and the end-of-game review. |  |
 
 <a id="point"></a>
 

@@ -482,6 +482,9 @@
 .viewport[data-kind="warn"] {
   background-color: #cbbfa6;
 }
+.viewport[data-kind="event"] {
+  background-color: #c8dfe2;
+}
 .viewport[data-kind="ending"] {
   background-color: #aebfd6;
 }
@@ -591,6 +594,10 @@
   background: #7a5200;
   content: "!";
 }
+.frame[data-kind="event"][data-seen]::after {
+  background: #0b6f78;
+  content: "◆";
+}
 .frame[data-kind="ending"][data-seen]::after {
   background: #274690;
   content: "⚑";
@@ -603,6 +610,26 @@
   outline: 12px dashed #a87412;
   outline-offset: -12px;
   background: #fdf3dc;
+}
+.frame[data-kind="event"][data-seen] {
+  background: #eef7f8;
+  box-shadow:
+    inset 18px 0 0 #0b6f78,
+    inset 0 0 0 6px #0b6f78,
+    0 10px 44px rgb(11 111 120 / 22%);
+}
+.scene-tag {
+  display: inline-block;
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 4px 14px;
+  border: 2px solid #0b6f78;
+  border-radius: 99px;
+  background: #fff;
+  color: #0b5a61;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 .frame[data-kind="ending"][data-seen] {
   outline: 18px double #274690;
@@ -1128,6 +1155,10 @@
 }
 .game-review-kind[data-kind="clear"] {
   background: #157f3d;
+  color: #fff;
+}
+.game-review-kind[data-kind="event"] {
+  background: #0b6f78;
   color: #fff;
 }
 .game-review-kind[data-kind="warn"] {

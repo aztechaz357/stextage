@@ -152,7 +152,7 @@ test('ST-GAME-07 ない種類を書くと、使える種類と一緒にその場
   await press(page, 'ArrowRight', '1');
   await expect(page.locator('.notice')).toHaveCount(1);
   await expect(page.locator('.page[data-current] .notice')).toHaveText(
-    '場面の種類「wran」はありません。使える種類: alert, warn, clear, ending',
+    '場面の種類「wran」はありません。使える種類: alert, warn, clear, event, ending',
   );
 });
 
@@ -1373,4 +1373,137 @@ test('ST-GAME-36 書き出した HTML でも同じ振り返り結果を確認で
   await expect(dialog.locator('.game-review-final')).toContainText('今の人数で続ける');
   await expect(dialog.locator('.game-review-retried')).toContainText('アルバイトを雇う');
   await exported.close();
+});
+
+async function eventExample(lang: 'ja' | 'en') {
+  return readFile(
+    new URL(`../../examples/game-event${lang === 'ja' ? '.ja' : ''}.md`, import.meta.url),
+    'utf8',
+  );
+}
+
+// @verifies SPEC-GAME-045 SPEC-GAME-046 SPEC-GAME-047
+test('ST-GAME-37 日英のイベント場面を自分のペースで進め、戻る操作でも数値変更が重複しない', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [lang, tagText, proceedLabel, retryLabel, eventHeading, nextHeading] of [
+    [
+      'ja',
+      '◆ イベント',
+      '次へ',
+      '選び直す',
+      '駅前に新しいビルが開業',
+      '増えたお客さんにどう対応する？',
+    ],
+    [
+      'en',
+      '◆ Event',
+      'Continue',
+      'Choose again',
+      'A new building opens',
+      'How will you handle the extra traffic?',
+    ],
+  ] as const) {
+    await open(page, await eventExample(lang), lang);
+    await expect(page.locator('.page')).toHaveCount(8);
+    await expect(page.locator('.page:not([data-page="0"])')).toHaveCount(0);
+    await expect(gameState(page)).toHaveText(/30/);
+
+    await press(page, 'ArrowRight', '1', 'ArrowRight');
+    await at(page, 4);
+    await expect(viewport(page)).toHaveAttribute('data-kind', 'event');
+    const current = page.locator('.page[data-current]');
+    await expect(current.getByRole('heading', { name: eventHeading })).toBeVisible();
+    await expect(current.locator('.scene-tag')).toHaveText(tagText);
+    await expect(current.getByRole('button', { name: proceedLabel })).toBeVisible();
+    await expect(current.getByRole('button', { name: retryLabel })).toHaveCount(0);
+    await expect(gameState(page)).toHaveText(/50/);
+
+    // 戻って再びイベント場面に入っても来店客は 50 のまま重複しない
+    await press(page, 'ArrowLeft');
+    await at(page, 2);
+    await expect(gameState(page)).toHaveText(/30/);
+    await press(page, 'ArrowRight');
+    await at(page, 4);
+    await expect(gameState(page)).toHaveText(/50/);
+
+    await current.getByRole('button', { name: proceedLabel }).click();
+    await at(page, 5);
+    await expect(current.getByRole('heading', { name: nextHeading })).toBeVisible();
+
+    // 通常モードではイベントのラベルやボタンを出さない
+    await page.locator('.presentation-mode').click();
+    await expect(viewport(page)).not.toHaveAttribute('data-game');
+    await expect(page.locator('.scene-tag')).toHaveCount(0);
+    await expect(page.locator('.moves')).toHaveCount(0);
+  }
+});
+
+// @verifies SPEC-GAME-045 SPEC-GAME-047 SPEC-GAME-048
+test('ST-GAME-38 イベント場面を 4 種類の配置・フロー確認・振り返り・書き出した HTML で確認できる', async ({
+  page,
+  context,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, await eventExample('ja'), 'ja');
+  await press(page, 'ArrowRight', '1', 'ArrowRight');
+  await at(page, 4);
+
+  // 4 種類の配置すべてでイベント場面と前後の実線矢印がある
+  await press(page, 'o');
+  const layout = page.getByRole('combobox', { name: '地図の配置' });
+  for (const value of ['river', 'linear', 'snake', 'branch']) {
+    await layout.selectOption(value);
+    await expect(layout).toHaveValue(value);
+    await expect(page.locator('.frame[data-kind="event"][data-seen]')).toHaveCount(1);
+    await expect(page.locator('.routes g[data-taken]:not([data-back])')).toHaveCount(3);
+  }
+
+  // フロー確認で「イベント」と表示される
+  await page.getByRole('button', { name: 'フローを確認' }).click();
+  const flowDialog = page.getByRole('dialog', { name: 'フローの検証結果' });
+  await expect(flowDialog.locator('li[data-kind=unreachable]')).toHaveCount(0);
+  await expect(
+    flowDialog.locator('.flow-card').filter({ hasText: '駅前に新しいビルが開業' }),
+  ).toContainText('イベント');
+  await press(page, 'Escape', 'o');
+
+  // 終了時の振り返りでもイベント場面が区別される
+  await press(page, 'ArrowRight', '1');
+  await at(page, 6);
+  await page.locator('.page[data-current]').getByRole('button', { name: '振り返る' }).click();
+  const reviewDialog = page.getByRole('dialog', { name: 'プレイの振り返り' });
+  await expect(reviewDialog.locator('.game-review-final')).toContainText('イベント');
+  await reviewDialog.getByRole('button', { name: '閉じる' }).click();
+
+  // 書き出した HTML でも同じように動作する
+  await page.mouse.move(600, 5);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#export').click(),
+  ]);
+  const path = info.outputPath('game-event.html');
+  await download.saveAs(path);
+  const exported = await context.newPage();
+  await exported.emulateMedia({ reducedMotion: 'reduce' });
+  await exported.goto(pathToFileURL(path).href);
+  await press(exported, 'ArrowRight', '1', 'ArrowRight');
+  await at(exported, 4);
+  await expect(exported.locator('.page[data-current] .scene-tag')).toHaveText('◆ イベント');
+  await expect(gameState(exported)).toHaveText(/50/);
+  await exported.locator('.page[data-current]').getByRole('button', { name: '次へ' }).click();
+  await at(exported, 5);
+  await exported.close();
+
+  // next 指定があるイベント場面は指定先へ進む
+  const withNext = (await eventExample('en')).replace(
+    '<!-- scene: event -->',
+    '<!-- scene: event -->\n<!-- next: #longer-queues -->',
+  );
+  await open(page, withNext, 'en');
+  await press(page, 'ArrowRight', '1', 'ArrowRight');
+  await at(page, 4);
+  await page.locator('.page[data-current]').getByRole('button', { name: 'Continue' }).click();
+  await at(page, 7);
 });

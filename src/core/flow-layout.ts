@@ -44,7 +44,7 @@ function spineOf(nodes: GameNode[], links: Link[]): Set<string> {
     );
     const value =
       (choices.length ? 100 : 0) +
-      (kind === 'clear' ? 5 : kind === 'alert' || kind === 'warn' ? -5 : 0);
+      (kind === 'clear' || kind === 'event' ? 5 : kind === 'alert' || kind === 'warn' ? -5 : 0);
     trail.set(id, { ...best, score: best.score + value + 1 });
   }
   const spine = new Set<string>();
@@ -216,7 +216,14 @@ function placeBranches(
       const queue = [to];
       for (const id of queue) {
         const member = memberById.get(id);
-        if (!member || member.choices.length || member.title || branches.has(id)) continue;
+        if (
+          !member ||
+          member.choices.length ||
+          member.title ||
+          member.kind === 'event' ||
+          branches.has(id)
+        )
+          continue;
         branches.set(id, index % 2 === 0);
         queue.push(...(outgoing.get(id) ?? []).filter(({ back }) => !back).map(({ to }) => to));
       }
@@ -225,8 +232,11 @@ function placeBranches(
       const size = sizes.get(id);
       if (size) rects.set(id, { ...size, x, y: top });
     };
-    // 題名と問いは中央にそろえ、それぞれの結果をひと続きの列にする。
-    for (const { id } of group.filter(({ id, title }) => title && id !== question?.id)) {
+    const questionIndex = question ? group.indexOf(question) : group.length;
+    // 題名と問いより前のイベントは中央にそろえ、それぞれの結果をひと続きの列にする。
+    for (const { id } of group
+      .slice(0, questionIndex)
+      .filter(({ id, title, kind }) => (title || kind === 'event') && id !== question?.id)) {
       const size = sizes.get(id);
       if (!size) continue;
       place(id, -size.w / 2, y);
@@ -238,9 +248,9 @@ function placeBranches(
       (questionSize?.w ?? 0) / 2 + labelSpace(outgoing.get(question?.id ?? '') ?? [], labelSize);
     const nextY = [y, y];
     let extra = 0;
-    for (const { id } of group) {
+    for (const { id, kind } of group) {
       const size = sizes.get(id);
-      if (!size || rects.has(id)) continue;
+      if (!size || rects.has(id) || kind === 'event') continue;
       const left = branches.get(id) ?? extra++ % 2 === 0;
       const side = Number(!left);
       const top = nextY[side] as number;
@@ -248,11 +258,17 @@ function placeBranches(
       nextY[side] = top + size.h + BRANCH_GAP;
     }
     y = Math.max(y + (questionSize?.h ?? 0), ...nextY) + GAP;
+    for (const { id, kind } of group) {
+      const size = sizes.get(id);
+      if (!size || rects.has(id) || kind !== 'event') continue;
+      place(id, -size.w / 2, y);
+      y += size.h + GAP;
+    }
   }
   return { rects, turns: new Map(), runs: new Set() };
 }
 
-// @trace SPEC-GAME-025
+// @trace SPEC-GAME-025 SPEC-GAME-048
 export function placeFlow(
   style: 'river' | 'snake' | 'branch',
   nodes: GameNode[],

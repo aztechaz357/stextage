@@ -11,8 +11,8 @@ import {
 } from './game-state.ts';
 import type { Scene } from './parse.ts';
 
-/** 選んだ結果の場面の種類。alert は失敗、warn は代償のある前進、clear はクリア、ending は話の終わり */
-export const SCENE_KINDS = ['alert', 'warn', 'clear', 'ending'] as const;
+/** 選んだ結果の場面の種類。alert は失敗、warn は代償のある前進、clear はクリア、event は状況の変化、ending は話の終わり */
+export const SCENE_KINDS = ['alert', 'warn', 'clear', 'event', 'ending'] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 
 export const GAME_LAYOUTS = ['river', 'linear', 'snake', 'branch'] as const;
@@ -76,7 +76,7 @@ export interface Game {
   unexplained: ReadonlySet<Scene>;
 }
 
-// @trace SPEC-GAME-001 SPEC-GAME-003 SPEC-GAME-014 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017
+// @trace SPEC-GAME-001 SPEC-GAME-003 SPEC-GAME-014 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-045
 /**
  * 選んで進む発表として読む。目次のリンクと間違えないよう、
  * `<!-- scene: … -->` の印がある文書だけを対象にする

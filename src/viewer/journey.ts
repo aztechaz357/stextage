@@ -50,7 +50,7 @@ export function measureRouteLabels(
   return sizes;
 }
 
-// @trace SPEC-GAME-005 SPEC-GAME-007 SPEC-GAME-018 SPEC-GAME-035
+// @trace SPEC-GAME-005 SPEC-GAME-007 SPEC-GAME-018 SPEC-GAME-035 SPEC-GAME-047
 export function createJourney(
   viewport: HTMLElement,
   world: HTMLElement,
@@ -139,6 +139,7 @@ export function createJourney(
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (node.kind === 'alert') shake(viewport);
       else if (node.kind === 'warn') tilt(viewport);
+      else if (node.kind === 'event') announce(viewport);
       else if (node.kind === 'clear') celebrate(viewport);
     },
     leave() {
@@ -161,6 +162,11 @@ function tilt(viewport: HTMLElement): void {
     { rotate: ['0deg', '-1.2deg', '0.8deg', '-0.4deg', '0deg'] },
     { duration: 900, easing: 'ease-in-out' },
   );
+}
+
+/** 状況の変化を控えめに知らせる */
+function announce(viewport: HTMLElement): void {
+  viewport.animate({ translate: ['0', '0 -8px', '0'] }, { duration: 420, easing: 'ease-out' });
 }
 
 function celebrate(viewport: HTMLElement): void {

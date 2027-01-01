@@ -87,6 +87,8 @@ The core reads choice conditions (`<!-- if: ... -->`) with the same comparison s
 
 `core/game-review.ts` summarizes the playback trail and retried attempts into the final path, retried paths, starting and final values and per-choice changes. `viewer/game-review.ts` renders that summary in a modal dialog shared across the browser, exported HTML and VS Code.
 
+Event scenes (`event`) are a member of `SCENE_KINDS` in `core/game.ts`, and `core/flow-layout.ts` keeps them on the main central path in all four layouts. `app/render.ts` adds the label and Continue button, and `viewer/journey.ts` applies a subtle arrival animation when motion is allowed.
+
 ### 4.3 Arrangement
 
 1. Put `#` in the center and the `##` scenes on an ellipse around it. Widen the ellipse while anything overlaps.
