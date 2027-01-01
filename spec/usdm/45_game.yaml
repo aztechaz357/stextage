@@ -195,3 +195,28 @@ requirements:
         text:
           en: "Check flow explores all structural conditional and default destinations with their question histories without enumerating state values."
           ja: "フローの確認では数値を列挙せず、条件による行き先と既定の行き先の候補を、問いの履歴に従ってすべてたどる。"
+  - id: REQ-GAME-06
+    text:
+      en: "Authors can enable or disable choices based on current values"
+      ja: "書き手が現在値に応じて選択肢を選べるかどうかを決められること"
+    reason:
+      en: "To show which actions are feasible given the current budget or score"
+      ja: "現在の予算や得点のもとで実行できる選択肢を示せるようにするため"
+    status: implemented
+    specs:
+      - id: SPEC-GAME-037
+        text:
+          en: "Read <!-- if: ... --> attached to a choice item using the same comparison operators (<, <=, ==, !=, >=, >) and signed safe integer syntax as next-if against a name declared by state. Warn and ignore invalid conditions, undeclared names or duplicate conditions on the same choice item while keeping the choice available. Normal mode and documents without choice conditions keep their existing behavior."
+          ja: "選択肢の項目に添えた <!-- if: ... --> を、next-if と同じ比較演算子（<、<=、==、!=、>=、>）と符号付きの安全な整数で state の宣言名と比較する条件として読み取る。不正な条件、未宣言の名前、同じ選択肢での重複した条件は警告して無視し、その選択肢は選べるままにする。通常モードと条件のない原稿は従来の動作を保つ。"
+      - id: SPEC-GAME-038
+        text:
+          en: "Evaluate choice conditions against the live values in game mode in the browser, exported HTML and VS Code, and update them after Back or Choose again. Keep unavailable choices in place with their original numbers, show the condition and locked state without relying on color alone, and block clicks, taps, number keys and arrow-plus-confirm navigation without changing history or values. Skip unavailable choices when cycling with arrow keys."
+          ja: "ブラウザ、書き出した HTML、VS Code のゲームモードで現在値から選択肢の可否を判定し、戻るや選び直しで値が戻ったときも更新する。選べない項目は元の番号のまま残し、色だけに頼らず条件と選択不可を伝え、クリック、タップ、番号キー、矢印と決定キーのどれでも履歴や数値を変えず選ばせない。矢印キーで選びかけるときは選べない項目を飛ばす。"
+      - id: SPEC-GAME-039
+        text:
+          en: "When no choice in the current scene is available, show a notice with buttons to go back when history exists and to open the overview map, and omit unavailable choices from the speaker notes preview. Jumping directly from the overview map keeps current values unchanged and evaluates choice availability with those values."
+          ja: "現在の場面で選べる選択肢が一つもないときは案内を表示し、履歴があれば前の場面へ戻るボタンと、全体地図を開くボタンを出し、発表者ノートの予告に選べない項目を含めない。地図から直接移動したときは現在値を変えず、その値で可否を判定する。"
+      - id: SPEC-GAME-040
+        text:
+          en: "In Check flow, follow all structural choice destinations without enumerating state values, and show choice conditions on the author map and scene details."
+          ja: "フローの確認では数値を列挙せず条件付きの選択肢も構造上の遷移先としてすべてたどり、作成者用の地図と場面の詳細に選択肢の条件を併記する。"

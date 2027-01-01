@@ -221,6 +221,23 @@ Conditions on scenes with choices or on endings also trigger a warning and are i
 In the [sandwich shop with conditional routes](https://github.com/aztechaz357/stextage/blob/main/examples/game-next-if.md), choices 1, 2, 3 and 4 give customer satisfaction scores of 69, 70, 71 and 90.
 Advance from Closing review to see Struggling shop at 69, Busy shop at 70 or 71, and Booming shop at 90.
 
+**Enable or disable choices using current values**
+
+Attach `<!-- if: ... -->` to a choice item so players can choose it only when current values match.
+
+```markdown
+- [Hire a part-time worker](#hire) <!-- if: Budget >= 48000 -->
+- [Keep the current staff](#keep-the-current-staff)
+```
+
+Compare a value declared with `state` to a signed safe integer using the same operators as `next-if` (`<`, `<=`, `==`, `!=`, `>=`, `>`). You can place the comment on the link line or an indented line in the same item.
+
+Unavailable choices stay in place with their original numbers, showing an “Unavailable” label and the condition without relying on color alone. Clicks, taps, number keys and arrow-plus-confirm actions cannot select them and leave history and values unchanged. Cycling with arrow keys skips unavailable items. Going back or choosing again updates availability using the restored values. Jumping directly from the map keeps current values unchanged and checks availability against them.
+
+When no choice in a scene is available, a notice appears with **Go back** (when history exists) and **Open map** buttons, and unavailable items are omitted from the presenter notes preview. Invalid conditions, undeclared names and duplicate conditions on the same choice trigger a warning and are ignored while keeping the choice available. Normal mode omits choice conditions and follows source order.
+
+In the [sandwich shop with conditional choices](https://github.com/aztechaz357/stextage/blob/main/examples/game-choice-if.md), choosing 1 lowers the budget to 47,999 and locks “Hire a part-time worker”. Go back and choose 2 to keep the budget at 48,000 and unlock it.
+
 **Choose a map layout**
 
 Press O in game mode and use **Map layout** to rearrange the overview. Press O again to resume from the same scene. Your path and choices carry over when you switch layouts.

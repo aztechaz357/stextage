@@ -10,7 +10,7 @@ import {
 import type { Lines } from '../core/diagram-lines.ts';
 import { layoutFlow } from '../core/flow.ts';
 import { DEFAULT_GAME_LAYOUT, GAME_LAYOUTS, type GameNode } from '../core/game.ts';
-import { matchingCondition } from '../core/game-state.ts';
+import { matchesCondition, matchingCondition } from '../core/game-state.ts';
 import type { Mark } from '../core/ink.ts';
 import { type Layout, layoutDeck, type Rect, type SizedScene } from '../core/layout.ts';
 import { findPlace, findStop, type Place } from '../core/place.ts';
@@ -350,10 +350,11 @@ async function mountPlayer(
     else for (const [i, item] of items.entries()) item.toggleAttribute('data-shade', i !== step);
   }
 
-  // @trace SPEC-MOVE-004
+  // @trace SPEC-MOVE-004 SPEC-GAME-038 SPEC-GAME-039
   function updateState(): void {
     card.close();
     if (overview || free) journey?.leave();
+    updateChoices();
     showPicked();
     viewport.dataset.mode = overview ? 'overview' : 'scene';
     if (layoutMenu) layoutMenu.hidden = !overview;
@@ -364,8 +365,14 @@ async function mountPlayer(
     const destination = node?.conditionalNext?.[condition]?.to;
     const hasHistory = lastChoice() !== undefined;
     const retry = destination === '@retry' || (!destination && node?.nextMode === 'retry');
+    const choices = choicesOf(index);
     viewport.toggleAttribute('data-no-question', !!journey && retry && !hasHistory);
     viewport.toggleAttribute('data-conditional-proceed', !!destination && (!retry || hasHistory));
+    viewport.toggleAttribute(
+      'data-no-choices',
+      !!journey && !overview && choices.length > 0 && !choices.some(isChoiceAvailable),
+    );
+    viewport.toggleAttribute('data-has-back', !!journey && past.length > 0);
     viewport.dataset.spotlight = spotlight ?? '';
     shade();
     box.show(boxNow());
@@ -544,6 +551,31 @@ async function mountPlayer(
     ...(pageOf(stop)?.querySelectorAll<HTMLElement>('[data-choice]') ?? []),
   ];
 
+  // @trace SPEC-GAME-038
+  function isChoiceAvailable(choice: HTMLElement): boolean {
+    const page = choice.closest<HTMLElement>('.page')?.dataset.scene ?? '';
+    const node = journey?.nodeOf(page);
+    const at = Number(choice.dataset.choiceIndex);
+    const condition = Number.isInteger(at) ? node?.choices[at]?.condition : undefined;
+    return !condition || matchesCondition(condition, values);
+  }
+
+  function updateChoices(): void {
+    if (!journey) return;
+    for (const el of world.querySelectorAll<HTMLElement>('[data-choice]')) {
+      const locked = !isChoiceAvailable(el);
+      el.toggleAttribute('data-disabled', locked);
+      if (locked) el.setAttribute('aria-disabled', 'true');
+      else el.removeAttribute('aria-disabled');
+      const button = el.querySelector('button');
+      if (button) button.disabled = locked;
+    }
+    if (picked !== undefined) {
+      const selected = choicesOf(index)[picked];
+      if (!selected || !isChoiceAvailable(selected)) picked = undefined;
+    }
+  }
+
   function showPicked(): void {
     for (const el of world.querySelectorAll('[data-picked]')) el.removeAttribute('data-picked');
     if (picked !== undefined) choicesOf(index)[picked]?.setAttribute('data-picked', '');
@@ -570,9 +602,9 @@ async function mountPlayer(
     go(stop, 0, action);
   }
 
-  // @trace SPEC-GAME-002
+  // @trace SPEC-GAME-002 SPEC-GAME-038
   function choose(choice: HTMLElement | undefined): boolean {
-    if (!choice || overview) return false;
+    if (!choice || overview || !isChoiceAvailable(choice)) return false;
     travel(
       layout.stops.findIndex(({ id }) => id === choice.dataset.choice),
       'choice',
@@ -631,13 +663,17 @@ async function mountPlayer(
 
   function nextTitle(): string | undefined {
     const choices = choicesOf(index);
-    if (choices.length > 0)
-      return choices.map((el) => el.querySelector('button')?.textContent ?? '').join(' / ');
+    if (choices.length > 0) {
+      const available = choices.filter(isChoiceAvailable);
+      return available.length > 0
+        ? available.map((el) => el.querySelector('button')?.textContent ?? '').join(' / ')
+        : undefined;
+    }
     const scene = following();
     return scene && detailOf(scene.stop)?.title;
   }
 
-  // @trace SPEC-GAME-002 SPEC-GAME-003 SPEC-GAME-004
+  // @trace SPEC-GAME-002 SPEC-GAME-003 SPEC-GAME-004 SPEC-GAME-038 SPEC-GAME-039
   /**
    * 選んで進む発表で、次か前へ 1 つ進む。選択肢があれば、順に選びかけるだけで、進むのは決めてから。
    * 前は、書いた順ではなく、直前に見ていた場面
@@ -649,10 +685,12 @@ async function mountPlayer(
     }
     const next = step + direction;
     const choices = choicesOf(index);
+    const available = choices.flatMap((el, i) => (isChoiceAvailable(el) ? [i] : []));
     if (picked === undefined && next >= 0 && next < stepsOf(index)) {
       goToItem(next);
     } else if (direction < 0 && picked !== undefined) {
-      pick(picked > 0 ? picked - 1 : undefined);
+      const pos = available.indexOf(picked);
+      pick(pos > 0 ? available[pos - 1] : undefined);
     } else if (direction < 0) {
       const before = past.pop();
       if (before !== undefined) {
@@ -660,7 +698,9 @@ async function mountPlayer(
         go(before.stop, 0, 'back');
       }
     } else if (choices.length > 0) {
-      pick(picked === undefined ? 0 : (picked + 1) % choices.length);
+      if (available.length === 0) return;
+      const pos = picked === undefined ? -1 : available.indexOf(picked);
+      pick(available[(pos + 1) % available.length]);
     } else if (layout.stops[index + 1] && nodeAt(index + 1) === nodeAt(index)) {
       go(index + 1);
     } else {
@@ -939,6 +979,20 @@ async function mountPlayer(
         leaveScene();
         return;
       }
+      if (clicked.closest('button.back')) {
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        const before = past.pop();
+        if (before !== undefined) {
+          values = before.values;
+          go(before.stop, 0, 'back');
+        }
+        return;
+      }
+      if (clicked.closest('button.open-map')) {
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        toggleOverview();
+        return;
+      }
       const choice = clicked.closest<HTMLElement>('[data-choice]');
       if (choice && !event.shiftKey) {
         choose(choice);
@@ -1124,11 +1178,13 @@ async function buildPages(
       section.innerHTML = html;
       if (normal) {
         // 高さを測る前に選択肢を本文に戻す。説明や行番号は残す
-        for (const el of section.querySelectorAll('.moves, .game-notice')) el.remove();
+        for (const el of section.querySelectorAll('.moves, .game-notice, .choice-condition'))
+          el.remove();
         for (const list of section.querySelectorAll('.choices')) {
           list.classList.replace('choices', 'choice-text');
           for (const item of list.children) {
             item.removeAttribute('data-choice');
+            item.removeAttribute('data-choice-index');
             const button = item.querySelector('button');
             if (button) button.replaceWith(...button.childNodes);
           }

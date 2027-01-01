@@ -15,7 +15,7 @@ interface Branch extends Link {
   via?: string;
 }
 
-// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-035
+// @trace SPEC-GAME-022 SPEC-GAME-023 SPEC-GAME-035 SPEC-GAME-040
 export function authorMap(game: Game) {
   const { findings, states } = inspectFlow(game);
   const links = linksOf(game.nodes);
