@@ -143,6 +143,10 @@
 | <a id="spec-game-042"></a>**[SPEC-GAME-042](traceability-matrix.ja.md#spec-game-042)** | 結末から → で全体地図へ移る従来の動作を保ち、終端の場面と終了後に開いた全体地図のボタンから振り返りダイアログを開ける。振り返りの開閉で再生位置、履歴、現在値、未訪問の結末の状態を変えず、未訪問の結末を明かさない。 | [REQ-GAME-07](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
 | <a id="spec-game-043"></a>**[SPEC-GAME-043](traceability-matrix.ja.md#spec-game-043)** | 数値の宣言がないゲームでは数値欄を出さず、到達した結末、最終経路、やり直した経路を表示する。通常モードでは振り返りの操作を出さず、モード切り替えで最初からやり直したときは履歴を初期化する。 | [REQ-GAME-07](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-game-044"></a>**[SPEC-GAME-044](traceability-matrix.ja.md#spec-game-044)** | ブラウザ、書き出した HTML、VS Code のゲームモードで同じ振り返り画面と結果を提供する。 | [REQ-GAME-07](requirements-spec.ja.md#game) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-game-045"></a>**[SPEC-GAME-045](traceability-matrix.ja.md#spec-game-045)** | <!-- scene: event --> を場面の種類として認識し、next を省略したときは選択肢の結果ではない次の場面へ進む。next、next-if、effect と併用でき、後ろに該当場面がなければ終端として扱う。通常モードと既存の種類（alert、warn、clear、ending）の動作は変えない。 | [REQ-GAME-08](requirements-spec.ja.md#game) | 機能 | UT 1、ST 2 | ✅ 実装済 |
+| <a id="spec-game-046"></a>**[SPEC-GAME-046](traceability-matrix.ja.md#spec-game-046)** | イベント場面には選び直しボタンを出さず、進む先があるときに「次へ」ボタンを表示する。読み手が自分のペースでボタンまたは → で進め、← で行き来しても effect による数値変更が重複しない。 | [REQ-GAME-08](requirements-spec.ja.md#game) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-game-047"></a>**[SPEC-GAME-047](traceability-matrix.ja.md#spec-game-047)** | 色や動きだけに頼らず、専用の枠、記号（◆）、ラベル（「イベント / Event」）で状況の変化を伝え、動きを減らす設定では到着演出の動きを出さない。Web 版、書き出した HTML、VS Code で日英の見本が同じように動く。 | [REQ-GAME-08](requirements-spec.ja.md#game) | 機能 | ST 3 | ✅ 実装済 |
+| <a id="spec-game-048"></a>**[SPEC-GAME-048](traceability-matrix.ja.md#spec-game-048)** | 地図の 4 種類の配置（川の流れ、横一列、蛇行、枝分かれ）すべてでイベント場面を本筋の中央に置き、実線矢印で前後のつながりを示す。作成者用の地図（「フローを確認」）と終了時の振り返りでも「イベント / Event」として区別する。 | [REQ-GAME-08](requirements-spec.ja.md#game) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 
 ## POINT — 指す・強調する
 

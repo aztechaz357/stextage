@@ -17,6 +17,7 @@ The terms used in the documents of this repository. When you use a new term, add
 | `next-if` | Sets the next scene when a condition on a declared current value matches |
 | `if` | Enables a choice only when a condition on a declared current value matches |
 | Play review | A summary opened at the end of a game showing the reached ending, final path, retried paths and value changes |
+| Event scene | A scene marked with `<!-- scene: event -->` that announces time passing or external changes |
 | `@retry` | A destination for `next` or `next-if` that returns to the last question you answered |
 | Markdown | A way to write documents where marks such as `#` and `-` show headings and lists |
 | Canvas | The one big plane on which all scenes are arranged |

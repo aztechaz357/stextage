@@ -87,6 +87,8 @@ flowchart TD
 
 `core/game-review.ts` は再生履歴とやり直した試行から、最終経路・やり直した道・初期値と最終値・選択ごとの増減を集計する。`viewer/game-review.ts` はその集計をモーダルダイアログとして表示し、ブラウザ・書き出した HTML・VS Code で同じ振り返り画面を提供する。
 
+イベント場面（`event`）は `core/game.ts` の `SCENE_KINDS` の一つとして扱い、`core/flow-layout.ts` は全配置で本筋の中央に置く。`app/render.ts` がラベルと「次へ」ボタンを付け、`viewer/journey.ts` が控えめな到着演出（動きを減らす設定では省略）を行う。
+
 ### 4.3 配置
 
 1. `#` を中央に置き、`##` を周りの楕円の上に並べる。重なる間は、楕円を広げる。

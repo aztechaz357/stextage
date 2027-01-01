@@ -691,3 +691,29 @@ test('ST-VSCODE-21 終了時の振り返りで最終経路と数値変化を確�
   await expect(dialog.locator('.game-review-final')).toContainText('Keep the current staff');
   await expect(dialog.locator('.game-review-retried')).toContainText('Hire a part-time worker');
 });
+
+// @verifies SPEC-GAME-047
+test('ST-VSCODE-22 イベント場面を自分のペースで進め、戻っても数値変更が重複しない', async ({
+  window,
+  folder,
+}) => {
+  await cp(join(root, 'examples/game-event.md'), join(folder, 'files/workspace/docs/talk.md'));
+  const talk = await openTalk(window);
+  const view = talk.locator('.viewport');
+  const state = talk.locator('.game-state');
+
+  for (const key of ['ArrowRight', '1', 'ArrowRight']) await window.keyboard.press(key);
+  await expect(view).toHaveAttribute('data-stop', '4');
+  await expect(view).toHaveAttribute('data-kind', 'event');
+  await expect(talk.locator('.page[data-current] .scene-tag')).toHaveText('◆ Event');
+  await expect(state).toHaveText(/50/);
+
+  await window.keyboard.press('ArrowLeft');
+  await expect(view).toHaveAttribute('data-stop', '2');
+  await expect(state).toHaveText(/30/);
+  await window.keyboard.press('ArrowRight');
+  await expect(view).toHaveAttribute('data-stop', '4');
+  await expect(state).toHaveText(/50/);
+  await talk.locator('.page[data-current]').getByRole('button', { name: 'Continue' }).click();
+  await expect(view).toHaveAttribute('data-stop', '5');
+});

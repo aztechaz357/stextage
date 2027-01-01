@@ -60,7 +60,7 @@ export async function renderDeck(deck: Deck, context: Context): Promise<Rendered
   };
 }
 
-// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030 SPEC-GAME-033 SPEC-GAME-034 SPEC-GAME-039 SPEC-GAME-042
+// @trace SPEC-GAME-003 SPEC-GAME-008 SPEC-GAME-009 SPEC-GAME-011 SPEC-GAME-015 SPEC-GAME-016 SPEC-GAME-017 SPEC-GAME-030 SPEC-GAME-033 SPEC-GAME-034 SPEC-GAME-039 SPEC-GAME-042 SPEC-GAME-045 SPEC-GAME-046 SPEC-GAME-047
 /** 失敗・代償・結末の場面の最後に、選び直すボタンを付ける。知らない種類か、理由のない失敗なら、見出しの下で知らせる */
 function withGameParts(
   scene: Scene,
@@ -75,11 +75,17 @@ function withGameParts(
   const mode = node?.nextMode;
   const proceed = kind === 'warn' || (kind === 'alert' && (mode || node?.conditionalNext?.length));
   const review = isTerminalNode(node);
+  const eventProceed = kind === 'event' && !node?.choices.length && !review;
   const buttons =
     (proceed ? button('proceed', messages.proceed, kind === 'alert' && !mode) : '') +
+    (eventProceed ? button('proceed', messages.eventProceed) : '') +
     (kind === 'warn' || kind === 'alert' ? button('retry', messages.retry) : '') +
     (kind === 'ending' ? button('retry', messages.anotherWay) : '') +
     (review ? button('review', messages.gameReview.open) : '');
+  const eventTag =
+    kind === 'event'
+      ? `<div class="scene-tag game-notice" data-kind="event">◆ ${messages.eventScene}</div>`
+      : '';
   const allConditional = !!node?.choices.length && node.choices.every((choice) => choice.condition);
   const blocked = allConditional
     ? `<div class="choice-blocked game-notice"><div class="notice">${messages.noAvailableChoices}</div><div class="moves">${button('back', messages.backToPrevious)}${button('open-map', messages.openMap)}</div></div>`
@@ -115,10 +121,11 @@ function withGameParts(
   const headingEnd = /<\/h[1-6]>/;
   return pages.map((page, i) => {
     let noticed = page;
+    if (i === 0 && eventTag) noticed = eventTag + noticed;
     if (i === 0 && notices)
-      noticed = headingEnd.test(page)
-        ? page.replace(headingEnd, (end) => end + notices)
-        : notices + page;
+      noticed = headingEnd.test(noticed)
+        ? noticed.replace(headingEnd, (end) => end + notices)
+        : notices + noticed;
     if (i === pages.length - 1) {
       if (buttons) noticed = `${noticed}<div class="moves">${buttons}</div>`;
       if (blocked) noticed = `${noticed}${blocked}`;

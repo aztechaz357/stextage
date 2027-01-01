@@ -48,6 +48,7 @@ const english = {
       alert: 'Failure',
       warn: 'Trade-off',
       clear: 'Success',
+      event: 'Event',
       ending: 'Ending',
     },
     via: (name: string) => `After answering ${name}`,
@@ -69,6 +70,8 @@ const english = {
   retry: 'Choose again',
   proceed: 'Go on with this',
   anotherWay: 'Try another way',
+  eventScene: 'Event',
+  eventProceed: 'Continue',
   gameReview: {
     open: 'Review path',
     title: 'Play review',
@@ -99,6 +102,7 @@ const english = {
     kinds: {
       ending: 'Ending',
       clear: 'Success',
+      event: 'Event',
       warn: 'Trade-off',
       alert: 'Failure',
       normal: 'Scene',
@@ -199,6 +203,7 @@ const japanese: Messages = {
       alert: '失敗',
       warn: '代償',
       clear: 'クリア',
+      event: 'イベント',
       ending: '結末',
     },
     via: (name) => `「${name}」から来た場合`,
@@ -220,6 +225,8 @@ const japanese: Messages = {
   retry: '選び直す',
   proceed: 'このまま進む',
   anotherWay: '別の道を試す',
+  eventScene: 'イベント',
+  eventProceed: '次へ',
   gameReview: {
     open: '振り返る',
     title: 'プレイの振り返り',
@@ -250,6 +257,7 @@ const japanese: Messages = {
     kinds: {
       ending: '結末',
       clear: 'クリア',
+      event: 'イベント',
       warn: '代償',
       alert: '失敗',
       normal: '場面',

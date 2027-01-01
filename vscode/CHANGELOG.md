@@ -2,6 +2,10 @@
 
 **English** | [日本語](https://github.com/aztechaz357/stextage/blob/main/vscode/CHANGELOG.ja.md)
 
+## 0.30.0
+
+- Added event scenes (`<!-- scene: event -->`) to announce time passing or external changes. They show a Continue button without Choose again, use a dedicated frame, `◆` symbol and label, and sit on the main central path in all four map layouts.
+
 ## 0.29.0
 
 - Open **Review path** from a game ending (or final scene) or the overview map after finishing to inspect the reached ending, final path, retried paths and value changes. Undone choices are never double counted and unseen endings stay hidden.
