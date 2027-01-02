@@ -429,12 +429,16 @@ test('ST-VSCODE-10 書いている間はエディタを動かさず、隠れた�
   await expect(window.locator('.monaco-editor .view-lines').first()).toContainText('NEW');
 
   // 文書を閉じてから同期し直すと、発表の横にもう一度出る
+  const tab = window.getByRole('tab', { name: 'talk.md', exact: true });
+  await expect(tab).toHaveClass(/dirty/);
   await window.keyboard.press('Control+s');
   await expect.poll(() => readFile(file, 'utf8')).toContain('NEW');
+  // ファイルに書かれても、VS Code ではまだ未保存のことがある。その間に閉じると、保存するかを聞かれる
+  await expect(tab).not.toHaveClass(/dirty/);
   await expect(async () => {
-    await window.getByRole('tab', { name: 'talk.md', exact: true }).getByRole('button').click();
+    await tab.getByRole('button').click();
   }).toPass();
-  await expect(window.getByRole('tab', { name: 'talk.md', exact: true })).toHaveCount(0);
+  await expect(tab).toHaveCount(0);
   await talk.locator('.viewport').click({ position: { x: 5, y: 200 } });
   await expectFocus(window, talk);
   await window.keyboard.press('h');
