@@ -31,7 +31,7 @@ Look up what you want to do to find how. The main features also have buttons at 
 | Turn Markdown into a presentation | Drop the file, or choose it with "Open a file" |
 | Show local images too | Drop the whole folder, or choose it with "Open a folder" |
 | Just try it | Click "See a demo" |
-| Try a presentation you play by choosing | Click "Advanced demo: play by choosing", or open [this link](https://aztechaz357.github.io/stextage/?lang=en&demo=game) |
+| Try a presentation you play by choosing | Pick one under "Play a sample by choosing" on the start page, or open the [advanced demo](https://aztechaz357.github.io/stextage/?lang=en&demo=game) directly. "Read the Markdown" shows how each one is written |
 | See how it looks while you write | Use the [VS Code extension](#vs-code-extension) or the [command](#command) |
 | Share the presentation as one file | Click "Export as HTML", or add `--export` to the command |
 | Change the language of the interface | Choose it at the top right of the start page |
@@ -214,7 +214,7 @@ At the hint, press → to follow `@retry` back to the last question you answered
 
 You can also use `next` on `clear` and `warn`. A missing heading, a link to the same scene, a directive on an ending or a scene with choices, or an `@retry` before any answer shows a warning and leaves the default behavior in place. Normal mode follows source order.
 
-Open [The queue](examples/next.md) and press → to reach the question. Choose 1 (Checkout) or 2 (Kitchen), then press → twice to go through the matching explanation to Review. Press → again to return to the question.
+Open [The queue](examples/next.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=next)) and press → to reach the question. Choose 1 (Checkout) or 2 (Kitchen), then press → twice to go through the matching explanation to Review. Press → again to return to the question.
 
 After the `#` of a link, write the heading changed as follows. These rules follow the links to headings on GitHub.
 
@@ -231,7 +231,7 @@ After the `#` of a link, write the heading changed as follows. These rules follo
 
 **Show how a choice affects a budget or score**
 
-Open the [sandwich shop example](examples/game-state.md) and press → to reach the question. Press 1 to hire a worker. The budget drops from 100,000 to 52,000 and customer satisfaction rises from 50 to 70. Choose again to restore the starting values, then press 2. The budget stays at 100,000 and satisfaction falls to 40.
+Open the [sandwich shop example](examples/game-state.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=game-state)) and press → to reach the question. Press 1 to hire a worker. The budget drops from 100,000 to 52,000 and customer satisfaction rises from 50 to 70. Choose again to restore the starting values, then press 2. The budget stays at 100,000 and satisfaction falls to 40.
 
 Use `state` at the start of the document (after any front matter) to give each value a name and an integer starting amount.
 
@@ -332,7 +332,7 @@ Press O in game mode and use **Map layout** to rearrange the overview. Press O a
 
 To set the initial layout, put a comment such as `<!-- game-layout: linear -->` at the start of the Markdown, after front matter if present. A missing or unrecognized value opens in River. The setting applies to game mode in the browser, VS Code and exported HTML. Choosing a layout during playback applies to the current presentation. Exported HTML reads its initial map layout from the Markdown setting.
 
-Download [Five-question practice](examples/five-questions.md) and open it in Stextage to compare layouts on a longer map. Press → at the title, then use 1 to try a failure or 2 to succeed. Press → from the result to continue. Press O to open the map and compare the layouts.
+Open [Five-question practice](examples/five-questions.md) ([play it](https://aztechaz357.github.io/stextage/?lang=en&demo=five-questions)) to compare layouts on a longer map. Press → at the title, then use 1 to try a failure or 2 to succeed. Press → from the result to continue. Press O to open the map and compare the layouts.
 
 **Check the flow before sharing**
 

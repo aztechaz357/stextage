@@ -33,6 +33,7 @@ describe('UT-TEXT 画面の文の英語と日本語', () => {
   it('index.html の文は、すべて日本語があり、使っていない日本語もない', () => {
     const html = readFileSync('index.html', 'utf8');
     const keys = [...html.matchAll(/data-(?:text|label)="(\w+)"/g)].map((match) => match[1]);
-    expect(keys.sort()).toEqual(Object.keys(japanesePage).sort());
+    // 同じ文を何か所かで使うことがある
+    expect([...new Set(keys)].sort()).toEqual(Object.keys(japanesePage).sort());
   });
 });

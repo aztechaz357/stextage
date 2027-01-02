@@ -46,8 +46,16 @@ requirements:
           ja: "ボタン 1 つで、用意した見本を開く"
       - id: SPEC-OPEN-007
         text:
-          en: "Opens an advanced demo, a presentation you play, with another button. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo"
-          ja: "別のボタンで、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く"
+          en: "Opens the advanced demo, a presentation you play, from the list of samples. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo"
+          ja: "見本の一覧から、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く"
+      - id: SPEC-OPEN-008
+        text:
+          en: "Lists four samples you play by choosing on the start page, each with a name, a one-line description, a button to play it, and a link to its Markdown source on GitHub. Plays and links to the sample in the chosen language. Closing a sample returns to the list"
+          ja: "最初の画面に、選んで進む見本を 4 つ並べ、それぞれに名前、1 行の説明、遊ぶボタン、GitHub にある元の Markdown へのリンクを付ける。遊ぶ見本もリンク先も、選んでいる言語のものにする。見本を閉じると一覧に戻る"
+      - id: SPEC-OPEN-009
+        text:
+          en: "Adding ?demo=next, ?demo=game-state or ?demo=five-questions to the address opens that sample at once. Shows the start page for an unknown name"
+          ja: "URL に ?demo=next、?demo=game-state、?demo=five-questions を付けると、その見本をすぐに開く。ない名前なら、最初の画面を出す"
   - id: REQ-OPEN-03
     text:
       en: "You can tell Stextage apart among many tabs"
