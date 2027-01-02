@@ -9,3 +9,6 @@ playwright-report/
 *.vsix
 *.tgz
 .vscode-test/
+__pycache__/
+inbox/*
+!inbox/README.md
