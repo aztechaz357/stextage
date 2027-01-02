@@ -48,6 +48,17 @@ Stextage は、Markdown を、1 枚の広い面を移動しながら見せる発
 4. `spec/test-names.en.yaml` に、番号を除いたテスト名と、その英訳を足す
 5. `npm run trace` で文書を作り直す。`spec/generated/` は手で直さない
 
+## スキルとエージェント
+
+AI に繰り返し任せる作業は、[AgentBricks](https://github.com/aztechaz357/AgentBricks) の形で、スキルやエージェントにする。
+
+- 足すときは、スキル `new-skill`、`new-agent`、`new-desk` の手順に従う。1 回に足すのは 1 個。段階の説明は [docs/levels.md](docs/levels.md) にある
+- 元は `.github/skills/` と `.github/agents/` にある。`.claude/skills/`、`.claude/agents/`、`docs/organization.md` は `python tools/sync.py` で作り直すので、手で直さない（Python 3.9 以上が要る）
+- 足したり変えたりしたら、`python tools/sync.py` を実行し、[docs/journal.md](docs/journal.md) に 1 行残す
+- スキルの材料は `inbox/` に置く。Git には入らない。公開リポジトリなので、社外秘や個人の情報をスキルに写さない
+- エージェントとして呼ばれたら、自分の定義に書かれたスキルだけを読む
+- `docs/levels.md`、`docs/journal.md`、`docs/organization.md` は AI と作る人のための文書なので、日本語版だけを置く
+
 ## 説明
 
 - 英語版と日本語版があるものは、両方を直す: `README`、`vscode/README`、`vscode/CHANGELOG`、`GLOSSARY`、`examples/`、`docs/`
