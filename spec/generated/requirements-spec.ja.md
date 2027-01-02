@@ -13,7 +13,7 @@
 
 | 要求グループ | 要求 | 仕様 | 状態 |
 |---|---|---|---|
-| [OPEN 文書を開く](#open) | 3 | 7 | 実装済 |
+| [OPEN 文書を開く](#open) | 3 | 9 | 実装済 |
 | [SCENE 見出しから場面を作る](#scene) | 3 | 14 | 実装済 |
 | [CONTENT 場面の中身](#content) | 5 | 15 | 実装済 |
 | [MOVE 発表中の移動](#move) | 5 | 15 | 実装済 |
@@ -49,7 +49,9 @@ Markdown のファイルを、発表できる状態にする。
 | **要求** | **REQ-OPEN-02** | **ファイルを用意する前に、動きを見られること** | ✅ 実装済 |
 | 理由 |  | ズームする発表は、文だけでは想像しにくいため |  |
 | 仕様 | [SPEC-OPEN-005](specification.ja.md#spec-open-005) | ボタン 1 つで、用意した見本を開く |  |
-| 仕様 | [SPEC-OPEN-007](specification.ja.md#spec-open-007) | 別のボタンで、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く |  |
+| 仕様 | [SPEC-OPEN-007](specification.ja.md#spec-open-007) | 見本の一覧から、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く |  |
+| 仕様 | [SPEC-OPEN-008](specification.ja.md#spec-open-008) | 最初の画面に、選んで進む見本を 4 つ並べ、それぞれに名前、1 行の説明、遊ぶボタン、GitHub にある元の Markdown へのリンクを付ける。遊ぶ見本もリンク先も、選んでいる言語のものにする。見本を閉じると一覧に戻る |  |
+| 仕様 | [SPEC-OPEN-009](specification.ja.md#spec-open-009) | URL に ?demo=next、?demo=game-state、?demo=five-questions を付けると、その見本をすぐに開く。ない名前なら、最初の画面を出す |  |
 
 ### REQ-OPEN-03 たくさんのタブの中から、Stextage を見分けられること
 

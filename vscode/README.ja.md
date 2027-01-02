@@ -157,7 +157,7 @@ flowchart LR
 
 `next` は `clear` や `warn` にも使えます。選択肢がある場面や結末での指定、存在しない見出し、自分自身への指定、選択履歴のない `@retry` は、その場面で警告して通常の動作に従います。通常モードでは原稿順に進みます。
 
-[短い見本「行列」](https://github.com/aztechaz357/stextage/blob/main/examples/next.ja.md) を開き、→ で問いに進みます。1（レジ）か 2（調理）を選び、→ を 2 回押すと、選んだ側の解説を経て「振り返り」に着きます。もう一度 → を押すと、同じ問いに戻れます。
+[短い見本「行列」](https://github.com/aztechaz357/stextage/blob/main/examples/next.ja.md)（[遊んでみる](https://aztechaz357.github.io/stextage/?lang=ja&demo=next)）を開き、→ で問いに進みます。1（レジ）か 2（調理）を選び、→ を 2 回押すと、選んだ側の解説を経て「振り返り」に着きます。もう一度 → を押すと、同じ問いに戻れます。
 
 リンクの `#` の後ろには、見出しを次のように変えた名前を書きます。GitHub の見出しへのリンクに合わせた決まりです。
 
@@ -174,7 +174,7 @@ flowchart LR
 
 **予算や得点の変化を見せる**
 
-[サンドイッチ店の見本](https://github.com/aztechaz357/stextage/blob/main/examples/game-state.ja.md)を開き、→ で問いに進みます。1 でアルバイトを雇うと、予算は 100,000 から 52,000 に減り、顧客満足度は 50 から 70 に上がります。「選び直す」で元の条件に戻り、2 を選ぶと、予算は 100,000 のままで顧客満足度が 40 になります。
+[サンドイッチ店の見本](https://github.com/aztechaz357/stextage/blob/main/examples/game-state.ja.md)（[遊んでみる](https://aztechaz357.github.io/stextage/?lang=ja&demo=game-state)）を開き、→ で問いに進みます。1 でアルバイトを雇うと、予算は 100,000 から 52,000 に減り、顧客満足度は 50 から 70 に上がります。「選び直す」で元の条件に戻り、2 を選ぶと、予算は 100,000 のままで顧客満足度が 40 になります。
 
 原稿の冒頭（front matter があればその直後）で、`state` に名前と初期値を整数で書きます。
 
@@ -275,7 +275,7 @@ flowchart LR
 
 初期配置を指定するには、原稿の冒頭（front matter がある場合はその直後）に `<!-- game-layout: linear -->` のように書きます。省略した場合や値が無効な場合は「川の流れ」で開きます。この指定はブラウザ、VS Code、書き出した HTML のゲームモードで使えます。再生中に選んだ配置は、その場の表示に適用されます。書き出した HTML の初期配置は、原稿の指定に従います。
 
-配置を長めの地図で見比べるには、[5 問の練習](https://github.com/aztechaz357/stextage/blob/main/examples/five-questions.ja.md)をダウンロードして Stextage で開きます。題名から → で進み、1 キーで失敗、2 キーで成功の場面を試せます。結果から → で進み、O キーで地図を開いて配置を見比べられます。
+配置を長めの地図で見比べるには、[5 問の練習](https://github.com/aztechaz357/stextage/blob/main/examples/five-questions.ja.md)（[遊んでみる](https://aztechaz357.github.io/stextage/?lang=ja&demo=five-questions)）を開きます。題名から → で進み、1 キーで失敗、2 キーで成功の場面を試せます。結果から → で進み、O キーで地図を開いて配置を見比べられます。
 
 **配布前にフローを確認する**
 

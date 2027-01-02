@@ -33,7 +33,9 @@
 | <a id="spec-open-003"></a>**[SPEC-OPEN-003](traceability-matrix.ja.md#spec-open-003)** | フォルダに Markdown が 2 つ以上あれば、選べるようにする。node_modules と .git の中は見ない | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | UT 1、ST 1 | ✅ 実装済 |
 | <a id="spec-open-004"></a>**[SPEC-OPEN-004](traceability-matrix.ja.md#spec-open-004)** | Markdown がないときと、表示する内容がないときは、そう知らせる | [REQ-OPEN-01](requirements-spec.ja.md#open) | 機能 | ST 2 | ✅ 実装済 |
 | <a id="spec-open-005"></a>**[SPEC-OPEN-005](traceability-matrix.ja.md#spec-open-005)** | ボタン 1 つで、用意した見本を開く | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
-| <a id="spec-open-007"></a>**[SPEC-OPEN-007](traceability-matrix.ja.md#spec-open-007)** | 別のボタンで、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-open-007"></a>**[SPEC-OPEN-007](traceability-matrix.ja.md#spec-open-007)** | 見本の一覧から、応用の見本（選んで進む発表）を開く。URL に ?demo=game を付けると、すぐに開く。?demo=demo なら、はじめの見本を開く | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
+| <a id="spec-open-008"></a>**[SPEC-OPEN-008](traceability-matrix.ja.md#spec-open-008)** | 最初の画面に、選んで進む見本を 4 つ並べ、それぞれに名前、1 行の説明、遊ぶボタン、GitHub にある元の Markdown へのリンクを付ける。遊ぶ見本もリンク先も、選んでいる言語のものにする。見本を閉じると一覧に戻る | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 2 | ✅ 実装済 |
+| <a id="spec-open-009"></a>**[SPEC-OPEN-009](traceability-matrix.ja.md#spec-open-009)** | URL に ?demo=next、?demo=game-state、?demo=five-questions を付けると、その見本をすぐに開く。ない名前なら、最初の画面を出す | [REQ-OPEN-02](requirements-spec.ja.md#open) | 機能 | ST 1 | ✅ 実装済 |
 | <a id="spec-open-006"></a>**[SPEC-OPEN-006](traceability-matrix.ja.md#spec-open-006)** | アプリ・文書・書き出したファイルのタブと、ノートの窓と、最初の画面に、Stextage のロゴを出す | [REQ-OPEN-03](requirements-spec.ja.md#open) | 機能 | UT 1、ST 2 | ✅ 実装済 |
 
 ## SCENE — 見出しから場面を作る

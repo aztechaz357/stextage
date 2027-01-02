@@ -13,9 +13,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 
 | Item | Total | Linked |
 |---|---|---|
-| Implemented specifications → tests | 178 | 178 |
-| Implemented specifications → code (constraints excluded) | 177 | 177 |
-| Tests → specifications | 223 | 223 |
+| Implemented specifications → tests | 180 | 180 |
+| Implemented specifications → code (constraints excluded) | 179 | 179 |
+| Tests → specifications | 226 | 226 |
 | Planned requirements | 0 | — |
 
 ## 2. Requirement → specification → code → test
@@ -29,7 +29,9 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [REQ-OPEN-01](requirements-spec.md#open) | <a id="spec-open-003"></a>**[SPEC-OPEN-003](specification.md#spec-open-003)** If a folder has two or more Markdown files, lets you choose one. Ignores node_modules and .git | [fromInput](../../src/app/files.ts)<br>[openFiles](../../src/app/main.ts) | [ST-OPEN-01](test-spec.md#st-open-01)<br>[UT-FILES](test-spec.md#ut-files) | ✅ |
 | [REQ-OPEN-01](requirements-spec.md#open) | <a id="spec-open-004"></a>**[SPEC-OPEN-004](specification.md#spec-open-004)** Says so when there is no Markdown file or nothing to show | [openFiles](../../src/app/main.ts) | [ST-LANG-01](test-spec.md#st-lang-01)<br>[ST-OPEN-01](test-spec.md#st-open-01) | ✅ |
 | [REQ-OPEN-02](requirements-spec.md#open) | <a id="spec-open-005"></a>**[SPEC-OPEN-005](specification.md#spec-open-005)** Opens a built-in demo with one button | [language](../../src/app/main.ts) | [ST-LANG-02](test-spec.md#st-lang-02) | ✅ |
-| [REQ-OPEN-02](requirements-spec.md#open) | <a id="spec-open-007"></a>**[SPEC-OPEN-007](specification.md#spec-open-007)** Opens an advanced demo, a presentation you play, with another button. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo | [openDemo](../../src/app/main.ts) | [ST-OPEN-04](test-spec.md#st-open-04) | ✅ |
+| [REQ-OPEN-02](requirements-spec.md#open) | <a id="spec-open-007"></a>**[SPEC-OPEN-007](specification.md#spec-open-007)** Opens the advanced demo, a presentation you play, from the list of samples. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo | [openDemo](../../src/app/main.ts) | [ST-OPEN-04](test-spec.md#st-open-04) | ✅ |
+| [REQ-OPEN-02](requirements-spec.md#open) | <a id="spec-open-008"></a>**[SPEC-OPEN-008](specification.md#spec-open-008)** Lists four samples you play by choosing on the start page, each with a name, a one-line description, a button to play it, and a link to its Markdown source on GitHub. Plays and links to the sample in the chosen language. Closing a sample returns to the list | [connectSamples](../../src/app/main.ts) | [ST-OPEN-05](test-spec.md#st-open-05)<br>[ST-OPEN-07](test-spec.md#st-open-07) | ✅ |
+| [REQ-OPEN-02](requirements-spec.md#open) | <a id="spec-open-009"></a>**[SPEC-OPEN-009](specification.md#spec-open-009)** Adding ?demo=next, ?demo=game-state or ?demo=five-questions to the address opens that sample at once. Shows the start page for an unknown name | [demo](../../src/app/main.ts) | [ST-OPEN-06](test-spec.md#st-open-06) | ✅ |
 | [REQ-OPEN-03](requirements-spec.md#open) | <a id="spec-open-006"></a>**[SPEC-OPEN-006](specification.md#spec-open-006)** Shows the Stextage logo in the tabs of the app, the documents and exported files, in the notes window, and on the start page | [exportHtml](../../src/app/export.ts)<br>[openNotes](../../src/app/notes.ts)<br>[layout](../../spec/tools/pages.ts) | [ST-NOTE-06](test-spec.md#st-note-06)<br>[ST-OPEN-03](test-spec.md#st-open-03)<br>[UT-PAGE](test-spec.md#ut-page) | ✅ |
 
 ### SCENE — Scenes from headings
@@ -269,6 +271,8 @@ Shows how requirements lead to specifications, code and tests. CI fails if a lin
 | [SPEC-OPEN-004](#spec-open-004) |  |  |  | ● |  |  | 2 |  |
 | [SPEC-OPEN-005](#spec-open-005) |  |  |  | ● |  |  | 1 |  |
 | [SPEC-OPEN-007](#spec-open-007) |  |  |  | ● |  |  | 1 |  |
+| [SPEC-OPEN-008](#spec-open-008) |  |  |  | ● |  |  | 2 |  |
+| [SPEC-OPEN-009](#spec-open-009) |  |  |  | ● |  |  | 1 |  |
 | [SPEC-OPEN-006](#spec-open-006) | ● | ● |  |  | ● | 1 | 2 |  |
 
 ### SCENE — Scenes from headings
@@ -530,7 +534,7 @@ Look up which specifications a file affects before changing it.
 | [src/app/files.ts](../../src/app/files.ts) | [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-002](#spec-open-002), [SPEC-OPEN-003](#spec-open-003) |
 | [src/app/flow-check.ts](../../src/app/flow-check.ts) | [SPEC-GAME-021](#spec-game-021) |
 | [src/app/live.ts](../../src/app/live.ts) | [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014) |
-| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-OPEN-007](#spec-open-007), [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016), [SPEC-POINT-031](#spec-point-031) |
+| [src/app/main.ts](../../src/app/main.ts) | [SPEC-LANG-002](#spec-lang-002), [SPEC-LANG-004](#spec-lang-004), [SPEC-OPEN-001](#spec-open-001), [SPEC-OPEN-003](#spec-open-003), [SPEC-OPEN-004](#spec-open-004), [SPEC-OPEN-005](#spec-open-005), [SPEC-OPEN-007](#spec-open-007), [SPEC-OPEN-008](#spec-open-008), [SPEC-OPEN-009](#spec-open-009), [SPEC-PLACE-011](#spec-place-011), [SPEC-PLACE-014](#spec-place-014), [SPEC-PLACE-015](#spec-place-015), [SPEC-PLACE-016](#spec-place-016), [SPEC-POINT-031](#spec-point-031) |
 | [src/app/messages.ts](../../src/app/messages.ts) | [SPEC-LANG-001](#spec-lang-001), [SPEC-LANG-003](#spec-lang-003), [SPEC-PRIVACY-003](#spec-privacy-003) |
 | [src/app/notes.ts](../../src/app/notes.ts) | [SPEC-OPEN-006](#spec-open-006), [SPEC-POINT-010](#spec-point-010), [SPEC-POINT-011](#spec-point-011), [SPEC-POINT-013](#spec-point-013) |
 | [src/app/render.ts](../../src/app/render.ts) | [SPEC-CONTENT-001](#spec-content-001), [SPEC-CONTENT-002](#spec-content-002), [SPEC-CONTENT-003](#spec-content-003), [SPEC-CONTENT-004](#spec-content-004), [SPEC-CONTENT-005](#spec-content-005), [SPEC-CONTENT-006](#spec-content-006), [SPEC-CONTENT-008](#spec-content-008), [SPEC-GAME-003](#spec-game-003), [SPEC-GAME-008](#spec-game-008), [SPEC-GAME-009](#spec-game-009), [SPEC-GAME-011](#spec-game-011), [SPEC-GAME-015](#spec-game-015), [SPEC-GAME-016](#spec-game-016), [SPEC-GAME-017](#spec-game-017), [SPEC-GAME-030](#spec-game-030), [SPEC-GAME-033](#spec-game-033), [SPEC-GAME-034](#spec-game-034), [SPEC-GAME-037](#spec-game-037), [SPEC-GAME-038](#spec-game-038), [SPEC-GAME-039](#spec-game-039), [SPEC-GAME-042](#spec-game-042), [SPEC-GAME-045](#spec-game-045), [SPEC-GAME-046](#spec-game-046), [SPEC-GAME-047](#spec-game-047), [SPEC-PLACE-017](#spec-place-017), [SPEC-PLACE-018](#spec-place-018) |

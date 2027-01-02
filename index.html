@@ -32,10 +32,38 @@
         <button id="open-file" class="primary" type="button" data-text="openFile">Open a file</button>
         <button id="open-folder" type="button" data-text="openFolder">Open a folder (with images)</button>
         <button id="open-demo" type="button" data-text="openDemo">See a demo</button>
-        <button id="open-game" type="button" data-text="openGame">Advanced demo: play by choosing</button>
       </div>
       <p id="message" role="status"></p>
       <div id="choices"></div>
+      <section id="samples" aria-labelledby="samples-title">
+        <h2 id="samples-title" data-text="samplesTitle">Play a sample by choosing</h2>
+        <ul>
+          <li>
+            <h3 id="game-title" data-text="sampleGame">Beat the queue!</h3>
+            <p data-text="sampleGameAbout">Run a shop and get rid of the queue: the advanced demo</p>
+            <button id="game-play" type="button" data-play="game" aria-labelledby="game-play game-title" data-text="playSample">Play</button>
+            <a id="game-source" data-source="game" href="https://github.com/aztechaz357/stextage/blob/main/examples/game.md?plain=1" target="_blank" rel="noopener" aria-labelledby="game-source game-title" data-text="readSource">Read the Markdown</a>
+          </li>
+          <li>
+            <h3 id="next-title" data-text="sampleNext">Choose where to go next</h3>
+            <p data-text="sampleNextAbout">A short example where two paths split and meet again</p>
+            <button id="next-play" type="button" data-play="next" aria-labelledby="next-play next-title" data-text="playSample">Play</button>
+            <a id="next-source" data-source="next" href="https://github.com/aztechaz357/stextage/blob/main/examples/next.md?plain=1" target="_blank" rel="noopener" aria-labelledby="next-source next-title" data-text="readSource">Read the Markdown</a>
+          </li>
+          <li>
+            <h3 id="game-state-title" data-text="sampleGameState">A budget that changes</h3>
+            <p data-text="sampleGameStateAbout">Each choice moves the budget and customer satisfaction</p>
+            <button id="game-state-play" type="button" data-play="game-state" aria-labelledby="game-state-play game-state-title" data-text="playSample">Play</button>
+            <a id="game-state-source" data-source="game-state" href="https://github.com/aztechaz357/stextage/blob/main/examples/game-state.md?plain=1" target="_blank" rel="noopener" aria-labelledby="game-state-source game-state-title" data-text="readSource">Read the Markdown</a>
+          </li>
+          <li>
+            <h3 id="five-questions-title" data-text="sampleFiveQuestions">Five questions</h3>
+            <p data-text="sampleFiveQuestionsAbout">A longer run of questions, to see how the map is laid out</p>
+            <button id="five-questions-play" type="button" data-play="five-questions" aria-labelledby="five-questions-play five-questions-title" data-text="playSample">Play</button>
+            <a id="five-questions-source" data-source="five-questions" href="https://github.com/aztechaz357/stextage/blob/main/examples/five-questions.md?plain=1" target="_blank" rel="noopener" aria-labelledby="five-questions-source five-questions-title" data-text="readSource">Read the Markdown</a>
+          </li>
+        </ul>
+      </section>
       <section id="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title" data-text="privacyTitle">Your files never leave your device</h2>
         <p data-text="privacy">

@@ -29,6 +29,7 @@ button.primary {
 }
 #home {
   display: grid;
+  grid-template-columns: minmax(0, 720px);
   gap: 20px;
   place-content: center;
   justify-items: center;
@@ -60,6 +61,55 @@ button.primary {
 }
 #choices {
   flex-direction: column;
+}
+#samples {
+  width: 100%;
+}
+#samples h2 {
+  margin: 0 0 12px;
+  color: #12454a;
+  font-size: 18px;
+}
+#samples ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#samples li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+}
+#samples h3,
+#samples li p {
+  grid-column: 1 / -1;
+}
+#samples h3 {
+  margin: 0;
+  color: #12454a;
+  font-size: 16px;
+}
+#samples li p {
+  align-self: start;
+  margin-bottom: 8px;
+  color: #3c5057;
+  font-size: 14px;
+}
+#samples a {
+  justify-self: start;
+  /* 指でも押せる高さにする */
+  padding: 10px 0;
+  color: #12454a;
+  font-size: 14px;
 }
 #language {
   position: absolute;

@@ -1,7 +1,13 @@
 import japaneseDemo from '../../examples/demo.ja.md?raw';
 import englishDemo from '../../examples/demo.md?raw';
+import japaneseFive from '../../examples/five-questions.ja.md?raw';
+import englishFive from '../../examples/five-questions.md?raw';
 import japaneseGame from '../../examples/game.ja.md?raw';
 import englishGame from '../../examples/game.md?raw';
+import japaneseState from '../../examples/game-state.ja.md?raw';
+import englishState from '../../examples/game-state.md?raw';
+import japaneseNext from '../../examples/next.ja.md?raw';
+import englishNext from '../../examples/next.md?raw';
 import { parseDeck } from '../core/parse.ts';
 import { inkPath } from '../core/paths.ts';
 import { packInk, parseInk } from '../core/saved.ts';
@@ -210,21 +216,37 @@ addEventListener('keydown', (event) => {
 // 発表のページを離れたら、動かせなくなる窓を残さない
 addEventListener('pagehide', () => notes?.close());
 
+/** アプリに入っている見本。名前は、URL の demo と examples のファイル名に使う。demo のほかは、選んで進む発表 */
+const demos = {
+  demo: { en: englishDemo, ja: japaneseDemo },
+  game: { en: englishGame, ja: japaneseGame },
+  next: { en: englishNext, ja: japaneseNext },
+  'game-state': { en: englishState, ja: japaneseState },
+  'five-questions': { en: englishFive, ja: japaneseFive },
+};
+type Demo = keyof typeof demos;
+const isDemo = (name: string): name is Demo => Object.hasOwn(demos, name);
+
 // @trace SPEC-OPEN-007
-/** アプリに入っている見本を、選んでいる言語で開く。game は、選んで進む発表 */
-function openDemo(kind: 'demo' | 'game'): void {
-  const demos = {
-    demo: { en: englishDemo, ja: japaneseDemo },
-    game: { en: englishGame, ja: japaneseGame },
-  };
+/** アプリに入っている見本を、選んでいる言語で開く */
+function openDemo(kind: Demo): void {
   const name = `${kind}.md`;
   openFiles(new Map([[name, new File([demos[kind][language]], name)]]));
 }
 
+// @trace SPEC-OPEN-008
+function connectSamples(): void {
+  for (const button of document.querySelectorAll<HTMLElement>('[data-play]'))
+    button.onclick = () => openDemo(button.dataset.play as Demo);
+  if (language !== 'ja') return;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-source]'))
+    link.href = link.href.replace('.md?', '.ja.md?');
+}
+connectSamples();
+
 onClick('open-file', () => fileInput.click());
 onClick('open-folder', () => folderInput.click());
 onClick('open-demo', () => openDemo('demo'));
-onClick('open-game', () => openDemo('game'));
 onClick('close', close);
 onClick('overview', () => player?.toggleOverview());
 onClick('spotlight', () => player?.toggleSpotlight('text'));
@@ -315,6 +337,7 @@ if (isLive() && exporting !== null) {
   });
 } else {
   // 人に URL を送るだけで、見てもらえるようにする
+  // @trace SPEC-OPEN-009
   const demo = new URLSearchParams(location.search).get('demo');
-  if (demo === 'demo' || demo === 'game') openDemo(demo);
+  if (demo && isDemo(demo)) openDemo(demo);
 }

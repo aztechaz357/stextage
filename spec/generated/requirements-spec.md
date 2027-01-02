@@ -13,7 +13,7 @@ Written as a hierarchy of requirement → reason → notes → specifications. A
 
 | Group | Requirements | Specifications | Status |
 |---|---|---|---|
-| [OPEN Opening a document](#open) | 3 | 7 | Implemented |
+| [OPEN Opening a document](#open) | 3 | 9 | Implemented |
 | [SCENE Scenes from headings](#scene) | 3 | 14 | Implemented |
 | [CONTENT Content of a scene](#content) | 5 | 15 | Implemented |
 | [MOVE Moving around](#move) | 5 | 15 | Implemented |
@@ -49,7 +49,9 @@ How a Markdown file becomes ready to present.
 | **Requirement** | **REQ-OPEN-02** | **You can see what it does before preparing a file** | ✅ Implemented |
 | Reason |  | Zooming is hard to imagine from words alone |  |
 | Specification | [SPEC-OPEN-005](specification.md#spec-open-005) | Opens a built-in demo with one button |  |
-| Specification | [SPEC-OPEN-007](specification.md#spec-open-007) | Opens an advanced demo, a presentation you play, with another button. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo |  |
+| Specification | [SPEC-OPEN-007](specification.md#spec-open-007) | Opens the advanced demo, a presentation you play, from the list of samples. Adding ?demo=game to the address opens it at once, and ?demo=demo opens the first demo |  |
+| Specification | [SPEC-OPEN-008](specification.md#spec-open-008) | Lists four samples you play by choosing on the start page, each with a name, a one-line description, a button to play it, and a link to its Markdown source on GitHub. Plays and links to the sample in the chosen language. Closing a sample returns to the list |  |
+| Specification | [SPEC-OPEN-009](specification.md#spec-open-009) | Adding ?demo=next, ?demo=game-state or ?demo=five-questions to the address opens that sample at once. Shows the start page for an unknown name |  |
 
 ### REQ-OPEN-03 You can tell Stextage apart among many tabs
 

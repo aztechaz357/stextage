@@ -111,8 +111,8 @@ test('ST-OPEN-03 タブと最初の画面にロゴを出し、書き出した HT
 test('ST-OPEN-04 応用の見本を、ボタンと URL で開いて遊べる', async ({ page }) => {
   const heading = page.locator('.page[data-current] :is(h1, h2)');
   for (const [lang, name, title, wrong] of [
-    ['ja', '応用の見本: 選んで進む', '行列を消せ！', '列が短くならない！'],
-    ['en', 'Advanced demo: play by choosing', 'Beat the queue!', 'The queue is just as long!'],
+    ['ja', '遊ぶ 行列を消せ！', '行列を消せ！', '列が短くならない！'],
+    ['en', 'Play Beat the queue!', 'Beat the queue!', 'The queue is just as long!'],
   ] as const) {
     await page.goto(`/?lang=${lang}`);
     await page.getByRole('button', { name }).click();
@@ -128,5 +128,76 @@ test('ST-OPEN-04 応用の見本を、ボタンと URL で開いて遊べる', a
     await page.locator('.presentation-mode').click();
     await expect(heading).toHaveText(title);
     await expect(extraPages).toHaveCount(0);
+  }
+});
+
+/** 一覧にある見本と、開いたときの題名 */
+const samples = [
+  { kind: 'game', ja: '行列を消せ！', en: 'Beat the queue!' },
+  { kind: 'next', ja: '行列', en: 'The queue' },
+  { kind: 'game-state', ja: 'サンドイッチ店', en: 'Sandwich shop' },
+  { kind: 'five-questions', ja: '練習', en: 'Practice' },
+] as const;
+
+// @verifies SPEC-OPEN-008
+test('ST-OPEN-05 見本を一覧から選んで遊び、閉じて戻り、元の Markdown へ進める', async ({
+  page,
+}) => {
+  for (const lang of ['ja', 'en'] as const) {
+    await page.goto(`/?lang=${lang}`);
+    const cards = page.locator('#samples li');
+    await expect(cards).toHaveCount(samples.length);
+    for (const [i, sample] of samples.entries()) {
+      const card = cards.nth(i);
+      const href = await card.getByRole('link').getAttribute('href');
+      const file = `${sample.kind}${lang === 'ja' ? '.ja' : ''}.md`;
+      expect(href).toBe(
+        `https://github.com/aztechaz357/stextage/blob/main/examples/${file}?plain=1`,
+      );
+      // リンク先のファイルが、いま遊ぶ見本と同じものか
+      expect(await readFile(`examples/${file}`, 'utf8')).toContain(`# ${sample[lang]}`);
+      await card.getByRole('button').click();
+      await expect(page.locator('.page[data-current] h1')).toHaveText(sample[lang]);
+      await expect(page.locator('.presentation-mode')).toBeVisible();
+      await page.locator('#close').click();
+      await expect(card).toBeVisible();
+    }
+  }
+});
+
+// @verifies SPEC-OPEN-009
+test('ST-OPEN-06 見本ごとの URL ですぐに開き、ない名前なら最初の画面を出す', async ({ page }) => {
+  for (const lang of ['ja', 'en'] as const)
+    for (const sample of samples) {
+      await page.goto(`/?lang=${lang}&demo=${sample.kind}`);
+      await expect(page.locator('.page[data-current] h1')).toHaveText(sample[lang]);
+    }
+  for (const name of ['unknown', 'toString']) {
+    await page.goto(`/?lang=ja&demo=${name}`);
+    await expect(page.locator('#samples')).toBeVisible();
+    await expect(viewport(page)).toHaveCount(0);
+  }
+});
+
+// @verifies SPEC-OPEN-008
+test('ST-OPEN-07 見本の一覧を、キーボードでも、スマートフォンの幅でも使える', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const lang of ['ja', 'en'] as const) {
+    await page.goto(`/?lang=${lang}`);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    // 「見本を見る」の次は、一覧の遊ぶボタンと原稿へのリンクに順に移る
+    await page.locator('#open-demo').focus();
+    for (const { kind } of samples.slice(0, 2)) {
+      await page.keyboard.press('Tab');
+      await expect(page.locator(`[data-play="${kind}"]`)).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.locator(`[data-source="${kind}"]`)).toBeFocused();
+    }
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.page[data-current] h1')).toHaveText(samples[1][lang]);
   }
 });
